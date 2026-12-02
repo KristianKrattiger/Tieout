@@ -534,8 +534,19 @@ def evaluate_metric_dag(
 ) -> ASTEvaluationBatchResult:
     """Deterministically evaluate and verify a DAG of ``DerivedMetricAST`` nodes."""
     metrics_by_id: dict[str, DerivedMetricAST] = {}
+    # Track unambiguous short-handle aliases declared inside each metric's operands
+    # (e.g., operands={'lt_debt': CELL('c12')} lets formula_expr reference either 'lt_debt' or 'c12').
+    raw_ref_aliases_by_metric: dict[str, dict[str, str]] = {}
     for m in metrics:
         canonical_mid = _resolve_ref_id(m.metric_id, alias_map)
+        ref_to_vars: dict[str, list[str]] = {}
+        for var_name, op in m.operands.items():
+            ref_to_vars.setdefault(op.ref_id, []).append(var_name)
+        raw_ref_aliases_by_metric[canonical_mid] = {
+            ref_id: vnames[0]
+            for ref_id, vnames in ref_to_vars.items()
+            if len(vnames) == 1 and ref_id.isidentifier()
+        }
         canonical_ops = {
             k: op.model_copy(update={"ref_id": _resolve_ref_id(op.ref_id, alias_map)})
             for k, op in m.operands.items()
@@ -631,6 +642,11 @@ def evaluate_metric_dag(
             )
             violations[mid] = (op_violation,)
             continue
+
+        # Bind unambiguous declared ref_id aliases (e.g., 'c338' -> env['debt_due_2027']).
+        for raw_ref_id, target_var in raw_ref_aliases_by_metric.get(mid, {}).items():
+            if raw_ref_id not in env and target_var in env:
+                env[raw_ref_id] = env[target_var]
 
         try:
             tree = ast.parse(m.formula_expr, mode="eval")

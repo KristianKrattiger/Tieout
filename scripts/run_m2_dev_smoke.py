@@ -144,9 +144,9 @@ def main(argv: list[str] | None = None) -> int:
     cfg = load_provider_config()
     providers: list[LLMProvider] = []
     if "gemini" in args.providers:
-        providers.append(GeminiProvider(model=cfg.gemini_model))
+        providers.append(GeminiProvider(model=cfg.gemini_model, timeout_s=180.0))
     if "claude" in args.providers:
-        providers.append(ClaudeProvider(model=cfg.claude_model))
+        providers.append(ClaudeProvider(model=cfg.claude_model, timeout_s=120.0))
 
     args.out_dir.mkdir(parents=True, exist_ok=True)
     summary_rows: list[dict[str, Any]] = []

@@ -1,0 +1,411 @@
+{
+  "ticker": "RRC",
+  "cik": "0000315852",
+  "issuer_name": "Range Resources Corp",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash",
+  "rendered": {
+    "char_count": 53287,
+    "approx_tokens": 13321,
+    "track_a_tables": 3,
+    "track_b_tables": 8,
+    "cell_count": 379,
+    "span_count": 74,
+    "not_read_count": 2
+  },
+  "telemetry": {
+    "turn0_in_tokens": 17305,
+    "turn0_out_tokens": 2569,
+    "turn0_latency_ms": 24857,
+    "turn1_in_tokens": 0,
+    "turn1_out_tokens": 0,
+    "turn1_latency_ms": 0,
+    "total_in_tokens": 17305,
+    "total_out_tokens": 2569,
+    "total_latency_ms": 24857,
+    "est_cost_usd": 0.00414
+  },
+  "metrics_summary": {
+    "turn0_claims_total": 9,
+    "turn0_passed": 8,
+    "turn0_pass_pct": 88.89,
+    "turn0_violations": {
+      "SMUGGLED_NUMBER": 1
+    },
+    "d_only_triggered": 0,
+    "repair_called": false,
+    "turn1_rescued": 0,
+    "turn1_rescue_pct": 0.0,
+    "final_admitted": 8,
+    "final_admitted_pct": 88.89,
+    "final_tiers": {
+      "DERIVED_AST": 4,
+      "DETERMINISTIC_EXACT": 4,
+      "UNVERIFIED_WITHHELD": 1
+    },
+    "redaction_claim_retention_pct": 88.89,
+    "redaction_sentence_retention_pct": 88.89,
+    "redaction_partially_redacted": 0,
+    "redaction_fully_redacted": 1,
+    "parse_warnings": []
+  },
+  "final_claims": [
+    {
+      "claim_id": "claim_1",
+      "module": "MATURITY_WALL",
+      "prose_template": "As of December 31, 2025, total principal debt outstanding was [@metric:m:10-K_0000315852_000119312526067292:m1], comprising bank credit facility borrowings of [@cell:c:10-K_0000315852_000119312526067292:T064:R03:C01], senior notes due 2029 of [@cell:c:10-K_0000315852_000119312526067292:T064:R06:C01], and senior notes due 2030 of [@cell:c:10-K_0000315852_000119312526067292:T064:R07:C01], with current debt maturities at [@cell:c:10-K_0000315852_000119312526067292:IX_BS:0042].",
+      "cited_cell_ids": [
+        "c:10-K_0000315852_000119312526067292:T064:R03:C01",
+        "c:10-K_0000315852_000119312526067292:T064:R06:C01",
+        "c:10-K_0000315852_000119312526067292:T064:R07:C01",
+        "c:10-K_0000315852_000119312526067292:IX_BS:0042"
+      ],
+      "cited_span_ids": [
+        "s:10-K_0000315852_000119312526067292:NOTE_DEBT:P0012"
+      ],
+      "cited_metric_ids": [
+        "m:10-K_0000315852_000119312526067292:m1"
+      ],
+      "trust_tier": "DERIVED_AST",
+      "conflicts": [],
+      "repair_traces": []
+    },
+    {
+      "claim_id": "claim_2",
+      "module": "MATURITY_WALL",
+      "prose_template": "Subsequent to year-end on January 15, 2026, the company fully redeemed the principal balance of its 8.25% senior notes due 2029 using borrowings under its bank credit facility, as detailed in Note 6 [@s1, @s65].",
+      "cited_cell_ids": [],
+      "cited_span_ids": [
+        "s:10-K_0000315852_000119312526067292:ITEM7_LIQUIDITY:P0001",
+        "s:10-K_0000315852_000119312526067292:NOTE_DEBT:P0006"
+      ],
+      "cited_metric_ids": [],
+      "trust_tier": "DETERMINISTIC_EXACT",
+      "conflicts": [],
+      "repair_traces": []
+    },
+    {
+      "claim_id": "claim_3",
+      "module": "LIQUIDITY_RUNWAY",
+      "prose_template": "At December 31, 2025, unrestricted cash and cash equivalents stood at [@cell:c:10-K_0000315852_000119312526067292:IX_BS:0002], while operating cash flow reached [@cell:c:10-K_0000315852_000119312526067292:IX_CF:0051] against natural gas, NGLs and oil property additions of [@cell:c:10-K_0000315852_000119312526067292:IX_CF:0054], generating free cash flow of [@metric:m:10-K_0000315852_000119312526067292:m7].",
+      "cited_cell_ids": [
+        "c:10-K_0000315852_000119312526067292:IX_BS:0002",
+        "c:10-K_0000315852_000119312526067292:IX_CF:0051",
+        "c:10-K_0000315852_000119312526067292:IX_CF:0054"
+      ],
+      "cited_span_ids": [],
+      "cited_metric_ids": [
+        "m:10-K_0000315852_000119312526067292:m7"
+      ],
+      "trust_tier": "DERIVED_AST",
+      "conflicts": [],
+      "repair_traces": []
+    },
+    {
+      "claim_id": "claim_4",
+      "module": "LIQUIDITY_RUNWAY",
+      "prose_template": "Total liquidity as of December 31, 2025 was approximately $1.7 billion [@span:s:10-K_0000315852_000119312526067292:ITEM7_LIQUIDITY:P0001], consisting of cash on hand and available borrowing capacity under the bank credit facility which had undrawn letters of credit of [@s4, @s62].",
+      "cited_cell_ids": [],
+      "cited_span_ids": [
+        "s:10-K_0000315852_000119312526067292:ITEM7_LIQUIDITY:P0001",
+        "s:10-K_0000315852_000119312526067292:ITEM7_LIQUIDITY:P0004",
+        "s:10-K_0000315852_000119312526067292:NOTE_DEBT:P0003"
+      ],
+      "cited_metric_ids": [],
+      "trust_tier": "DETERMINISTIC_EXACT",
+      "conflicts": [],
+      "repair_traces": []
+    },
+    {
+      "claim_id": "claim_5",
+      "module": "LEVERAGE_COVERAGE",
+      "prose_template": "For fiscal 2025, operating income was [@metric:m:10-K_0000315852_000119312526067292:m3] and depletion, depreciation and amortization was [@cell:c:10-K_0000315852_000119312526067292:IX_IS:0042], yielding an EBITDA proxy of [@metric:m:10-K_0000315852_000119312526067292:m4] and an interest coverage ratio of [@metric:m:10-K_0000315852_000119312526067292:m6] relative to interest expense of [@cell:c:10-K_0000315852_000119312526067292:IX_IS:0036].",
+      "cited_cell_ids": [
+        "c:10-K_0000315852_000119312526067292:IX_IS:0042",
+        "c:10-K_0000315852_000119312526067292:IX_IS:0036"
+      ],
+      "cited_span_ids": [],
+      "cited_metric_ids": [
+        "m:10-K_0000315852_000119312526067292:m3",
+        "m:10-K_0000315852_000119312526067292:m4",
+        "m:10-K_0000315852_000119312526067292:m6"
+      ],
+      "trust_tier": "DERIVED_AST",
+      "conflicts": [],
+      "repair_traces": []
+    },
+    {
+      "claim_id": "claim_6",
+      "module": "LEVERAGE_COVERAGE",
+      "prose_template": "Net debt at year-end 2025 was [@metric:m:10-K_0000315852_000119312526067292:m2], resulting in a total debt-to-EBITDA ratio of [@metric:m:10-K_0000315852_000119312526067292:m5].",
+      "cited_cell_ids": [],
+      "cited_span_ids": [],
+      "cited_metric_ids": [
+        "m:10-K_0000315852_000119312526067292:m2",
+        "m:10-K_0000315852_000119312526067292:m5"
+      ],
+      "trust_tier": "DERIVED_AST",
+      "conflicts": [],
+      "repair_traces": []
+    },
+    {
+      "claim_id": "claim_7",
+      "module": "COVENANT_TRAPS",
+      "prose_template": "Under its credit facility, the company is required to maintain a maximum debt-to-EBITDAX ratio of 3.75x and a minimum current ratio of 1.0x, and was in compliance as of December 31, 2025 [@span:s:10-K_0000315852_000119312526067292:NOTE_DEBT:P0011].",
+      "cited_cell_ids": [],
+      "cited_span_ids": [
+        "s:10-K_0000315852_000119312526067292:NOTE_DEBT:P0011"
+      ],
+      "cited_metric_ids": [],
+      "trust_tier": "UNVERIFIED_WITHHELD",
+      "conflicts": [],
+      "repair_traces": [
+        {
+          "trace_id": "rt:claim_7:t0:01",
+          "turn_index": 0,
+          "target_claim_id": "claim_7",
+          "violation_code": "SMUGGLED_NUMBER",
+          "offending_fragment": "1.0x",
+          "deterministic_hint": null,
+          "candidate_refs": [],
+          "repair_triggered": false,
+          "post_repair_outcome": "WITHHELD"
+        }
+      ]
+    },
+    {
+      "claim_id": "claim_8",
+      "module": "COVENANT_TRAPS",
+      "prose_template": "Total operating lease liabilities were recognized at [@cell:c:10-K_0000315852_000119312526067292:T085:R10:C01] against undiscounted operating lease payments of [@cell:c:10-K_0000315852_000119312526067292:T085:R08:C01], with undiscounted 2026 commitments of [@cell:c:10-K_0000315852_000119312526067292:T085:R02:C01].",
+      "cited_cell_ids": [
+        "c:10-K_0000315852_000119312526067292:T085:R10:C01",
+        "c:10-K_0000315852_000119312526067292:T085:R08:C01",
+        "c:10-K_0000315852_000119312526067292:T085:R02:C01"
+      ],
+      "cited_span_ids": [],
+      "cited_metric_ids": [],
+      "trust_tier": "DETERMINISTIC_EXACT",
+      "conflicts": [],
+      "repair_traces": []
+    },
+    {
+      "claim_id": "claim_9",
+      "module": "COVENANT_TRAPS",
+      "prose_template": "Senior notes and credit facility obligations are fully and unconditionally guaranteed on a joint and several basis by Range Resources Corporation's wholly-owned subsidiaries [@span:s:10-K_0000315852_000119312526067292:NOTE_DEBT:P0007].",
+      "cited_cell_ids": [],
+      "cited_span_ids": [
+        "s:10-K_0000315852_000119312526067292:NOTE_DEBT:P0007"
+      ],
+      "cited_metric_ids": [],
+      "trust_tier": "DETERMINISTIC_EXACT",
+      "conflicts": [],
+      "repair_traces": []
+    }
+  ],
+  "final_metrics": {
+    "m:10-K_0000315852_000119312526067292:m1": {
+      "metric_id": "m:10-K_0000315852_000119312526067292:m1",
+      "label": "Total Principal Debt",
+      "basis": "GAAP",
+      "formula_expr": "bank_debt + notes_2029 + notes_2030",
+      "operands": {
+        "bank_debt": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0000315852_000119312526067292:T064:R03:C01"
+        },
+        "notes_2029": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0000315852_000119312526067292:T064:R06:C01"
+        },
+        "notes_2030": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0000315852_000119312526067292:T064:R07:C01"
+        }
+      },
+      "result_unit": "USD",
+      "computed_decimal": "1218000000",
+      "claimed_display": "$1,218,000 thousand",
+      "verification_status": "VERIFIED"
+    },
+    "m:10-K_0000315852_000119312526067292:m2": {
+      "metric_id": "m:10-K_0000315852_000119312526067292:m2",
+      "label": "Net Debt",
+      "basis": "ANALYST_BRIDGE",
+      "formula_expr": "total_principal - cash",
+      "operands": {
+        "total_principal": {
+          "ref_type": "METRIC",
+          "ref_id": "m:10-K_0000315852_000119312526067292:m1"
+        },
+        "cash": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0000315852_000119312526067292:IX_BS:0002"
+        }
+      },
+      "result_unit": "USD",
+      "computed_decimal": "1217796000",
+      "claimed_display": "$1,217,796 thousand",
+      "verification_status": "VERIFIED"
+    },
+    "m:10-K_0000315852_000119312526067292:m3": {
+      "metric_id": "m:10-K_0000315852_000119312526067292:m3",
+      "label": "Operating Income (EBIT Proxy)",
+      "basis": "GAAP",
+      "formula_expr": "total_rev - total_costs",
+      "operands": {
+        "total_rev": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0000315852_000119312526067292:IX_IS:0012"
+        },
+        "total_costs": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0000315852_000119312526067292:IX_IS:0045"
+        }
+      },
+      "result_unit": "USD",
+      "computed_decimal": "831690000",
+      "claimed_display": "$831,690 thousand",
+      "verification_status": "VERIFIED"
+    },
+    "m:10-K_0000315852_000119312526067292:m4": {
+      "metric_id": "m:10-K_0000315852_000119312526067292:m4",
+      "label": "EBITDA Proxy",
+      "basis": "ANALYST_BRIDGE",
+      "formula_expr": "ebit + dda",
+      "operands": {
+        "ebit": {
+          "ref_type": "METRIC",
+          "ref_id": "m:10-K_0000315852_000119312526067292:m3"
+        },
+        "dda": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0000315852_000119312526067292:IX_IS:0042"
+        }
+      },
+      "result_unit": "USD",
+      "computed_decimal": "1202152000",
+      "claimed_display": "$1,202,152 thousand",
+      "verification_status": "VERIFIED"
+    },
+    "m:10-K_0000315852_000119312526067292:m5": {
+      "metric_id": "m:10-K_0000315852_000119312526067292:m5",
+      "label": "Total Debt / EBITDA Leverage Ratio",
+      "basis": "ANALYST_BRIDGE",
+      "formula_expr": "total_debt / ebitda",
+      "operands": {
+        "total_debt": {
+          "ref_type": "METRIC",
+          "ref_id": "m:10-K_0000315852_000119312526067292:m1"
+        },
+        "ebitda": {
+          "ref_type": "METRIC",
+          "ref_id": "m:10-K_0000315852_000119312526067292:m4"
+        }
+      },
+      "result_unit": "RATIO",
+      "computed_decimal": "1.013183025108305771649508548",
+      "claimed_display": "1.01x",
+      "verification_status": "VERIFIED"
+    },
+    "m:10-K_0000315852_000119312526067292:m6": {
+      "metric_id": "m:10-K_0000315852_000119312526067292:m6",
+      "label": "Interest Coverage Ratio",
+      "basis": "ANALYST_BRIDGE",
+      "formula_expr": "ebitda / interest",
+      "operands": {
+        "ebitda": {
+          "ref_type": "METRIC",
+          "ref_id": "m:10-K_0000315852_000119312526067292:m4"
+        },
+        "interest": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0000315852_000119312526067292:IX_IS:0036"
+        }
+      },
+      "result_unit": "RATIO",
+      "computed_decimal": "11.46030868375644680019447649",
+      "claimed_display": "11.46x",
+      "verification_status": "VERIFIED"
+    },
+    "m:10-K_0000315852_000119312526067292:m7": {
+      "metric_id": "m:10-K_0000315852_000119312526067292:m7",
+      "label": "2025 Free Cash Flow",
+      "basis": "ANALYST_BRIDGE",
+      "formula_expr": "ocf - capex_properties - capex_other",
+      "operands": {
+        "ocf": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0000315852_000119312526067292:IX_CF:0051"
+        },
+        "capex_properties": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0000315852_000119312526067292:IX_CF:0054"
+        },
+        "capex_other": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0000315852_000119312526067292:IX_CF:0057"
+        }
+      },
+      "result_unit": "USD",
+      "computed_decimal": "586623000",
+      "claimed_display": "$586,623 thousand",
+      "verification_status": "VERIFIED"
+    }
+  },
+  "redaction_records": [
+    {
+      "claim_id": "claim_1",
+      "retained_sentences": 1,
+      "redacted_sentences": 0,
+      "redacted_prose": "As of December 31, 2025, total principal debt outstanding was [@m1], comprising bank credit facility borrowings of [@c337], senior notes due 2029 of [@c339], and senior notes due 2030 of [@c341], with current debt maturities at [@c42]."
+    },
+    {
+      "claim_id": "claim_2",
+      "retained_sentences": 1,
+      "redacted_sentences": 0,
+      "redacted_prose": "Subsequent to year-end on January 15, 2026, the company fully redeemed the principal balance of its 8.25% senior notes due 2029 using borrowings under its bank credit facility, as detailed in Note 6 [@s1, @s65]."
+    },
+    {
+      "claim_id": "claim_3",
+      "retained_sentences": 1,
+      "redacted_sentences": 0,
+      "redacted_prose": "At December 31, 2025, unrestricted cash and cash equivalents stood at [@c2], while operating cash flow reached [@c129] against natural gas, NGLs and oil property additions of [@c132], generating free cash flow of [@m7]."
+    },
+    {
+      "claim_id": "claim_4",
+      "retained_sentences": 1,
+      "redacted_sentences": 0,
+      "redacted_prose": "Total liquidity as of December 31, 2025 was approximately $1.7 billion [@s1], consisting of cash on hand and available borrowing capacity under the bank credit facility which had undrawn letters of credit of [@s4, @s62]."
+    },
+    {
+      "claim_id": "claim_5",
+      "retained_sentences": 1,
+      "redacted_sentences": 0,
+      "redacted_prose": "For fiscal 2025, operating income was [@m3] and depletion, depreciation and amortization was [@c225], yielding an EBITDA proxy of [@m4] and an interest coverage ratio of [@m6] relative to interest expense of [@c219]."
+    },
+    {
+      "claim_id": "claim_6",
+      "retained_sentences": 1,
+      "redacted_sentences": 0,
+      "redacted_prose": "Net debt at year-end 2025 was [@m2], resulting in a total debt-to-EBITDA ratio of [@m5]."
+    },
+    {
+      "claim_id": "claim_7",
+      "retained_sentences": 0,
+      "redacted_sentences": 1,
+      "redacted_prose": "[REDACTED]"
+    },
+    {
+      "claim_id": "claim_8",
+      "retained_sentences": 1,
+      "redacted_sentences": 0,
+      "redacted_prose": "Total operating lease liabilities were recognized at [@c379] against undiscounted operating lease payments of [@c377], with undiscounted 2026 commitments of [@c371]."
+    },
+    {
+      "claim_id": "claim_9",
+      "retained_sentences": 1,
+      "redacted_sentences": 0,
+      "redacted_prose": "Senior notes and credit facility obligations are fully and unconditionally guaranteed on a joint and several basis by Range Resources Corporation's wholly-owned subsidiaries [@s66]."
+    }
+  ]
+}

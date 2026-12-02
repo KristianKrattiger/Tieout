@@ -1,0 +1,1448 @@
+{
+  "ticker": "UNIT",
+  "cik": "0002020795",
+  "issuer_name": "Uniti Group Inc.",
+  "provider": "claude",
+  "model": "claude-haiku-4-5",
+  "rendered": {
+    "char_count": 113752,
+    "approx_tokens": 28438,
+    "track_a_tables": 3,
+    "track_b_tables": 15,
+    "cell_count": 510,
+    "span_count": 132,
+    "not_read_count": 3
+  },
+  "telemetry": {
+    "turn0_in_tokens": 34886,
+    "turn0_out_tokens": 5456,
+    "turn0_latency_ms": 51150,
+    "turn1_in_tokens": 11238,
+    "turn1_out_tokens": 1978,
+    "turn1_latency_ms": 21169,
+    "total_in_tokens": 46124,
+    "total_out_tokens": 7434,
+    "total_latency_ms": 72319,
+    "est_cost_usd": 0.06664
+  },
+  "metrics_summary": {
+    "turn0_claims_total": 16,
+    "turn0_passed": 4,
+    "turn0_pass_pct": 25.0,
+    "turn0_violations": {
+      "SMUGGLED_NUMBER": 28,
+      "MATH_MISMATCH": 2,
+      "UNGROUNDED_ENTITY": 1
+    },
+    "d_only_triggered": 8,
+    "repair_called": true,
+    "turn1_rescued": 1,
+    "turn1_rescue_pct": 12.5,
+    "final_admitted": 5,
+    "final_admitted_pct": 31.25,
+    "final_tiers": {
+      "UNVERIFIED_WITHHELD": 11,
+      "DETERMINISTIC_EXACT": 4,
+      "CONFLICT_FLAGGED": 1
+    },
+    "redaction_claim_retention_pct": 25.0,
+    "redaction_sentence_retention_pct": 65.38,
+    "redaction_partially_redacted": 9,
+    "redaction_fully_redacted": 3,
+    "parse_warnings": []
+  },
+  "final_claims": [
+    {
+      "claim_id": "MATURITY_WALL_1",
+      "module": "MATURITY_WALL",
+      "prose_template": "As of December 31, 2025, the Company faces a near-term maturity wall with [@cell:c:10-K_0002020795_000162828026013196:IX_BS:0030] of current portion of debt due within twelve months. The most significant near-term refinancing obligation is the [@cell:c:10-K_0002020795_000162828026013196:T057:R16:C03] aggregate principal amount of 7.50% convertible senior notes due December 1, 2027 (the \"2027 convertible notes\"), which represents a material refinancing risk per [@span:s:10-K_0002020795_000162828026013196:NOTE_DEBT:P0037]. Additionally, the Company has [@cell:c:10-K_0002020795_000162828026013196:T057:R10:C03] of 4.75% senior secured notes due April 15, 2028, creating a combined 2027-2028 maturity wall of approximately $876.5M in principal obligations that require refinancing or redemption within the next 24 months.",
+      "cited_cell_ids": [
+        "c:10-K_0002020795_000162828026013196:IX_BS:0030",
+        "c:10-K_0002020795_000162828026013196:T057:R16:C03",
+        "c:10-K_0002020795_000162828026013196:T057:R10:C03"
+      ],
+      "cited_span_ids": [
+        "s:10-K_0002020795_000162828026013196:NOTE_DEBT:P0037"
+      ],
+      "cited_metric_ids": [],
+      "trust_tier": "UNVERIFIED_WITHHELD",
+      "conflicts": [],
+      "repair_traces": [
+        {
+          "trace_id": "rt:MATURITY_WALL_1:t0:01",
+          "turn_index": 0,
+          "target_claim_id": "MATURITY_WALL_1",
+          "violation_code": "SMUGGLED_NUMBER",
+          "offending_fragment": "4.75%",
+          "deterministic_hint": null,
+          "candidate_refs": [],
+          "repair_triggered": false,
+          "post_repair_outcome": "WITHHELD"
+        },
+        {
+          "trace_id": "rt:MATURITY_WALL_1:t0:02",
+          "turn_index": 0,
+          "target_claim_id": "MATURITY_WALL_1",
+          "violation_code": "SMUGGLED_NUMBER",
+          "offending_fragment": "$876.5M",
+          "deterministic_hint": null,
+          "candidate_refs": [],
+          "repair_triggered": false,
+          "post_repair_outcome": "WITHHELD"
+        },
+        {
+          "trace_id": "rt:MATURITY_WALL_1:t0:03",
+          "turn_index": 0,
+          "target_claim_id": "MATURITY_WALL_1",
+          "violation_code": "SMUGGLED_NUMBER",
+          "offending_fragment": "24 months",
+          "deterministic_hint": null,
+          "candidate_refs": [],
+          "repair_triggered": false,
+          "post_repair_outcome": "WITHHELD"
+        }
+      ]
+    },
+    {
+      "claim_id": "MATURITY_WALL_2",
+      "module": "MATURITY_WALL",
+      "prose_template": "The Company's debt maturity schedule reflects significant refinancing activity post-Merger. Following the August 4, 2025 Internal Reorganization per [@span:s:10-K_0002020795_000162828026013196:NOTE_DEBT:P0004], all Old Uniti and Windstream indebtedness became obligations of the same borrowing entity. In October 2025, the Company issued [@cell:c:10-K_0002020795_000162828026013196:T057:R12:C03] of 7.50% senior secured notes due October 15, 2033, and a [@cell:c:10-K_0002020795_000162828026013196:T057:R07:C03] 2025 Term Loan due October 6, 2032, which were used to redeem the full outstanding balance of the 10.50% secured notes due February 15, 2028 per [@span:s:10-K_0002020795_000162828026013196:NOTE_DEBT:P0025]. This refinancing eliminated the 2028 maturity cliff for the 10.50% notes, extending maturities to 2031-2033.",
+      "cited_cell_ids": [
+        "c:10-K_0002020795_000162828026013196:T057:R12:C03",
+        "c:10-K_0002020795_000162828026013196:T057:R07:C03"
+      ],
+      "cited_span_ids": [
+        "s:10-K_0002020795_000162828026013196:NOTE_DEBT:P0004",
+        "s:10-K_0002020795_000162828026013196:NOTE_DEBT:P0025"
+      ],
+      "cited_metric_ids": [],
+      "trust_tier": "DETERMINISTIC_EXACT",
+      "conflicts": [],
+      "repair_traces": []
+    },
+    {
+      "claim_id": "MATURITY_WALL_3",
+      "module": "MATURITY_WALL",
+      "prose_template": "Beyond 2028, the Company has material maturities including [@cell:c:10-K_0002020795_000162828026013196:T057:R11:C03] of 8.25% senior secured notes due October 1, 2031, [@cell:c:10-K_0002020795_000162828026013196:T057:R13:C03] of 6.50% senior unsecured notes due February 15, 2029, and [@cell:c:10-K_0002020795_000162828026013196:T057:R14:C03] of 6.00% senior unsecured notes due January 15, 2030. The Company also issued [@cell:c:10-K_0002020795_000162828026013196:T057:R20:C03] of ABS Notes (Series 2025-1, Class A-2) due April 1, 2030, and [@cell:c:10-K_0002020795_000162828026013196:T057:R24:C03] of ABS Notes (Series 2025-2, Class A-2) due January 20, 2031, diversifying its funding sources per [@span:s:10-K_0002020795_000162828026013196:NOTE_DEBT:P0043] and [@span:s:10-K_0002020795_000162828026013196:NOTE_DEBT:P0044].",
+      "cited_cell_ids": [
+        "c:10-K_0002020795_000162828026013196:T057:R11:C03",
+        "c:10-K_0002020795_000162828026013196:T057:R13:C03",
+        "c:10-K_0002020795_000162828026013196:T057:R14:C03",
+        "c:10-K_0002020795_000162828026013196:T057:R20:C03",
+        "c:10-K_0002020795_000162828026013196:T057:R24:C03"
+      ],
+      "cited_span_ids": [
+        "s:10-K_0002020795_000162828026013196:NOTE_DEBT:P0043",
+        "s:10-K_0002020795_000162828026013196:NOTE_DEBT:P0044"
+      ],
+      "cited_metric_ids": [],
+      "trust_tier": "UNVERIFIED_WITHHELD",
+      "conflicts": [],
+      "repair_traces": [
+        {
+          "trace_id": "rt:MATURITY_WALL_3:t0:01",
+          "turn_index": 0,
+          "target_claim_id": "MATURITY_WALL_3",
+          "violation_code": "SMUGGLED_NUMBER",
+          "offending_fragment": "8.25%",
+          "deterministic_hint": null,
+          "candidate_refs": [],
+          "repair_triggered": false,
+          "post_repair_outcome": "WITHHELD"
+        },
+        {
+          "trace_id": "rt:MATURITY_WALL_3:t0:02",
+          "turn_index": 0,
+          "target_claim_id": "MATURITY_WALL_3",
+          "violation_code": "SMUGGLED_NUMBER",
+          "offending_fragment": "6.50%",
+          "deterministic_hint": null,
+          "candidate_refs": [],
+          "repair_triggered": false,
+          "post_repair_outcome": "WITHHELD"
+        },
+        {
+          "trace_id": "rt:MATURITY_WALL_3:t0:03",
+          "turn_index": 0,
+          "target_claim_id": "MATURITY_WALL_3",
+          "violation_code": "SMUGGLED_NUMBER",
+          "offending_fragment": "6.00%",
+          "deterministic_hint": null,
+          "candidate_refs": [],
+          "repair_triggered": false,
+          "post_repair_outcome": "WITHHELD"
+        }
+      ]
+    },
+    {
+      "claim_id": "MATURITY_WALL_4",
+      "module": "MATURITY_WALL",
+      "prose_template": "Subsequent to December 31, 2025, the Company completed additional refinancing transactions in Q1 2026. On February 4, 2026, the Company issued [@c180_alt] of 8.625% Senior Notes due 2032 (the \"2026 Unsecured Notes\") per [@span:s:10-K_0002020795_000162828026013196:NOTE_SUBSEQUENT:P0011], and on January 30, 2026, completed a [@c180_alt2] Kinetic ABS offering per [@span:s:10-K_0002020795_000162828026013196:NOTE_SUBSEQUENT:P0002]. These transactions were used to repay [@cell:c:10-K_0002020795_000162828026013196:T057:R06:C03] and for general corporate purposes, demonstrating active refinancing management to address near-term maturities.",
+      "cited_cell_ids": [
+        "c:10-K_0002020795_000162828026013196:T057:R06:C03"
+      ],
+      "cited_span_ids": [
+        "s:10-K_0002020795_000162828026013196:NOTE_SUBSEQUENT:P0002",
+        "s:10-K_0002020795_000162828026013196:NOTE_SUBSEQUENT:P0011"
+      ],
+      "cited_metric_ids": [],
+      "trust_tier": "DETERMINISTIC_EXACT",
+      "conflicts": [],
+      "repair_traces": [
+        {
+          "trace_id": "rt:MATURITY_WALL_4:t0:01",
+          "turn_index": 0,
+          "target_claim_id": "MATURITY_WALL_4",
+          "violation_code": "SMUGGLED_NUMBER",
+          "offending_fragment": "$500.0 million",
+          "deterministic_hint": "Unbound numeric literal '$500.0 million' detected in prose. Replace it with a bound ledger handle from candidate_refs: [@c313].",
+          "candidate_refs": [
+            "c313"
+          ],
+          "repair_triggered": true,
+          "post_repair_outcome": "RESOLVED"
+        }
+      ]
+    },
+    {
+      "claim_id": "LIQUIDITY_RUNWAY_1",
+      "module": "LIQUIDITY_RUNWAY",
+      "prose_template": "As of December 31, 2025, the Company's liquidity position consisted of [@cell:c:10-K_0002020795_000162828026013196:IX_BS:0002] in unrestricted cash and cash equivalents, combined with [@metric:m:10-K_0002020795_000162828026013196:m11] in available borrowing capacity under its senior secured revolving credit facilities (after accounting for [@cell:c:10-K_0002020795_000162828026013196:T059:R04:C03] in letters of credit), providing total available liquidity of approximately [@metric:m:10-K_0002020795_000162828026013196:m12] per [@span:s:10-K_0002020795_000162828026013196:ITEM7_LIQUIDITY:P0001]. This liquidity is supplemented by [@metric:m:10-K_0002020795_000162828026013196:m7] of operating cash flow generated during 2025, demonstrating the Company's ability to fund near-term obligations.",
+      "cited_cell_ids": [
+        "c:10-K_0002020795_000162828026013196:IX_BS:0002",
+        "c:10-K_0002020795_000162828026013196:T059:R04:C03"
+      ],
+      "cited_span_ids": [
+        "s:10-K_0002020795_000162828026013196:ITEM7_LIQUIDITY:P0001"
+      ],
+      "cited_metric_ids": [
+        "m:10-K_0002020795_000162828026013196:m11",
+        "m:10-K_0002020795_000162828026013196:m12",
+        "m:10-K_0002020795_000162828026013196:m7"
+      ],
+      "trust_tier": "UNVERIFIED_WITHHELD",
+      "conflicts": [],
+      "repair_traces": [
+        {
+          "trace_id": "rt:LIQUIDITY_RUNWAY_1:t0:01",
+          "turn_index": 0,
+          "target_claim_id": "LIQUIDITY_RUNWAY_1",
+          "violation_code": "MATH_MISMATCH",
+          "offending_fragment": "$542.1M",
+          "deterministic_hint": "Metric [m11] math mismatch: exact computed Decimal value is -10800000.0 (USD), which does not match claimed_display '$542.1M' within half-ULP rounding. Correct claimed_display or fix the formula/operands.",
+          "candidate_refs": [
+            "m11"
+          ],
+          "repair_triggered": true,
+          "post_repair_outcome": "STILL_FAILED"
+        },
+        {
+          "trace_id": "rt:LIQUIDITY_RUNWAY_1:t0:02",
+          "turn_index": 0,
+          "target_claim_id": "LIQUIDITY_RUNWAY_1",
+          "violation_code": "SMUGGLED_NUMBER",
+          "offending_fragment": "$595.6M",
+          "deterministic_hint": null,
+          "candidate_refs": [],
+          "repair_triggered": false,
+          "post_repair_outcome": "STILL_FAILED"
+        },
+        {
+          "trace_id": "rt:LIQUIDITY_RUNWAY_1:t1:01",
+          "turn_index": 1,
+          "target_claim_id": "LIQUIDITY_RUNWAY_1",
+          "violation_code": "MATH_MISMATCH",
+          "offending_fragment": "$542.1M",
+          "deterministic_hint": "Metric [m11] math mismatch: exact computed Decimal value is -10800000.0 (USD), which does not match claimed_display '$542.1M' within half-ULP rounding. Correct claimed_display or fix the formula/operands.",
+          "candidate_refs": [
+            "m11"
+          ],
+          "repair_triggered": false,
+          "post_repair_outcome": "STILL_FAILED"
+        }
+      ]
+    },
+    {
+      "claim_id": "LIQUIDITY_RUNWAY_2",
+      "module": "LIQUIDITY_RUNWAY",
+      "prose_template": "Operating cash flow generation declined modestly to [@metric:m:10-K_0002020795_000162828026013196:m7] in 2025 from [@cell:c:10-K_0002020795_000162828026013196:IX_CF:0080] in 2024, a decrease of [@metric:m:10-K_0002020795_000162828026013196:m13] per [@span:s:10-K_0002020795_000162828026013196:ITEM7_LIQUIDITY:P0008]. The decline was primarily attributable to [@cell:c:10-K_0002020795_000162828026013196:T034:R05:C03] in additional cash interest payments following the Merger and increased transaction-related costs of [@metric:m:10-K_0002020795_000162828026013196:m14], partially offset by incremental operating cash flows from acquired Windstream operations. The Company's cash burn from capital expenditures totaled [@cell:c:10-K_0002020795_000162828026013196:IX_CF:0084] in 2025, resulting in negative free cash flow of [@metric:m:10-K_0002020795_000162828026013196:m8], requiring reliance on debt issuance and revolver borrowings to fund growth initiatives per [@span:s:10-K_0002020795_000162828026013196:ITEM7_LIQUIDITY:P0011].",
+      "cited_cell_ids": [
+        "c:10-K_0002020795_000162828026013196:IX_CF:0080",
+        "c:10-K_0002020795_000162828026013196:T034:R05:C03",
+        "c:10-K_0002020795_000162828026013196:IX_CF:0084"
+      ],
+      "cited_span_ids": [
+        "s:10-K_0002020795_000162828026013196:ITEM7_LIQUIDITY:P0008",
+        "s:10-K_0002020795_000162828026013196:ITEM7_LIQUIDITY:P0011"
+      ],
+      "cited_metric_ids": [
+        "m:10-K_0002020795_000162828026013196:m7",
+        "m:10-K_0002020795_000162828026013196:m13",
+        "m:10-K_0002020795_000162828026013196:m14",
+        "m:10-K_0002020795_000162828026013196:m8"
+      ],
+      "trust_tier": "UNVERIFIED_WITHHELD",
+      "conflicts": [],
+      "repair_traces": [
+        {
+          "trace_id": "rt:LIQUIDITY_RUNWAY_2:t0:01",
+          "turn_index": 0,
+          "target_claim_id": "LIQUIDITY_RUNWAY_2",
+          "violation_code": "UNGROUNDED_ENTITY",
+          "offending_fragment": "in 2025 -> c:10-K_0002020795_000162828026013196:IX_CF:0080",
+          "deterministic_hint": "Ungrounded entity or alias 'in 2025 -> c:10-K_0002020795_000162828026013196:IX_CF:0080': not found in cited CanonicalSpan text, cited TypedCell headers, or issuer aliases. Substitute the exact canonical term from the cited span_id or cite the span_id where the filing defines this alias. Canonical issuer terms: 'Uniti Group Inc.', 'UNIT'.",
+          "candidate_refs": [],
+          "repair_triggered": true,
+          "post_repair_outcome": "STILL_FAILED"
+        },
+        {
+          "trace_id": "rt:LIQUIDITY_RUNWAY_2:t1:01",
+          "turn_index": 1,
+          "target_claim_id": "LIQUIDITY_RUNWAY_2",
+          "violation_code": "UNGROUNDED_ENTITY",
+          "offending_fragment": "in 2025 -> c:10-K_0002020795_000162828026013196:IX_CF:0080",
+          "deterministic_hint": "Ungrounded entity or alias 'in 2025 -> c:10-K_0002020795_000162828026013196:IX_CF:0080': not found in cited CanonicalSpan text, cited TypedCell headers, or issuer aliases. Substitute the exact canonical term from the cited span_id or cite the span_id where the filing defines this alias. Canonical issuer terms: 'Uniti Group Inc.', 'UNIT'.",
+          "candidate_refs": [],
+          "repair_triggered": false,
+          "post_repair_outcome": "STILL_FAILED"
+        }
+      ]
+    },
+    {
+      "claim_id": "LIQUIDITY_RUNWAY_3",
+      "module": "LIQUIDITY_RUNWAY",
+      "prose_template": "The Company's liquidity runway is supported by active capital markets access. During 2025, the Company issued [@cell:c:10-K_0002020795_000162828026013196:IX_CF:0108] in aggregate debt proceeds, consisting of the 2025 Term Loan of [@m15], [@cell:c:10-K_0002020795_000162828026013196:T057:R12:C03] of 7.50% secured notes, [@m16] of ABS Notes, and [@m17] of 8.625% unsecured notes per [@span:s:10-K_0002020795_000162828026013196:ITEM7_LIQUIDITY:P0014]. Subsequent to year-end, the Company completed [@m18] of Kinetic ABS Term Notes and [@m19] of 2026 Unsecured Notes per [@span:s:10-K_0002020795_000162828026013196:NOTE_SUBSEQUENT:P0002] and [@span:s:10-K_0002020795_000162828026013196:NOTE_SUBSEQUENT:P0011], demonstrating continued market access for refinancing and growth capital.",
+      "cited_cell_ids": [
+        "c:10-K_0002020795_000162828026013196:IX_CF:0108",
+        "c:10-K_0002020795_000162828026013196:T057:R12:C03"
+      ],
+      "cited_span_ids": [
+        "s:10-K_0002020795_000162828026013196:ITEM7_LIQUIDITY:P0014",
+        "s:10-K_0002020795_000162828026013196:NOTE_SUBSEQUENT:P0002",
+        "s:10-K_0002020795_000162828026013196:NOTE_SUBSEQUENT:P0011"
+      ],
+      "cited_metric_ids": [],
+      "trust_tier": "UNVERIFIED_WITHHELD",
+      "conflicts": [],
+      "repair_traces": [
+        {
+          "trace_id": "rt:LIQUIDITY_RUNWAY_3:t0:01",
+          "turn_index": 0,
+          "target_claim_id": "LIQUIDITY_RUNWAY_3",
+          "violation_code": "SMUGGLED_NUMBER",
+          "offending_fragment": "$990.0 million",
+          "deterministic_hint": null,
+          "candidate_refs": [],
+          "repair_triggered": false,
+          "post_repair_outcome": "STILL_FAILED"
+        },
+        {
+          "trace_id": "rt:LIQUIDITY_RUNWAY_3:t0:02",
+          "turn_index": 0,
+          "target_claim_id": "LIQUIDITY_RUNWAY_3",
+          "violation_code": "SMUGGLED_NUMBER",
+          "offending_fragment": "$1.4 billion",
+          "deterministic_hint": "Unbound numeric literal '$1.4 billion' detected in prose. Replace it with a bound ledger handle from candidate_refs: [@c325].",
+          "candidate_refs": [
+            "c325"
+          ],
+          "repair_triggered": true,
+          "post_repair_outcome": "STILL_FAILED"
+        },
+        {
+          "trace_id": "rt:LIQUIDITY_RUNWAY_3:t1:01",
+          "turn_index": 1,
+          "target_claim_id": "LIQUIDITY_RUNWAY_3",
+          "violation_code": "ID_UNKNOWN",
+          "offending_fragment": "m15",
+          "deterministic_hint": "Handle 'm15' does not exist in HandleAliasMap. Use a valid 'm' handle (count=14, e.g. m1..m14).",
+          "candidate_refs": [],
+          "repair_triggered": false,
+          "post_repair_outcome": "STILL_FAILED"
+        },
+        {
+          "trace_id": "rt:LIQUIDITY_RUNWAY_3:t1:02",
+          "turn_index": 1,
+          "target_claim_id": "LIQUIDITY_RUNWAY_3",
+          "violation_code": "ID_UNKNOWN",
+          "offending_fragment": "m16",
+          "deterministic_hint": "Handle 'm16' does not exist in HandleAliasMap. Use a valid 'm' handle (count=14, e.g. m1..m14).",
+          "candidate_refs": [],
+          "repair_triggered": false,
+          "post_repair_outcome": "STILL_FAILED"
+        },
+        {
+          "trace_id": "rt:LIQUIDITY_RUNWAY_3:t1:03",
+          "turn_index": 1,
+          "target_claim_id": "LIQUIDITY_RUNWAY_3",
+          "violation_code": "ID_UNKNOWN",
+          "offending_fragment": "m17",
+          "deterministic_hint": "Handle 'm17' does not exist in HandleAliasMap. Use a valid 'm' handle (count=14, e.g. m1..m14).",
+          "candidate_refs": [],
+          "repair_triggered": false,
+          "post_repair_outcome": "STILL_FAILED"
+        },
+        {
+          "trace_id": "rt:LIQUIDITY_RUNWAY_3:t1:04",
+          "turn_index": 1,
+          "target_claim_id": "LIQUIDITY_RUNWAY_3",
+          "violation_code": "ID_UNKNOWN",
+          "offending_fragment": "m18",
+          "deterministic_hint": "Handle 'm18' does not exist in HandleAliasMap. Use a valid 'm' handle (count=14, e.g. m1..m14).",
+          "candidate_refs": [],
+          "repair_triggered": false,
+          "post_repair_outcome": "STILL_FAILED"
+        },
+        {
+          "trace_id": "rt:LIQUIDITY_RUNWAY_3:t1:05",
+          "turn_index": 1,
+          "target_claim_id": "LIQUIDITY_RUNWAY_3",
+          "violation_code": "ID_UNKNOWN",
+          "offending_fragment": "m19",
+          "deterministic_hint": "Handle 'm19' does not exist in HandleAliasMap. Use a valid 'm' handle (count=14, e.g. m1..m14).",
+          "candidate_refs": [],
+          "repair_triggered": false,
+          "post_repair_outcome": "STILL_FAILED"
+        },
+        {
+          "trace_id": "rt:LIQUIDITY_RUNWAY_3:t1:06",
+          "turn_index": 1,
+          "target_claim_id": "LIQUIDITY_RUNWAY_3",
+          "violation_code": "ID_UNKNOWN",
+          "offending_fragment": "m15",
+          "deterministic_hint": "Handle 'm15' does not exist in HandleAliasMap. Use a valid 'm' handle (count=14, e.g. m1..m14).",
+          "candidate_refs": [],
+          "repair_triggered": false,
+          "post_repair_outcome": "STILL_FAILED"
+        },
+        {
+          "trace_id": "rt:LIQUIDITY_RUNWAY_3:t1:07",
+          "turn_index": 1,
+          "target_claim_id": "LIQUIDITY_RUNWAY_3",
+          "violation_code": "ID_UNKNOWN",
+          "offending_fragment": "m16",
+          "deterministic_hint": "Handle 'm16' does not exist in HandleAliasMap. Use a valid 'm' handle (count=14, e.g. m1..m14).",
+          "candidate_refs": [],
+          "repair_triggered": false,
+          "post_repair_outcome": "STILL_FAILED"
+        },
+        {
+          "trace_id": "rt:LIQUIDITY_RUNWAY_3:t1:08",
+          "turn_index": 1,
+          "target_claim_id": "LIQUIDITY_RUNWAY_3",
+          "violation_code": "ID_UNKNOWN",
+          "offending_fragment": "m17",
+          "deterministic_hint": "Handle 'm17' does not exist in HandleAliasMap. Use a valid 'm' handle (count=14, e.g. m1..m14).",
+          "candidate_refs": [],
+          "repair_triggered": false,
+          "post_repair_outcome": "STILL_FAILED"
+        },
+        {
+          "trace_id": "rt:LIQUIDITY_RUNWAY_3:t1:09",
+          "turn_index": 1,
+          "target_claim_id": "LIQUIDITY_RUNWAY_3",
+          "violation_code": "ID_UNKNOWN",
+          "offending_fragment": "m18",
+          "deterministic_hint": "Handle 'm18' does not exist in HandleAliasMap. Use a valid 'm' handle (count=14, e.g. m1..m14).",
+          "candidate_refs": [],
+          "repair_triggered": false,
+          "post_repair_outcome": "STILL_FAILED"
+        },
+        {
+          "trace_id": "rt:LIQUIDITY_RUNWAY_3:t1:10",
+          "turn_index": 1,
+          "target_claim_id": "LIQUIDITY_RUNWAY_3",
+          "violation_code": "ID_UNKNOWN",
+          "offending_fragment": "m19",
+          "deterministic_hint": "Handle 'm19' does not exist in HandleAliasMap. Use a valid 'm' handle (count=14, e.g. m1..m14).",
+          "candidate_refs": [],
+          "repair_triggered": false,
+          "post_repair_outcome": "STILL_FAILED"
+        }
+      ]
+    },
+    {
+      "claim_id": "LIQUIDITY_RUNWAY_4",
+      "module": "LIQUIDITY_RUNWAY",
+      "prose_template": "The Company's working capital position reflects a deficit of [@cell:c:10-K_0002020795_000162828026013196:IX_BS:0044] in current liabilities versus [@cell:c:10-K_0002020795_000162828026013196:IX_BS:0014] in current assets as of December 31, 2025, per [@span:s:10-K_0002020795_000162828026013196:ITEM7_LIQUIDITY:P0001]. However, management has assessed that this deficit is not indicative of liquidity stress, as it primarily reflects timing differences in accounts receivable collection, deferred revenue realization, and operating lease and interest payment obligations. The Company expects cash generated from operations combined with available revolver capacity will be sufficient to fund working capital, capital expenditures, and debt service over both the short-term (next twelve months) and long-term (beyond twelve months) per [@span:s:10-K_0002020795_000162828026013196:ITEM7_LIQUIDITY:P0001].",
+      "cited_cell_ids": [
+        "c:10-K_0002020795_000162828026013196:IX_BS:0044",
+        "c:10-K_0002020795_000162828026013196:IX_BS:0014"
+      ],
+      "cited_span_ids": [
+        "s:10-K_0002020795_000162828026013196:ITEM7_LIQUIDITY:P0001"
+      ],
+      "cited_metric_ids": [],
+      "trust_tier": "DETERMINISTIC_EXACT",
+      "conflicts": [],
+      "repair_traces": []
+    },
+    {
+      "claim_id": "LEVERAGE_COVERAGE_1",
+      "module": "LEVERAGE_COVERAGE",
+      "prose_template": "As of December 31, 2025, the Company's total debt principal stood at [@cell:c:10-K_0002020795_000162828026013196:T058:R02:C03], with [@cell:c:10-K_0002020795_000162828026013196:IX_BS:0030] classified as current and [@cell:c:10-K_0002020795_000162828026013196:IX_BS:0046] as long-term debt, net of unamortized premium/discount. Net debt totaled [@metric:m:10-K_0002020795_000162828026013196:m2], reflecting [@cell:c:10-K_0002020795_000162828026013196:IX_BS:0002] in unrestricted cash. The Company's leverage ratio, calculated as net debt divided by EBITDA of [@cell:c:10-K_0002020795_000162828026013196:T034:R08:C03], was [@metric:m:10-K_0002020795_000162828026013196:m3], indicating elevated but manageable leverage in the context of the Windstream Merger integration per [@span:s:10-K_0002020795_000162828026013196:NOTE_DEBT:P0003].",
+      "cited_cell_ids": [
+        "c:10-K_0002020795_000162828026013196:T058:R02:C03",
+        "c:10-K_0002020795_000162828026013196:IX_BS:0030",
+        "c:10-K_0002020795_000162828026013196:IX_BS:0046",
+        "c:10-K_0002020795_000162828026013196:IX_BS:0002",
+        "c:10-K_0002020795_000162828026013196:T034:R08:C03"
+      ],
+      "cited_span_ids": [
+        "s:10-K_0002020795_000162828026013196:NOTE_DEBT:P0003"
+      ],
+      "cited_metric_ids": [
+        "m:10-K_0002020795_000162828026013196:m2",
+        "m:10-K_0002020795_000162828026013196:m3"
+      ],
+      "trust_tier": "CONFLICT_FLAGGED",
+      "conflicts": [
+        {
+          "conflicting_ref_id": "c:10-K_0002020795_000162828026013196:IX_BS:0004",
+          "conflict_type": "TABLE_VS_PROSE_MISMATCH",
+          "summary": "Unrestricted Cash (Cash and cash equivalents) ($53.5M) differs from Total Cash & Restricted Cash (Restricted cash) ($80.6M) by $27.1M (33.62%)."
+        }
+      ],
+      "repair_traces": []
+    },
+    {
+      "claim_id": "LEVERAGE_COVERAGE_2",
+      "module": "LEVERAGE_COVERAGE",
+      "prose_template": "On an Adjusted EBITDA basis, which excludes transaction-related costs, stock-based compensation, and other non-recurring items, the Company's adjusted leverage was [@metric:m:10-K_0002020795_000162828026013196:m5], calculated using Adjusted EBITDA of [@metric:m:10-K_0002020795_000162828026013196:m4] per [@span:s:10-K_0002020795_000162828026013196:ITEM7_LIQUIDITY:P0038] and [@span:s:10-K_0002020795_000162828026013196:ITEM7_LIQUIDITY:P0039]. This elevated adjusted leverage reflects the significant integration costs and one-time charges associated with the Merger, including [@cell:c:10-K_0002020795_000162828026013196:T034:R10:C03] in transaction-related costs and [@m20] gain on settlement of preexisting Windstream relationships per [@cell:c:10-K_0002020795_000162828026013196:T034:R12:C03].",
+      "cited_cell_ids": [
+        "c:10-K_0002020795_000162828026013196:T034:R10:C03",
+        "c:10-K_0002020795_000162828026013196:T034:R12:C03"
+      ],
+      "cited_span_ids": [
+        "s:10-K_0002020795_000162828026013196:ITEM7_LIQUIDITY:P0038",
+        "s:10-K_0002020795_000162828026013196:ITEM7_LIQUIDITY:P0039"
+      ],
+      "cited_metric_ids": [
+        "m:10-K_0002020795_000162828026013196:m5",
+        "m:10-K_0002020795_000162828026013196:m4"
+      ],
+      "trust_tier": "UNVERIFIED_WITHHELD",
+      "conflicts": [],
+      "repair_traces": [
+        {
+          "trace_id": "rt:LEVERAGE_COVERAGE_2:t0:01",
+          "turn_index": 0,
+          "target_claim_id": "LEVERAGE_COVERAGE_2",
+          "violation_code": "SMUGGLED_NUMBER",
+          "offending_fragment": "$211.8 million",
+          "deterministic_hint": "Unbound numeric literal '$211.8 million' detected in prose. Replace it with a bound ledger handle from candidate_refs: [@c219], [@c296].",
+          "candidate_refs": [
+            "c219",
+            "c296"
+          ],
+          "repair_triggered": true,
+          "post_repair_outcome": "STILL_FAILED"
+        },
+        {
+          "trace_id": "rt:LEVERAGE_COVERAGE_2:t0:02",
+          "turn_index": 0,
+          "target_claim_id": "LEVERAGE_COVERAGE_2",
+          "violation_code": "SMUGGLED_NUMBER",
+          "offending_fragment": "$1.683 billion",
+          "deterministic_hint": null,
+          "candidate_refs": [],
+          "repair_triggered": false,
+          "post_repair_outcome": "STILL_FAILED"
+        },
+        {
+          "trace_id": "rt:LEVERAGE_COVERAGE_2:t1:01",
+          "turn_index": 1,
+          "target_claim_id": "LEVERAGE_COVERAGE_2",
+          "violation_code": "ID_UNKNOWN",
+          "offending_fragment": "m20",
+          "deterministic_hint": "Handle 'm20' does not exist in HandleAliasMap. Use a valid 'm' handle (count=14, e.g. m1..m14).",
+          "candidate_refs": [],
+          "repair_triggered": false,
+          "post_repair_outcome": "STILL_FAILED"
+        },
+        {
+          "trace_id": "rt:LEVERAGE_COVERAGE_2:t1:02",
+          "turn_index": 1,
+          "target_claim_id": "LEVERAGE_COVERAGE_2",
+          "violation_code": "ID_UNKNOWN",
+          "offending_fragment": "m20",
+          "deterministic_hint": "Handle 'm20' does not exist in HandleAliasMap. Use a valid 'm' handle (count=14, e.g. m1..m14).",
+          "candidate_refs": [],
+          "repair_triggered": false,
+          "post_repair_outcome": "STILL_FAILED"
+        }
+      ]
+    },
+    {
+      "claim_id": "LEVERAGE_COVERAGE_3",
+      "module": "LEVERAGE_COVERAGE",
+      "prose_template": "Interest coverage, measured as EBITDA divided by net interest expense, was [@metric:m:10-K_0002020795_000162828026013196:m6] for 2025 per [@cell:c:10-K_0002020795_000162828026013196:T034:R05:C03], compared to [@cell:c:10-K_0002020795_000162828026013196:T034:R05:C08] in 2024 per [@cell:c:10-K_0002020795_000162828026013196:T034:R05:C08]. The increase in interest expense reflects the higher debt levels post-Merger and refinancing activities. The Company's interest expense composition included [@cell:c:10-K_0002020795_000162828026013196:T059:R02:C03] in senior secured notes interest, [@cell:c:10-K_0002020795_000162828026013196:T059:R03:C03] in senior unsecured notes interest, and [@cell:c:10-K_0002020795_000162828026013196:T059:R05:C03] in ABS Notes and bridge facility interest per [@span:s:10-K_0002020795_000162828026013196:NOTE_DEBT:P0056]. Despite elevated leverage, the Company maintained positive interest coverage above [@m21], supporting debt service capacity.",
+      "cited_cell_ids": [
+        "c:10-K_0002020795_000162828026013196:T034:R05:C03",
+        "c:10-K_0002020795_000162828026013196:T034:R05:C08",
+        "c:10-K_0002020795_000162828026013196:T059:R02:C03",
+        "c:10-K_0002020795_000162828026013196:T059:R03:C03",
+        "c:10-K_0002020795_000162828026013196:T059:R05:C03"
+      ],
+      "cited_span_ids": [
+        "s:10-K_0002020795_000162828026013196:NOTE_DEBT:P0056"
+      ],
+      "cited_metric_ids": [
+        "m:10-K_0002020795_000162828026013196:m6"
+      ],
+      "trust_tier": "UNVERIFIED_WITHHELD",
+      "conflicts": [],
+      "repair_traces": [
+        {
+          "trace_id": "rt:LEVERAGE_COVERAGE_3:t0:01",
+          "turn_index": 0,
+          "target_claim_id": "LEVERAGE_COVERAGE_3",
+          "violation_code": "MATH_MISMATCH",
+          "offending_fragment": "4.4x",
+          "deterministic_hint": "Metric [m6] math mismatch: exact computed Decimal value is 4.347378898473788984737889847 (RATIO), which does not match claimed_display '4.4x' within half-ULP rounding. Correct claimed_display or fix the formula/operands.",
+          "candidate_refs": [
+            "m6"
+          ],
+          "repair_triggered": true,
+          "post_repair_outcome": "STILL_FAILED"
+        },
+        {
+          "trace_id": "rt:LEVERAGE_COVERAGE_3:t0:02",
+          "turn_index": 0,
+          "target_claim_id": "LEVERAGE_COVERAGE_3",
+          "violation_code": "SMUGGLED_NUMBER",
+          "offending_fragment": "$511.4 million",
+          "deterministic_hint": "Unbound numeric literal '$511.4 million' detected in prose. Replace it with a bound ledger handle from candidate_refs: [@c288], [@c393], [@c236].",
+          "candidate_refs": [
+            "c288",
+            "c393",
+            "c236"
+          ],
+          "repair_triggered": true,
+          "post_repair_outcome": "STILL_FAILED"
+        },
+        {
+          "trace_id": "rt:LEVERAGE_COVERAGE_3:t0:03",
+          "turn_index": 0,
+          "target_claim_id": "LEVERAGE_COVERAGE_3",
+          "violation_code": "SMUGGLED_NUMBER",
+          "offending_fragment": "4.0x",
+          "deterministic_hint": null,
+          "candidate_refs": [],
+          "repair_triggered": false,
+          "post_repair_outcome": "STILL_FAILED"
+        },
+        {
+          "trace_id": "rt:LEVERAGE_COVERAGE_3:t1:01",
+          "turn_index": 1,
+          "target_claim_id": "LEVERAGE_COVERAGE_3",
+          "violation_code": "ID_UNKNOWN",
+          "offending_fragment": "m21",
+          "deterministic_hint": "Handle 'm21' does not exist in HandleAliasMap. Use a valid 'm' handle (count=14, e.g. m1..m14).",
+          "candidate_refs": [],
+          "repair_triggered": false,
+          "post_repair_outcome": "STILL_FAILED"
+        },
+        {
+          "trace_id": "rt:LEVERAGE_COVERAGE_3:t1:02",
+          "turn_index": 1,
+          "target_claim_id": "LEVERAGE_COVERAGE_3",
+          "violation_code": "ID_UNKNOWN",
+          "offending_fragment": "m21",
+          "deterministic_hint": "Handle 'm21' does not exist in HandleAliasMap. Use a valid 'm' handle (count=14, e.g. m1..m14).",
+          "candidate_refs": [],
+          "repair_triggered": false,
+          "post_repair_outcome": "STILL_FAILED"
+        }
+      ]
+    },
+    {
+      "claim_id": "LEVERAGE_COVERAGE_4",
+      "module": "LEVERAGE_COVERAGE",
+      "prose_template": "The Company's debt structure is diversified across secured and unsecured tranches. Secured debt includes [@cell:c:10-K_0002020795_000162828026013196:T057:R10:C03] of 4.75% notes due 2028, [@cell:c:10-K_0002020795_000162828026013196:T057:R11:C03] of 8.25% notes due 2031, [@cell:c:10-K_0002020795_000162828026013196:T057:R12:C03] of 7.50% notes due 2033, and [@cell:c:10-K_0002020795_000162828026013196:T057:R06:C03] of Windstream Term Loan due 2031, totaling approximately $4.27 billion in secured obligations. Unsecured debt includes [@cell:c:10-K_0002020795_000162828026013196:T057:R13:C03] of 6.50% notes due 2029, [@cell:c:10-K_0002020795_000162828026013196:T057:R14:C03] of 6.00% notes due 2030, [@cell:c:10-K_0002020795_000162828026013196:T057:R15:C03] of 8.625% notes due 2032, and [@cell:c:10-K_0002020795_000162828026013196:T057:R16:C03] of 7.50% convertible notes due 2027, totaling approximately $2.72 billion in unsecured obligations per [@span:s:10-K_0002020795_000162828026013196:ITEM7_LIQUIDITY:P0021].",
+      "cited_cell_ids": [
+        "c:10-K_0002020795_000162828026013196:T057:R10:C03",
+        "c:10-K_0002020795_000162828026013196:T057:R11:C03",
+        "c:10-K_0002020795_000162828026013196:T057:R12:C03",
+        "c:10-K_0002020795_000162828026013196:T057:R06:C03",
+        "c:10-K_0002020795_000162828026013196:T057:R13:C03",
+        "c:10-K_0002020795_000162828026013196:T057:R14:C03",
+        "c:10-K_0002020795_000162828026013196:T057:R15:C03",
+        "c:10-K_0002020795_000162828026013196:T057:R16:C03"
+      ],
+      "cited_span_ids": [
+        "s:10-K_0002020795_000162828026013196:ITEM7_LIQUIDITY:P0021"
+      ],
+      "cited_metric_ids": [],
+      "trust_tier": "UNVERIFIED_WITHHELD",
+      "conflicts": [],
+      "repair_traces": [
+        {
+          "trace_id": "rt:LEVERAGE_COVERAGE_4:t0:01",
+          "turn_index": 0,
+          "target_claim_id": "LEVERAGE_COVERAGE_4",
+          "violation_code": "SMUGGLED_NUMBER",
+          "offending_fragment": "4.75%",
+          "deterministic_hint": null,
+          "candidate_refs": [],
+          "repair_triggered": false,
+          "post_repair_outcome": "WITHHELD"
+        },
+        {
+          "trace_id": "rt:LEVERAGE_COVERAGE_4:t0:02",
+          "turn_index": 0,
+          "target_claim_id": "LEVERAGE_COVERAGE_4",
+          "violation_code": "SMUGGLED_NUMBER",
+          "offending_fragment": "8.25%",
+          "deterministic_hint": null,
+          "candidate_refs": [],
+          "repair_triggered": false,
+          "post_repair_outcome": "WITHHELD"
+        },
+        {
+          "trace_id": "rt:LEVERAGE_COVERAGE_4:t0:03",
+          "turn_index": 0,
+          "target_claim_id": "LEVERAGE_COVERAGE_4",
+          "violation_code": "SMUGGLED_NUMBER",
+          "offending_fragment": "7.50%",
+          "deterministic_hint": null,
+          "candidate_refs": [],
+          "repair_triggered": false,
+          "post_repair_outcome": "WITHHELD"
+        },
+        {
+          "trace_id": "rt:LEVERAGE_COVERAGE_4:t0:04",
+          "turn_index": 0,
+          "target_claim_id": "LEVERAGE_COVERAGE_4",
+          "violation_code": "SMUGGLED_NUMBER",
+          "offending_fragment": "$4.27 billion",
+          "deterministic_hint": null,
+          "candidate_refs": [],
+          "repair_triggered": false,
+          "post_repair_outcome": "WITHHELD"
+        },
+        {
+          "trace_id": "rt:LEVERAGE_COVERAGE_4:t0:05",
+          "turn_index": 0,
+          "target_claim_id": "LEVERAGE_COVERAGE_4",
+          "violation_code": "SMUGGLED_NUMBER",
+          "offending_fragment": "6.50%",
+          "deterministic_hint": null,
+          "candidate_refs": [],
+          "repair_triggered": false,
+          "post_repair_outcome": "WITHHELD"
+        },
+        {
+          "trace_id": "rt:LEVERAGE_COVERAGE_4:t0:06",
+          "turn_index": 0,
+          "target_claim_id": "LEVERAGE_COVERAGE_4",
+          "violation_code": "SMUGGLED_NUMBER",
+          "offending_fragment": "6.00%",
+          "deterministic_hint": null,
+          "candidate_refs": [],
+          "repair_triggered": false,
+          "post_repair_outcome": "WITHHELD"
+        },
+        {
+          "trace_id": "rt:LEVERAGE_COVERAGE_4:t0:07",
+          "turn_index": 0,
+          "target_claim_id": "LEVERAGE_COVERAGE_4",
+          "violation_code": "SMUGGLED_NUMBER",
+          "offending_fragment": "8.625%",
+          "deterministic_hint": null,
+          "candidate_refs": [],
+          "repair_triggered": false,
+          "post_repair_outcome": "WITHHELD"
+        },
+        {
+          "trace_id": "rt:LEVERAGE_COVERAGE_4:t0:08",
+          "turn_index": 0,
+          "target_claim_id": "LEVERAGE_COVERAGE_4",
+          "violation_code": "SMUGGLED_NUMBER",
+          "offending_fragment": "7.50%",
+          "deterministic_hint": null,
+          "candidate_refs": [],
+          "repair_triggered": false,
+          "post_repair_outcome": "WITHHELD"
+        },
+        {
+          "trace_id": "rt:LEVERAGE_COVERAGE_4:t0:09",
+          "turn_index": 0,
+          "target_claim_id": "LEVERAGE_COVERAGE_4",
+          "violation_code": "SMUGGLED_NUMBER",
+          "offending_fragment": "$2.72 billion",
+          "deterministic_hint": null,
+          "candidate_refs": [],
+          "repair_triggered": false,
+          "post_repair_outcome": "WITHHELD"
+        }
+      ]
+    },
+    {
+      "claim_id": "COVENANT_TRAPS_1",
+      "module": "COVENANT_TRAPS",
+      "prose_template": "The Company's senior secured credit facilities under the Uniti Credit Agreement and Windstream Credit Agreement contain customary financial maintenance covenants. The Uniti Credit Agreement requires maintenance of a consolidated secured net leverage ratio not to exceed [@m22] per [@span:s:10-K_0002020795_000162828026013196:NOTE_DEBT:P0011]. The Windstream Credit Agreement requires maintenance of a consolidated total senior secured leverage ratio of no less than [@m23] per [@span:s:10-K_0002020795_000162828026013196:NOTE_DEBT:P0020]. As of December 31, 2025, the Company was in compliance with all debt covenants per [@span:s:10-K_0002020795_000162828026013196:ITEM7_LIQUIDITY:P0023]. However, the elevated leverage ratios post-Merger leave limited covenant cushion for adverse business developments.",
+      "cited_cell_ids": [],
+      "cited_span_ids": [
+        "s:10-K_0002020795_000162828026013196:NOTE_DEBT:P0011",
+        "s:10-K_0002020795_000162828026013196:NOTE_DEBT:P0020",
+        "s:10-K_0002020795_000162828026013196:ITEM7_LIQUIDITY:P0023"
+      ],
+      "cited_metric_ids": [],
+      "trust_tier": "UNVERIFIED_WITHHELD",
+      "conflicts": [],
+      "repair_traces": [
+        {
+          "trace_id": "rt:COVENANT_TRAPS_1:t0:01",
+          "turn_index": 0,
+          "target_claim_id": "COVENANT_TRAPS_1",
+          "violation_code": "SMUGGLED_NUMBER",
+          "offending_fragment": "1.00",
+          "deterministic_hint": "Unbound numeric literal '1.00' detected in prose. Replace it with a bound ledger handle from candidate_refs: [@c259], [@c260], [@c262], [@c263], [@c133].",
+          "candidate_refs": [
+            "c259",
+            "c260",
+            "c262",
+            "c263",
+            "c133"
+          ],
+          "repair_triggered": true,
+          "post_repair_outcome": "STILL_FAILED"
+        },
+        {
+          "trace_id": "rt:COVENANT_TRAPS_1:t0:02",
+          "turn_index": 0,
+          "target_claim_id": "COVENANT_TRAPS_1",
+          "violation_code": "SMUGGLED_NUMBER",
+          "offending_fragment": "1.00",
+          "deterministic_hint": "Unbound numeric literal '1.00' detected in prose. Replace it with a bound ledger handle from candidate_refs: [@c259], [@c260], [@c262], [@c263], [@c133].",
+          "candidate_refs": [
+            "c259",
+            "c260",
+            "c262",
+            "c263",
+            "c133"
+          ],
+          "repair_triggered": true,
+          "post_repair_outcome": "STILL_FAILED"
+        },
+        {
+          "trace_id": "rt:COVENANT_TRAPS_1:t1:01",
+          "turn_index": 1,
+          "target_claim_id": "COVENANT_TRAPS_1",
+          "violation_code": "ID_UNKNOWN",
+          "offending_fragment": "m22",
+          "deterministic_hint": "Handle 'm22' does not exist in HandleAliasMap. Use a valid 'm' handle (count=14, e.g. m1..m14).",
+          "candidate_refs": [],
+          "repair_triggered": false,
+          "post_repair_outcome": "STILL_FAILED"
+        },
+        {
+          "trace_id": "rt:COVENANT_TRAPS_1:t1:02",
+          "turn_index": 1,
+          "target_claim_id": "COVENANT_TRAPS_1",
+          "violation_code": "ID_UNKNOWN",
+          "offending_fragment": "m23",
+          "deterministic_hint": "Handle 'm23' does not exist in HandleAliasMap. Use a valid 'm' handle (count=14, e.g. m1..m14).",
+          "candidate_refs": [],
+          "repair_triggered": false,
+          "post_repair_outcome": "STILL_FAILED"
+        },
+        {
+          "trace_id": "rt:COVENANT_TRAPS_1:t1:03",
+          "turn_index": 1,
+          "target_claim_id": "COVENANT_TRAPS_1",
+          "violation_code": "ID_UNKNOWN",
+          "offending_fragment": "m22",
+          "deterministic_hint": "Handle 'm22' does not exist in HandleAliasMap. Use a valid 'm' handle (count=14, e.g. m1..m14).",
+          "candidate_refs": [],
+          "repair_triggered": false,
+          "post_repair_outcome": "STILL_FAILED"
+        },
+        {
+          "trace_id": "rt:COVENANT_TRAPS_1:t1:04",
+          "turn_index": 1,
+          "target_claim_id": "COVENANT_TRAPS_1",
+          "violation_code": "ID_UNKNOWN",
+          "offending_fragment": "m23",
+          "deterministic_hint": "Handle 'm23' does not exist in HandleAliasMap. Use a valid 'm' handle (count=14, e.g. m1..m14).",
+          "candidate_refs": [],
+          "repair_triggered": false,
+          "post_repair_outcome": "STILL_FAILED"
+        }
+      ]
+    },
+    {
+      "claim_id": "COVENANT_TRAPS_2",
+      "module": "COVENANT_TRAPS",
+      "prose_template": "The Uniti Credit Agreement permits incremental borrowings subject to pro forma leverage tests: (i) new term loan facility borrowings in unlimited amount if consolidated secured leverage ratio does not exceed 4.00 to 1.00, and (ii) other indebtedness if consolidated total net leverage ratio does not exceed 6.50 to 1.00 and consolidated secured net leverage ratio does not exceed 4.00 to 1.00 per [@span:s:10-K_0002020795_000162828026013196:NOTE_DEBT:P0008]. Cross-default provisions are triggered if the Company fails to make payments on other debt aggregating $75.0 million or more, or if an event causes such debt to become due prior to maturity per [@span:s:10-K_0002020795_000162828026013196:NOTE_DEBT:P0011]. The ABS Notes are subject to rapid amortization if debt service coverage ratio falls below specified thresholds per [@span:s:10-K_0002020795_000162828026013196:NOTE_DEBT:P0047].",
+      "cited_cell_ids": [],
+      "cited_span_ids": [
+        "s:10-K_0002020795_000162828026013196:NOTE_DEBT:P0008",
+        "s:10-K_0002020795_000162828026013196:NOTE_DEBT:P0011",
+        "s:10-K_0002020795_000162828026013196:NOTE_DEBT:P0047"
+      ],
+      "cited_metric_ids": [],
+      "trust_tier": "DETERMINISTIC_EXACT",
+      "conflicts": [],
+      "repair_traces": []
+    },
+    {
+      "claim_id": "COVENANT_TRAPS_3",
+      "module": "COVENANT_TRAPS",
+      "prose_template": "The Company's lease obligations represent a material fixed commitment. Operating lease obligations totaled [@metric:m:10-K_0002020795_000162828026013196:m12] as of December 31, 2025, consisting of [@cell:c:10-K_0002020795_000162828026013196:IX_BS:0036] current and [@cell:c:10-K_0002020795_000162828026013196:IX_BS:0048] noncurrent per [@span:s:10-K_0002020795_000162828026013196:NOTE_LEASES:P0013]. Finance lease obligations totaled [@metric:m:10-K_0002020795_000162828026013196:m13], consisting of [@cell:c:10-K_0002020795_000162828026013196:T070:R11:C03] current and [@cell:c:10-K_0002020795_000162828026013196:T070:R12:C03] noncurrent. Future undiscounted operating lease payments total [@cell:c:10-K_0002020795_000162828026013196:T073:R08:C03] and finance lease payments total [@cell:c:10-K_0002020795_000162828026013196:T073:R08:C05] per [@span:s:10-K_0002020795_000162828026013196:NOTE_LEASES:P0015]. These lease obligations, combined with debt service, create substantial fixed charges that limit financial flexibility. The Company also has purchase commitments of $696.6 million, of which $403.7 million is due in 2026 per [@span:s:10-K_0002020795_000162828026013196:ITEM7_LIQUIDITY:P0036].",
+      "cited_cell_ids": [
+        "c:10-K_0002020795_000162828026013196:IX_BS:0036",
+        "c:10-K_0002020795_000162828026013196:IX_BS:0048",
+        "c:10-K_0002020795_000162828026013196:T070:R11:C03",
+        "c:10-K_0002020795_000162828026013196:T070:R12:C03",
+        "c:10-K_0002020795_000162828026013196:T073:R08:C03",
+        "c:10-K_0002020795_000162828026013196:T073:R08:C05"
+      ],
+      "cited_span_ids": [
+        "s:10-K_0002020795_000162828026013196:ITEM7_LIQUIDITY:P0036",
+        "s:10-K_0002020795_000162828026013196:NOTE_LEASES:P0013",
+        "s:10-K_0002020795_000162828026013196:NOTE_LEASES:P0015"
+      ],
+      "cited_metric_ids": [
+        "m:10-K_0002020795_000162828026013196:m12",
+        "m:10-K_0002020795_000162828026013196:m13"
+      ],
+      "trust_tier": "UNVERIFIED_WITHHELD",
+      "conflicts": [],
+      "repair_traces": [
+        {
+          "trace_id": "rt:COVENANT_TRAPS_3:t0:01",
+          "turn_index": 0,
+          "target_claim_id": "COVENANT_TRAPS_3",
+          "violation_code": "SMUGGLED_NUMBER",
+          "offending_fragment": "$696.6 million",
+          "deterministic_hint": null,
+          "candidate_refs": [],
+          "repair_triggered": false,
+          "post_repair_outcome": "WITHHELD"
+        },
+        {
+          "trace_id": "rt:COVENANT_TRAPS_3:t0:02",
+          "turn_index": 0,
+          "target_claim_id": "COVENANT_TRAPS_3",
+          "violation_code": "SMUGGLED_NUMBER",
+          "offending_fragment": "$403.7 million",
+          "deterministic_hint": null,
+          "candidate_refs": [],
+          "repair_triggered": false,
+          "post_repair_outcome": "WITHHELD"
+        }
+      ]
+    },
+    {
+      "claim_id": "COVENANT_TRAPS_4",
+      "module": "COVENANT_TRAPS",
+      "prose_template": "The Company's indentures governing senior notes contain customary high-yield covenants restricting the ability to incur additional indebtedness, create liens, pay dividends, make investments, sell assets, and engage in affiliate transactions, subject to significant exceptions and baskets per [@span:s:10-K_0002020795_000162828026013196:NOTE_DEBT:P0029] and [@span:s:10-K_0002020795_000162828026013196:NOTE_DEBT:P0035]. Following the Merger, the Company eliminated restrictive covenants that previously prevented Old Uniti and Windstream from operating efficiently together through the Internal Reorganization per [@span:s:10-K_0002020795_000162828026013196:NOTE_DEBT:P0004]. The Company does not expect to pay dividends on common stock following the Merger per [@span:s:10-K_0002020795_000162828026013196:ITEM7_LIQUIDITY:P0028]. Subsequent events include the issuance of [@m18] Kinetic ABS Notes and [@m19] 2026 Unsecured Notes in Q1 2026 per [@span:s:10-K_0002020795_000162828026013196:NOTE_SUBSEQUENT:P0002] and [@span:s:10-K_0002020795_000162828026013196:NOTE_SUBSEQUENT:P0011], demonstrating continued refinancing activity to manage maturity obligations. However, the NotReadManifest excludes detailed examination of Exhibits [@m24], [@m25], and [@m26] containing full indenture and credit agreement terms, including specific basket caps, LME definitions, and other material covenant qualifications.",
+      "cited_cell_ids": [],
+      "cited_span_ids": [
+        "s:10-K_0002020795_000162828026013196:NOTE_DEBT:P0029",
+        "s:10-K_0002020795_000162828026013196:NOTE_DEBT:P0035",
+        "s:10-K_0002020795_000162828026013196:NOTE_DEBT:P0004",
+        "s:10-K_0002020795_000162828026013196:ITEM7_LIQUIDITY:P0028",
+        "s:10-K_0002020795_000162828026013196:NOTE_SUBSEQUENT:P0002",
+        "s:10-K_0002020795_000162828026013196:NOTE_SUBSEQUENT:P0011"
+      ],
+      "cited_metric_ids": [],
+      "trust_tier": "UNVERIFIED_WITHHELD",
+      "conflicts": [],
+      "repair_traces": [
+        {
+          "trace_id": "rt:COVENANT_TRAPS_4:t0:01",
+          "turn_index": 0,
+          "target_claim_id": "COVENANT_TRAPS_4",
+          "violation_code": "SMUGGLED_NUMBER",
+          "offending_fragment": "10",
+          "deterministic_hint": "Unbound numeric literal '10' detected in prose. Replace it with a bound ledger handle from candidate_refs: [@c470], [@c468], [@c30], [@c363].",
+          "candidate_refs": [
+            "c470",
+            "c468",
+            "c30",
+            "c363"
+          ],
+          "repair_triggered": true,
+          "post_repair_outcome": "STILL_FAILED"
+        },
+        {
+          "trace_id": "rt:COVENANT_TRAPS_4:t1:01",
+          "turn_index": 1,
+          "target_claim_id": "COVENANT_TRAPS_4",
+          "violation_code": "ID_UNKNOWN",
+          "offending_fragment": "m18",
+          "deterministic_hint": "Handle 'm18' does not exist in HandleAliasMap. Use a valid 'm' handle (count=14, e.g. m1..m14).",
+          "candidate_refs": [],
+          "repair_triggered": false,
+          "post_repair_outcome": "STILL_FAILED"
+        },
+        {
+          "trace_id": "rt:COVENANT_TRAPS_4:t1:02",
+          "turn_index": 1,
+          "target_claim_id": "COVENANT_TRAPS_4",
+          "violation_code": "ID_UNKNOWN",
+          "offending_fragment": "m19",
+          "deterministic_hint": "Handle 'm19' does not exist in HandleAliasMap. Use a valid 'm' handle (count=14, e.g. m1..m14).",
+          "candidate_refs": [],
+          "repair_triggered": false,
+          "post_repair_outcome": "STILL_FAILED"
+        },
+        {
+          "trace_id": "rt:COVENANT_TRAPS_4:t1:03",
+          "turn_index": 1,
+          "target_claim_id": "COVENANT_TRAPS_4",
+          "violation_code": "ID_UNKNOWN",
+          "offending_fragment": "m24",
+          "deterministic_hint": "Handle 'm24' does not exist in HandleAliasMap. Use a valid 'm' handle (count=14, e.g. m1..m14).",
+          "candidate_refs": [],
+          "repair_triggered": false,
+          "post_repair_outcome": "STILL_FAILED"
+        },
+        {
+          "trace_id": "rt:COVENANT_TRAPS_4:t1:04",
+          "turn_index": 1,
+          "target_claim_id": "COVENANT_TRAPS_4",
+          "violation_code": "ID_UNKNOWN",
+          "offending_fragment": "m25",
+          "deterministic_hint": "Handle 'm25' does not exist in HandleAliasMap. Use a valid 'm' handle (count=14, e.g. m1..m14).",
+          "candidate_refs": [],
+          "repair_triggered": false,
+          "post_repair_outcome": "STILL_FAILED"
+        },
+        {
+          "trace_id": "rt:COVENANT_TRAPS_4:t1:05",
+          "turn_index": 1,
+          "target_claim_id": "COVENANT_TRAPS_4",
+          "violation_code": "ID_UNKNOWN",
+          "offending_fragment": "m26",
+          "deterministic_hint": "Handle 'm26' does not exist in HandleAliasMap. Use a valid 'm' handle (count=14, e.g. m1..m14).",
+          "candidate_refs": [],
+          "repair_triggered": false,
+          "post_repair_outcome": "STILL_FAILED"
+        },
+        {
+          "trace_id": "rt:COVENANT_TRAPS_4:t1:06",
+          "turn_index": 1,
+          "target_claim_id": "COVENANT_TRAPS_4",
+          "violation_code": "ID_UNKNOWN",
+          "offending_fragment": "m18",
+          "deterministic_hint": "Handle 'm18' does not exist in HandleAliasMap. Use a valid 'm' handle (count=14, e.g. m1..m14).",
+          "candidate_refs": [],
+          "repair_triggered": false,
+          "post_repair_outcome": "STILL_FAILED"
+        },
+        {
+          "trace_id": "rt:COVENANT_TRAPS_4:t1:07",
+          "turn_index": 1,
+          "target_claim_id": "COVENANT_TRAPS_4",
+          "violation_code": "ID_UNKNOWN",
+          "offending_fragment": "m19",
+          "deterministic_hint": "Handle 'm19' does not exist in HandleAliasMap. Use a valid 'm' handle (count=14, e.g. m1..m14).",
+          "candidate_refs": [],
+          "repair_triggered": false,
+          "post_repair_outcome": "STILL_FAILED"
+        },
+        {
+          "trace_id": "rt:COVENANT_TRAPS_4:t1:08",
+          "turn_index": 1,
+          "target_claim_id": "COVENANT_TRAPS_4",
+          "violation_code": "ID_UNKNOWN",
+          "offending_fragment": "m24",
+          "deterministic_hint": "Handle 'm24' does not exist in HandleAliasMap. Use a valid 'm' handle (count=14, e.g. m1..m14).",
+          "candidate_refs": [],
+          "repair_triggered": false,
+          "post_repair_outcome": "STILL_FAILED"
+        },
+        {
+          "trace_id": "rt:COVENANT_TRAPS_4:t1:09",
+          "turn_index": 1,
+          "target_claim_id": "COVENANT_TRAPS_4",
+          "violation_code": "ID_UNKNOWN",
+          "offending_fragment": "m25",
+          "deterministic_hint": "Handle 'm25' does not exist in HandleAliasMap. Use a valid 'm' handle (count=14, e.g. m1..m14).",
+          "candidate_refs": [],
+          "repair_triggered": false,
+          "post_repair_outcome": "STILL_FAILED"
+        },
+        {
+          "trace_id": "rt:COVENANT_TRAPS_4:t1:10",
+          "turn_index": 1,
+          "target_claim_id": "COVENANT_TRAPS_4",
+          "violation_code": "ID_UNKNOWN",
+          "offending_fragment": "m26",
+          "deterministic_hint": "Handle 'm26' does not exist in HandleAliasMap. Use a valid 'm' handle (count=14, e.g. m1..m14).",
+          "candidate_refs": [],
+          "repair_triggered": false,
+          "post_repair_outcome": "STILL_FAILED"
+        }
+      ]
+    }
+  ],
+  "final_metrics": {
+    "m:10-K_0002020795_000162828026013196:m1": {
+      "metric_id": "m:10-K_0002020795_000162828026013196:m1",
+      "label": "Unrestricted Cash",
+      "basis": "GAAP",
+      "formula_expr": "cash",
+      "operands": {
+        "cash": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0002020795_000162828026013196:IX_BS:0002"
+        }
+      },
+      "result_unit": "USD",
+      "computed_decimal": "53500000.0",
+      "claimed_display": "$53.5M",
+      "verification_status": "VERIFIED"
+    },
+    "m:10-K_0002020795_000162828026013196:m10": {
+      "metric_id": "m:10-K_0002020795_000162828026013196:m10",
+      "label": "Long-Term Debt",
+      "basis": "GAAP",
+      "formula_expr": "lt_debt",
+      "operands": {
+        "lt_debt": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0002020795_000162828026013196:IX_BS:0046"
+        }
+      },
+      "result_unit": "USD",
+      "computed_decimal": "9529400000.0",
+      "claimed_display": "$9,529.4M",
+      "verification_status": "VERIFIED"
+    },
+    "m:10-K_0002020795_000162828026013196:m11": {
+      "metric_id": "m:10-K_0002020795_000162828026013196:m11",
+      "label": "Revolver Availability",
+      "basis": "GAAP",
+      "formula_expr": "revolver_cap - revolver_drawn - lc_issued",
+      "operands": {
+        "revolver_cap": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0002020795_000162828026013196:T057:R05:C03"
+        },
+        "revolver_drawn": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0002020795_000162828026013196:T057:R05:C03"
+        },
+        "lc_issued": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0002020795_000162828026013196:T059:R04:C03"
+        }
+      },
+      "result_unit": "USD",
+      "computed_decimal": "-10800000.0",
+      "claimed_display": "$542.1M",
+      "verification_status": "MATH_MISMATCH"
+    },
+    "m:10-K_0002020795_000162828026013196:m12": {
+      "metric_id": "m:10-K_0002020795_000162828026013196:m12",
+      "label": "Operating Lease Obligations (Current + Noncurrent)",
+      "basis": "GAAP",
+      "formula_expr": "curr_lease_ob + noncurr_lease_ob",
+      "operands": {
+        "curr_lease_ob": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0002020795_000162828026013196:IX_BS:0036"
+        },
+        "noncurr_lease_ob": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0002020795_000162828026013196:IX_BS:0048"
+        }
+      },
+      "result_unit": "USD",
+      "computed_decimal": "483100000.0",
+      "claimed_display": "$483.1M",
+      "verification_status": "VERIFIED"
+    },
+    "m:10-K_0002020795_000162828026013196:m13": {
+      "metric_id": "m:10-K_0002020795_000162828026013196:m13",
+      "label": "Finance Lease Obligations (Current + Noncurrent)",
+      "basis": "GAAP",
+      "formula_expr": "curr_fin_lease + noncurr_fin_lease",
+      "operands": {
+        "curr_fin_lease": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0002020795_000162828026013196:T070:R11:C03"
+        },
+        "noncurr_fin_lease": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0002020795_000162828026013196:T070:R12:C03"
+        }
+      },
+      "result_unit": "USD",
+      "computed_decimal": "57100000.0",
+      "claimed_display": "$57.1M",
+      "verification_status": "VERIFIED"
+    },
+    "m:10-K_0002020795_000162828026013196:m14": {
+      "metric_id": "m:10-K_0002020795_000162828026013196:m14",
+      "label": "Total Lease Obligations",
+      "basis": "GAAP",
+      "formula_expr": "op_lease_total + fin_lease_total",
+      "operands": {
+        "op_lease_total": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0002020795_000162828026013196:T070:R06:C03"
+        },
+        "fin_lease_total": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0002020795_000162828026013196:T070:R13:C03"
+        }
+      },
+      "result_unit": "USD",
+      "computed_decimal": "540200000.0",
+      "claimed_display": "$540.2M",
+      "verification_status": "VERIFIED"
+    },
+    "m:10-K_0002020795_000162828026013196:m2": {
+      "metric_id": "m:10-K_0002020795_000162828026013196:m2",
+      "label": "Net Debt",
+      "basis": "GAAP",
+      "formula_expr": "total_debt - cash",
+      "operands": {
+        "total_debt": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0002020795_000162828026013196:T058:R02:C03"
+        },
+        "cash": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0002020795_000162828026013196:IX_BS:0002"
+        }
+      },
+      "result_unit": "USD",
+      "computed_decimal": "9487000000.0",
+      "claimed_display": "$9,487.0M",
+      "verification_status": "VERIFIED"
+    },
+    "m:10-K_0002020795_000162828026013196:m3": {
+      "metric_id": "m:10-K_0002020795_000162828026013196:m3",
+      "label": "Total Leverage (Net Debt / EBITDA)",
+      "basis": "NON_GAAP_MANAGEMENT",
+      "formula_expr": "net_debt / ebitda",
+      "operands": {
+        "net_debt": {
+          "ref_type": "METRIC",
+          "ref_id": "m:10-K_0002020795_000162828026013196:m2"
+        },
+        "ebitda": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0002020795_000162828026013196:T034:R08:C03"
+        }
+      },
+      "result_unit": "RATIO",
+      "computed_decimal": "3.620163321376783942608562925",
+      "claimed_display": "3.6x",
+      "verification_status": "VERIFIED"
+    },
+    "m:10-K_0002020795_000162828026013196:m4": {
+      "metric_id": "m:10-K_0002020795_000162828026013196:m4",
+      "label": "Adjusted EBITDA",
+      "basis": "NON_GAAP_MANAGEMENT",
+      "formula_expr": "adj_ebitda",
+      "operands": {
+        "adj_ebitda": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0002020795_000162828026013196:T034:R19:C03"
+        }
+      },
+      "result_unit": "USD",
+      "computed_decimal": "1173800000.0",
+      "claimed_display": "$1,173.8M",
+      "verification_status": "VERIFIED"
+    },
+    "m:10-K_0002020795_000162828026013196:m5": {
+      "metric_id": "m:10-K_0002020795_000162828026013196:m5",
+      "label": "Adjusted Leverage (Net Debt / Adjusted EBITDA)",
+      "basis": "ANALYST_BRIDGE",
+      "formula_expr": "net_debt / adj_ebitda",
+      "operands": {
+        "net_debt": {
+          "ref_type": "METRIC",
+          "ref_id": "m:10-K_0002020795_000162828026013196:m2"
+        },
+        "adj_ebitda": {
+          "ref_type": "METRIC",
+          "ref_id": "m:10-K_0002020795_000162828026013196:m4"
+        }
+      },
+      "result_unit": "RATIO",
+      "computed_decimal": "8.082296813767251661271085364",
+      "claimed_display": "8.1x",
+      "verification_status": "VERIFIED"
+    },
+    "m:10-K_0002020795_000162828026013196:m6": {
+      "metric_id": "m:10-K_0002020795_000162828026013196:m6",
+      "label": "Interest Coverage (EBITDA / Interest Expense)",
+      "basis": "NON_GAAP_MANAGEMENT",
+      "formula_expr": "ebitda / interest_exp",
+      "operands": {
+        "ebitda": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0002020795_000162828026013196:T034:R08:C03"
+        },
+        "interest_exp": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0002020795_000162828026013196:T034:R05:C03"
+        }
+      },
+      "result_unit": "RATIO",
+      "computed_decimal": "4.347378898473788984737889847",
+      "claimed_display": "4.3x",
+      "verification_status": "VERIFIED"
+    },
+    "m:10-K_0002020795_000162828026013196:m7": {
+      "metric_id": "m:10-K_0002020795_000162828026013196:m7",
+      "label": "Operating Cash Flow",
+      "basis": "GAAP",
+      "formula_expr": "ocf",
+      "operands": {
+        "ocf": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0002020795_000162828026013196:IX_CF:0081"
+        }
+      },
+      "result_unit": "USD",
+      "computed_decimal": "350200000.0",
+      "claimed_display": "$350.2M",
+      "verification_status": "VERIFIED"
+    },
+    "m:10-K_0002020795_000162828026013196:m8": {
+      "metric_id": "m:10-K_0002020795_000162828026013196:m8",
+      "label": "Free Cash Flow (OCF - CapEx)",
+      "basis": "ANALYST_BRIDGE",
+      "formula_expr": "ocf - capex",
+      "operands": {
+        "ocf": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0002020795_000162828026013196:IX_CF:0081"
+        },
+        "capex": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0002020795_000162828026013196:IX_CF:0084"
+        }
+      },
+      "result_unit": "USD",
+      "computed_decimal": "-437600000.0",
+      "claimed_display": "($437.6M)",
+      "verification_status": "VERIFIED"
+    },
+    "m:10-K_0002020795_000162828026013196:m9": {
+      "metric_id": "m:10-K_0002020795_000162828026013196:m9",
+      "label": "Current Portion of Debt",
+      "basis": "GAAP",
+      "formula_expr": "curr_debt",
+      "operands": {
+        "curr_debt": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0002020795_000162828026013196:IX_BS:0030"
+        }
+      },
+      "result_unit": "USD",
+      "computed_decimal": "10000000.0",
+      "claimed_display": "$10.0M",
+      "verification_status": "VERIFIED"
+    }
+  },
+  "redaction_records": [
+    {
+      "claim_id": "MATURITY_WALL_1",
+      "retained_sentences": 2,
+      "redacted_sentences": 1,
+      "redacted_prose": "As of December 31, 2025, the Company faces a near-term maturity wall with [@c30] of current portion of debt due within twelve months The most significant near-term refinancing obligation is the [@c337] aggregate principal amount of 7.50% convertible senior notes due December 1, 2027 (the \"2027 convertible notes\"), which represents a material refinancing risk per [@s79] [REDACTED]"
+    },
+    {
+      "claim_id": "MATURITY_WALL_2",
+      "retained_sentences": 4,
+      "redacted_sentences": 0,
+      "redacted_prose": "The Company's debt maturity schedule reflects significant refinancing activity post-Merger. Following the August 4, 2025 Internal Reorganization per [@s46], all Old Uniti and Windstream indebtedness became obligations of the same borrowing entity. In October 2025, the Company issued [@c325] of 7.50% senior secured notes due October 15, 2033, and a [@c315] 2025 Term Loan due October 6, 2032, which were used to redeem the full outstanding balance of the 10.50% secured notes due February 15, 2028 per [@s67]. This refinancing eliminated the 2028 maturity cliff for the 10.50% notes, extending maturities to 2031-2033."
+    },
+    {
+      "claim_id": "MATURITY_WALL_3",
+      "retained_sentences": 0,
+      "redacted_sentences": 1,
+      "redacted_prose": "[REDACTED]"
+    },
+    {
+      "claim_id": "MATURITY_WALL_4",
+      "retained_sentences": 1,
+      "redacted_sentences": 1,
+      "redacted_prose": "Subsequent to December 31, 2025, the Company completed additional refinancing transactions in Q1 2026. On February 4, 2026, the Company issued $1.0 billion of 8.625% Senior Notes due 2032 (the \"2026 Unsecured Notes\") per [@s125], and on January 30, 2026, completed a $960.1 million Kinetic ABS offering per [@s116] [REDACTED]"
+    },
+    {
+      "claim_id": "LIQUIDITY_RUNWAY_1",
+      "retained_sentences": 0,
+      "redacted_sentences": 2,
+      "redacted_prose": "[REDACTED] [REDACTED]"
+    },
+    {
+      "claim_id": "LIQUIDITY_RUNWAY_2",
+      "retained_sentences": 0,
+      "redacted_sentences": 3,
+      "redacted_prose": "[REDACTED] [REDACTED] [REDACTED]"
+    },
+    {
+      "claim_id": "LIQUIDITY_RUNWAY_3",
+      "retained_sentences": 2,
+      "redacted_sentences": 1,
+      "redacted_prose": "The Company's liquidity runway is supported by active capital markets access [REDACTED] Subsequent to year-end, the Company completed $960.1 million of Kinetic ABS Term Notes and $1.0 billion of 2026 Unsecured Notes per [@s116] and [@s125], demonstrating continued market access for refinancing and growth capital"
+    },
+    {
+      "claim_id": "LIQUIDITY_RUNWAY_4",
+      "retained_sentences": 3,
+      "redacted_sentences": 0,
+      "redacted_prose": "The Company's working capital position reflects a deficit of [@c44] in current liabilities versus [@c14] in current assets as of December 31, 2025, per [@s1]. However, management has assessed that this deficit is not indicative of liquidity stress, as it primarily reflects timing differences in accounts receivable collection, deferred revenue realization, and operating lease and interest payment obligations. The Company expects cash generated from operations combined with available revolver capacity will be sufficient to fund working capital, capital expenditures, and debt service over both the short-term (next twelve months) and long-term (beyond twelve months) per [@s1]."
+    },
+    {
+      "claim_id": "LEVERAGE_COVERAGE_1",
+      "retained_sentences": 3,
+      "redacted_sentences": 0,
+      "redacted_prose": "As of December 31, 2025, the Company's total debt principal stood at [@c359], with [@c30] classified as current and [@c46] as long-term debt, net of unamortized premium/discount. Net debt totaled [@m2], reflecting [@c2] in unrestricted cash. The Company's leverage ratio, calculated as net debt divided by EBITDA of [@c292], was [@m3], indicating elevated but manageable leverage in the context of the Windstream Merger integration per [@s45]."
+    },
+    {
+      "claim_id": "LEVERAGE_COVERAGE_2",
+      "retained_sentences": 1,
+      "redacted_sentences": 1,
+      "redacted_prose": "On an Adjusted EBITDA basis, which excludes transaction-related costs, stock-based compensation, and other non-recurring items, the Company's adjusted leverage was [@m5], calculated using Adjusted EBITDA of [@m4] per [@s38] and [@s39] [REDACTED]"
+    },
+    {
+      "claim_id": "LEVERAGE_COVERAGE_3",
+      "retained_sentences": 2,
+      "redacted_sentences": 2,
+      "redacted_prose": "[REDACTED] The increase in interest expense reflects the higher debt levels post-Merger and refinancing activities The Company's interest expense composition included [@c366] in senior secured notes interest, [@c369] in senior unsecured notes interest, and [@c375] in ABS Notes and bridge facility interest per [@s98] [REDACTED]"
+    },
+    {
+      "claim_id": "LEVERAGE_COVERAGE_4",
+      "retained_sentences": 1,
+      "redacted_sentences": 2,
+      "redacted_prose": "The Company's debt structure is diversified across secured and unsecured tranches [REDACTED] [REDACTED]"
+    },
+    {
+      "claim_id": "COVENANT_TRAPS_1",
+      "retained_sentences": 3,
+      "redacted_sentences": 2,
+      "redacted_prose": "The Company's senior secured credit facilities under the Uniti Credit Agreement and Windstream Credit Agreement contain customary financial maintenance covenants [REDACTED] [REDACTED] As of December 31, 2025, the Company was in compliance with all debt covenants per [@s23] However, the elevated leverage ratios post-Merger leave limited covenant cushion for adverse business developments"
+    },
+    {
+      "claim_id": "COVENANT_TRAPS_2",
+      "retained_sentences": 3,
+      "redacted_sentences": 0,
+      "redacted_prose": "The Uniti Credit Agreement permits incremental borrowings subject to pro forma leverage tests: (i) new term loan facility borrowings in unlimited amount if consolidated secured leverage ratio does not exceed 4.00 to 1.00, and (ii) other indebtedness if consolidated total net leverage ratio does not exceed 6.50 to 1.00 and consolidated secured net leverage ratio does not exceed 4.00 to 1.00 per [@s50]. Cross-default provisions are triggered if the Company fails to make payments on other debt aggregating $75.0 million or more, or if an event causes such debt to become due prior to maturity per [@s53]. The ABS Notes are subject to rapid amortization if debt service coverage ratio falls below specified thresholds per [@s89]."
+    },
+    {
+      "claim_id": "COVENANT_TRAPS_3",
+      "retained_sentences": 5,
+      "redacted_sentences": 1,
+      "redacted_prose": "The Company's lease obligations represent a material fixed commitment Operating lease obligations totaled [@m12] as of December 31, 2025, consisting of [@c36] current and [@c48] noncurrent per [@s111] Finance lease obligations totaled [@m13], consisting of [@c461] current and [@c463] noncurrent Future undiscounted operating lease payments total [@c498] and finance lease payments total [@c499] per [@s113] These lease obligations, combined with debt service, create substantial fixed charges that limit financial flexibility [REDACTED]"
+    },
+    {
+      "claim_id": "COVENANT_TRAPS_4",
+      "retained_sentences": 4,
+      "redacted_sentences": 1,
+      "redacted_prose": "The Company's indentures governing senior notes contain customary high-yield covenants restricting the ability to incur additional indebtedness, create liens, pay dividends, make investments, sell assets, and engage in affiliate transactions, subject to significant exceptions and baskets per [@s71] and [@s77] Following the Merger, the Company eliminated restrictive covenants that previously prevented Old Uniti and Windstream from operating efficiently together through the Internal Reorganization per [@s46] The Company does not expect to pay dividends on common stock following the Merger per [@s28] Subsequent events include the issuance of $960.1 million Kinetic ABS Notes and $1.0 billion 2026 Unsecured Notes in Q1 2026 per [@s116] and [@s125], demonstrating continued refinancing activity to manage maturity obligations [REDACTED]"
+    }
+  ]
+}

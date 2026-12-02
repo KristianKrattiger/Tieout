@@ -158,7 +158,7 @@ Your output is verified deterministically by a zero-LLM verifier. Follow these s
 3. DERIVED METRICS (derived_metrics[]):
    - Name metric_id sequentially: "m1", "m2", "m3", ...
    - Allowed formula_expr operators ONLY: +, -, *, /, abs(), min(), max(), declared operand variable names, and structural integer constants {0, 1, 2, 4, 12, 100, 365, 10000}.
-   - Every operand in operands[] must bind to an existing CELL ("cN") or upstream METRIC ("mN") with valid Python identifier var_name.
+   - Every operand in operands[] must bind to an existing CELL ("cN") or upstream METRIC ("mN") with valid Python identifier var_name, and formula_expr MUST reference those exact var_name identifiers (e.g., if operands has var_name="lt_debt" with ref_id="c12" and var_name="cash" with ref_id="c4", write formula_expr="lt_debt - cash").
    - CRITICAL SCALE RULE: The verifier normalizes EVERY TypedCell to base units (decimal_value * 10**scale_exp). So adding a cell from an "($ in thousands)" table and an "($ in millions)" table works automatically in exact dollars! Write claimed_display matching the exact base-unit result (e.g., "$1,482.5M", "$2.35B", "4.8x", "12.5%").
    - Tag basis accurately: GAAP, NON_GAAP_MANAGEMENT, or ANALYST_BRIDGE.
 
@@ -368,7 +368,7 @@ def run_proposer_pipeline(
     provider: LLMProvider,
     base_alias_map: HandleAliasMap | None = None,
     turn0_max_tokens: int = 8192,
-    turn1_max_tokens: int = 4096,
+    turn1_max_tokens: int = 8192,
 ) -> ProposerRunResult:
     """Execute Turn-0 proposal, Bookkeeper verification, paired redaction, and 1-turn D_only repair."""
     alias_base = base_alias_map if base_alias_map is not None else HandleAliasMap.from_ledger(ledger)

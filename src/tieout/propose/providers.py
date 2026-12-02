@@ -27,7 +27,7 @@ from google.genai import types as genai_types
 ProviderName = Literal["gemini", "claude"]
 GeminiThinkingLevel = Literal["MINIMAL", "LOW", "MEDIUM", "HIGH"]
 
-DEFAULT_GEMINI_MODEL = "gemini-3.8-flash"
+DEFAULT_GEMINI_MODEL = "gemini-3.5-flash"
 DEFAULT_CLAUDE_MODEL = "claude-haiku-4-5"
 
 _RETRYABLE_STATUS_CODES: frozenset[int] = frozenset({429, 500, 502, 503, 504, 529})

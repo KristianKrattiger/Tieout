@@ -78,6 +78,12 @@ _TRANCHE_LABEL_RE = re.compile(
     re.IGNORECASE,
 )
 
+# Securitization / debt series & class identifiers (e.g., "Series 2025-1", "Class A-2", "Tranche B-3").
+_SERIES_CLASS_LABEL_RE = re.compile(
+    r"\b(?:Series\s+20\d{2}-\d+|Class\s+[A-Z]-\d+|Tranche\s+[A-Z0-9]+-\d+)\b",
+    re.IGNORECASE,
+)
+
 # Numeric token patterns to catch ALL unbound financial/numeric expressions.
 _UNBOUND_NUMERIC_RE = re.compile(
     r"(?:"
@@ -190,6 +196,74 @@ def _collect_cited_label_corpus(
     return tuple(corpus)
 
 
+def _collect_cited_span_texts(
+    ledger: FilingLedger,
+    cited_span_ids: tuple[str, ...],
+) -> tuple[str, ...]:
+    texts: list[str] = []
+    for sid in cited_span_ids:
+        span = ledger.spans.get(sid)
+        if span is not None:
+            texts.append(_norm_ws(span.canonical_text))
+    return tuple(texts)
+
+
+def _fragment_grounded_in_cited_spans(
+    fragment: str,
+    cited_span_texts: tuple[str, ...],
+) -> bool:
+    """Return True iff ``fragment`` appears verbatim (boundary-checked) in a cited CanonicalSpan."""
+    if not cited_span_texts:
+        return False
+
+    norm_frag = _norm_ws(fragment)
+    if not norm_frag:
+        return False
+
+    # Build strict equivalent surface forms for verbatim currency/percent/scale phrasing
+    # (e.g., "$595.6 million" <-> "$ 595.6 million", "$595.6M" <-> "$595.6 million", "7.50%" <-> "7.50 %").
+    variants: list[str] = [norm_frag]
+    compact_curr = re.sub(r"([$€£])\s+", r"\1", norm_frag)
+    spaced_curr = re.sub(r"([$€£])(?=\d)", r"\1 ", compact_curr)
+    for v in (compact_curr, spaced_curr):
+        if v not in variants:
+            variants.append(v)
+
+    compact_pct = re.sub(r"\s+%", "%", compact_curr)
+    spaced_pct = re.sub(r"(?<=\d)%", " %", compact_pct)
+    for v in (compact_pct, spaced_pct):
+        if v not in variants:
+            variants.append(v)
+
+    # Shorthand scale suffix equivalence strictly for identical digits (e.g., "$595.6m" <-> "$595.6 million").
+    for short_sfx, long_sfx in (
+        ("b", "billion"),
+        ("bn", "billion"),
+        ("m", "million"),
+        ("mm", "million"),
+        ("mn", "million"),
+        ("k", "thousand"),
+    ):
+        m_sh = re.fullmatch(
+            rf"([$€£]?\s*\d[\d,]*(?:\.\d+)?)\s*{short_sfx}",
+            compact_curr,
+            re.IGNORECASE,
+        )
+        if m_sh:
+            expanded = _norm_ws(f"{m_sh.group(1)} {long_sfx}")
+            if expanded not in variants:
+                variants.append(expanded)
+            expanded_sp = re.sub(r"([$€£])(?=\d)", r"\1 ", expanded)
+            if expanded_sp not in variants:
+                variants.append(expanded_sp)
+
+    for variant in variants:
+        pat = re.compile(rf"(?<![a-z0-9.,]){re.escape(variant)}(?![a-z0-9.,%])", re.IGNORECASE)
+        if any(pat.search(span_txt) for span_txt in cited_span_texts):
+            return True
+    return False
+
+
 def _parse_smuggled_fragment(fragment: str) -> tuple[Decimal | None, int, UnitType | None]:
     raw = fragment.strip()
     is_neg = (raw.startswith("(") and raw.endswith(")")) or raw.startswith("-")
@@ -256,14 +330,16 @@ def scan_prose_for_smuggled_numbers(
         for m in pat.finditer(work_str):
             _mask_span(masked, m.start(), m.end())
 
-    # 3. Mask tranche coupon labels ONLY if verified verbatim inside a cited span or cell row header.
+    # 3. Mask tranche coupon & series/class labels ONLY if verified verbatim inside cited spans/cells.
+    cited_span_texts = _collect_cited_span_texts(ledger, cited_span_ids)
     cited_corpus = _collect_cited_label_corpus(ledger, cited_span_ids, cited_cell_ids)
     if cited_corpus:
         work_str = "".join(masked)
-        for m in _TRANCHE_LABEL_RE.finditer(work_str):
-            needle = _norm_ws(m.group(0))
-            if any(needle in hay for hay in cited_corpus):
-                _mask_span(masked, m.start(), m.end())
+        for label_pat in (_TRANCHE_LABEL_RE, _SERIES_CLASS_LABEL_RE):
+            for m in label_pat.finditer(work_str):
+                needle = _norm_ws(m.group(0))
+                if any(needle in hay for hay in cited_corpus):
+                    _mask_span(masked, m.start(), m.end())
 
     # 4. Mask calendar dates & fiscal years matching FilingLedger or cited evidence.
     allowed_years = _allowed_years_for_claim(ledger, cited_span_ids, cited_cell_ids)
@@ -286,12 +362,14 @@ def scan_prose_for_smuggled_numbers(
         if m.group(1) in allowed_years:
             _mask_span(masked, m.start(), m.end())
 
-    # 5. Any remaining numeric literal is a SMUGGLED_NUMBER violation.
+    # 5. Any remaining numeric literal is a SMUGGLED_NUMBER unless verbatim in a cited CanonicalSpan.
     residual = "".join(masked)
     findings: list[SmuggledNumberFinding] = []
     for m in _UNBOUND_NUMERIC_RE.finditer(residual):
         frag = m.group(0).strip()
         if not frag:
+            continue
+        if _fragment_grounded_in_cited_spans(frag, cited_span_texts):
             continue
         dec, scale_exp, unit = _parse_smuggled_fragment(frag)
         findings.append(

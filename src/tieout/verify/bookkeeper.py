@@ -208,7 +208,13 @@ def _check_inline_entity_swaps(
 ) -> list[ViolationEvent]:
     """Detect deterministic entity-number swaps on inline ``[@cell:<cid>]`` bindings."""
     violations: list[ViolationEvent] = []
+    prev_handle_end = 0
+
     for m in _INLINE_CANONICAL_RE.finditer(expanded_prose):
+        window_start = max(prev_handle_end, m.start() - 120)
+        prefix_raw = expanded_prose[window_start : m.start()]
+        prev_handle_end = m.end()
+
         if m.group(1) != "cell":
             continue
         cid = m.group(2)
@@ -216,15 +222,21 @@ def _check_inline_entity_swaps(
         if cell is None:
             continue
 
-        # Isolate immediate clause preceding this cell handle (up to last sentence/clause break).
-        prefix_raw = expanded_prose[max(0, m.start() - 120) : m.start()]
+        # Isolate immediate clause preceding this cell handle (bounded by prior handle + sentence break).
         clause = re.split(r"[.;:\n]", prefix_raw)[-1]
         clause_norm = _norm(clause)
         cell_hdr_text = _norm(" ".join((*cell.row_header_path, *cell.col_header_path)))
         cell_tokens = _content_tokens(cell_hdr_text)
 
-        # (a) Explicit maturity/fiscal year mismatch in local clause vs. bound cell period.
-        ym_clause = _CLAUSE_YEAR_CUE_RE.search(clause)
+        # (a) Explicit maturity/fiscal year mismatch in local sub-clause vs. bound cell period.
+        # Split on coordinating conjunctions so a prior handle's post-modifier ("[@c1] due in 2026 and [@c2]")
+        # is never misattributed to the next handle.
+        year_clause = re.split(
+            r"[.;:,\n]|\b(?:and|while|versus|vs\.?|followed\s+by|compared\s+to|with)\b",
+            prefix_raw,
+            flags=re.IGNORECASE,
+        )[-1]
+        ym_clause = _CLAUSE_YEAR_CUE_RE.search(year_clause)
         if ym_clause and cell.period_end:
             claimed_year = ym_clause.group(1)
             cell_years = set(_YEAR_RE.findall(cell.period_end)) | set(_YEAR_RE.findall(cell_hdr_text))

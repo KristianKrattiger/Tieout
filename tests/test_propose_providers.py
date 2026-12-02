@@ -48,7 +48,7 @@ def test_gemini_provider_parses_json_and_retries_429() -> None:
 
     fake_client = SimpleNamespace(models=_FakeModels())
     provider = GeminiProvider(
-        model="gemini-3.8-flash",
+        model="gemini-3.5-flash",
         client=fake_client,  # type: ignore[arg-type]
         max_retries=3,
         base_delay_s=0.5,
@@ -56,7 +56,7 @@ def test_gemini_provider_parses_json_and_retries_429() -> None:
     )
     resp = provider.generate(user_prompt="ping", json_mode=True)
     assert resp.provider == "gemini"
-    assert resp.model == "gemini-3.8-flash"
+    assert resp.model == "gemini-3.5-flash"
     assert resp.parsed_json == {"ok": True}
     assert resp.input_tokens == 12
     assert resp.output_tokens == 5

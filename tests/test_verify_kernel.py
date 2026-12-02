@@ -392,6 +392,41 @@ class TestDerivedMetricASTDAG:
         assert bk.admitted_claims[0].trust_tier == "DERIVED_AST"
         assert bk.admitted_claims[0].cited_metric_ids == ("m:total_debt",)
 
+    def test_formula_expr_resolves_declared_short_ref_id_aliases_only(self) -> None:
+        ledger = _make_synthetic_ledger(include_face_conflict=False)
+        alias_map = HandleAliasMap.from_ledger(ledger, metric_ids=["m:ref_ok", "m:ref_undeclared"])
+        c_cur = alias_map.to_short("c:10K25:BS:R02:C01")
+        c_lt = alias_map.to_short("c:10K25:BS:R03:C01")
+        c_cash = alias_map.to_short("c:10K25:BS:R01:C01")
+
+        # Declared operand ref_id used directly in formula_expr (VSAT pattern) -> VERIFIED.
+        m_ok = DerivedMetricAST(
+            metric_id=alias_map.to_short("m:ref_ok"),
+            label="Total Debt via short handle",
+            basis="GAAP",
+            formula_expr=f"{c_cur} + {c_lt}",
+            operands={
+                "cur_debt": ASTOperand(ref_type="CELL", ref_id=c_cur),
+                "lt_debt": ASTOperand(ref_type="CELL", ref_id=c_lt),
+            },
+            result_unit="USD",
+            claimed_display="$1,482M",
+        )
+        # Undeclared short handle in formula_expr MUST still fail with MISSING_OPERAND!
+        m_bad = DerivedMetricAST(
+            metric_id=alias_map.to_short("m:ref_undeclared"),
+            label="Undeclared handle",
+            basis="ANALYST_BRIDGE",
+            formula_expr=f"{c_lt} - {c_cash}",
+            operands={"lt_debt": ASTOperand(ref_type="CELL", ref_id=c_lt)},
+            result_unit="USD",
+            claimed_display="$1,112M",
+        )
+        res = evaluate_metric_dag([m_ok, m_bad], ledger, alias_map=alias_map)
+        assert res.metrics["m:ref_ok"].verification_status == "VERIFIED"
+        assert res.metrics["m:ref_ok"].computed_decimal == Decimal(1482000000)
+        assert res.metrics["m:ref_undeclared"].verification_status == "MISSING_OPERAND"
+
     def test_half_ulp_failure_and_scale_mismatch_detection(self) -> None:
         ledger = _make_synthetic_ledger(include_face_conflict=False)
         # 120M + 1362M = 1482M. Claiming "$1,483M" exceeds half-ULP (0.5M) -> MATH_MISMATCH.
@@ -529,6 +564,58 @@ class TestProseAntiSmuggling:
         assert any("250 bps" in f for f in frags)
         assert any("150.2M" in f for f in frags)
 
+    def test_span_verbatim_grounding_allows_cited_narrative_figures_and_blocks_altered_ones(
+        self,
+    ) -> None:
+        base = _make_synthetic_ledger(include_face_conflict=False)
+        narr_span = CanonicalSpan(
+            span_id="s:10K25:N12:P001",
+            filing_id=_FILING_ID,
+            section_path=("Item 7 - Liquidity and Capital Resources",),
+            canonical_text=(
+                "As of December 31, 2025, availability under the Revolving Credit Facility was "
+                "$595.6 million with a maximum leverage covenant of 3.75x and Series 2025-1 Class A-2 notes."
+            ),
+            raw_anchor=ByteAnchor(filing_id=_FILING_ID, raw_byte_start=3000, raw_byte_end=3200),
+            char_to_raw_byte_map=((0, 3000), (160, 3180)),
+        )
+        ledger = base.model_copy(update={"spans": {**base.spans, narr_span.span_id: narr_span}})
+
+        # Cited span contains "$595.6 million", "3.75x", "Series 2025-1", "Class A-2" verbatim -> ALLOWED.
+        ok_prose = (
+            "Revolver availability stood at $595.6 million under a 3.75x maximum leverage covenant "
+            "alongside Series 2025-1 Class A-2 notes [@span:s:10K25:N12:P001]."
+        )
+        assert (
+            scan_prose_for_smuggled_numbers(
+                ok_prose, ledger, cited_span_ids=("s:10K25:N12:P001",)
+            )
+            == ()
+        )
+
+        # Shorthand "$595.6M" matches exact digits + million in cited span -> ALLOWED.
+        ok_shorthand = "Revolver availability was $595.6M [@span:s:10K25:N12:P001]."
+        assert (
+            scan_prose_for_smuggled_numbers(
+                ok_shorthand, ledger, cited_span_ids=("s:10K25:N12:P001",)
+            )
+            == ()
+        )
+
+        # Altered figure "$596.0 million" or "4.00x" NOT in cited span -> REJECTED!
+        altered = "Revolver availability stood at $596.0 million under a 4.00x covenant [@span:s:10K25:N12:P001]."
+        bad = scan_prose_for_smuggled_numbers(
+            altered, ledger, cited_span_ids=("s:10K25:N12:P001",)
+        )
+        bad_frags = [f.fragment for f in bad]
+        assert any("$596.0 million" in f for f in bad_frags)
+        assert any("4.00x" in f for f in bad_frags)
+
+        # Without citing s:10K25:N12:P001, "$595.6 million" and "3.75x" MUST still be rejected!
+        uncited = "Revolver availability stood at $595.6 million under a 3.75x covenant."
+        uncited_findings = scan_prose_for_smuggled_numbers(uncited, ledger, cited_span_ids=())
+        assert len(uncited_findings) >= 2
+
 
 class TestAdversarialSwapConflictsAndDOnly:
     def test_entity_number_swap_and_year_swap_probes_rejected(self) -> None:
@@ -594,6 +681,39 @@ class TestAdversarialSwapConflictsAndDOnly:
         assert tr_opeb.violation_code == "UNGROUNDED_ENTITY"
         assert alias_map.to_short("s:10K25:N15:P001") in tr_opeb.candidate_refs
         assert tr_opeb.repair_triggered is True
+
+    def test_handle_bounded_lookback_prevents_multi_year_sentence_false_alarm(self) -> None:
+        # Regression for RRC MW3: "with [@c_2026] due in 2026 and [@c_2027] due in 2027"
+        # must NOT attribute "in 2026" to the following 2027 handle.
+        base = _make_synthetic_ledger(include_face_conflict=False)
+        c_2026 = _make_cell(
+            "c:10K25:T14:R01:C01",
+            table_id="T14",
+            raw_text="200,000",
+            decimal_value="200000",
+            scale_exp=3,
+            period_type="MATURITY_BUCKET",
+            period_end="2026",
+            row_header_path=("Item 8 - Debt Footnote", "2026"),
+            col_header_path=("Principal Amount", "(in thousands)"),
+            extraction_source="HTML_TABLE_PARSER",
+            byte_start=550,
+            byte_end=557,
+        )
+        ledger = base.model_copy(update={"cells": {**base.cells, c_2026.cell_id: c_2026}})
+        amap = HandleAliasMap.from_ledger(ledger)
+        s_2026 = amap.to_short("c:10K25:T14:R01:C01")
+        s_2027 = amap.to_short("c:10K25:T14:R02:C01")
+        prop = ClaimProposal(
+            claim_id="clm_multi_year",
+            module="MATURITY_WALL",
+            prose_template=(
+                f"Near-term maturities include [@{s_2026}] due in 2026 and [@{s_2027}] due in 2027."
+            ),
+        )
+        res = verify_workpaper([prop], [], ledger, alias_map=amap, turn_index=0)
+        assert len(res.admitted_claims) == 1
+        assert res.admitted_claims[0].trust_tier == "DETERMINISTIC_EXACT"
 
     def test_face_vs_carrying_and_cash_restricted_conflicts_flagged(self) -> None:
         ledger = _make_synthetic_ledger(include_face_conflict=True)
