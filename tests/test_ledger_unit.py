@@ -175,3 +175,144 @@ class TestTrackANestedIXBRL:
         for occ in occs:
             assert occ.raw_text == "1.22"
             assert raw_html[occ.raw_byte_start : occ.raw_byte_end] == b"1.22"
+
+
+class TestTrackBDevAuditRegressions:
+    def test_col0_colspan_maturity_year_not_emitted_as_usd(self) -> None:
+        raw_html = (
+            b"<html><body>"
+            b"<ix:nonNumeric name='us-gaap:ScheduleOfMaturitiesOfLongTermDebtTableTextBlock'>"
+            b"<p>Future maturities of borrowings (in thousands):</p>"
+            b"<table>"
+            b"<tr><td colspan='3'>Year Ending December 31,</td><td colspan='3'>Amount</td></tr>"
+            b"<tr><td colspan='3'>2029</td><td>$</td><td>936,128</td><td/></tr>"
+            b"</table></ix:nonNumeric></body></html>"
+        )
+        filing = _make_filing(raw_html)
+        res = extract_html_tables(filing, raw_html)
+        assert len(res.cells) == 1
+        cell = res.cells[0]
+        assert cell.decimal_value == Decimal(936128)
+        assert cell.scale_exp == 3
+        assert cell.period_type == "MATURITY_BUCKET"
+        assert cell.period_end == "2029"
+
+    def test_total_row_preserves_explicit_column_period_and_contractual_total_col(self) -> None:
+        raw_html = (
+            b"<html><body>"
+            b"<ix:nonNumeric name='us-gaap:DebtDisclosureTextBlock'>"
+            b"<p>Contractual Obligations as of December 31, 2025 (in millions):</p>"
+            b"<table>"
+            b"<tr><td>Obligation</td><td>Total</td><td>2029</td><td>Thereafter</td></tr>"
+            b"<tr><td>Purchase obligations</td><td>$649</td><td>$243</td><td>$406</td></tr>"
+            b"<tr><td>Total</td><td>$1,500</td><td>$864</td><td>$636</td></tr>"
+            b"</table></ix:nonNumeric></body></html>"
+        )
+        filing = _make_filing(raw_html)
+        res = extract_html_tables(filing, raw_html)
+        by_val = {c.decimal_value: c for c in res.cells}
+        assert by_val[Decimal(649)].period_type == "MATURITY_BUCKET"
+        assert by_val[Decimal(649)].period_end == "TOTAL"
+        assert by_val[Decimal(864)].period_type == "MATURITY_BUCKET"
+        assert by_val[Decimal(864)].period_end == "2029"
+        assert by_val[Decimal(636)].period_type == "MATURITY_BUCKET"
+        assert by_val[Decimal(636)].period_end == "THEREAFTER"
+
+    def test_inline_ixbrl_scale_and_sibling_modal_scale_fallback(self) -> None:
+        raw_html = (
+            b"<html><body>"
+            b"<ix:nonNumeric name='us-gaap:DebtDisclosureTextBlock'>"
+            b"<p>Our net lease mortgage notes are summarized below:</p>"
+            b"<table>"
+            b"<tr><td>Class</td><td>Principal Outstanding as of December 31, 2025</td><td>Coupon</td></tr>"
+            b"<tr><td>Class A</td><td><ix:nonFraction name='us-gaap:DebtInstrumentFaceAmount' scale='3'>300,679</ix:nonFraction></td>"
+            b"<td><ix:nonFraction name='us-gaap:DebtInstrumentInterestRateStatedPercentage' scale='-2'>5.15</ix:nonFraction>%</td></tr>"
+            b"<tr><td>Class B</td><td>171,775</td><td>5.55%</td></tr>"
+            b"</table></ix:nonNumeric></body></html>"
+        )
+        filing = _make_filing(raw_html)
+        res = extract_html_tables(filing, raw_html)
+        by_val = {c.decimal_value: c for c in res.cells}
+        assert by_val[Decimal(300679)].scale_exp == 3
+        assert by_val[Decimal(300679)].unit == "USD"
+        assert by_val[Decimal(171775)].scale_exp == 3  # inherited from sibling modal ix_scale
+        assert by_val[Decimal("5.15")].unit == "PERCENT"
+        assert by_val[Decimal("5.15")].scale_exp == 0
+
+    def test_call_schedule_date_range_and_title_banner_header_rows(self) -> None:
+        raw_html = (
+            b"<html><body>"
+            b"<ix:nonNumeric name='us-gaap:DebtDisclosureTextBlock'>"
+            b"<table>"
+            b"<tr><td>Redemption Period</td><td>Redemption Percentage</td></tr>"
+            b"<tr><td>August 15, 2028 to August 14, 2029</td><td>101.813%</td></tr>"
+            b"</table>"
+            b"<table>"
+            b"<tr><td/><td/><td/><td/><td/></tr>"
+            b"<tr><td colspan='3'>Components of Lease Expense</td><td/><td/></tr>"
+            b"<tr><td colspan='3'/><td colspan='2'>Years Ended December 31,</td></tr>"
+            b"<tr><td colspan='3'>(In millions)</td><td>2025</td><td>2024</td></tr>"
+            b"<tr><td colspan='3'>Operating lease expense</td><td>$87</td><td>$81</td></tr>"
+            b"</table></ix:nonNumeric></body></html>"
+        )
+        filing = _make_filing(raw_html)
+        res = extract_html_tables(filing, raw_html)
+        by_val = {c.decimal_value: c for c in res.cells}
+        call_cell = by_val[Decimal("101.813")]
+        assert call_cell.period_type == "DURATION"
+        assert call_cell.period_start == date(2028, 8, 15)
+        assert call_cell.period_end == "2029-08-14"
+
+        lease_2025 = by_val[Decimal(87)]
+        assert lease_2025.scale_exp == 6
+        assert lease_2025.col_header_path == ("Years Ended December 31,", "2025")
+        assert not any(h.startswith("col_") for h in lease_2025.col_header_path)
+
+    def test_parenthetical_rate_maturity_year_col_redemption_pct_and_relative_buckets(self) -> None:
+        raw_html = (
+            b"<html><body>"
+            b"<ix:nonNumeric name='us-gaap:DebtDisclosureTextBlock'>"
+            b"<p>Long-term debt (in millions):</p>"
+            b"<table>"
+            b"<tr><td>Instrument</td><td>Final Maturity</td><td>2025</td><td>Redemption Percentage</td></tr>"
+            b"<tr><td>Senior notes (effective interest rate of 5.1%)</td><td>2028</td><td>43,700</td><td>100.875</td></tr>"
+            b"</table>"
+            b"<p>Contractual obligations payments due by period (in millions):</p>"
+            b"<table>"
+            b"<tr><td>Obligation</td><td>Short-Term</td><td>1 - 3 Years</td><td>3 - 5 Years</td><td>More than 5 Years</td></tr>"
+            b"<tr><td>Purchase obligations</td><td>$2</td><td>$4</td><td>$5</td><td>$36</td></tr>"
+            b"</table></ix:nonNumeric></body></html>"
+        )
+        filing = _make_filing(raw_html)
+        res = extract_html_tables(filing, raw_html)
+        by_val = {c.decimal_value: c for c in res.cells}
+
+        # Micro-fix 1: parenthetical effective interest rate does not flip USD to PERCENT; Redemption Percentage -> PERCENT.
+        assert by_val[Decimal(43700)].unit == "USD"
+        assert by_val[Decimal(43700)].scale_exp == 6
+        assert by_val[Decimal("100.875")].unit == "PERCENT"
+        assert by_val[Decimal("100.875")].scale_exp == 0
+
+        # Micro-fix 2: Final Maturity column -> YEARS, scale_exp=0.
+        assert by_val[Decimal(2028)].unit == "YEARS"
+        assert by_val[Decimal(2028)].scale_exp == 0
+
+        # Micro-fix 3: Relative maturity buckets -> MATURITY_BUCKET.
+        assert by_val[Decimal(2)].period_type == "MATURITY_BUCKET"
+        assert by_val[Decimal(2)].period_end == "SHORT_TERM"
+        assert by_val[Decimal(4)].period_end == "1-3Y"
+        assert by_val[Decimal(5)].period_end == "3-5Y"
+        assert by_val[Decimal(36)].period_end == "GT_5Y"
+
+    def test_pinner_allow_reserve_opt_in(self, tmp_path: Path) -> None:
+        pinner_default = EdgarPinner(
+            cache_dir=tmp_path,
+            user_agent="TieoutTest researcher@krattiger.dev",
+        )
+        assert "0001091667" in pinner_default._blocked_ciks
+        pinner_open = EdgarPinner(
+            cache_dir=tmp_path,
+            user_agent="TieoutTest researcher@krattiger.dev",
+            allow_reserve=True,
+        )
+        assert pinner_open._blocked_ciks == frozenset()

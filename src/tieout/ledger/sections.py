@@ -28,14 +28,16 @@ _LIQUIDITY_HEADING_RE = re.compile(
     re.IGNORECASE,
 )
 _ITEM_BOUNDARY_RE = re.compile(
-    rb">(?:\s|&nbsp;|&#160;|&#xA0;)*(?:ITEM\s+(?:7A|8)\b|SIGNATURES\b"
+    rb">(?:\s|&nbsp;|&#160;|&#xA0;)*(?:ITEM(?:\s|&nbsp;|&#160;|<[^>]+>)+(?:7A|8|15)\b|SIGNATURES\b"
     rb"|Reports?\s+of\s+Independent\s+Registered\s+Public\s+Accounting\s+Firm)",
     re.IGNORECASE,
 )
 _NEXT_MDA_SECTION_RE = re.compile(
     rb">(?:\s|&nbsp;|&#160;|&#xA0;)*(?:Critical\s+Accounting\s+(?:Policies|Estimates)"
-    rb"|ITEM\s+7A\b|Quantitative\s+and\s+Qualitative\s+Disclosures\s+About\s+Market\s+Risk"
-    rb"|ITEM\s+8\b|SIGNATURES\b|Index\s+to\s+(?:Consolidated\s+)?Financial\s+Statements)",
+    rb"|ITEM(?:\s|&nbsp;|&#160;|<[^>]+>)+(?:7A|8|15)\b"
+    rb"|Quantitative\s+and\s+Qualitative\s+Disclosures\s+About\s+Market\s+Risk"
+    rb"|SIGNATURES\b|Index\s+to\s+(?:Consolidated\s+)?Financial\s+Statements"
+    rb"|Exhibits\s+and\s+Financial\s+Statement\s+Schedules)",
     re.IGNORECASE,
 )
 

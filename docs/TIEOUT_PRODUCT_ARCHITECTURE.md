@@ -81,14 +81,49 @@ Generic RAG chat tools fail credit workflows for four empirically documented rea
 #### High-Level System Overview
 
 ```mermaid
-flowchart LR
-    EDGAR["SEC EDGAR 10-K\nPinned Accession + SHA-256"]
-    L1["Layer 1: Typed Filing Ledger\nPython 3.12 · Track A + Track B + Byte Map"]
-    L2["Layer 2: Verify & Repair Engine\nZero-LLM Deterministic Gate + 1-Turn D_only"]
-    L3["Layer 3: Auditable Workpaper\nStatic TypeScript Split-Pane Viewer"]
+flowchart TB
+    EDGAR[("SEC EDGAR<br/>10-K HTML + iXBRL<br/>pinned accession · SHA-256")]
 
-    EDGAR --> L1 --> L2 --> L3
+    subgraph L1["Layer 1 · Typed Filing Ledger — deterministic"]
+        PARSE["Track A iXBRL · Track B HTML tables<br/>NFKC narrative canonicalizer"]
+        LEDGER[("FilingLedger<br/>TypedCell · CanonicalSpan<br/>NotReadEntry")]
+        ALIAS["HandleAliasMap<br/>c:10K25:T14:R04:C02 ⇄ c1"]
+        PARSE --> LEDGER --> ALIAS
+    end
+
+    subgraph PZ["Probabilistic zone — proposes only"]
+        LLM["LLM Credit Proposer<br/>tearsheet prose + [@c1] handles<br/>+ DerivedMetricAST"]
+    end
+
+    subgraph L2["Layer 2 · Verify & Repair — zero LLM"]
+        GATE["Expand aliases → canonical IDs<br/>4-stage cascade: IDs · AST math<br/>smuggling · conflicts"]
+        DIAG["diagnose()<br/>→ RepairTrace"]
+        BK["Sole-writer<br/>Bookkeeper"]
+        GATE -- "pass" --> BK
+        GATE -- "violation" --> DIAG
+        DIAG -- "no hint or<br/>turn 1 spent" --> BK
+    end
+
+    subgraph L3["Layer 3 · Auditable Workpaper — post-M4"]
+        BUNDLE[("WorkpaperBundle JSON<br/>claims · ASTs · trust tiers")]
+        VIEW["Split-pane viewer<br/>tearsheet ⇄ raw 10-K bytes<br/>NotRead footer"]
+        BUNDLE --> VIEW
+    end
+
+    EDGAR --> PARSE
+    ALIAS -- "short handles only" --> LLM
+    LLM -- "proposal" --> GATE
+    DIAG -. "repair hint<br/>turn 0 · failing claims only" .-> LLM
+    BK -- "WorkpaperClaim + tier" --> BUNDLE
+    LEDGER -. "ByteAnchor<br/>click-to-verify" .-> VIEW
+
+    classDef prob fill:#fff4e0,stroke:#d9822b,stroke-width:2px,stroke-dasharray:5 3,color:#3a2a10
+    classDef store fill:#eef3fb,stroke:#4a6fa5,color:#13243d
+    class LLM prob
+    class EDGAR,LEDGER,BUNDLE store
 ```
+
+The LLM is the only probabilistic component, and it never touches canonical IDs, raw bytes, or the admission decision. It sees short handles going in, its output is checked by deterministic code coming out, and it gets at most one repair turn, only when `diagnose()` gives it a concrete hint. Every admitted figure keeps its `ByteAnchor`, so the viewer can jump straight from any number to its raw EDGAR bytes.
 
 ---
 
@@ -98,21 +133,28 @@ Layer 1 eliminates out-of-sample regex drift (`13.3% → 46.7%` FA in `diligence
 
 ```mermaid
 flowchart LR
-    PIN["Accession Pinner\nRate-Limited · SHA-256 Raw Cache"]
+    PIN["Accession Pinner<br/>rate-limited · SHA-256 raw cache"]
 
-    TA["Track A: iXBRL Parser\nedgartools (MIT)\nPrimary Statements & Tagged Facts"]
-    TB["Track B: HTML Table Parser\nCustom Grid / Scale / Superscript\nDebt Maturity & Facility Footnotes"]
-    NAR["Narrative Canonicalizer\nNFKC + Page-Break Strip\nLossless Char-to-Raw-Byte Map"]
-    NR["NotReadManifest\nImage Tables · Malformed Grids\nExcluded Exhibits"]
+    TA["Track A: iXBRL Parser<br/>edgartools (MIT)<br/>primary statements & tagged facts"]
+    TB["Track B: HTML Table Parser<br/>grid · scale banner · superscripts<br/>debt maturity & facility footnotes"]
+    NAR["Narrative Canonicalizer<br/>NFKC + page-break strip<br/>lossless char → raw-byte map"]
+    NR["NotReadManifest<br/>image tables · malformed grids<br/>excluded exhibits"]
 
-    LEDGER["Immutable FilingLedger\nCanonical IDs: c:..., s:..."]
-    ALIAS["HandleAliasMap\nBijective Short Aliases: c1, s1"]
+    LEDGER[("Immutable FilingLedger<br/>canonical IDs c:… s:…")]
+    ALIAS["HandleAliasMap<br/>bijective short aliases c1, s1"]
 
-    PIN --> TA --> LEDGER
-    PIN --> TB --> LEDGER
-    PIN --> NAR --> LEDGER
-    PIN --> NR --> LEDGER
+    PIN --> TA -- "TypedCell (IXBRL)" --> LEDGER
+    PIN --> TB -- "TypedCell (HTML_TABLE_PARSER)" --> LEDGER
+    PIN --> NAR -- "CanonicalSpan" --> LEDGER
+    TB -. "fails closed:<br/>broken grid / image-only" .-> NR
+    PIN -. "exhibits not ingested" .-> NR
+    NR -- "NotReadEntry" --> LEDGER
     LEDGER --> ALIAS
+
+    classDef store fill:#eef3fb,stroke:#4a6fa5,color:#13243d
+    classDef gap fill:#fbeeee,stroke:#b54a4a,color:#3d1313
+    class LEDGER store
+    class NR gap
 ```
 
 1. **Immutable Accession Pinning (`src/tieout/edgar/pin.py`):**
@@ -138,26 +180,42 @@ Layer 2 enforces strict **zero-LLM verification** in v1: every check in the admi
 
 ```mermaid
 flowchart TD
-    PROP["LLM Credit Proposer\nReads Short Aliases c1, s1\nEmits Tearsheet + Handles + ASTs"]
-    EXP["Expand HandleAliasMap\nc1, s1 -> Canonical IDs"]
+    PROP["LLM Credit Proposer<br/>reads short aliases c1, s1<br/>emits tearsheet + handles + ASTs"]
+    EXP["Expand via HandleAliasMap<br/>c1, s1 → canonical IDs"]
 
-    subgraph GATE["Deterministic Verification Cascade (Zero LLM)"]
-        V1["1. ID & Byte-Offset Check\nValidates cell_id / span_id / canonical terms"]
-        V2["2. Restricted AST DAG Evaluator\nAcyclicity · Decimal Scale · Unit Match"]
-        V3["3. Prose Anti-Smuggling Scanner\nZero Unbound Prose Numbers"]
-        V4["4. Cross-Table Conflict Detector\nFace Principal vs Carrying Value"]
+    subgraph GATE["Deterministic verification cascade — zero LLM"]
+        V1["2.1 Handle & canonical-term check<br/>ID_UNKNOWN · UNGROUNDED_ENTITY"]
+        V2["2.2 Restricted AST DAG evaluator<br/>CYCLE_ERROR · UNIT_MISMATCH · MATH_MISMATCH"]
+        V3["2.3 Prose anti-smuggling scanner<br/>SMUGGLED_NUMBER"]
+        V4["2.4 Cross-table conflict detector<br/>face principal vs carrying value"]
         V1 --> V2 --> V3 --> V4
     end
 
-    DIAG["Artifact-Only diagnose()\nEmits Concrete RepairTrace Hint"]
-    REP["1-Turn D_only Repair\nScoped to Failing Claims Only\nFixes Math, Bindings, or Canonical Alias Terms"]
-    COMMIT["Sole-Writer Bookkeeper Admission\nDETERMINISTIC_EXACT · DERIVED_AST\nCONFLICT_FLAGGED · UNVERIFIED_WITHHELD"]
+    DIAG{"Artifact-only diagnose()<br/>emits RepairTrace"}
+    REP["1-turn D_only repair<br/>failing claims only<br/>verified claims stay frozen"]
+    BK["Sole-writer Bookkeeper admission"]
+
+    T1(["DETERMINISTIC_EXACT"])
+    T2(["DERIVED_AST"])
+    T3(["CONFLICT_FLAGGED<br/>both figures shown"])
+    T4(["UNVERIFIED_WITHHELD<br/>gap card, never [REDACTED]"])
 
     PROP --> EXP --> V1
-    V4 -- "Zero violations" --> COMMIT
-    V4 -- "Violation found" --> DIAG
-    DIAG -- "Actionable hint AND turn == 0" --> REP --> EXP
-    DIAG -- "No hint OR turn == 1 exhausted" --> COMMIT
+    V4 -- "all checks pass" --> BK
+    GATE -- "any violation" --> DIAG
+    DIAG -- "actionable hint AND turn = 0" --> REP
+    REP -- "revised failing claims" --> EXP
+    DIAG -- "no hint OR turn = 1 spent" --> BK
+    BK --> T1 & T2 & T3 & T4
+
+    classDef prob fill:#fff4e0,stroke:#d9822b,stroke-width:2px,stroke-dasharray:5 3,color:#3a2a10
+    classDef ok fill:#eaf6ee,stroke:#3d8b57,color:#12301c
+    classDef warn fill:#fff8e1,stroke:#c99a1e,color:#3a2e08
+    classDef gap fill:#fbeeee,stroke:#b54a4a,color:#3d1313
+    class PROP,REP prob
+    class T1,T2 ok
+    class T3 warn
+    class T4 gap
 ```
 
 1. **Structured Proposal Over Short Aliases:**

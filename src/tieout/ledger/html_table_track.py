@@ -53,24 +53,37 @@ _TR_RE = re.compile(rb"<tr\b[^>]*>([\s\S]*?)</tr>", re.IGNORECASE)
 _TD_TH_RE = re.compile(rb"<(td|th)\b([^>]*?)(?:/>|>([\s\S]*?)</\1>)", re.IGNORECASE)
 _ATTR_RE = re.compile(rb"""([A-Za-z_][\w:.-]*)\s*=\s*(?:"([^"]*)"|'([^']*)')""")
 _SUP_RE = re.compile(rb"<sup\b[^>]*>([\s\S]*?)</sup>", re.IGNORECASE)
+_IX_SCALE_RE = re.compile(
+    rb"<ix:nonFraction\b[^>]*\bscale\s*=\s*(?:\"([+-]?\d+)\"|'([+-]?\d+)')",
+    re.IGNORECASE,
+)
 _TAG_STRIP_RE = re.compile(rb"<[^>]+>")
 _LEAF_TEXT_RE = re.compile(rb">([^<>]+)<")
 
-_SCALE_BILLIONS_RE = re.compile(r"(?:\bin\s+billions\b|\(\s*\$?\s*billions\s*\))", re.IGNORECASE)
-_SCALE_MILLIONS_RE = re.compile(r"(?:\bin\s+millions\b|\(\s*\$?\s*millions\s*\))", re.IGNORECASE)
+_SCALE_BILLIONS_RE = re.compile(r"(?:\bin\s+billions\b|\(\s*(?:\$|dollars?\s+in\s+)?billions\b)", re.IGNORECASE)
+_SCALE_MILLIONS_RE = re.compile(r"(?:\bin\s+millions\b|\(\s*(?:\$|dollars?\s+in\s+)?millions\b)", re.IGNORECASE)
 _SCALE_THOUSANDS_RE = re.compile(
-    r"(?:\bin\s+thousands\b|\(\s*\$?\s*thousands\s*\)|\b000['’]?s\b)", re.IGNORECASE
+    r"(?:\bin\s+thousands\b|\(\s*(?:\$|dollars?\s+in\s+)?thousands\b|\b000['’]?s\b)", re.IGNORECASE
 )
 _PER_UNIT_RE = re.compile(r"\bper\s+(?:mcfe|boe|share|unit|kwh|mwh|ton|gallon)\b", re.IGNORECASE)
 
 _PREFIX_ONLY_TOKENS = frozenset({"$", "(", "$(", "€", "£", "USD"})
-_SUFFIX_ONLY_RE = re.compile(r"^(?:\)|%|bps|\*|†|‡|§|\([a-z0-9]{1,3}\)|\[[a-z0-9]{1,3}\]|\)\s*%)$", re.IGNORECASE)
+_SUFFIX_ONLY_RE = re.compile(
+    r"^(?:\)|%|bps|\*|†|‡|§|(?:\([a-z0-9]{1,3}\))+|\[[a-z0-9]{1,3}\]|\)\s*%)$", re.IGNORECASE
+)
 _INLINE_FN_TRAIL_RE = re.compile(r"(?:\s*(?:\([a-z]{1,2}\)|\(\d{1,2}\)|\*|†|‡))+$", re.IGNORECASE)
 _NUM_EXTRACT_RE = re.compile(r"^[\$€£]?\s*\(?\s*[\$€£]?\s*([+-]?\d{1,3}(?:,\d{3})*(?:\.\d+)?|[+-]?\d+(?:\.\d+)?)\s*\)?\s*%?$")
 _YEAR_RE = re.compile(r"\b(20[1-4]\d)\b")
 _YEAR_RANGE_RE = re.compile(r"\b(20[2-4]\d)\s*(?:and|to|-|–|—)\s*(20[2-4]\d)\b", re.IGNORECASE)
 _FULL_DATE_RE = re.compile(
     r"\b(January|February|March|April|May|June|July|August|September|October|November|December)"
+    r"\s+(\d{1,2}),?\s+(20\d{2})\b",
+    re.IGNORECASE,
+)
+_FULL_DATE_RANGE_RE = re.compile(
+    r"\b(January|February|March|April|May|June|July|August|September|October|November|December)"
+    r"\s+(\d{1,2}),?\s+(20\d{2})\s+(?:to|through|-|–|—)\s+"
+    r"(January|February|March|April|May|June|July|August|September|October|November|December)"
     r"\s+(\d{1,2}),?\s+(20\d{2})\b",
     re.IGNORECASE,
 )
@@ -105,6 +118,7 @@ class _RawCell:
     text: str
     sup_refs: tuple[str, ...]
     is_bold: bool
+    ix_scale: int | None = None
 
 
 @dataclass(frozen=True)
@@ -118,6 +132,7 @@ class _LogicalCell:
     has_percent: bool
     is_paren_neg: bool
     is_header_like: bool
+    ix_scale: int | None = None
 
 
 @dataclass(frozen=True)
@@ -230,6 +245,15 @@ def _parse_table_rows(raw_bytes: bytes, table_span: RawTableSpan) -> list[list[_
 
             inner_start = tr_inner_base + (td_m.start() if is_self_closing else td_m.start(3))
             inner_end = tr_inner_base + (td_m.end() if is_self_closing else td_m.end(3))
+            ix_scale: int | None = None
+            if not is_self_closing:
+                m_ixs = _IX_SCALE_RE.search(raw_inner)
+                if m_ixs:
+                    sc_bytes = m_ixs.group(1) if m_ixs.group(1) is not None else m_ixs.group(2)
+                    try:
+                        ix_scale = int(sc_bytes.decode("ascii"))
+                    except ValueError:
+                        ix_scale = None
             row_cells.append(
                 _RawCell(
                     tag=tag,
@@ -243,6 +267,7 @@ def _parse_table_rows(raw_bytes: bytes, table_span: RawTableSpan) -> list[list[_
                     text=txt,
                     sup_refs=tuple(sup_refs),
                     is_bold=is_bold,
+                    ix_scale=ix_scale,
                 )
             )
         if row_cells:
@@ -397,6 +422,12 @@ def _collapse_and_merge_columns(
                     sup_refs.append(rc.text)
 
             is_hdr = any(rc.is_bold for rc in raw_cells)
+            ix_sc = primary.ix_scale
+            if ix_sc is None:
+                for rc in raw_cells:
+                    if rc.ix_scale is not None:
+                        ix_sc = rc.ix_scale
+                        break
             lrow.append(
                 _LogicalCell(
                     text=joined,
@@ -408,6 +439,7 @@ def _collapse_and_merge_columns(
                     has_percent=has_pct,
                     is_paren_neg=is_paren,
                     is_header_like=is_hdr,
+                    ix_scale=ix_sc,
                 )
             )
         logical_rows.append(lrow)
@@ -418,8 +450,9 @@ def _collapse_and_merge_columns(
 def _detect_table_scale(
     preceding_context: str,
     header_texts: list[str],
+    modal_ix_scale: int | None = None,
 ) -> tuple[int | None, bool]:
-    """Detect ``(scale_exp, is_ambiguous)`` from header rows and preceding narrative context."""
+    """Detect ``(scale_exp, is_ambiguous)`` from header rows, inline iXBRL, and pre-table context."""
     header_joined = " ".join(header_texts)
     found_in_header: set[int] = set()
     if _SCALE_BILLIONS_RE.search(header_joined):
@@ -434,9 +467,12 @@ def _detect_table_scale(
     if len(found_in_header) == 1:
         return next(iter(found_in_header)), False
 
-    # Fall back to immediate preceding context (last ~600 chars before <table>).
-    ctx = preceding_context[-600:]
-    # Pick the closest scale banner to the table start.
+    # Prefer exact modal iXBRL scale from sibling monetary cells inside the same table.
+    if modal_ix_scale is not None and modal_ix_scale > 0:
+        return modal_ix_scale, False
+
+    # Fall back to expanded 1,800-char pre-table context (picking closest banner to <table>).
+    ctx = preceding_context[-1_800:]
     matches: list[tuple[int, int]] = []
     for regex, exp in (
         (_SCALE_BILLIONS_RE, 9),
@@ -452,20 +488,81 @@ def _detect_table_scale(
     return 0, False
 
 
-def _is_header_row(lrow: list[_LogicalCell], row_idx: int) -> bool:
+def _distinct_right_cells(lrow: list[_LogicalCell]) -> list[_LogicalCell]:
+    """Return cells to the right of col 0 that do NOT share col 0's raw HTML anchor."""
+    col0_anchor = lrow[0].anchor_start if lrow[0].anchor_end > lrow[0].anchor_start else -1
+    seen: set[int] = {col0_anchor} if col0_anchor >= 0 else set()
+    out: list[_LogicalCell] = []
+    for c in lrow[1:]:
+        if c.anchor_end > c.anchor_start and c.anchor_start in seen:
+            continue
+        if c.anchor_end > c.anchor_start:
+            seen.add(c.anchor_start)
+        out.append(c)
+    return out
+
+
+def _is_header_row(
+    lrow: list[_LogicalCell],
+    row_idx: int,
+    next_rows: list[list[_LogicalCell]] | None = None,
+) -> bool:
     """Classify top rows as column headers vs. data rows."""
     texts = [c.text for c in lrow if c.text]
     if not texts:
         return True
-    if row_idx >= 5:
+    if row_idx >= 6:
         return False
-    # If any non-first column has a formatted monetary/decimal figure with commas or decimals, it's data.
-    for cell in lrow[1:]:
+
+    right_cells = _distinct_right_cells(lrow)
+
+    # If any distinct right-side column has a formatted monetary/decimal figure, it's a data row.
+    for cell in right_cells:
         t = _INLINE_FN_TRAIL_RE.sub("", cell.text).strip()
         if not t or t in _ZERO_DASHES:
             continue
-        if ("," in t or "." in t or cell.has_currency or cell.is_paren_neg or cell.has_percent) and _is_numeric_like(t):
+        if (
+            "," in t or "." in t or cell.has_currency or cell.is_paren_neg or cell.has_percent
+        ) and _is_numeric_like(t):
             return False
+
+    # Title banner row inside <table> (text only in col 0, all right cols empty, followed by header rows).
+    non_empty_right = [c.text for c in right_cells if c.text]
+    if row_idx <= 3 and lrow[0].text and not non_empty_right and next_rows:
+        for nr in next_rows[:2]:
+            nr_joined = " ".join(c.text for c in nr if c.text).lower()
+            if any(
+                kw in nr_joined
+                for kw in (
+                    "december",
+                    "march",
+                    "june",
+                    "september",
+                    "years ended",
+                    "year ended",
+                    "as of",
+                    "in thousands",
+                    "in millions",
+                    "(millions)",
+                    "(thousands)",
+                    "principal",
+                    "maturity",
+                )
+            ):
+                return True
+            nr_right = [c.text for c in _distinct_right_cells(nr) if c.text]
+            if nr_right and all(_YEAR_RE.fullmatch(t) for t in nr_right):
+                return True
+
+    # Year-only header row (e.g., ["TDS - CONSOLIDATED", "2025", "2024", "2023"]).
+    if non_empty_right and all(
+        _YEAR_RE.fullmatch(t)
+        or _YEAR_RANGE_RE.fullmatch(t)
+        or t.lower() in ("thereafter", "total")
+        for t in non_empty_right
+    ):
+        return True
+
     # Check if row looks like date/year/scale/header labels.
     joined = " ".join(texts).lower()
     if any(
@@ -477,6 +574,7 @@ def _is_header_row(lrow: list[_LogicalCell], row_idx: int) -> bool:
             "september",
             "fiscal year",
             "year ended",
+            "years ended",
             "as of",
             "in thousands",
             "in millions",
@@ -491,20 +589,22 @@ def _is_header_row(lrow: list[_LogicalCell], row_idx: int) -> bool:
             "finance lease",
             "thereafter",
             "payment due",
+            "payments due",
             "next 12 months",
+            "redemption",
+            "short-term",
+            "long-term",
+            "3 - 5 years",
+            "1 - 3 years",
+            "more than 5 years",
+            "final maturity",
         )
     ):
-        # Guard: if column 0 is a maturity bucket like "Thereafter" or "2026" and col 1 has digits, it's data!
         col0 = lrow[0].text.lower()
         return not (
             ("thereafter" in col0 or _YEAR_RE.search(col0))
-            and any(_is_numeric_like(c.text) for c in lrow[1:])
+            and any(_is_numeric_like(c.text) for c in right_cells)
         )
-
-    # Year-only header row (e.g., ["", "2025", "2024", "2023"]).
-    non_empty_right = [c.text for c in lrow[1:] if c.text]
-    if non_empty_right and all(_YEAR_RE.fullmatch(t) or _YEAR_RANGE_RE.fullmatch(t) or t.lower() in ("thereafter", "total") for t in non_empty_right):
-        return True
 
     return all(c.is_header_like for c in lrow if c.text)
 
@@ -519,20 +619,9 @@ def _extract_period(
     col_joined = " ".join(col_headers)
     col_low = col_joined.lower()
     row_low = row_leaf.lower()
-    both_lower = f"{' '.join(row_headers)} {col_joined} {preceding_context[-250:]}".lower()
+    both_lower = f"{' '.join(row_headers)} {col_joined} {preceding_context[-350:]}".lower()
 
-    # 1. Explicit Total column or Total row in a maturity-wall table -> aggregate bucket.
-    if (
-        (re.search(r"\btotal\b", col_low) or row_low.startswith("total"))
-        and not _FULL_DATE_RE.search(col_joined)
-        and any(
-            kw in both_lower
-            for kw in ("maturit", "payment due", "thereafter", "fiscal years ending", "year ended")
-        )
-    ):
-        return "MATURITY_BUCKET", None, "TOTAL"
-
-    # 2. Explicit column-level full calendar date (balance-sheet / income-statement columns).
+    # 1. Explicit column-level full calendar date (balance-sheet / income-statement columns).
     dm_col = _FULL_DATE_RE.search(col_joined)
     if dm_col:
         month = _MONTHS[dm_col.group(1).lower()]
@@ -551,16 +640,89 @@ def _extract_period(
                 return "DURATION", start_dt, end_dt.isoformat()
             return "INSTANT", None, end_dt.isoformat()
 
-    # 3. Column-level maturity buckets (Thereafter, Next 12 months, year ranges, single maturity year).
+    # 2. Column-level maturity buckets (Thereafter, Next 12 months, relative ranges, year ranges) — takes precedence over Total rows!
     if "thereafter" in col_low or re.search(r"\bafter\s+20\d{2}\b", col_low):
         return "MATURITY_BUCKET", None, "THEREAFTER"
     if "next 12 months" in col_low or "within 1 year" in col_low or "less than 1 year" in col_low:
         return "MATURITY_BUCKET", None, "NEXT_12M"
+    if re.search(r"\b1\s*(?:-|–|—|to)\s*3\s*years?\b", col_low):
+        return "MATURITY_BUCKET", None, "1-3Y"
+    if re.search(r"\b3\s*(?:-|–|—|to)\s*5\s*years?\b", col_low):
+        return "MATURITY_BUCKET", None, "3-5Y"
+    if re.search(r"\b(?:more\s+than|over|after)\s+5\s*years?\b", col_low):
+        return "MATURITY_BUCKET", None, "GT_5Y"
+    if re.search(r"\bshort[- ]term\b", col_low) and any(
+        kw in both_lower for kw in ("payment", "due by period", "maturit", "commitment", "obligation")
+    ):
+        return "MATURITY_BUCKET", None, "SHORT_TERM"
+    if re.search(r"\blong[- ]term\b", col_low) and any(
+        kw in both_lower for kw in ("payment", "due by period", "maturit", "commitment", "obligation")
+    ):
+        return "MATURITY_BUCKET", None, "LONG_TERM"
     yr_range_col = _YEAR_RANGE_RE.search(col_joined)
     if yr_range_col:
         return "MATURITY_BUCKET", None, f"{yr_range_col.group(1)}-{yr_range_col.group(2)}"
 
-    # 4. Row-level maturity buckets (only when row label IS a bucket, not a tranche like "...due 2030").
+    # 3. Bare 4-digit year in column header (takes precedence over Total rows like GT T086 col='2029'!).
+    ym_col = _YEAR_RE.search(col_joined)
+    if ym_col:
+        yr = ym_col.group(1)
+        if any(
+            kw in both_lower
+            for kw in (
+                "payment due",
+                "payments due",
+                "maturit",
+                "contractual obligation",
+                "thereafter",
+                "unlabeled row",
+            )
+        ) and not any(kw in both_lower for kw in ("estimate", "for the year", "years ended", "interest expense")):
+            return "MATURITY_BUCKET", None, yr
+        if any(
+            kw in both_lower
+            for kw in (
+                "for the year",
+                "years ended",
+                "interest expense",
+                "lease cost",
+                "cash paid",
+                "loss on extinguishment",
+                "estimate",
+                "expenditures",
+            )
+        ):
+            return "DURATION", None, yr
+        return "INSTANT", None, yr
+
+    # 4. Explicit Total column in a maturity / contractual-obligations table.
+    if re.search(r"\btotal\b", col_low) and any(
+        kw in both_lower
+        for kw in (
+            "maturit",
+            "payment due",
+            "payments due",
+            "thereafter",
+            "fiscal years ending",
+            "year ended",
+            "contractual obligation",
+            "due by period",
+            "less than 1 year",
+        )
+    ):
+        return "MATURITY_BUCKET", None, "TOTAL"
+
+    # 5. Row-level explicit date range (e.g., call/redemption schedule: "August 15, 2028 to August 14, 2029").
+    dr_row = _FULL_DATE_RANGE_RE.search(row_leaf)
+    if dr_row:
+        try:
+            s_dt = date(int(dr_row.group(3)), _MONTHS[dr_row.group(1).lower()], int(dr_row.group(2)))
+            e_dt = date(int(dr_row.group(6)), _MONTHS[dr_row.group(4).lower()], int(dr_row.group(5)))
+            return "DURATION", s_dt, e_dt.isoformat()
+        except ValueError:
+            pass
+
+    # 6. Row-level maturity buckets (only when row label IS a bucket, not a tranche like "...due 2030").
     if "thereafter" in row_low or re.search(r"\bafter\s+20\d{2}\b", row_low):
         return "MATURITY_BUCKET", None, "THEREAFTER"
     if "next 12 months" in row_low or "within 1 year" in row_low:
@@ -579,15 +741,20 @@ def _extract_period(
         if ym_row:
             return "MATURITY_BUCKET", None, ym_row.group(1)
 
-    # 5. Bare 4-digit year in column header (e.g., "2026" in maturity columns or "2025" in annual tables).
-    ym_col = _YEAR_RE.search(col_joined)
-    if ym_col:
-        yr = ym_col.group(1)
-        if any(kw in both_lower for kw in ("payment due", "maturit")):
-            return "MATURITY_BUCKET", None, yr
-        if any(kw in both_lower for kw in ("for the year", "interest expense", "lease cost", "cash paid", "loss on extinguishment")):
-            return "DURATION", None, yr
-        return "INSTANT", None, yr
+    # 7. Total row ONLY when the column itself carried no explicit year / Thereafter / date period.
+    if row_low.startswith("total") and any(
+        kw in both_lower
+        for kw in (
+            "maturit",
+            "payment due",
+            "payments due",
+            "thereafter",
+            "fiscal years ending",
+            "year ended",
+            "contractual obligation",
+        )
+    ):
+        return "MATURITY_BUCKET", None, "TOTAL"
 
     return "UNKNOWN", None, None
 
@@ -646,8 +813,23 @@ def _infer_unit_and_scale(
     """Determine exact ``(UnitType, scale_exp)`` for a parsed HTML cell."""
     row_leaf_low = (row_headers[-1] if row_headers else "").lower()
     row_low = " ".join(row_headers).lower()
+    # Strip parenthetical descriptions (e.g., "(effective interest rate of 5.1%)") so tranche
+    # descriptions inside monetary debt rows never flip USD cells into PERCENT.
+    row_low_no_parens = re.sub(r"\([^)]*\)", "", row_low)
     col_low = " ".join(col_headers).lower()
     txt_low = lcell.text.lower()
+
+    # Explicit maturity-year / call-year columns hold calendar years, never scaled USD.
+    if any(
+        kw in col_low
+        for kw in (
+            "final maturity",
+            "maturity year",
+            "maturity date",
+            "12-month period beginning",
+        )
+    ):
+        return "YEARS", 0
 
     is_explicit_monetary_col = lcell.has_currency or any(
         kw in col_low
@@ -655,12 +837,21 @@ def _infer_unit_and_scale(
     )
 
     if lcell.has_percent or "%" in col_low or any(
-        kw in col_low for kw in ("discount rate", "interest rate", "coupon", "effective rate", "change %")
+        kw in col_low
+        for kw in (
+            "discount rate",
+            "interest rate",
+            "coupon",
+            "effective rate",
+            "change %",
+            "percentage",
+            "redemption price",
+        )
     ):
         return "PERCENT", 0
 
     if not is_explicit_monetary_col and any(
-        kw in row_low
+        kw in row_low_no_parens
         for kw in (
             "weighted average discount rate",
             "weighted-average discount rate",
@@ -692,13 +883,19 @@ def _infer_unit_and_scale(
 
     if _PER_UNIT_RE.search(col_low) or _PER_UNIT_RE.search(preceding_context[-250:]):
         return "USD", 0
+
+    resolved_scale = (
+        lcell.ix_scale
+        if (lcell.ix_scale is not None and lcell.ix_scale >= 0)
+        else table_scale
+    )
     if "€" in lcell.text or "eur" in col_low:
-        return "EUR", table_scale
+        return "EUR", resolved_scale
     if "£" in lcell.text or "gbp" in col_low:
-        return "GBP", table_scale
+        return "GBP", resolved_scale
     if "shares" in col_low and not lcell.has_currency:
-        return "SHARES", table_scale
-    return "USD", table_scale
+        return "SHARES", resolved_scale
+    return "USD", resolved_scale
 
 
 def _overlaps_any(start: int, end: int, ranges: tuple[tuple[int, int], ...]) -> bool:
@@ -823,20 +1020,32 @@ def extract_html_tables(
             )
             continue
 
-        preceding_ctx = strip_html_text(raw_bytes[max(0, tbl.byte_start - 900) : tbl.byte_start])
+        preceding_ctx = strip_html_text(raw_bytes[max(0, tbl.byte_start - 2_600) : tbl.byte_start])
 
-        # Split header rows vs data rows.
+        # Split header rows vs data rows (passing lookahead rows so table title banners are detected).
         header_rows: list[list[_LogicalCell]] = []
         data_start_idx = 0
         for r_idx, lrow in enumerate(logical_rows):
-            if _is_header_row(lrow, r_idx):
+            if _is_header_row(lrow, r_idx, logical_rows[r_idx + 1 : r_idx + 4]):
                 header_rows.append(lrow)
                 data_start_idx = r_idx + 1
             else:
                 break
 
+        # Compute modal positive iXBRL scale across monetary cells in the table (Fix #3).
+        ix_scale_counts: dict[int, int] = {}
+        for lrow in logical_rows[data_start_idx:]:
+            for lc in lrow[1:]:
+                if lc.ix_scale is not None and lc.ix_scale > 0 and not lc.has_percent:
+                    ix_scale_counts[lc.ix_scale] = ix_scale_counts.get(lc.ix_scale, 0) + 1
+        modal_ix_scale = (
+            max(ix_scale_counts.items(), key=lambda kv: kv[1])[0] if ix_scale_counts else None
+        )
+
         header_texts = [c.text for hr in header_rows for c in hr if c.text]
-        table_scale, scale_ambiguous = _detect_table_scale(preceding_ctx, header_texts)
+        table_scale, scale_ambiguous = _detect_table_scale(
+            preceding_ctx, header_texts, modal_ix_scale=modal_ix_scale
+        )
         if scale_ambiguous or table_scale is None:
             nr_seq += 1
             not_read.append(
@@ -878,7 +1087,9 @@ def extract_html_tables(
                 )
                 row_label = row_label[: m_rl_fn.start()].strip()
 
-            right_any_text = [c for c in lrow[1:] if c.text]
+            col0_anchor = lrow[0].anchor_start if lrow[0].anchor_end > lrow[0].anchor_start else -1
+            right_distinct = _distinct_right_cells(lrow)
+            right_any_text = [c for c in right_distinct if c.text]
             is_year_or_bucket = bool(
                 re.fullmatch(r"(?:20[1-4]\d|thereafter)", row_label.lower())
             )
@@ -896,10 +1107,20 @@ def extract_html_tables(
             else:
                 row_path = (sec.section_label, row_label)
 
+            # Guard (Fix #1): Never emit col 0's spanned duplicate (e.g., maturity year "2029")
+            # or emit the same underlying raw HTML cell twice in one row.
+            seen_row_anchors: set[int] = {col0_anchor} if col0_anchor >= 0 else set()
+
             for c_idx in range(1, n_lcols):
                 lcell = lrow[c_idx]
+                if lcell.anchor_end <= lcell.anchor_start:
+                    continue
+                if lcell.anchor_start in seen_row_anchors:
+                    continue
+                seen_row_anchors.add(lcell.anchor_start)
+
                 dec_val, cell_fn_refs, num_token = _parse_cell_number(lcell)
-                if dec_val is None or lcell.anchor_end <= lcell.anchor_start:
+                if dec_val is None:
                     continue
 
                 raw_text, b_start, b_end = _extract_verbatim_text_anchor(

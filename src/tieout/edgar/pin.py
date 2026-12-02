@@ -125,6 +125,7 @@ class EdgarPinner:
         client: httpx.Client | None = None,
         rate_limiter: RateLimiter | None = None,
         blocked_ciks: frozenset[str] | None = None,
+        allow_reserve: bool = False,
     ) -> None:
         self.cache_dir = Path(cache_dir)
         self.user_agent = user_agent if user_agent is not None else load_sec_user_agent()
@@ -132,7 +133,12 @@ class EdgarPinner:
             raise EdgarPinError("A valid SEC User-Agent containing contact email is required.")
         self._rate_limiter = rate_limiter or RateLimiter(max_requests_per_second)
         self._owns_client = client is None
-        self._blocked_ciks = blocked_ciks if blocked_ciks is not None else load_sealed_reserve_ciks()
+        if blocked_ciks is not None:
+            self._blocked_ciks = blocked_ciks
+        elif allow_reserve:
+            self._blocked_ciks = frozenset()
+        else:
+            self._blocked_ciks = load_sealed_reserve_ciks()
         self._client = client or httpx.Client(
             headers={
                 "User-Agent": self.user_agent,
