@@ -1,0 +1,1069 @@
+{
+  "run_at_utc": "2026-12-02T03:25:30.691967+00:00",
+  "freeze_tag": "m1-freeze-v2",
+  "freeze_sha": "0e7e5c78daab1253ad4e0a4e5b004c66e0f4617b",
+  "prng_seed_hex": "0e7e5c78daab1253",
+  "reserve_split": "reserve_v2_30.json",
+  "reserve_split_sha256": "24eb8de9135ead9a6312c712ae7bec2e24fee6e021f8b4240686ae7cb81dfafa",
+  "issuer_count": 30,
+  "totals": {
+    "track_a_cells": 7861,
+    "track_b_cells": 5299,
+    "narrative_spans": 2449,
+    "m1b_checked": 15609,
+    "m1b_passed": 15609,
+    "m1c_target_tables": 374,
+    "m1c_target_images": 7,
+    "m1c_silent_drops": 0,
+    "alias_bijective_all": true,
+    "sampled_audit_cells": 300
+  },
+  "anomalies": {
+    "scale0_large_usd_debt": {
+      "count": 18,
+      "issuers": 2,
+      "top_issuers": {
+        "OXY": 14,
+        "MSGE": 4
+      },
+      "examples": [
+        {
+          "ticker": "OXY",
+          "table_id": "T135",
+          "raw_text": "1,575",
+          "decimal_value": "1575",
+          "row": "Current portion of long-term debt (Note 5)",
+          "col": [
+            "Total"
+          ]
+        },
+        {
+          "ticker": "OXY",
+          "table_id": "T135",
+          "raw_text": "1,575",
+          "decimal_value": "1575",
+          "row": "Current portion of long-term debt (Note 5)",
+          "col": [
+            "Payments Due by Year",
+            "2026"
+          ]
+        },
+        {
+          "ticker": "OXY",
+          "table_id": "T135",
+          "raw_text": "18,852",
+          "decimal_value": "18852",
+          "row": "Long-term debt (Note 5)",
+          "col": [
+            "Total"
+          ]
+        },
+        {
+          "ticker": "OXY",
+          "table_id": "T135",
+          "raw_text": "2,411",
+          "decimal_value": "2411",
+          "row": "Long-term debt (Note 5)",
+          "col": [
+            "Payments Due by Year",
+            "2027 and 2028"
+          ]
+        },
+        {
+          "ticker": "OXY",
+          "table_id": "T135",
+          "raw_text": "4,373",
+          "decimal_value": "4373",
+          "row": "Long-term debt (Note 5)",
+          "col": [
+            "Payments Due by Year",
+            "2029 and 2030"
+          ]
+        }
+      ]
+    },
+    "unknown_period_debt_mat": {
+      "count": 520,
+      "issuers": 28,
+      "top_issuers": {
+        "CAR": 86,
+        "SBAC": 59,
+        "EQT": 39,
+        "KRC": 36,
+        "XHR": 34,
+        "WYNN": 34,
+        "BAX": 31,
+        "PCG": 27,
+        "UAL": 25,
+        "PENN": 16
+      },
+      "examples": [
+        {
+          "ticker": "BYD",
+          "table_id": "T032",
+          "raw_text": "1,139.6",
+          "row": "Total long-term debt",
+          "col": [
+            "Decrease"
+          ]
+        },
+        {
+          "ticker": "BYD",
+          "table_id": "T032",
+          "raw_text": "1,095.6",
+          "row": "Long-term debt, net of current maturities",
+          "col": [
+            "Decrease"
+          ]
+        },
+        {
+          "ticker": "BYD",
+          "table_id": "T086",
+          "raw_text": "508,295",
+          "row": "Less imputed interest",
+          "col": [
+            "Operating Leases"
+          ]
+        },
+        {
+          "ticker": "BYD",
+          "table_id": "T086",
+          "raw_text": "111,836",
+          "row": "Less current portion (included in accrued liabilit",
+          "col": [
+            "Operating Leases"
+          ]
+        },
+        {
+          "ticker": "BYD",
+          "table_id": "T086",
+          "raw_text": "554,252",
+          "row": "Long-term portion of operating lease liabilities",
+          "col": [
+            "Operating Leases"
+          ]
+        }
+      ]
+    },
+    "placeholder_col_header": {
+      "count": 113,
+      "issuers": 11,
+      "top_issuers": {
+        "OXY": 30,
+        "HIW": 16,
+        "XHR": 10,
+        "BALL": 10,
+        "WYNN": 10,
+        "CC": 9,
+        "PENN": 7,
+        "ACHC": 7,
+        "RLJ": 5,
+        "SBAC": 5
+      },
+      "examples": [
+        {
+          "ticker": "HIW",
+          "table_id": "T045",
+          "raw_text": "694,049",
+          "row": "2026",
+          "col": [
+            "col_3"
+          ]
+        },
+        {
+          "ticker": "HIW",
+          "table_id": "T045",
+          "raw_text": "680,593",
+          "row": "2027",
+          "col": [
+            "col_3"
+          ]
+        },
+        {
+          "ticker": "HIW",
+          "table_id": "T045",
+          "raw_text": "628,443",
+          "row": "2028",
+          "col": [
+            "col_3"
+          ]
+        },
+        {
+          "ticker": "HIW",
+          "table_id": "T045",
+          "raw_text": "575,487",
+          "row": "2029",
+          "col": [
+            "col_3"
+          ]
+        },
+        {
+          "ticker": "HIW",
+          "table_id": "T045",
+          "raw_text": "508,740",
+          "row": "2030",
+          "col": [
+            "col_3"
+          ]
+        }
+      ]
+    },
+    "unit_other_monetary": {
+      "count": 0,
+      "issuers": 0,
+      "top_issuers": {},
+      "examples": []
+    },
+    "unlabeled_row": {
+      "count": 59,
+      "issuers": 14,
+      "top_issuers": {
+        "RLJ": 10,
+        "MGM": 8,
+        "HIW": 7,
+        "CAR": 7,
+        "WYNN": 6,
+        "TRGP": 5,
+        "PENN": 4,
+        "UAL": 3,
+        "EHC": 2,
+        "BALL": 2
+      },
+      "examples": [
+        {
+          "ticker": "MGM",
+          "table_id": "T057",
+          "raw_text": "6,260,327",
+          "row": "Total / subtotal (unlabeled row 17)",
+          "col": [
+            "December 31,",
+            "2025",
+            "(In thousands)"
+          ]
+        },
+        {
+          "ticker": "MGM",
+          "table_id": "T057",
+          "raw_text": "6,403,119",
+          "row": "Total / subtotal (unlabeled row 17)",
+          "col": [
+            "December 31,",
+            "2024",
+            "(In thousands)"
+          ]
+        },
+        {
+          "ticker": "MGM",
+          "table_id": "T057",
+          "raw_text": "6,230,141",
+          "row": "Total / subtotal (unlabeled row 19)",
+          "col": [
+            "December 31,",
+            "2025",
+            "(In thousands)"
+          ]
+        },
+        {
+          "ticker": "MGM",
+          "table_id": "T057",
+          "raw_text": "6,362,098",
+          "row": "Total / subtotal (unlabeled row 19)",
+          "col": [
+            "December 31,",
+            "2024",
+            "(In thousands)"
+          ]
+        },
+        {
+          "ticker": "MGM",
+          "table_id": "T058",
+          "raw_text": "419,042",
+          "row": "Total / subtotal (unlabeled row 6)",
+          "col": [
+            "Year Ended December 31,",
+            "2025",
+            "(In thousands)"
+          ]
+        }
+      ]
+    }
+  },
+  "issuers": [
+    {
+      "ticker": "FOXA",
+      "cik": "0001754301",
+      "issuer_name": "Fox Corp",
+      "sector": "media",
+      "accession": "0001628280-26-053960",
+      "filing_date": "2026-08-06",
+      "period_end": "2026-06-30",
+      "track_a_cells": 178,
+      "track_b_cells": 46,
+      "narrative_spans": 17,
+      "not_read_total": 2,
+      "not_read_by_reason": {
+        "UNSUPPORTED_FORMAT": 2
+      },
+      "m1b_checked": 241,
+      "m1b_passed": 241,
+      "m1b_failures": [],
+      "m1c_target_tables": 6,
+      "m1c_target_images": 0,
+      "m1c_silent_drops": 0,
+      "m1c_drop_details": [],
+      "alias_bijective": true,
+      "sampled_audit_cells": 10,
+      "elapsed_s": 2.386
+    },
+    {
+      "ticker": "BYD",
+      "cik": "0000906553",
+      "issuer_name": "BOYD GAMING CORP",
+      "sector": "retail_leisure",
+      "accession": "0001437749-26-004908",
+      "filing_date": "2026-02-20",
+      "period_end": "2025-12-31",
+      "track_a_cells": 273,
+      "track_b_cells": 235,
+      "narrative_spans": 145,
+      "not_read_total": 2,
+      "not_read_by_reason": {
+        "UNSUPPORTED_FORMAT": 2
+      },
+      "m1b_checked": 653,
+      "m1b_passed": 653,
+      "m1b_failures": [],
+      "m1c_target_tables": 21,
+      "m1c_target_images": 0,
+      "m1c_silent_drops": 0,
+      "m1c_drop_details": [],
+      "alias_bijective": true,
+      "sampled_audit_cells": 10,
+      "elapsed_s": 2.836
+    },
+    {
+      "ticker": "BAX",
+      "cik": "0000010456",
+      "issuer_name": "BAXTER INTERNATIONAL INC",
+      "sector": "healthcare",
+      "accession": "0001628280-26-007733",
+      "filing_date": "2026-02-12",
+      "period_end": "2025-12-31",
+      "track_a_cells": 264,
+      "track_b_cells": 198,
+      "narrative_spans": 74,
+      "not_read_total": 3,
+      "not_read_by_reason": {
+        "UNSUPPORTED_FORMAT": 3
+      },
+      "m1b_checked": 536,
+      "m1b_passed": 536,
+      "m1b_failures": [],
+      "m1c_target_tables": 16,
+      "m1c_target_images": 0,
+      "m1c_silent_drops": 0,
+      "m1c_drop_details": [],
+      "alias_bijective": true,
+      "sampled_audit_cells": 10,
+      "elapsed_s": 2.633
+    },
+    {
+      "ticker": "MGM",
+      "cik": "0000789570",
+      "issuer_name": "MGM Resorts International",
+      "sector": "retail_leisure",
+      "accession": "0000789570-26-000018",
+      "filing_date": "2026-02-11",
+      "period_end": "2025-12-31",
+      "track_a_cells": 265,
+      "track_b_cells": 126,
+      "narrative_spans": 69,
+      "not_read_total": 4,
+      "not_read_by_reason": {
+        "EXCLUDED_EXHIBIT": 4
+      },
+      "m1b_checked": 460,
+      "m1b_passed": 460,
+      "m1b_failures": [],
+      "m1c_target_tables": 8,
+      "m1c_target_images": 0,
+      "m1c_silent_drops": 0,
+      "m1c_drop_details": [],
+      "alias_bijective": true,
+      "sampled_audit_cells": 10,
+      "elapsed_s": 2.565
+    },
+    {
+      "ticker": "HIW",
+      "cik": "0000921082",
+      "issuer_name": "HIGHWOODS PROPERTIES, INC.",
+      "sector": "reits_cre",
+      "accession": "0000921082-26-000005",
+      "filing_date": "2026-02-10",
+      "period_end": "2025-12-31",
+      "track_a_cells": 309,
+      "track_b_cells": 164,
+      "narrative_spans": 144,
+      "not_read_total": 0,
+      "not_read_by_reason": {},
+      "m1b_checked": 617,
+      "m1b_passed": 617,
+      "m1b_failures": [],
+      "m1c_target_tables": 8,
+      "m1c_target_images": 0,
+      "m1c_silent_drops": 0,
+      "m1c_drop_details": [],
+      "alias_bijective": true,
+      "sampled_audit_cells": 10,
+      "elapsed_s": 2.39
+    },
+    {
+      "ticker": "RLJ",
+      "cik": "0001511337",
+      "issuer_name": "RLJ Lodging Trust",
+      "sector": "reits_cre",
+      "accession": "0001511337-26-000007",
+      "filing_date": "2026-02-27",
+      "period_end": "2025-12-31",
+      "track_a_cells": 246,
+      "track_b_cells": 150,
+      "narrative_spans": 79,
+      "not_read_total": 3,
+      "not_read_by_reason": {
+        "UNSUPPORTED_FORMAT": 2,
+        "EXCLUDED_EXHIBIT": 1
+      },
+      "m1b_checked": 475,
+      "m1b_passed": 475,
+      "m1b_failures": [],
+      "m1c_target_tables": 11,
+      "m1c_target_images": 0,
+      "m1c_silent_drops": 0,
+      "m1c_drop_details": [],
+      "alias_bijective": true,
+      "sampled_audit_cells": 10,
+      "elapsed_s": 2.132
+    },
+    {
+      "ticker": "UAL",
+      "cik": "0000100517",
+      "issuer_name": "United Airlines Holdings, Inc.",
+      "sector": "industrials",
+      "accession": "0000100517-26-000023",
+      "filing_date": "2026-02-12",
+      "period_end": "2025-12-31",
+      "track_a_cells": 240,
+      "track_b_cells": 179,
+      "narrative_spans": 60,
+      "not_read_total": 2,
+      "not_read_by_reason": {
+        "UNSUPPORTED_FORMAT": 2
+      },
+      "m1b_checked": 479,
+      "m1b_passed": 479,
+      "m1b_failures": [],
+      "m1c_target_tables": 11,
+      "m1c_target_images": 0,
+      "m1c_silent_drops": 0,
+      "m1c_drop_details": [],
+      "alias_bijective": true,
+      "sampled_audit_cells": 10,
+      "elapsed_s": 2.234
+    },
+    {
+      "ticker": "EHC",
+      "cik": "0000785161",
+      "issuer_name": "Encompass Health Corp",
+      "sector": "healthcare",
+      "accession": "0000785161-26-000081",
+      "filing_date": "2026-02-26",
+      "period_end": "2025-12-31",
+      "track_a_cells": 277,
+      "track_b_cells": 273,
+      "narrative_spans": 69,
+      "not_read_total": 4,
+      "not_read_by_reason": {
+        "UNSUPPORTED_FORMAT": 4
+      },
+      "m1b_checked": 619,
+      "m1b_passed": 619,
+      "m1b_failures": [],
+      "m1c_target_tables": 21,
+      "m1c_target_images": 0,
+      "m1c_silent_drops": 0,
+      "m1c_drop_details": [],
+      "alias_bijective": true,
+      "sampled_audit_cells": 10,
+      "elapsed_s": 3.046
+    },
+    {
+      "ticker": "CCI",
+      "cik": "0001051470",
+      "issuer_name": "CROWN CASTLE INC.",
+      "sector": "telecom_cable",
+      "accession": "0001051470-26-000016",
+      "filing_date": "2026-02-23",
+      "period_end": "2025-12-31",
+      "track_a_cells": 283,
+      "track_b_cells": 229,
+      "narrative_spans": 131,
+      "not_read_total": 13,
+      "not_read_by_reason": {
+        "IMAGE_TABLE": 1,
+        "UNSUPPORTED_FORMAT": 10,
+        "EXCLUDED_EXHIBIT": 2
+      },
+      "m1b_checked": 643,
+      "m1b_passed": 643,
+      "m1b_failures": [],
+      "m1c_target_tables": 21,
+      "m1c_target_images": 1,
+      "m1c_silent_drops": 0,
+      "m1c_drop_details": [],
+      "alias_bijective": true,
+      "sampled_audit_cells": 10,
+      "elapsed_s": 2.008
+    },
+    {
+      "ticker": "CAR",
+      "cik": "0000723612",
+      "issuer_name": "AVIS BUDGET GROUP, INC.",
+      "sector": "industrials",
+      "accession": "0000723612-26-000012",
+      "filing_date": "2026-02-19",
+      "period_end": "2025-12-31",
+      "track_a_cells": 275,
+      "track_b_cells": 298,
+      "narrative_spans": 88,
+      "not_read_total": 7,
+      "not_read_by_reason": {
+        "UNSUPPORTED_FORMAT": 1,
+        "EXCLUDED_EXHIBIT": 6
+      },
+      "m1b_checked": 661,
+      "m1b_passed": 661,
+      "m1b_failures": [],
+      "m1c_target_tables": 17,
+      "m1c_target_images": 0,
+      "m1c_silent_drops": 0,
+      "m1c_drop_details": [],
+      "alias_bijective": true,
+      "sampled_audit_cells": 10,
+      "elapsed_s": 2.522
+    },
+    {
+      "ticker": "IRDM",
+      "cik": "0001418819",
+      "issuer_name": "Iridium Communications Inc.",
+      "sector": "telecom_cable",
+      "accession": "0001418819-26-000009",
+      "filing_date": "2026-02-12",
+      "period_end": "2025-12-31",
+      "track_a_cells": 220,
+      "track_b_cells": 36,
+      "narrative_spans": 49,
+      "not_read_total": 3,
+      "not_read_by_reason": {
+        "EXCLUDED_EXHIBIT": 3
+      },
+      "m1b_checked": 305,
+      "m1b_passed": 305,
+      "m1b_failures": [],
+      "m1c_target_tables": 4,
+      "m1c_target_images": 0,
+      "m1c_silent_drops": 0,
+      "m1c_drop_details": [],
+      "alias_bijective": true,
+      "sampled_audit_cells": 10,
+      "elapsed_s": 1.842
+    },
+    {
+      "ticker": "OHI",
+      "cik": "0000888491",
+      "issuer_name": "OMEGA HEALTHCARE INVESTORS INC",
+      "sector": "reits_cre",
+      "accession": "0000888491-26-000008",
+      "filing_date": "2026-02-09",
+      "period_end": "2025-12-31",
+      "track_a_cells": 254,
+      "track_b_cells": 58,
+      "narrative_spans": 27,
+      "not_read_total": 11,
+      "not_read_by_reason": {
+        "UNSUPPORTED_FORMAT": 11
+      },
+      "m1b_checked": 339,
+      "m1b_passed": 339,
+      "m1b_failures": [],
+      "m1c_target_tables": 13,
+      "m1c_target_images": 0,
+      "m1c_silent_drops": 0,
+      "m1c_drop_details": [],
+      "alias_bijective": true,
+      "sampled_audit_cells": 10,
+      "elapsed_s": 3.17
+    },
+    {
+      "ticker": "XHR",
+      "cik": "0001616000",
+      "issuer_name": "Xenia Hotels & Resorts, Inc.",
+      "sector": "reits_cre",
+      "accession": "0001628280-26-011060",
+      "filing_date": "2026-02-24",
+      "period_end": "2025-12-31",
+      "track_a_cells": 273,
+      "track_b_cells": 166,
+      "narrative_spans": 98,
+      "not_read_total": 0,
+      "not_read_by_reason": {},
+      "m1b_checked": 537,
+      "m1b_passed": 537,
+      "m1b_failures": [],
+      "m1c_target_tables": 10,
+      "m1c_target_images": 0,
+      "m1c_silent_drops": 0,
+      "m1c_drop_details": [],
+      "alias_bijective": true,
+      "sampled_audit_cells": 10,
+      "elapsed_s": 2.111
+    },
+    {
+      "ticker": "OXY",
+      "cik": "0000797468",
+      "issuer_name": "OCCIDENTAL PETROLEUM CORP /DE/",
+      "sector": "energy_power",
+      "accession": "0001628280-26-009059",
+      "filing_date": "2026-02-18",
+      "period_end": "2025-12-31",
+      "track_a_cells": 295,
+      "track_b_cells": 290,
+      "narrative_spans": 56,
+      "not_read_total": 25,
+      "not_read_by_reason": {
+        "IMAGE_TABLE": 6,
+        "UNSUPPORTED_FORMAT": 18,
+        "EXCLUDED_EXHIBIT": 1
+      },
+      "m1b_checked": 641,
+      "m1b_passed": 641,
+      "m1b_failures": [],
+      "m1c_target_tables": 28,
+      "m1c_target_images": 6,
+      "m1c_silent_drops": 0,
+      "m1c_drop_details": [],
+      "alias_bijective": true,
+      "sampled_audit_cells": 10,
+      "elapsed_s": 2.711
+    },
+    {
+      "ticker": "MSGE",
+      "cik": "0001952073",
+      "issuer_name": "Madison Square Garden Entertainment Corp.",
+      "sector": "media",
+      "accession": "0001628280-26-056286",
+      "filing_date": "2026-08-12",
+      "period_end": "2026-06-30",
+      "track_a_cells": 209,
+      "track_b_cells": 122,
+      "narrative_spans": 71,
+      "not_read_total": 2,
+      "not_read_by_reason": {
+        "EXCLUDED_EXHIBIT": 2
+      },
+      "m1b_checked": 402,
+      "m1b_passed": 402,
+      "m1b_failures": [],
+      "m1c_target_tables": 15,
+      "m1c_target_images": 0,
+      "m1c_silent_drops": 0,
+      "m1c_drop_details": [],
+      "alias_bijective": true,
+      "sampled_audit_cells": 10,
+      "elapsed_s": 2.33
+    },
+    {
+      "ticker": "BALL",
+      "cik": "0000009389",
+      "issuer_name": "BALL Corp",
+      "sector": "industrials",
+      "accession": "0001104659-26-017410",
+      "filing_date": "2026-02-19",
+      "period_end": "2025-12-31",
+      "track_a_cells": 217,
+      "track_b_cells": 95,
+      "narrative_spans": 22,
+      "not_read_total": 0,
+      "not_read_by_reason": {},
+      "m1b_checked": 334,
+      "m1b_passed": 334,
+      "m1b_failures": [],
+      "m1c_target_tables": 7,
+      "m1c_target_images": 0,
+      "m1c_silent_drops": 0,
+      "m1c_drop_details": [],
+      "alias_bijective": true,
+      "sampled_audit_cells": 10,
+      "elapsed_s": 2.592
+    },
+    {
+      "ticker": "CC",
+      "cik": "0001627223",
+      "issuer_name": "Chemours Co",
+      "sector": "industrials",
+      "accession": "0001193125-26-065201",
+      "filing_date": "2026-02-24",
+      "period_end": "2025-12-31",
+      "track_a_cells": 343,
+      "track_b_cells": 255,
+      "narrative_spans": 153,
+      "not_read_total": 2,
+      "not_read_by_reason": {
+        "UNPARSEABLE_SCALE": 2
+      },
+      "m1b_checked": 751,
+      "m1b_passed": 751,
+      "m1b_failures": [],
+      "m1c_target_tables": 15,
+      "m1c_target_images": 0,
+      "m1c_silent_drops": 0,
+      "m1c_drop_details": [],
+      "alias_bijective": true,
+      "sampled_audit_cells": 10,
+      "elapsed_s": 4.75
+    },
+    {
+      "ticker": "GOGO",
+      "cik": "0001537054",
+      "issuer_name": "Gogo Inc.",
+      "sector": "telecom_cable",
+      "accession": "0001193125-26-082487",
+      "filing_date": "2026-02-27",
+      "period_end": "2025-12-31",
+      "track_a_cells": 262,
+      "track_b_cells": 143,
+      "narrative_spans": 129,
+      "not_read_total": 1,
+      "not_read_by_reason": {
+        "EXCLUDED_EXHIBIT": 1
+      },
+      "m1b_checked": 534,
+      "m1b_passed": 534,
+      "m1b_failures": [],
+      "m1c_target_tables": 7,
+      "m1c_target_images": 0,
+      "m1c_silent_drops": 0,
+      "m1c_drop_details": [],
+      "alias_bijective": true,
+      "sampled_audit_cells": 10,
+      "elapsed_s": 2.366
+    },
+    {
+      "ticker": "PENN",
+      "cik": "0000921738",
+      "issuer_name": "PENN Entertainment, Inc.",
+      "sector": "retail_leisure",
+      "accession": "0000921738-26-000008",
+      "filing_date": "2026-02-26",
+      "period_end": "2025-12-31",
+      "track_a_cells": 305,
+      "track_b_cells": 253,
+      "narrative_spans": 123,
+      "not_read_total": 0,
+      "not_read_by_reason": {},
+      "m1b_checked": 681,
+      "m1b_passed": 681,
+      "m1b_failures": [],
+      "m1c_target_tables": 20,
+      "m1c_target_images": 0,
+      "m1c_silent_drops": 0,
+      "m1c_drop_details": [],
+      "alias_bijective": true,
+      "sampled_audit_cells": 10,
+      "elapsed_s": 2.709
+    },
+    {
+      "ticker": "LYV",
+      "cik": "0001335258",
+      "issuer_name": "Live Nation Entertainment, Inc.",
+      "sector": "media",
+      "accession": "0001335258-26-000009",
+      "filing_date": "2026-02-19",
+      "period_end": "2025-12-31",
+      "track_a_cells": 282,
+      "track_b_cells": 120,
+      "narrative_spans": 92,
+      "not_read_total": 1,
+      "not_read_by_reason": {
+        "UNSUPPORTED_FORMAT": 1
+      },
+      "m1b_checked": 494,
+      "m1b_passed": 494,
+      "m1b_failures": [],
+      "m1c_target_tables": 12,
+      "m1c_target_images": 0,
+      "m1c_silent_drops": 0,
+      "m1c_drop_details": [],
+      "alias_bijective": true,
+      "sampled_audit_cells": 10,
+      "elapsed_s": 2.815
+    },
+    {
+      "ticker": "ACHC",
+      "cik": "0001520697",
+      "issuer_name": "Acadia Healthcare Company, Inc.",
+      "sector": "healthcare",
+      "accession": "0001193125-26-078266",
+      "filing_date": "2026-02-27",
+      "period_end": "2025-12-31",
+      "track_a_cells": 230,
+      "track_b_cells": 105,
+      "narrative_spans": 70,
+      "not_read_total": 1,
+      "not_read_by_reason": {
+        "EXCLUDED_EXHIBIT": 1
+      },
+      "m1b_checked": 405,
+      "m1b_passed": 405,
+      "m1b_failures": [],
+      "m1c_target_tables": 7,
+      "m1c_target_images": 0,
+      "m1c_silent_drops": 0,
+      "m1c_drop_details": [],
+      "alias_bijective": true,
+      "sampled_audit_cells": 10,
+      "elapsed_s": 2.455
+    },
+    {
+      "ticker": "WYNN",
+      "cik": "0001174922",
+      "issuer_name": "WYNN RESORTS LTD",
+      "sector": "retail_leisure",
+      "accession": "0001174922-26-000013",
+      "filing_date": "2026-03-02",
+      "period_end": "2025-12-31",
+      "track_a_cells": 250,
+      "track_b_cells": 257,
+      "narrative_spans": 150,
+      "not_read_total": 0,
+      "not_read_by_reason": {},
+      "m1b_checked": 657,
+      "m1b_passed": 657,
+      "m1b_failures": [],
+      "m1c_target_tables": 14,
+      "m1c_target_images": 0,
+      "m1c_silent_drops": 0,
+      "m1c_drop_details": [],
+      "alias_bijective": true,
+      "sampled_audit_cells": 10,
+      "elapsed_s": 2.883
+    },
+    {
+      "ticker": "OLN",
+      "cik": "0000074303",
+      "issuer_name": "OLIN Corp",
+      "sector": "industrials",
+      "accession": "0000074303-26-000027",
+      "filing_date": "2026-02-20",
+      "period_end": "2025-12-31",
+      "track_a_cells": 241,
+      "track_b_cells": 203,
+      "narrative_spans": 80,
+      "not_read_total": 6,
+      "not_read_by_reason": {
+        "UNSUPPORTED_FORMAT": 1,
+        "EXCLUDED_EXHIBIT": 5
+      },
+      "m1b_checked": 524,
+      "m1b_passed": 524,
+      "m1b_failures": [],
+      "m1c_target_tables": 15,
+      "m1c_target_images": 0,
+      "m1c_silent_drops": 0,
+      "m1c_drop_details": [],
+      "alias_bijective": true,
+      "sampled_audit_cells": 10,
+      "elapsed_s": 2.263
+    },
+    {
+      "ticker": "EQT",
+      "cik": "0000033213",
+      "issuer_name": "EQT Corp",
+      "sector": "energy_power",
+      "accession": "0000033213-26-000018",
+      "filing_date": "2026-02-18",
+      "period_end": "2025-12-31",
+      "track_a_cells": 262,
+      "track_b_cells": 232,
+      "narrative_spans": 39,
+      "not_read_total": 1,
+      "not_read_by_reason": {
+        "EXCLUDED_EXHIBIT": 1
+      },
+      "m1b_checked": 533,
+      "m1b_passed": 533,
+      "m1b_failures": [],
+      "m1c_target_tables": 6,
+      "m1c_target_images": 0,
+      "m1c_silent_drops": 0,
+      "m1c_drop_details": [],
+      "alias_bijective": true,
+      "sampled_audit_cells": 10,
+      "elapsed_s": 2.648
+    },
+    {
+      "ticker": "KRC",
+      "cik": "0001025996",
+      "issuer_name": "KILROY REALTY CORP",
+      "sector": "reits_cre",
+      "accession": "0001628280-26-007051",
+      "filing_date": "2026-02-11",
+      "period_end": "2025-12-31",
+      "track_a_cells": 255,
+      "track_b_cells": 116,
+      "narrative_spans": 71,
+      "not_read_total": 6,
+      "not_read_by_reason": {
+        "UNSUPPORTED_FORMAT": 4,
+        "EXCLUDED_EXHIBIT": 2
+      },
+      "m1b_checked": 442,
+      "m1b_passed": 442,
+      "m1b_failures": [],
+      "m1c_target_tables": 8,
+      "m1c_target_images": 0,
+      "m1c_silent_drops": 0,
+      "m1c_drop_details": [],
+      "alias_bijective": true,
+      "sampled_audit_cells": 10,
+      "elapsed_s": 2.521
+    },
+    {
+      "ticker": "UHS",
+      "cik": "0000352915",
+      "issuer_name": "UNIVERSAL HEALTH SERVICES INC",
+      "sector": "healthcare",
+      "accession": "0001193125-26-071676",
+      "filing_date": "2026-02-25",
+      "period_end": "2025-12-31",
+      "track_a_cells": 264,
+      "track_b_cells": 114,
+      "narrative_spans": 29,
+      "not_read_total": 1,
+      "not_read_by_reason": {
+        "EXCLUDED_EXHIBIT": 1
+      },
+      "m1b_checked": 407,
+      "m1b_passed": 407,
+      "m1b_failures": [],
+      "m1c_target_tables": 6,
+      "m1c_target_images": 0,
+      "m1c_silent_drops": 0,
+      "m1c_drop_details": [],
+      "alias_bijective": true,
+      "sampled_audit_cells": 10,
+      "elapsed_s": 4.293
+    },
+    {
+      "ticker": "SBAC",
+      "cik": "0001034054",
+      "issuer_name": "SBA COMMUNICATIONS CORP",
+      "sector": "telecom_cable",
+      "accession": "0001034054-26-000002",
+      "filing_date": "2026-02-27",
+      "period_end": "2025-12-31",
+      "track_a_cells": 269,
+      "track_b_cells": 319,
+      "narrative_spans": 89,
+      "not_read_total": 0,
+      "not_read_by_reason": {},
+      "m1b_checked": 677,
+      "m1b_passed": 677,
+      "m1b_failures": [],
+      "m1c_target_tables": 19,
+      "m1c_target_images": 0,
+      "m1c_silent_drops": 0,
+      "m1c_drop_details": [],
+      "alias_bijective": true,
+      "sampled_audit_cells": 10,
+      "elapsed_s": 2.916
+    },
+    {
+      "ticker": "APA",
+      "cik": "0001841666",
+      "issuer_name": "APA Corp",
+      "sector": "energy_power",
+      "accession": "0001841666-26-000015",
+      "filing_date": "2026-02-26",
+      "period_end": "2025-12-31",
+      "track_a_cells": 260,
+      "track_b_cells": 101,
+      "narrative_spans": 69,
+      "not_read_total": 1,
+      "not_read_by_reason": {
+        "EXCLUDED_EXHIBIT": 1
+      },
+      "m1b_checked": 430,
+      "m1b_passed": 430,
+      "m1b_failures": [],
+      "m1c_target_tables": 5,
+      "m1c_target_images": 0,
+      "m1c_silent_drops": 0,
+      "m1c_drop_details": [],
+      "alias_bijective": true,
+      "sampled_audit_cells": 10,
+      "elapsed_s": 2.597
+    },
+    {
+      "ticker": "PCG",
+      "cik": "0001004980",
+      "issuer_name": "PG&E Corp",
+      "sector": "energy_power",
+      "accession": "0001004980-26-000009",
+      "filing_date": "2026-02-12",
+      "period_end": "2025-12-31",
+      "track_a_cells": 323,
+      "track_b_cells": 191,
+      "narrative_spans": 46,
+      "not_read_total": 6,
+      "not_read_by_reason": {
+        "EXCLUDED_EXHIBIT": 6
+      },
+      "m1b_checked": 560,
+      "m1b_passed": 560,
+      "m1b_failures": [],
+      "m1c_target_tables": 8,
+      "m1c_target_images": 0,
+      "m1c_silent_drops": 0,
+      "m1c_drop_details": [],
+      "alias_bijective": true,
+      "sampled_audit_cells": 10,
+      "elapsed_s": 3.618
+    },
+    {
+      "ticker": "TRGP",
+      "cik": "0001389170",
+      "issuer_name": "Targa Resources Corp.",
+      "sector": "energy_power",
+      "accession": "0001193125-26-059296",
+      "filing_date": "2026-02-19",
+      "period_end": "2025-12-31",
+      "track_a_cells": 237,
+      "track_b_cells": 225,
+      "narrative_spans": 110,
+      "not_read_total": 2,
+      "not_read_by_reason": {
+        "UNSUPPORTED_FORMAT": 2
+      },
+      "m1b_checked": 572,
+      "m1b_passed": 572,
+      "m1b_failures": [],
+      "m1c_target_tables": 15,
+      "m1c_target_images": 0,
+      "m1c_silent_drops": 0,
+      "m1c_drop_details": [],
+      "alias_bijective": true,
+      "sampled_audit_cells": 10,
+      "elapsed_s": 2.435
+    }
+  ]
+}

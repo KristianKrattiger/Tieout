@@ -1,0 +1,813 @@
+"""Unit, adversarial, and real-filing smoke tests for the pure Layer 2 verification kernel."""
+
+from __future__ import annotations
+
+import ast
+from datetime import UTC, date, datetime
+from decimal import Decimal
+from pathlib import Path
+
+import pytest
+
+from tieout.ledger.builder import build_filing_ledger
+from tieout.schemas import (
+    ASTOperand,
+    ByteAnchor,
+    CanonicalSpan,
+    DerivedMetricAST,
+    FilingLedger,
+    HandleAliasMap,
+    PinnedFiling,
+    TypedCell,
+)
+from tieout.verify import (
+    ClaimProposal,
+    detect_ledger_conflicts,
+    evaluate_metric_dag,
+    scan_prose_for_smuggled_numbers,
+    verify_workpaper,
+)
+
+_FAKE_SHA = "a" * 64
+_FILING_ID = "10K25"
+_CIK = "0001234567"
+
+
+def _make_cell(
+    cell_id: str,
+    *,
+    table_id: str,
+    raw_text: str,
+    decimal_value: Decimal | str,
+    scale_exp: int,
+    unit: str = "USD",
+    period_type: str = "INSTANT",
+    period_end: str | None = "2025-12-31",
+    row_header_path: tuple[str, ...],
+    col_header_path: tuple[str, ...] = ("December 31, 2025",),
+    xbrl_tag: str | None = None,
+    extraction_source: str = "IXBRL",
+    byte_start: int = 100,
+    byte_end: int = 120,
+) -> TypedCell:
+    return TypedCell(
+        cell_id=cell_id,
+        filing_id=_FILING_ID,
+        table_id=table_id,
+        raw_text=raw_text,
+        decimal_value=Decimal(str(decimal_value)),
+        scale_exp=scale_exp,
+        unit=unit,  # type: ignore[arg-type]
+        period_type=period_type,  # type: ignore[arg-type]
+        period_start=None,
+        period_end=period_end,
+        row_header_path=row_header_path,
+        col_header_path=col_header_path,
+        xbrl_tag=xbrl_tag,
+        footnote_refs=(),
+        source_anchor=ByteAnchor(
+            filing_id=_FILING_ID,
+            raw_byte_start=byte_start,
+            raw_byte_end=byte_end,
+        ),
+        extraction_source=extraction_source,  # type: ignore[arg-type]
+    )
+
+
+def _make_synthetic_ledger(*, include_face_conflict: bool = True) -> FilingLedger:
+    filing = PinnedFiling(
+        filing_id=_FILING_ID,
+        cik=_CIK,
+        accession_number="0001234567-26-000001",
+        form_type="10-K",
+        filing_date=date(2026, 2, 20),
+        period_end=date(2025, 12, 31),
+        primary_document="acme-20251231.htm",
+        source_url="https://www.sec.gov/Archives/edgar/data/1234567/000123456726000001/acme-20251231.htm",
+        sha256=_FAKE_SHA,
+        byte_length=50_000,
+        local_path="data/cache/0001234567/acme-20251231.htm",
+        pinned_at=datetime(2026, 2, 20, 12, 0, tzinfo=UTC),
+    )
+
+    cells_list = [
+        # Balance Sheet carrying values (in millions, scale_exp=6)
+        _make_cell(
+            "c:10K25:BS:R01:C01",
+            table_id="BS",
+            raw_text="250",
+            decimal_value="250",
+            scale_exp=6,
+            row_header_path=("Consolidated Balance Sheet", "Cash and cash equivalents"),
+            xbrl_tag="us-gaap:CashAndCashEquivalentsAtCarryingValue",
+            byte_start=100,
+            byte_end=103,
+        ),
+        _make_cell(
+            "c:10K25:BS:R02:C01",
+            table_id="BS",
+            raw_text="120",
+            decimal_value="120",
+            scale_exp=6,
+            row_header_path=("Consolidated Balance Sheet", "Current portion of long-term debt"),
+            xbrl_tag="us-gaap:LongTermDebtCurrent",
+            byte_start=200,
+            byte_end=203,
+        ),
+        _make_cell(
+            "c:10K25:BS:R03:C01",
+            table_id="BS",
+            raw_text="1,362",
+            decimal_value="1362",
+            scale_exp=6,
+            row_header_path=("Consolidated Balance Sheet", "Long-term debt"),
+            xbrl_tag="us-gaap:LongTermDebtNoncurrent",
+            byte_start=300,
+            byte_end=305,
+        ),
+        # Cash Flow statement total cash + restricted cash (in thousands, scale_exp=3 -> $290M)
+        _make_cell(
+            "c:10K25:CF:R01:C01",
+            table_id="CF",
+            raw_text="290,000",
+            decimal_value="290000",
+            scale_exp=3,
+            row_header_path=("Consolidated Statement of Cash Flows", "Cash, cash equivalents and restricted cash"),
+            xbrl_tag="us-gaap:CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalents",
+            byte_start=400,
+            byte_end=407,
+        ),
+        # Adjusted EBITDA / Operating Income + D&A (in thousands, scale_exp=3 -> $257,000k = $257M)
+        _make_cell(
+            "c:10K25:IS:R01:C01",
+            table_id="IS",
+            raw_text="257,000",
+            decimal_value="257000",
+            scale_exp=3,
+            period_type="DURATION",
+            row_header_path=("Consolidated Statement of Operations", "Operating income"),
+            col_header_path=("Year Ended December 31, 2025",),
+            byte_start=500,
+            byte_end=507,
+        ),
+        # Debt Footnote maturity cell (2027 maturity in thousands -> $450M)
+        _make_cell(
+            "c:10K25:T14:R02:C01",
+            table_id="T14",
+            raw_text="450,000",
+            decimal_value="450000",
+            scale_exp=3,
+            period_type="MATURITY_BUCKET",
+            period_end="2027",
+            row_header_path=("Item 8 - Debt Footnote", "2027"),
+            col_header_path=("Principal Amount", "(in thousands)"),
+            extraction_source="HTML_TABLE_PARSER",
+            byte_start=600,
+            byte_end=607,
+        ),
+        # Debt Footnote coupon rate (PERCENT, scale_exp=0)
+        _make_cell(
+            "c:10K25:T14:R03:C02",
+            table_id="T14",
+            raw_text="5.500",
+            decimal_value="5.500",
+            scale_exp=0,
+            unit="PERCENT",
+            period_type="UNKNOWN",
+            period_end=None,
+            row_header_path=("Item 8 - Debt Footnote", "5.500% Senior Notes due 2028"),
+            col_header_path=("Interest Rate",),
+            extraction_source="HTML_TABLE_PARSER",
+            byte_start=700,
+            byte_end=705,
+        ),
+    ]
+
+    if include_face_conflict:
+        # Debt Footnote aggregate principal face value: $1,520M vs BS carrying $1,482M (+$38M / 2.5%).
+        cells_list.append(
+            _make_cell(
+                "c:10K25:T14:R09:C01",
+                table_id="T14",
+                raw_text="1,520,000",
+                decimal_value="1520000",
+                scale_exp=3,
+                period_type="MATURITY_BUCKET",
+                period_end="TOTAL",
+                row_header_path=("Item 8 - Debt Footnote", "Total principal debt"),
+                col_header_path=("Principal Amount", "(in thousands)"),
+                extraction_source="HTML_TABLE_PARSER",
+                byte_start=800,
+                byte_end=809,
+            )
+        )
+
+    span_debt = CanonicalSpan(
+        span_id="s:10K25:N11:P001",
+        filing_id=_FILING_ID,
+        section_path=("Item 8 - Debt Footnote",),
+        canonical_text=(
+            "Acme Holdings Inc. issued 5.500% Senior Notes due 2028 governed by a senior "
+            "indenture containing a springing leverage covenant under the Revolving Credit Facility."
+        ),
+        raw_anchor=ByteAnchor(filing_id=_FILING_ID, raw_byte_start=1000, raw_byte_end=1200),
+        char_to_raw_byte_map=((0, 1000), (160, 1180)),
+    )
+    span_opeb = CanonicalSpan(
+        span_id="s:10K25:N15:P001",
+        filing_id=_FILING_ID,
+        section_path=("Item 8 - Employee Benefit Plans",),
+        canonical_text=(
+            "Other post-employment benefits (OPEB) obligations are unfunded and paid from operating cash flows."
+        ),
+        raw_anchor=ByteAnchor(filing_id=_FILING_ID, raw_byte_start=2000, raw_byte_end=2150),
+        char_to_raw_byte_map=((0, 2000), (98, 2120)),
+    )
+
+    return FilingLedger(
+        ledger_id="ledger:acme:10K25",
+        issuer_cik=_CIK,
+        issuer_name="Acme Holdings Inc.",
+        issuer_aliases=("Acme", "Acme Holdings", "the Company"),
+        parser_version="test-v1",
+        filings={_FILING_ID: filing},
+        cells={c.cell_id: c for c in cells_list},
+        spans={span_debt.span_id: span_debt, span_opeb.span_id: span_opeb},
+        not_read=(),
+    )
+
+
+class TestPureKernelBoundary:
+    def test_verify_package_has_zero_io_network_or_llm_imports(self) -> None:
+        forbidden = {
+            "os",
+            "pathlib",
+            "urllib",
+            "http",
+            "httpx",
+            "requests",
+            "socket",
+            "subprocess",
+            "openai",
+            "anthropic",
+            "google",
+            "litellm",
+        }
+        verify_dir = Path("src/tieout/verify")
+        py_files = list(verify_dir.glob("*.py"))
+        assert len(py_files) >= 6
+        for py_file in py_files:
+            tree = ast.parse(py_file.read_text(encoding="utf-8"))
+            for node in ast.walk(tree):
+                if isinstance(node, ast.Import):
+                    for alias in node.names:
+                        root = alias.name.split(".")[0]
+                        assert root not in forbidden, f"{py_file} imports forbidden module {root!r}"
+                elif isinstance(node, ast.ImportFrom) and node.module:
+                    root = node.module.split(".")[0]
+                    assert root not in forbidden, f"{py_file} imports forbidden module {root!r}"
+
+
+class TestHandleAliasAndStage21:
+    def test_short_alias_expansion_and_deterministic_exact_admission(self) -> None:
+        ledger = _make_synthetic_ledger(include_face_conflict=False)
+        alias_map = HandleAliasMap.from_ledger(ledger)
+        c_mat = alias_map.to_short("c:10K25:T14:R02:C01")
+        s_debt = alias_map.to_short("s:10K25:N11:P001")
+
+        prop = ClaimProposal(
+            claim_id="clm_mat_2027",
+            module="MATURITY_WALL",
+            prose_template=(
+                f"Per Note 11 of the 2025 Form 10-K, scheduled principal maturities in 2027 "
+                f"are [@{c_mat}] [@{s_debt}]."
+            ),
+        )
+        res = verify_workpaper([prop], [], ledger, alias_map=alias_map, turn_index=0)
+        assert len(res.admitted_claims) == 1
+        claim = res.admitted_claims[0]
+        assert claim.trust_tier == "DETERMINISTIC_EXACT"
+        assert claim.cited_cell_ids == ("c:10K25:T14:R02:C01",)
+        assert claim.cited_span_ids == ("s:10K25:N11:P001",)
+        assert "[@cell:c:10K25:T14:R02:C01]" in claim.prose_template
+        assert res.repair_requests == ()
+
+    def test_unknown_handle_emits_id_unknown_and_triggers_turn0_repair(self) -> None:
+        ledger = _make_synthetic_ledger(include_face_conflict=False)
+        alias_map = HandleAliasMap.from_ledger(ledger)
+
+        prop = ClaimProposal(
+            claim_id="clm_bad_id",
+            module="LIQUIDITY_RUNWAY",
+            prose_template="Revolver availability stood at [@c999].",
+        )
+        res = verify_workpaper([prop], [], ledger, alias_map=alias_map, turn_index=0)
+        assert len(res.withheld_claims) == 1
+        claim = res.withheld_claims[0]
+        assert claim.trust_tier == "UNVERIFIED_WITHHELD"
+        assert len(claim.repair_traces) == 1
+        tr = claim.repair_traces[0]
+        assert tr.violation_code == "ID_UNKNOWN"
+        assert tr.offending_fragment == "c999"
+        assert tr.deterministic_hint is not None
+        assert tr.repair_triggered is True
+        assert res.claims_needing_repair == ("clm_bad_id",)
+
+
+class TestDerivedMetricASTDAG:
+    def test_chained_multistep_dag_mixed_scales_and_half_ulp(self) -> None:
+        ledger = _make_synthetic_ledger(include_face_conflict=False)
+        alias_map = HandleAliasMap.from_ledger(
+            ledger,
+            metric_ids=["m:total_debt", "m:net_debt", "m:net_leverage"],
+        )
+        c_cur = alias_map.to_short("c:10K25:BS:R02:C01")  # $120M (e6)
+        c_lt = alias_map.to_short("c:10K25:BS:R03:C01")  # $1,362M (e6)
+        c_cash = alias_map.to_short("c:10K25:BS:R01:C01")  # $250M (e6)
+        c_oi = alias_map.to_short("c:10K25:IS:R01:C01")  # $257,000k = $257M (e3!)
+
+        # Total Debt = $120M + $1,362M = $1,482M
+        # Net Debt   = $1,482M - $250M = $1,232M
+        # Leverage   = $1,232M / $257M = 4.793774...x -> "4.8x" (within +/-0.05 half-ULP!)
+        metrics = [
+            # Supply intentionally out of topological order to verify topological sort!
+            DerivedMetricAST(
+                metric_id=alias_map.to_short("m:net_leverage"),
+                label="Net Leverage",
+                basis="ANALYST_BRIDGE",
+                formula_expr="net_debt / ebitda",
+                operands={
+                    "net_debt": ASTOperand(ref_type="METRIC", ref_id=alias_map.to_short("m:net_debt")),
+                    "ebitda": ASTOperand(ref_type="CELL", ref_id=c_oi),
+                },
+                result_unit="RATIO",
+                claimed_display="4.8x",
+            ),
+            DerivedMetricAST(
+                metric_id=alias_map.to_short("m:net_debt"),
+                label="Net Debt",
+                basis="ANALYST_BRIDGE",
+                formula_expr="max(0, total_debt - cash)",
+                operands={
+                    "total_debt": ASTOperand(ref_type="METRIC", ref_id=alias_map.to_short("m:total_debt")),
+                    "cash": ASTOperand(ref_type="CELL", ref_id=c_cash),
+                },
+                result_unit="USD",
+                claimed_display="$1,232M",
+            ),
+            DerivedMetricAST(
+                metric_id=alias_map.to_short("m:total_debt"),
+                label="Total Carrying Debt",
+                basis="GAAP",
+                formula_expr="cur_debt + lt_debt",
+                operands={
+                    "cur_debt": ASTOperand(ref_type="CELL", ref_id=c_cur),
+                    "lt_debt": ASTOperand(ref_type="CELL", ref_id=c_lt),
+                },
+                result_unit="USD",
+                claimed_display="$1.48B",  # 1.482B within +/-0.005B half-ULP
+            ),
+        ]
+
+        res = evaluate_metric_dag(metrics, ledger, alias_map=alias_map)
+        assert res.evaluation_order == ("m:total_debt", "m:net_debt", "m:net_leverage")
+        assert res.metrics["m:total_debt"].verification_status == "VERIFIED"
+        assert res.metrics["m:total_debt"].computed_decimal == Decimal(1482000000)
+        assert res.metrics["m:net_debt"].verification_status == "VERIFIED"
+        assert res.metrics["m:net_debt"].computed_decimal == Decimal(1232000000)
+        assert res.metrics["m:net_leverage"].verification_status == "VERIFIED"
+        lev = res.metrics["m:net_leverage"].computed_decimal
+        assert lev is not None
+        assert abs(lev - Decimal("4.793774319")) < Decimal("0.0001")
+
+        # Verify bookkeeper admits claim referencing m:net_leverage as DERIVED_AST
+        # (no face conflict since include_face_conflict=False; cash conflict exists on BS cash vs CF cash!).
+        # Test specifically against m:total_debt (no cash cell in its footprint -> pure DERIVED_AST).
+        prop = ClaimProposal(
+            claim_id="clm_tot_debt",
+            module="LEVERAGE_COVERAGE",
+            prose_template=f"Total carrying debt at year-end 2025 was [@{alias_map.to_short('m:total_debt')}].",
+        )
+        bk = verify_workpaper([prop], metrics, ledger, alias_map=alias_map, turn_index=0)
+        assert bk.admitted_claims[0].trust_tier == "DERIVED_AST"
+        assert bk.admitted_claims[0].cited_metric_ids == ("m:total_debt",)
+
+    def test_half_ulp_failure_and_scale_mismatch_detection(self) -> None:
+        ledger = _make_synthetic_ledger(include_face_conflict=False)
+        # 120M + 1362M = 1482M. Claiming "$1,483M" exceeds half-ULP (0.5M) -> MATH_MISMATCH.
+        m_bad_math = DerivedMetricAST(
+            metric_id="m:bad_math",
+            label="Bad Sum",
+            basis="GAAP",
+            formula_expr="a + b",
+            operands={
+                "a": ASTOperand(ref_type="CELL", ref_id="c:10K25:BS:R02:C01"),
+                "b": ASTOperand(ref_type="CELL", ref_id="c:10K25:BS:R03:C01"),
+            },
+            result_unit="USD",
+            claimed_display="$1,483M",
+        )
+        # Claiming "$1,482 thousand" (off by 10^3) -> SCALE_MISMATCH!
+        m_bad_scale = DerivedMetricAST(
+            metric_id="m:bad_scale",
+            label="Bad Scale",
+            basis="GAAP",
+            formula_expr="a + b",
+            operands={
+                "a": ASTOperand(ref_type="CELL", ref_id="c:10K25:BS:R02:C01"),
+                "b": ASTOperand(ref_type="CELL", ref_id="c:10K25:BS:R03:C01"),
+            },
+            result_unit="USD",
+            claimed_display="$1,482 thousand",
+        )
+        res = evaluate_metric_dag([m_bad_math, m_bad_scale], ledger)
+        assert res.metrics["m:bad_math"].verification_status == "MATH_MISMATCH"
+        assert res.violations["m:bad_math"][0].violation_code == "MATH_MISMATCH"
+        assert res.metrics["m:bad_scale"].verification_status == "MATH_MISMATCH"
+        assert res.violations["m:bad_scale"][0].violation_code == "SCALE_MISMATCH"
+
+    def test_unit_mismatch_ungrounded_literal_and_cycle_rejection(self) -> None:
+        ledger = _make_synthetic_ledger(include_face_conflict=False)
+
+        # USD + PERCENT -> UNIT_MISMATCH
+        m_unit = DerivedMetricAST(
+            metric_id="m:unit_err",
+            label="Bad Unit",
+            basis="ANALYST_BRIDGE",
+            formula_expr="debt + rate",
+            operands={
+                "debt": ASTOperand(ref_type="CELL", ref_id="c:10K25:BS:R03:C01"),
+                "rate": ASTOperand(ref_type="CELL", ref_id="c:10K25:T14:R03:C02"),
+            },
+            result_unit="USD",
+            claimed_display="$1,367.5M",
+        )
+        # Ungrounded raw literal 42 rejected
+        m_lit = DerivedMetricAST(
+            metric_id="m:lit_err",
+            label="Ungrounded Literal",
+            basis="ANALYST_BRIDGE",
+            formula_expr="debt + 42",
+            operands={"debt": ASTOperand(ref_type="CELL", ref_id="c:10K25:BS:R03:C01")},
+            result_unit="USD",
+            claimed_display="$1,362M",
+        )
+        # 2-node cycle -> CYCLE_ERROR
+        m_cyc_a = DerivedMetricAST(
+            metric_id="m:cyc_a",
+            label="Cycle A",
+            basis="ANALYST_BRIDGE",
+            formula_expr="b + debt",
+            operands={
+                "b": ASTOperand(ref_type="METRIC", ref_id="m:cyc_b"),
+                "debt": ASTOperand(ref_type="CELL", ref_id="c:10K25:BS:R03:C01"),
+            },
+            result_unit="USD",
+            claimed_display="$1,362M",
+        )
+        m_cyc_b = DerivedMetricAST(
+            metric_id="m:cyc_b",
+            label="Cycle B",
+            basis="ANALYST_BRIDGE",
+            formula_expr="a - debt",
+            operands={
+                "a": ASTOperand(ref_type="METRIC", ref_id="m:cyc_a"),
+                "debt": ASTOperand(ref_type="CELL", ref_id="c:10K25:BS:R03:C01"),
+            },
+            result_unit="USD",
+            claimed_display="$0M",
+        )
+
+        res = evaluate_metric_dag([m_unit, m_lit, m_cyc_a, m_cyc_b], ledger)
+        assert res.metrics["m:unit_err"].verification_status == "UNIT_MISMATCH"
+        assert res.violations["m:unit_err"][0].violation_code == "UNIT_MISMATCH"
+        assert res.metrics["m:lit_err"].verification_status == "MATH_MISMATCH"
+        assert res.metrics["m:cyc_a"].verification_status == "CYCLE_ERROR"
+        assert res.metrics["m:cyc_b"].verification_status == "CYCLE_ERROR"
+        assert set(res.cyclic_metric_ids) == {"m:cyc_a", "m:cyc_b"}
+
+
+class TestProseAntiSmuggling:
+    def test_catches_unbound_numbers_and_allows_structural_and_bound_tokens(self) -> None:
+        ledger = _make_synthetic_ledger()
+
+        # Valid prose: bound handles + structural allowlist (10-K, Note 11, ASC 842, 2025, 1st lien)
+        # + verbatim tranche coupon label from cited span s:10K25:N11:P001.
+        clean_prose = (
+            "In the 2025 Form 10-K (Item 8, Note 11, ASC 842), Acme's 1st-lien obligations and "
+            "5.500% Senior Notes due 2028 totaled [@cell:c:10K25:T14:R09:C01] as of December 31, 2025 "
+            "with net leverage of [@metric:m:net_leverage] [@span:s:10K25:N11:P001]."
+        )
+        clean_findings = scan_prose_for_smuggled_numbers(
+            clean_prose,
+            ledger,
+            cited_span_ids=("s:10K25:N11:P001",),
+            cited_cell_ids=("c:10K25:T14:R09:C01",),
+        )
+        assert clean_findings == ()
+
+        # Uncited tranche coupon label MUST fail anti-smuggling!
+        uncited_tranche = "Acme issued 5.500% Senior Notes due 2028 with principal [@cell:c:10K25:T14:R09:C01]."
+        tranche_findings = scan_prose_for_smuggled_numbers(
+            uncited_tranche,
+            ledger,
+            cited_span_ids=(),
+            cited_cell_ids=("c:10K25:T14:R09:C01",),
+        )
+        assert any("5.500%" in f.fragment for f in tranche_findings)
+
+        # Smuggled monetary, multiple, percentage, bps, and share counts MUST all be caught.
+        dirty_prose = (
+            "Total debt was $1,482M at 4.8x leverage with a 12.5% yield, SOFR + 250 bps, "
+            "and 150.2M shares outstanding."
+        )
+        dirty_findings = scan_prose_for_smuggled_numbers(dirty_prose, ledger)
+        frags = [f.fragment for f in dirty_findings]
+        assert any("$1,482M" in f for f in frags)
+        assert any("4.8x" in f for f in frags)
+        assert any("12.5%" in f for f in frags)
+        assert any("250 bps" in f for f in frags)
+        assert any("150.2M" in f for f in frags)
+
+
+class TestAdversarialSwapConflictsAndDOnly:
+    def test_entity_number_swap_and_year_swap_probes_rejected(self) -> None:
+        ledger = _make_synthetic_ledger(include_face_conflict=False)
+        alias_map = HandleAliasMap.from_ledger(ledger)
+        c_lt_debt = alias_map.to_short("c:10K25:BS:R03:C01")  # Long-term debt
+        c_cash = alias_map.to_short("c:10K25:BS:R01:C01")  # Cash and cash equivalents
+        c_mat_2027 = alias_map.to_short("c:10K25:T14:R02:C01")  # 2027 maturity
+
+        # Adversarial Probe 1: Prose names "Cash and cash equivalents" but binds to Long-term debt cell!
+        swap_prop = ClaimProposal(
+            claim_id="clm_entity_swap",
+            module="LIQUIDITY_RUNWAY",
+            prose_template=f"Cash and cash equivalents totaled [@{c_lt_debt}] at year-end 2025.",
+        )
+        # Adversarial Probe 2: Prose states "maturing in 2029" but binds to 2027 maturity cell!
+        year_swap_prop = ClaimProposal(
+            claim_id="clm_year_swap",
+            module="MATURITY_WALL",
+            prose_template=f"Scheduled debt maturities maturing in 2029 totaled [@{c_mat_2027}].",
+        )
+        # Adversarial Probe 3: Explicit expected_cell_labels mismatch.
+        label_prop = ClaimProposal(
+            claim_id="clm_label_swap",
+            module="LIQUIDITY_RUNWAY",
+            prose_template=f"Unrestricted liquidity stood at [@{c_lt_debt}].",
+            expected_cell_labels={c_lt_debt: "Cash and cash equivalents"},
+        )
+        # Lock #3 Probe: Ungrounded alias "OPEB" not in cited span -> deterministic hint points to defining span!
+        opeb_prop = ClaimProposal(
+            claim_id="clm_opeb_alias",
+            module="COVENANT_TRAPS",
+            prose_template=f"Acme disclosed unfunded OPEB liabilities [@{alias_map.to_short('s:10K25:N11:P001')}].",
+            referenced_entities=("OPEB",),
+        )
+
+        res = verify_workpaper(
+            [swap_prop, year_swap_prop, label_prop, opeb_prop],
+            [],
+            ledger,
+            alias_map=alias_map,
+            turn_index=0,
+        )
+        assert len(res.admitted_claims) == 0
+        by_id = {c.claim_id: c for c in res.withheld_claims}
+
+        # Entity-number swap detected and suggests the true Cash handle as candidate_ref!
+        tr_swap = by_id["clm_entity_swap"].repair_traces[0]
+        assert tr_swap.violation_code == "UNGROUNDED_ENTITY"
+        assert c_cash in tr_swap.candidate_refs
+        assert tr_swap.repair_triggered is True
+
+        # Year-swap detected!
+        assert by_id["clm_year_swap"].repair_traces[0].violation_code == "UNGROUNDED_ENTITY"
+
+        # Expected label swap detected and suggests Cash handle!
+        tr_lbl = by_id["clm_label_swap"].repair_traces[0]
+        assert tr_lbl.violation_code == "UNGROUNDED_ENTITY"
+        assert c_cash in tr_lbl.candidate_refs
+
+        # Lock #3 OPEB alias detected and suggests the defining OPEB span!
+        tr_opeb = by_id["clm_opeb_alias"].repair_traces[0]
+        assert tr_opeb.violation_code == "UNGROUNDED_ENTITY"
+        assert alias_map.to_short("s:10K25:N15:P001") in tr_opeb.candidate_refs
+        assert tr_opeb.repair_triggered is True
+
+    def test_face_vs_carrying_and_cash_restricted_conflicts_flagged(self) -> None:
+        ledger = _make_synthetic_ledger(include_face_conflict=True)
+        alias_map = HandleAliasMap.from_ledger(ledger)
+        c_lt_debt = alias_map.to_short("c:10K25:BS:R03:C01")
+        c_cash = alias_map.to_short("c:10K25:BS:R01:C01")
+
+        # Ledger detects both FACE_VS_CARRYING ($1,482M vs $1,520M = $38M / 2.5%)
+        # and Cash vs Cash+Restricted ($250M vs $290M = $40M / 13.79%).
+        pairs = detect_ledger_conflicts(ledger)
+        types = {p.conflict_type for p in pairs}
+        assert "FACE_VS_CARRYING" in types
+        assert "TABLE_VS_PROSE_MISMATCH" in types
+
+        prop_debt = ClaimProposal(
+            claim_id="clm_bs_debt",
+            module="LEVERAGE_COVERAGE",
+            prose_template=f"Long-term debt carrying value stood at [@{c_lt_debt}] in 2025.",
+        )
+        prop_cash = ClaimProposal(
+            claim_id="clm_bs_cash",
+            module="LIQUIDITY_RUNWAY",
+            prose_template=f"Unrestricted cash and cash equivalents stood at [@{c_cash}] in 2025.",
+        )
+        res = verify_workpaper([prop_debt, prop_cash], [], ledger, alias_map=alias_map, turn_index=0)
+        assert len(res.admitted_claims) == 2
+        by_id = {c.claim_id: c for c in res.admitted_claims}
+
+        assert by_id["clm_bs_debt"].trust_tier == "CONFLICT_FLAGGED"
+        assert by_id["clm_bs_debt"].conflicts[0].conflict_type == "FACE_VS_CARRYING"
+        assert by_id["clm_bs_debt"].conflicts[0].conflicting_ref_id == "c:10K25:T14:R09:C01"
+
+        assert by_id["clm_bs_cash"].trust_tier == "CONFLICT_FLAGGED"
+        assert by_id["clm_bs_cash"].conflicts[0].conflicting_ref_id == "c:10K25:CF:R01:C01"
+
+    def test_d_only_repair_triggers_only_with_hint_at_turn0_and_withholds_cleanly_at_turn1(self) -> None:
+        ledger = _make_synthetic_ledger(include_face_conflict=False)
+        alias_map = HandleAliasMap.from_ledger(ledger)
+        c_mat = alias_map.to_short("c:10K25:T14:R02:C01")  # $450M
+
+        # Case A: Smuggled "$450M" MATCHES c:10K25:T14:R02:C01 -> actionable hint -> repair_triggered=True on turn 0!
+        prop_matchable = ClaimProposal(
+            claim_id="clm_smug_match",
+            module="MATURITY_WALL",
+            prose_template="Debt maturing in 2027 totaled $450M.",
+            cited_span_ids=(alias_map.to_short("s:10K25:N11:P001"),),
+        )
+        # Case B: Hallucinated "$9,876M" matches ZERO cells in FilingLedger -> hint=None -> D_only skips retry!
+        prop_hallucinated = ClaimProposal(
+            claim_id="clm_smug_ghost",
+            module="MATURITY_WALL",
+            prose_template="Debt maturing in 2027 totaled $9,876M.",
+            cited_span_ids=(alias_map.to_short("s:10K25:N11:P001"),),
+        )
+
+        res_t0 = verify_workpaper(
+            [prop_matchable, prop_hallucinated],
+            [],
+            ledger,
+            alias_map=alias_map,
+            turn_index=0,
+        )
+        by_id_t0 = {c.claim_id: c for c in res_t0.claims}
+
+        tr_match = by_id_t0["clm_smug_match"].repair_traces[0]
+        assert tr_match.violation_code == "SMUGGLED_NUMBER"
+        assert tr_match.deterministic_hint is not None
+        assert c_mat in tr_match.candidate_refs
+        assert tr_match.repair_triggered is True
+        assert tr_match.post_repair_outcome is None
+
+        tr_ghost = by_id_t0["clm_smug_ghost"].repair_traces[0]
+        assert tr_ghost.violation_code == "SMUGGLED_NUMBER"
+        assert tr_ghost.deterministic_hint is None
+        assert tr_ghost.candidate_refs == ()
+        assert tr_ghost.repair_triggered is False
+        assert tr_ghost.post_repair_outcome == "WITHHELD"
+
+        # Only the actionable claim is scheduled for turn-1 repair!
+        assert res_t0.claims_needing_repair == ("clm_smug_match",)
+
+        # Case C: On turn_index=1, even an actionable violation NEVER triggers another repair turn;
+        # it is cleanly withheld as UNVERIFIED_WITHHELD without [REDACTED] holes.
+        res_t1 = verify_workpaper(
+            [prop_matchable],
+            [],
+            ledger,
+            alias_map=alias_map,
+            turn_index=1,
+        )
+        claim_t1 = res_t1.claims[0]
+        assert claim_t1.trust_tier == "UNVERIFIED_WITHHELD"
+        assert "[REDACTED]" not in claim_t1.prose_template
+        assert claim_t1.repair_traces[0].turn_index == 1
+        assert claim_t1.repair_traces[0].deterministic_hint is not None
+        assert claim_t1.repair_traces[0].repair_triggered is False
+        assert claim_t1.repair_traces[0].post_repair_outcome == "STILL_FAILED"
+        assert res_t1.repair_requests == ()
+
+
+class TestRealCachedFilingSmoke:
+    def test_end_to_end_verification_on_real_cached_dev_20_ledger(self) -> None:
+        cache_dir = Path("data/cache/0002020795")
+        manifests = sorted(cache_dir.glob("*/manifest.json")) if cache_dir.exists() else []
+        if not manifests:
+            pytest.skip("Cached dev_20 filing for UNIT (0002020795) not present locally.")
+
+        pinned = PinnedFiling.model_validate_json(manifests[0].read_text(encoding="utf-8"))
+        ledger, _alias_map, *_ = build_filing_ledger(filing=pinned, issuer_name="Uniti Group Inc.")
+
+        # Select real Track A USD cells and a real Track B USD cell + real CanonicalSpan.
+        usd_a = [
+            c
+            for c in ledger.cells.values()
+            if c.extraction_source == "IXBRL" and c.unit == "USD" and c.decimal_value > 0
+        ]
+        usd_b = [
+            c
+            for c in ledger.cells.values()
+            if c.extraction_source == "HTML_TABLE_PARSER"
+            and c.unit == "USD"
+            and c.decimal_value > 0
+        ]
+        assert len(usd_a) >= 2
+        assert len(usd_b) >= 1
+        assert len(ledger.spans) >= 1
+
+        cell_a1, cell_a2 = usd_a[0], usd_a[1]
+        cell_b1 = usd_b[0]
+        span_1 = next(iter(ledger.spans.values()))
+
+        # Extend alias map with 2 derived metrics (1 valid sum, 1 intentionally wrong math).
+        full_alias = HandleAliasMap.from_ledger(ledger, metric_ids=["m:real_sum", "m:real_bad"])
+        s_a1 = full_alias.to_short(cell_a1.cell_id)
+        s_a2 = full_alias.to_short(cell_a2.cell_id)
+        s_b1 = full_alias.to_short(cell_b1.cell_id)
+        s_sp = full_alias.to_short(span_1.span_id)
+        m_ok_short = full_alias.to_short("m:real_sum")
+        m_bad_short = full_alias.to_short("m:real_bad")
+
+        exact_sum_m = (cell_a1.scaled_value + cell_a2.scaled_value) / Decimal(1_000_000)
+        display_ok = f"${exact_sum_m.quantize(Decimal('0.01'))}M"
+
+        metrics = [
+            DerivedMetricAST(
+                metric_id=m_ok_short,
+                label="Combined Real Balances",
+                basis="ANALYST_BRIDGE",
+                formula_expr="x + y",
+                operands={
+                    "x": ASTOperand(ref_type="CELL", ref_id=s_a1),
+                    "y": ASTOperand(ref_type="CELL", ref_id=s_a2),
+                },
+                result_unit="USD",
+                claimed_display=display_ok,
+            ),
+            DerivedMetricAST(
+                metric_id=m_bad_short,
+                label="Broken Real Balance",
+                basis="ANALYST_BRIDGE",
+                formula_expr="x + y",
+                operands={
+                    "x": ASTOperand(ref_type="CELL", ref_id=s_a1),
+                    "y": ASTOperand(ref_type="CELL", ref_id=s_a2),
+                },
+                result_unit="USD",
+                claimed_display="$999,999.99M",
+            ),
+        ]
+
+        # Build a smuggled prose string using cell_b1's exact scaled millions value.
+        b1_m = (cell_b1.scaled_value / Decimal(1_000_000)).normalize()
+        b1_str = f"${format(b1_m, 'f')}M"
+
+        proposals = [
+            ClaimProposal(
+                claim_id="real_exact",
+                module="MATURITY_WALL",
+                prose_template=f"Per Form 10-K disclosure, reported schedule balance was [@{s_b1}] [@{s_sp}].",
+            ),
+            ClaimProposal(
+                claim_id="real_derived",
+                module="LEVERAGE_COVERAGE",
+                prose_template=f"Combined reported balance totaled [@{m_ok_short}] [@{s_sp}].",
+            ),
+            ClaimProposal(
+                claim_id="real_smuggled",
+                module="MATURITY_WALL",
+                prose_template=f"Reported schedule balance was {b1_str} [@{s_sp}].",
+            ),
+            ClaimProposal(
+                claim_id="real_bad_math",
+                module="LEVERAGE_COVERAGE",
+                prose_template=f"Combined reported balance totaled [@{m_bad_short}] [@{s_sp}].",
+            ),
+        ]
+
+        res = verify_workpaper(proposals, metrics, ledger, alias_map=full_alias, turn_index=0)
+        by_id = {c.claim_id: c for c in res.claims}
+
+        assert by_id["real_exact"].trust_tier in ("DETERMINISTIC_EXACT", "CONFLICT_FLAGGED")
+        assert by_id["real_derived"].trust_tier in ("DERIVED_AST", "CONFLICT_FLAGGED")
+        assert res.metrics["m:real_sum"].verification_status == "VERIFIED"
+
+        # Smuggled real value must be caught and diagnose() must suggest cell_b1's short alias!
+        assert by_id["real_smuggled"].trust_tier == "UNVERIFIED_WITHHELD"
+        smug_tr = by_id["real_smuggled"].repair_traces[0]
+        assert smug_tr.violation_code == "SMUGGLED_NUMBER"
+        assert s_b1 in smug_tr.candidate_refs
+        assert smug_tr.repair_triggered is True
+
+        # Broken math must be caught with exact computed Decimal in deterministic_hint!
+        assert by_id["real_bad_math"].trust_tier == "UNVERIFIED_WITHHELD"
+        math_tr = by_id["real_bad_math"].repair_traces[0]
+        assert math_tr.violation_code == "MATH_MISMATCH"
+        assert math_tr.deterministic_hint is not None
+        assert math_tr.repair_triggered is True

@@ -70,6 +70,14 @@ _PAGE_BREAK_BETWEEN_RE = re.compile(
     re.IGNORECASE,
 )
 _STANDALONE_FN_MARKER_RE = re.compile(r"^\(\s*(?:[a-z]{1,2}|[1-9]|1[0-5])\s*\)$", re.IGNORECASE)
+_NUMERIC_PAREN_FN_RE = re.compile(r"^\(\s*\d{1,2}\s*\)$")
+_DATED_OR_MONETARY_HDR_RE = re.compile(
+    r"(?:\b20[1-4]\d\b|\b(?:january|february|march|april|may|june|july|august|september|october|november|december)\b"
+    r"|\b(?:in\s+millions|in\s+thousands|in\s+billions|millions|thousands|billions|000['’]?s)\b"
+    r"|\b(?:principal|carrying|fair\s+value|amount|balance|total|interest|debt|lease|commitment|payment|ended|as\s+of|thereafter|rate)\b"
+    r"|[\$€£%])",
+    re.IGNORECASE,
+)
 _COUNT_COL_RE = re.compile(
     r"\b(?:number\s+of\s+(?:properties|hotels|stores|aircraft|units|locations|facilities|buildings|leases|loans)"
     r"|property\s+count|aircraft|airbus|boeing|fleet\s+count|fleet)\b",
@@ -382,6 +390,13 @@ def _collapse_and_merge_columns(
         if all(t in _PREFIX_ONLY_TOKENS for t in unit_texts):
             col_role[c] = "PREFIX"
         elif all(_SUFFIX_ONLY_RE.match(t) for t in unit_texts):
+            # Guard (APA T085): Never merge a column of parenthesized integers like "(12)"
+            # into its left neighbor if any header in this column is dated/monetary.
+            all_col_texts = " ".join(texts)
+            if any(_NUMERIC_PAREN_FN_RE.fullmatch(t) for t in unit_texts) and _DATED_OR_MONETARY_HDR_RE.search(
+                all_col_texts
+            ):
+                continue
             col_role[c] = "SUFFIX"
 
     # Build logical column groups: [prefix?] + data + [suffix?].
@@ -914,6 +929,17 @@ def _infer_unit_and_scale(
     ):
         return "YEARS", 0
 
+    # Bare "Maturity" / "Maturities" column holding 4-digit calendar years (e.g., OHI T272: 2028, 2030).
+    non_cont_cols = [h for h in col_headers if h.lower() != "(continued)"]
+    col_leaf_low = (non_cont_cols[-1] if non_cont_cols else "").lower().strip()
+    cleaned_cell_txt = _INLINE_FN_TRAIL_RE.sub("", lcell.text).strip()
+    if (
+        not lcell.has_currency
+        and re.fullmatch(r"maturit(?:y|ies)(?:\s*\([^)]*\))?", col_leaf_low)
+        and re.fullmatch(r"20[1-9]\d", cleaned_cell_txt)
+    ):
+        return "YEARS", 0
+
     is_explicit_monetary_col = lcell.has_currency or any(
         kw in col_low
         for kw in ("principal", "carrying", "fair value", "unamortized", "payment", "amount", "balance")
@@ -1249,6 +1275,36 @@ def extract_html_tables(
                 ):
                     table_scale = prev_scale
 
+        # Precompute per-column guards so parenthesized negative integers in dated/monetary
+        # or numeric-bearing columns (e.g., APA T085 "Interest income | ( 25 ) | ( 12 ) | ( 10 )")
+        # are never swallowed as standalone footnote markers.
+        col_is_dated_or_monetary: list[bool] = []
+        col_has_other_numeric: list[bool] = []
+        for c_idx in range(n_lcols):
+            ch = col_headers_by_col[c_idx]
+            is_ph = len(ch) == 1 and bool(re.fullmatch(r"col_\d+", ch[0]))
+            col_is_dated_or_monetary.append(
+                (not is_ph) and bool(_DATED_OR_MONETARY_HDR_RE.search(" ".join(ch)))
+            )
+            has_other_num = False
+            for r_scan in range(data_start_idx, len(logical_rows)):
+                scan_row = logical_rows[r_scan]
+                scan_cell = scan_row[c_idx]
+                if not scan_cell.text or scan_cell.anchor_end <= scan_cell.anchor_start:
+                    continue
+                if any(
+                    scan_row[p_i].anchor_end > scan_row[p_i].anchor_start
+                    and scan_row[p_i].anchor_start == scan_cell.anchor_start
+                    for p_i in range(c_idx)
+                ):
+                    continue
+                if _STANDALONE_FN_MARKER_RE.fullmatch(scan_cell.text):
+                    continue
+                if _parse_cell_number(scan_cell)[0] is not None:
+                    has_other_num = True
+                    break
+            col_has_other_numeric.append(has_other_num)
+
         # Walk data rows, tracking hierarchical row section headers.
         table_cells: list[TypedCell] = []
         current_group_header: str | None = None
@@ -1324,14 +1380,19 @@ def extract_html_tables(
                 seen_row_anchors.add(lcell.anchor_start)
 
                 col_path = col_headers_by_col[c_idx]
-                is_placeholder_col = len(col_path) == 1 and bool(re.fullmatch(r"col_\d+", col_path[0]))
 
                 # RC3 VNO T089: Standalone narrow footnote-marker cell like "(2)" immediately after
                 # a numeric cell attaches to the preceding cell's footnote_refs instead of emitting -2 USD.
+                # Safety guard (APA T085 #275): NEVER swallow parenthesized integers like "( 12 )"
+                # if they sit in a dated/monetary column OR a column with other numeric data cells.
+                is_numeric_paren = bool(_NUMERIC_PAREN_FN_RE.fullmatch(lcell.text))
+                block_fn_swallow = is_numeric_paren and (
+                    col_is_dated_or_monetary[c_idx] or col_has_other_numeric[c_idx]
+                )
                 if (
                     _STANDALONE_FN_MARKER_RE.fullmatch(lcell.text)
                     and not lcell.has_currency
-                    and (is_placeholder_col or len(table_cells) > row_emitted_start_idx)
+                    and not block_fn_swallow
                     and len(table_cells) > row_emitted_start_idx
                 ):
                     prev_cell = table_cells[-1]

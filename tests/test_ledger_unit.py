@@ -442,3 +442,46 @@ class TestTrackBDevAuditRegressions:
         # OI T105: 'Indicated Market Price' -> PERCENT e0 (not e0 USD).
         assert by_val[Decimal("103.21")].unit == "PERCENT"
         assert by_val[Decimal("103.21")].scale_exp == 0
+
+    def test_apa_negative_integers_not_swallowed_and_ohi_bare_maturity_year(self) -> None:
+        # APA T085 (#275): Parenthesized negative integers "( 12 )" and "( 10 )" in dated/monetary
+        # columns must NEVER be swallowed into the previous column's footnote_refs.
+        # OHI T272 (#117): Bare "Maturity" column with 4-digit year ("2028", "2030") -> YEARS e0.
+        raw_html = (
+            b"<html><body>"
+            b"<ix:nonNumeric name='us-gaap:DebtDisclosureTextBlock'>"
+            b"<p>Financing costs (In millions):</p>"
+            b"<table>"
+            b"<tr><td></td><td colspan='3'>For the Year Ended December 31,</td></tr>"
+            b"<tr><td>(In millions)</td><td>2025</td><td>2024</td><td>2023</td></tr>"
+            b"<tr><td>Interest expense</td><td>380</td><td>340</td><td>310</td></tr>"
+            b"<tr><td>Interest income</td><td>( 25 )</td><td>( 12 )</td><td>( 10 )</td></tr>"
+            b"</table>"
+            b"<p>Senior notes schedule (in thousands):</p>"
+            b"<table>"
+            b"<tr><td>Description</td><td>Maturity</td><td>Rate</td><td>Principal</td></tr>"
+            b"<tr><td>2028 notes</td><td>2028</td><td>4.75%</td><td>550,000</td></tr>"
+            b"<tr><td>2030 notes</td><td>2030</td><td>5.25%</td><td>700,000</td></tr>"
+            b"</table></ix:nonNumeric></body></html>"
+        )
+        filing = _make_filing(raw_html)
+        res = extract_html_tables(filing, raw_html)
+        by_val = {c.decimal_value: c for c in res.cells}
+
+        # All three negative interest-income cells must be preserved as separate e6 USD cells.
+        assert Decimal(-25) in by_val
+        assert Decimal(-12) in by_val
+        assert Decimal(-10) in by_val
+        assert by_val[Decimal(-25)].footnote_refs == ()
+        assert by_val[Decimal(-12)].scale_exp == 6
+        assert by_val[Decimal(-12)].unit == "USD"
+        assert by_val[Decimal(-10)].scale_exp == 6
+        assert by_val[Decimal(-10)].unit == "USD"
+
+        # Bare "Maturity" column years -> YEARS e0, never e3 USD.
+        assert by_val[Decimal(2028)].unit == "YEARS"
+        assert by_val[Decimal(2028)].scale_exp == 0
+        assert by_val[Decimal(2030)].unit == "YEARS"
+        assert by_val[Decimal(2030)].scale_exp == 0
+        assert by_val[Decimal(550000)].unit == "USD"
+        assert by_val[Decimal(550000)].scale_exp == 3
