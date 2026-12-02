@@ -1,6 +1,7 @@
 # Tieout — Product & System Architecture
 
 > **Status:** `LOCKED — v1.1 Business Validation Pivot (2026-12-02)` *(supersedes v1.0 pre-UI gate)*  
+> **Errata v1.1.1 (2026-12-02):** Layer 2 and Layer 3 sections, diagrams, data contracts, and ID examples corrected to match the shipped code at `1b306b6` (withhold-first default, Stage 2.1 semantic-binding guards, Stage 2.4 as post-pass tagging, Python Layer 3 export), plus a fifth `SPAN_QUOTED` tier/badge for clean claims grounded only in narrative spans (extends Lock #4) and a dedicated `RESTRICTED_VS_UNRESTRICTED_CASH` conflict type. No other locked decision changed.  
 > **Initial Wedge:** Public Credit & Distressed-Debt Diligence (Click-to-Verify 10-K Tearsheets + Live-Formula Audited Excel Workbooks → Exhibit 4.x/10.x Credit Agreement & Indenture Expansion)  
 > **Governing Principle:** *Probabilistic models propose analysis; deterministic systems canonicalize filings, verify provenance, semantic bindings, and arithmetic, withhold cleanly rather than confabulating, and deliver click-to-verify workpapers and live Excel models.*
 
@@ -13,10 +14,10 @@ Five v1.0 engineering invariants remain locked, updated with five v1.1 business-
 1. **Language & Core Boundary:** **Python 3.12** for Layer 1 (Typed Filing Ledger), Layer 2 (Pure Zero-LLM Verification Kernel), and Layer 3 Export (`src/tieout/export/`: `WorkpaperBundle`, live-formula audited `.xlsx` workbooks, and zero-dependency static split-pane HTML viewers).
 2. **Product-First Build Order (v1.1 Flip):** Drop the v1.0 *"zero Layer 3 UI until M1–M4 pass"* freeze. Ship real, shareable click-to-verify teardowns + live-formula Excel workbooks over pinned 10-Ks (`dist/workpapers/`) **now** to validate analyst demand before investing further cycles in `M3-v2` repair loops or `M4` multi-filing bridges.
 3. **Withhold-First Production Default (`repair_enabled=False`):** Turn-1 `D_only` repair is **disabled by default** in `run_proposer_pipeline` and Layer 3 `WorkpaperBundle` exports (`repair_mode="WITHHOLD_ONLY"`). Failing Turn-0 claims stay cleanly behind `WITHHELD` gap cards rather than risking Turn-1 semantic stuffing; repair re-enables only after passing the new **`M2-B2` semantic misbinding bar (`≤ 2.0%` on admitted claims)**.
-4. **Epistemically Honest Trust Badges & `<500ms` Semantic Transparency:** Layer 3 maps internal `TrustTier` values to honest user-facing badges—**`CELL_BOUND`** (not "verified truth"), **`FORMULA_CHECKED`**, **`CONFLICT_FLAGGED`**, and **`WITHHELD`**—and surfaces the exact bound `row_header_path`, `col_header_path`, `period_end`, and `scale_exp` on instant hover, plus clickable operand trees inside the AST Proof Drawer.
+4. **Epistemically Honest Trust Badges & `<500ms` Semantic Transparency:** Layer 3 maps internal `TrustTier` values to honest user-facing badges—**`CELL_BOUND`** (not "verified truth"), **`FORMULA_CHECKED`**, **`SPAN_QUOTED`** (v1.1.1: narrative-span grounding only), **`CONFLICT_FLAGGED`**, and **`WITHHELD`**—and surfaces the exact bound `row_header_path`, `col_header_path`, `period_end`, and `scale_exp` on instant hover, plus clickable operand trees inside the AST Proof Drawer.
 5. **Wedge → Moat Product Roadmap (Excel + Exhibit 4.x/10.x Debt Docs):** Single-10-K tearsheets + live-formula `.xlsx` exports are the **top-of-funnel wedge** (competing on auditability against 9fin/Octus/CapIQ, not raw extraction). Analyst discovery interviews using live teardowns will determine whether the first paid expansion is **(a) Exhibit 4.x/10.x Credit Agreement & Indenture Click-to-Verify Ingestion** (covenants, baskets, LME blockers, unrestricted subsidiaries—currently logged transparently in `not_read`) or **(b) Multi-Filing 10-Q/8-K LTM & Pro Forma Excel Bridges (`M4`)**.
 
-*(Retained v1.0 technical locks: single-10-K v1 scope with multi-filing-ready `filing_id`/`period_start`/`period_end`, strict zero-LLM Layer 2 verification, bijective short session aliases via `HandleAliasMap`, and `edgartools` Track A + custom Track B HTML debt-footnote parser.)*
+*(Retained v1.0 technical locks: single-10-K v1 scope with multi-filing-ready `filing_id`/`period_start`/`period_end`, strict zero-LLM Layer 2 verification (v1.0 Lock #3's alias-miss repair path is inactive under the withhold-first default: alias misses are withheld), bijective short session aliases via `HandleAliasMap`, and `edgartools` Track A + custom Track B HTML debt-footnote parser.)*
 
 ---
 
@@ -31,7 +32,7 @@ Every architectural decision in **Tieout** is grounded in measured outcomes and 
 | Source Project & Evidence ID | Verified Empirical Finding | Hard Product Design Constraint for Tieout |
 | :--- | :--- | :--- |
 | **`diligence-gate` (Part 2)** `#diligence-gate-stage5-reserve` | Freezing Gate v2.1 after calibration (`test.jsonl`, `N=79`, `13.3%` FA / `86.7%` precision) and deploying on 55 unseen SEC issuers (`reserve.jsonl`) pushed G2b false alarms from **`13.3% → 46.7%`** (precision `53.3%`, Wilson CI `[36.1%, 69.8%]`) and dropped `glm_base` G1b factual retention to `71.1%`. Unseen failure modes: mid-sentence HTML page numbers (`\n99\n`), Unicode curly apostrophes (`’` vs `'`), table parenthesis spaces (`( 5,470 )`), `1H` vs `H1` shorthand, short dates (`9/30/20`), singular/plural drift. | **C1 — Upstream Canonicalization, Never Downstream Regex Patching:** Canonicalize filings *upstream* (NFKC, page-break strip, typed table extraction with scale/period metadata) into immutable `cell_id`s and `span_id`s before the model sees text. Treat deterministic verifier rules as statistical models requiring issuer-disjoint holdout validation. |
-| **`diligence-gate` (Part 2)** `#diligence-gate-nli-negative` | Replaying `cross-encoder/nli-deberta-v3-base` across all `2,119` Stage 3 claims (`1,450` extracted, `669` derived) collapsed into **`71.2%–100.0%` task abstention** across every threshold mode, scoring valid `false_alarm` claims worse than true errors (`quote_ent` `0.053` vs `0.143`). Failure causes: multi-year table contradiction poison (`full_con = 0.700`), unit-scale blindness (`$40,000` in thousands → `$40M` scored `con = 0.999`), SEC first-person pronoun shifts (`"We"` → issuer name scored `con = 0.997`), and derived math (`5.4%` entailment). | **C2 — Zero General-Domain NLI (and Zero-LLM Verifier in v1):** Ban off-the-shelf MNLI cross-encoders entirely. Quantitative grounding uses typed `cell_id` bindings plus a deterministic unit-aware AST evaluator; v1 routes non-numeric lexical alias misses through bounded `D_only` repair rather than learned verifiers. |
+| **`diligence-gate` (Part 2)** `#diligence-gate-nli-negative` | Replaying `cross-encoder/nli-deberta-v3-base` across all `2,119` Stage 3 claims (`1,450` extracted, `669` derived) collapsed into **`71.2%–100.0%` task abstention** across every threshold mode, scoring valid `false_alarm` claims worse than true errors (`quote_ent` `0.053` vs `0.143`). Failure causes: multi-year table contradiction poison (`full_con = 0.700`), unit-scale blindness (`$40,000` in thousands → `$40M` scored `con = 0.999`), SEC first-person pronoun shifts (`"We"` → issuer name scored `con = 0.997`), and derived math (`5.4%` entailment). | **C2 — Zero General-Domain NLI (and Zero-LLM Verifier in v1):** Ban off-the-shelf MNLI cross-encoders entirely. Quantitative grounding uses typed `cell_id` bindings plus a deterministic unit-aware AST evaluator; v1 withholds non-numeric lexical alias misses (`UNGROUNDED_ENTITY`) rather than using learned verifiers; bounded `D_only` repair of these misses is reserved for re-enablement after `M2-B2` passes. |
 | **`diligence-gate` (Parts 1 & 2)** `#diligence-gate-stage3-confirmatory`, `#diligence-gate-stage5-reserve` | Spearman correlation between token `mean_logprob` and arithmetic-aware survival was statistically null across both splits (`ρ = +0.0368 / -0.0130` on Stage 3 `N=79`; `ρ = +0.129 / -0.0776` on Stage 5 `N=55`; overall `ρ ∈ [-0.08, +0.13]`). | **C3 — No Confidence-Proxy Gating:** Never use LLM token logprobs, self-rated confidence, or soft probability thresholds to admit, rank, or badge financial claims. |
 | **`diligence-gate` (Part 1)** `#diligence-gate-stage3-confirmatory` | Reconstructing answers by concatenating admitted atomic claims (and dropping `assumptions[]`) collapsed `analytical-reasoning` (`0.2495/0.2650 → 0.0007/0.0049`) and drove `risk-awareness` negative (`0.2068/0.2437 → -0.0129/-0.0040`), persisting even at `86–90%` claim survival in Gate v2.0 (`0.0130/0.0178`). | **C4 — Preserve Analytical Structure:** Never stitch isolated atomic claims into a tearsheet. Narrative synthesis, comparative framing, and risk caveats remain intact and tied in situ via inline handles (`[c1]`, `[m1]`, `[s1]`). |
 | **`diligence-gate` (Part 2)** `#diligence-gate-v2-1-redaction`, `#diligence-gate-stage5-reserve` | Across `159` Stage 3 proposals, `0/159` answers embedded claim IDs, and **`26.4%` (`1,250/4,728`)** of base and **`29.8%` (`1,739/5,836`)** of RL prose numeric tokens did not appear verbatim in admitted `claims[]`. Gate v2.1 Pass-2 anti-smuggling blocked **`310` smuggled prose numbers** across pooled `N=134` (`1.48×` more on RL). | **C5 — Mandatory Prose Anti-Smuggling Guard:** Every numeric literal in rendered tearsheet prose must bind explicitly to an admitted `TypedCell` or `DerivedMetricAST` output (modulo a strict structural allowlist for form labels/dates/statutes). |
@@ -63,7 +64,7 @@ Generic RAG chat tools fail credit workflows for four empirically documented rea
 - **The Audit Tax:** Because analysts cannot trust *which* figures are grounded without re-checking *every* number manually, auditing an AI chat memo destroys its time savings while introducing career-ending IC-memo error risk.
 
 #### The Tieout Wedge: Deterministic Tie-Out Compiler
-**Tieout** is an **auditable credit workpaper compiler**, not a RAG chatbot. It compiles pinned SEC EDGAR 10-K filings into a typed intermediate representation (`FilingLedger`), exposes short session aliases (`[c1]`, `[s1]`) to the LLM proposer, verifies every handle, prose number, and `DerivedMetricAST` deterministically (zero LLM in the verifier), executes bounded 1-turn `D_only` repair on deterministic violations, and emits a **click-to-verify workpaper** where every figure snaps directly to its immutable raw EDGAR source cell and calculation proof.
+**Tieout** is an **auditable credit workpaper compiler**, not a RAG chatbot. It compiles pinned SEC EDGAR 10-K filings into a typed intermediate representation (`FilingLedger`), exposes short session aliases (`[c1]`, `[s1]`) to the LLM proposer, verifies every handle, semantic binding, prose number, and `DerivedMetricAST` deterministically (zero LLM in the verifier), cleanly withholds any claim that fails (bounded 1-turn `D_only` repair exists but is disabled by default in v1.1), and emits a **click-to-verify workpaper** where every figure snaps directly to its immutable raw EDGAR source cell and calculation proof.
 
 #### Lineage & Strict Scope Boundary
 
@@ -89,7 +90,7 @@ flowchart TB
     subgraph L1["Layer 1 · Typed Filing Ledger — deterministic"]
         PARSE["Track A iXBRL · Track B HTML tables<br/>NFKC narrative canonicalizer"]
         LEDGER[("FilingLedger<br/>TypedCell · CanonicalSpan<br/>NotReadEntry")]
-        ALIAS["HandleAliasMap<br/>c:10K25:T14:R04:C02 ⇄ c1"]
+        ALIAS["HandleAliasMap<br/>c:10-K_…:T014:R04:C02 ⇄ c1"]
         PARSE --> LEDGER --> ALIAS
     end
 
@@ -97,25 +98,25 @@ flowchart TB
         LLM["LLM Credit Proposer<br/>tearsheet prose + [@c1] handles<br/>+ DerivedMetricAST"]
     end
 
-    subgraph L2["Layer 2 · Verify & Repair — zero LLM"]
-        GATE["Expand aliases → canonical IDs<br/>4-stage cascade: IDs · AST math<br/>smuggling · conflicts"]
+    subgraph L2["Layer 2 · Verify & Withhold — zero LLM"]
+        GATE["Expand aliases → canonical IDs<br/>2.1 IDs & semantic binding<br/>2.2 AST math · 2.3 smuggling"]
         DIAG["diagnose()<br/>→ RepairTrace"]
-        BK["Sole-writer<br/>Bookkeeper"]
-        GATE -- "pass" --> BK
+        BK["Sole-writer Bookkeeper<br/>2.4 conflict tagging · trust tier"]
+        GATE -- "no violations" --> BK
         GATE -- "violation" --> DIAG
-        DIAG -- "no hint or<br/>turn 1 spent" --> BK
+        DIAG -- "withhold<br/>(v1.1 default)" --> BK
     end
 
-    subgraph L3["Layer 3 · Auditable Workpaper — post-M4"]
-        BUNDLE[("WorkpaperBundle JSON<br/>claims · ASTs · trust tiers")]
-        VIEW["Split-pane viewer<br/>tearsheet ⇄ raw 10-K bytes<br/>NotRead footer"]
+    subgraph L3["Layer 3 · Workpaper Export — Python"]
+        BUNDLE[("WorkpaperBundle JSON<br/>claims · ASTs · badges<br/>raw byte excerpts")]
+        VIEW["Static HTML click-to-verify viewer<br/>+ live-formula .xlsx<br/>NotRead footer"]
         BUNDLE --> VIEW
     end
 
     EDGAR --> PARSE
     ALIAS -- "short handles only" --> LLM
     LLM -- "proposal" --> GATE
-    DIAG -. "repair hint<br/>turn 0 · failing claims only" .-> LLM
+    DIAG -. "repair hint · OFF by default<br/>turn 0 · failing claims only" .-> LLM
     BK -- "WorkpaperClaim + tier" --> BUNDLE
     LEDGER -. "ByteAnchor<br/>click-to-verify" .-> VIEW
 
@@ -123,9 +124,10 @@ flowchart TB
     classDef store fill:#eef3fb,stroke:#4a6fa5,color:#13243d
     class LLM prob
     class EDGAR,LEDGER,BUNDLE store
+    linkStyle 9 stroke:#9a9a9a,color:#6b6b6b
 ```
 
-The LLM is the only probabilistic component, and it never touches canonical IDs, raw bytes, or the admission decision. It sees short handles going in, its output is checked by deterministic code coming out, and it gets at most one repair turn, only when `diagnose()` gives it a concrete hint. Every admitted figure keeps its `ByteAnchor`, so the viewer can jump straight from any number to its raw EDGAR bytes.
+The LLM is the only probabilistic component, and it never touches canonical IDs, raw bytes, or the admission decision. It sees short handles going in, and its output is checked by deterministic code coming out. Under the v1.1 withhold-first default, any claim that fails verification is withheld on turn 0; the grey edge is the bounded 1-turn `D_only` repair path, which stays off until `M2-B2` passes. Every admitted figure keeps its `ByteAnchor`, so the viewer can jump straight from any number to its raw EDGAR bytes.
 
 ---
 
@@ -171,78 +173,86 @@ flowchart LR
    - Strips inline page numbers (`\n99\n`) and running headers/footers; applies Unicode NFKC normalization; canonicalizes curly quotes/apostrophes (`’` → `'`) and whitespace.
    - Stores a sparse monotonic `char_to_raw_byte_map` mapping canonical offsets back to exact raw EDGAR HTML byte positions, plus `prev`/`next` `context_span_ids` to prevent clipped-quote distortion.
 5. **Deterministic Session Alias Map (`HandleAliasMap`):**
-   - Canonical ledger IDs (`c:10K25:T14:R04:C02`, `s:10K25:N11:P004`) guarantee global stability across multi-filing future extensions.
-   - Before prompting, `HandleAliasMap` builds a deterministic, bijective short-handle view (`c1..cN`, `s1..sM`) so the LLM never suffers typo churn on 24-character canonical IDs.
+   - Canonical ledger IDs embed the full `filing_id` (`{form}_{cik10}_{accession}`) so they stay globally unique across future multi-filing ledgers: Track B cells `c:10-K_0000885639_000119312526115982:T014:R04:C02`, Track A cells `c:10-K_…:IX_BS:0021`, narrative spans `s:10-K_…:NOTE_DEBT:P0006`, metrics `m:10-K_…:m11`.
+   - Before prompting, `HandleAliasMap` builds a deterministic, bijective short-handle view (`c1..cN`, `s1..sM`, `m1..mK`) so the LLM never re-transcribes ~50-character canonical IDs.
 
 ---
 
-#### Layer 2 — Zero-LLM Verifier-Guided Repair & Cascade Engine (Python 3.12)
+#### Layer 2 — Zero-LLM Verification Cascade & Withhold-First Admission (Python 3.12)
 
-Layer 2 enforces strict **zero-LLM verification** in v1: every check in the admission cascade is deterministic Python code over `Decimal` arithmetic and canonical ledger indices.
+Layer 2 enforces strict **zero-LLM verification** in v1: every check in the admission cascade is deterministic Python code over `Decimal` arithmetic and canonical ledger indices (`src/tieout/verify/`, orchestrated by `verify_workpaper()` in `bookkeeper.py`). Stages 2.1–2.3 do not short-circuit: all three run on every claim and their violations are collected, then `diagnose()` is called once per failing claim. Stage 2.4 is not a gate; it only tags claims that have already passed.
 
 ```mermaid
 flowchart TD
-    PROP["LLM Credit Proposer<br/>reads short aliases c1, s1<br/>emits tearsheet + handles + ASTs"]
-    EXP["Expand via HandleAliasMap<br/>c1, s1 → canonical IDs"]
+    PROP["LLM Credit Proposer<br/>reads short aliases c1, s1<br/>emits ClaimProposal[] + DerivedMetricAST[]"]
+    EXP["Expand via HandleAliasMap<br/>c1, s1, m1 → canonical IDs"]
 
-    subgraph GATE["Deterministic verification cascade — zero LLM"]
-        V1["2.1 Handle & canonical-term check<br/>ID_UNKNOWN · UNGROUNDED_ENTITY"]
-        V2["2.2 Restricted AST DAG evaluator<br/>CYCLE_ERROR · UNIT_MISMATCH · MATH_MISMATCH"]
+    subgraph GATE["Stages 2.1–2.3 — all run, violations collected (zero LLM)"]
+        V1["2.1 Handles, byte anchors & semantic binding<br/>ID_UNKNOWN · UNGROUNDED_ENTITY<br/>entities · expected cell labels<br/>operand roles · entity-number swaps"]
+        V2["2.2 Restricted AST DAG evaluator<br/>MATH_MISMATCH · UNIT_MISMATCH<br/>SCALE_MISMATCH · MISSING_OPERAND<br/>cycles rejected"]
         V3["2.3 Prose anti-smuggling scanner<br/>SMUGGLED_NUMBER"]
-        V4["2.4 Cross-table conflict detector<br/>face principal vs carrying value"]
-        V1 --> V2 --> V3 --> V4
+        V1 --> V2 --> V3
     end
 
     DIAG{"Artifact-only diagnose()<br/>emits RepairTrace"}
-    REP["1-turn D_only repair<br/>failing claims only<br/>verified claims stay frozen"]
-    BK["Sole-writer Bookkeeper admission"]
+    REP["1-turn D_only repair<br/>OFF by default (v1.1)<br/>failing claims only · verified frozen"]
 
-    T1(["DETERMINISTIC_EXACT"])
-    T2(["DERIVED_AST"])
-    T3(["CONFLICT_FLAGGED<br/>both figures shown"])
-    T4(["UNVERIFIED_WITHHELD<br/>gap card, never [REDACTED]"])
+    subgraph ADMIT["Sole-writer Bookkeeper admission"]
+        V4["2.4 Conflict tagging<br/>face vs carrying · same-date cash"]
+        T1(["DETERMINISTIC_EXACT<br/>badge: CELL_BOUND"])
+        T2(["DERIVED_AST<br/>badge: FORMULA_CHECKED"])
+        T3(["CONFLICT_FLAGGED<br/>both figures shown"])
+        T5(["SPAN_QUOTED<br/>narrative span only"])
+        T4(["UNVERIFIED_WITHHELD<br/>badge: WITHHELD · gap card"])
+    end
 
     PROP --> EXP --> V1
-    V4 -- "all checks pass" --> BK
+    GATE -- "no violations" --> V4
     GATE -- "any violation" --> DIAG
-    DIAG -- "actionable hint AND turn = 0" --> REP
-    REP -- "revised failing claims" --> EXP
-    DIAG -- "no hint OR turn = 1 spent" --> BK
-    BK --> T1 & T2 & T3 & T4
+    V4 -- "conflict found" --> T3
+    V4 -- "cites a metric" --> T2
+    V4 -- "cites a cell" --> T1
+    V4 -- "spans only" --> T5
+    DIAG -- "default · no hint · or turn 1" --> T4
+    DIAG -. "hint AND turn 0<br/>AND repair_enabled" .-> REP
+    REP -. "revised failing claims" .-> EXP
 
     classDef prob fill:#fff4e0,stroke:#d9822b,stroke-width:2px,stroke-dasharray:5 3,color:#3a2a10
+    classDef off fill:#f3f3f3,stroke:#9a9a9a,stroke-dasharray:4 3,color:#555
     classDef ok fill:#eaf6ee,stroke:#3d8b57,color:#12301c
     classDef warn fill:#fff8e1,stroke:#c99a1e,color:#3a2e08
     classDef gap fill:#fbeeee,stroke:#b54a4a,color:#3d1313
-    class PROP,REP prob
-    class T1,T2 ok
+    class PROP prob
+    class REP off
+    class T1,T2,T5 ok
     class T3 warn
     class T4 gap
 ```
 
 1. **Structured Proposal Over Short Aliases:**
-   - The LLM reads credit-relevant ledger tables and narrative spans annotated with `[c1]`, `[s1]` handles and emits the 4-module tearsheet with inline handles (`[@c1]`, `[@m1]`, `[@s1]`), `WorkpaperClaim[]`, and `DerivedMetricAST[]`.
-2. **Alias Expansion + 4-Stage Deterministic Verification Cascade:**
-   - **Stage 2.1 — Handle, Offset & Canonical Term Check:** Expands short aliases via `HandleAliasMap`; checks handle existence (`ID_UNKNOWN`) and exact canonical term/entity presence against cited `CanonicalSpan`s + `FilingLedger.issuer_aliases` (`UNGROUNDED_ENTITY`).
-   - **Stage 2.2 — Restricted AST DAG Evaluator:** Topologically sorts `DerivedMetricAST` nodes (rejecting cycles), validates unit compatibility and `Decimal` scaling (`scale_exp`), evaluates exact arithmetic, and checks rendered display strings within half-ULP rounding (`MATH_MISMATCH`, `UNIT_MISMATCH`, `CYCLE_ERROR`).
-   - **Stage 2.3 — Prose Anti-Smuggling Scanner:** Scans every numeric literal in rendered prose. Every number must bind explicitly to an admitted `TypedCell` or `DerivedMetricAST` output (excluding allowlisted structural tokens such as filing years, `10-K`, `ASC 842`, `Note 11`). Any unbound literal triggers `SMUGGLED_NUMBER`.
-   - **Stage 2.4 — Cross-Table Conflict Detector:** Compares semantically linked balance figures within the 10-K (e.g., Balance Sheet total debt carrying value vs. Debt Note aggregate principal face value; Cash vs. Restricted Cash totals) and attaches `CONFLICT_FLAGGED` notices when discrepancies exceed materiality thresholds rather than letting prose silently pick one number.
-3. **Strict Zero-LLM `D_only` 1-Turn Repair Loop:**
-   - Artifact-only `diagnose()` builds a `RepairTrace` strictly from the failing fragment and `FilingLedger` state (zero ground truth).
-   - **Handles non-numeric alias misses deterministically (Lock #3):** If a prose claim uses an unanchored alias or acronym (e.g., `"OPEB"` or `"The Firm"`), `diagnose()` emits an `UNGROUNDED_ENTITY` repair hint instructing the proposer either to substitute the filing's exact canonical phrase from the cited `span_id` or to cite the `span_id` where the filing defines the alias.
-   - **`D_only` Trigger:** Fires **only** when `diagnose()` produces an actionable hint, capped strictly at **1 repair turn**, scoped exclusively to failing claims (already-verified claims remain frozen).
-   - **Clean Withholding Fallback:** Any claim still failing after turn 1 (or lacking an actionable hint) is cleanly withheld behind an explicit `UNVERIFIED_WITHHELD` gap card—never excised mid-sentence with `[REDACTED]` holes.
+   - The LLM reads credit-relevant ledger tables and narrative spans annotated with `[c1]`, `[s1]` handles and emits the 4-module tearsheet as `ClaimProposal[]` (inline handles `[@c1]`, `[@m1]`, `[@s1]`; cited cell/span/metric IDs; `referenced_entities`; `expected_cell_labels` declaring what each cited cell is supposed to be) plus `DerivedMetricAST[]`.
+2. **Alias Expansion + 3-Stage Deterministic Verification + Conflict Tagging:**
+   - **Stage 2.1 — Handles, Byte Anchors & Semantic Binding:** Expands short aliases via `HandleAliasMap`; checks that every handle exists and its `ByteAnchor` lies inside the pinned filing (`ID_UNKNOWN`). Then runs the semantic-binding guards added after the M2/M3-v1 audit, all emitting `UNGROUNDED_ENTITY`: (a) referenced entities must appear in cited spans/cells or `FilingLedger.issuer_aliases`; (b) each `expected_cell_labels` entry must share content tokens with the cited cell's `row_header_path` / `col_header_path`; (c) AST operand variable roles inferred from operand names (e.g., an `ocf` or `capex` operand must bind to an operating/investing cash-flow row, never total debt or total assets) must align with the bound cells' headers; (d) inline entity-number swap check (a handle placed next to a label that belongs to a different ledger row). These guards are the deterministic defense measured by `M2-B2`.
+   - **Stage 2.2 — Restricted AST DAG Evaluator:** Evaluated once per batch up front. Topologically sorts `DerivedMetricAST` nodes (rejecting cycles via `verification_status = "CYCLE_ERROR"`), validates unit compatibility and `Decimal` scaling (`scale_exp`), evaluates exact arithmetic, and checks rendered display strings within half-ULP rounding. Failures on cited metrics propagate to the claim as `MATH_MISMATCH`, `UNIT_MISMATCH`, `SCALE_MISMATCH`, or `MISSING_OPERAND`.
+   - **Stage 2.3 — Prose Anti-Smuggling Scanner:** Scans every numeric literal in rendered prose. A number passes only if it is (a) bound by an inline handle to a `TypedCell` or `DerivedMetricAST` output, (b) found verbatim (boundary-checked) in a cited `CanonicalSpan`, or (c) an allowlisted structural token (filing years/dates, `10-K`, `ASC 842`, `Note 11`, ratio denominators such as `to 1.00`, relative period phrases such as `Year 1`, and tranche coupon labels verified verbatim in a cited span or row header). Anything else triggers `SMUGGLED_NUMBER`.
+   - **Stage 2.4 — Cross-Table Conflict Tagging (post-pass, not a gate):** Ledger-wide conflict pairs are detected once up front (Balance Sheet total debt carrying value vs. Debt Note aggregate principal face value; same-date `INSTANT` ending unrestricted cash vs. cash + restricted cash, excluding beginning-of-year and cash-flow change rows). They are attached only to claims with zero violations that cite an involved cell or metric, upgrading the tier to `CONFLICT_FLAGGED` so both figures are shown side by side. A conflict never withholds a claim or triggers `diagnose()`. Clean claims without a conflict are tiered by what they cite: any metric → `DERIVED_AST`; any cell → `DETERMINISTIC_EXACT`; narrative spans only → `SPAN_QUOTED`.
+3. **`D_only` 1-Turn Repair Loop (Disabled by Default in v1.1):**
+   - Artifact-only `diagnose()` always builds a `RepairTrace` strictly from the failing fragment and `FilingLedger` state (zero ground truth), so withheld claims carry an inspectable reason.
+   - **Withhold-First Default (Lock #3):** `run_proposer_pipeline(repair_enabled=False)` withholds every failing Turn-0 claim, and `build_workpaper_bundle(repair_mode="WITHHOLD_ONLY")` reverts any Turn-1 repaired claim to `UNVERIFIED_WITHHELD` before export. Repair re-enables only after `M2-B2` (`≤ 2.0%` semantic misbinding on admitted claims) passes.
+   - **When enabled:** fires **only** when `diagnose()` produces an actionable hint on turn 0 (`RepairTrace` refuses `repair_triggered` otherwise), capped at **1 repair turn**, scoped to failing claims (verified claims stay frozen). `UNGROUNDED_ENTITY` hints instruct the proposer to use the filing's canonical phrase or cite the defining `span_id`. `SMUGGLED_NUMBER` candidate cells must share the smuggled number's unit, align semantically with its prose clause, and match within a `0.5%` relative tolerance; unitless bare scalars (`Year 1`, `12-month`, `2.0 to 1.0`) never get candidates, and when nothing aligns none are offered (the Candidate-Cell Stuffing guard).
+   - **Clean Withholding:** Any withheld claim appears as an explicit `UNVERIFIED_WITHHELD` gap card, never excised mid-sentence with `[REDACTED]` holes.
 
 ---
 
-#### Layer 3 — Auditable Workpaper & Distribution Surface (Post-M4)
+#### Layer 3 — Workpaper Export & Distribution Surface (Python, Shipping in v1.1)
 
-Layer 3 is a thin, static TypeScript split-pane web viewer consuming immutable `WorkpaperBundle` JSON artifacts—built **only after M1–M4 pass**:
-- **Left Pane:** 4-Module Credit Tearsheet (`Debt Maturity Wall`, `Liquidity & Runway`, `Leverage & Interest Coverage`, `Footnote & Covenant Traps`) badged strictly by deterministic trust tier (`CELL`, `AST`, `SPAN`, `CONFLICT`, `WITHHELD / NOT READ`).
-- **Right Pane:** Synchronized immutable raw EDGAR 10-K HTML viewer scrolling directly to `[raw_byte_start, raw_byte_end]` inside its full table header / paragraph context (`prev`/`next` spans).
-- **Expandable AST Proof Drawer:** Clicking any `AST` metric expands the exact symbolic formula, resolved leaf `TypedCell` values and scale conversions, exact `Decimal` result, and one-click CSV/Excel formula export.
-- **Persistent `NotRead` Footer:** Displays pinned accession number, SHA-256 digest, verified-vs-withheld counts, and every unparsed table or uningested exhibit (e.g., Exhibit 4.x/10.x credit agreements).
-- **Zero-Warm-Intro Distribution Loop:** Static, shareable public teardowns of topical stressed/high-yield 10-K filings published directly to credit communities—letting analysts verify any number in `<500ms` with one click.
+Per Locks #1 and #2, Layer 3 ships now as a Python export stage (`src/tieout/export/`, driven by `scripts/build_workpapers.py` into `dist/workpapers/`), not as a post-M4 TypeScript app:
+- **`WorkpaperBundle` (`bundle.py`):** Self-contained JSON compiled from the ledger, admitted/withheld claims, and evaluated ASTs. Re-verifies the pinned 10-K's SHA-256, embeds raw EDGAR table/passage excerpts annotated with exact `[raw_byte_start, raw_byte_end]`, enforces `WITHHOLD_ONLY` mode by default, and downgrades any legacy `DETERMINISTIC_EXACT` claim with zero cited cells and metrics (from runs saved before v1.1.1) to `SPAN_QUOTED`.
+- **Honest Trust Badges (Lock #4):** Internal tiers map to user-facing badges that describe only what deterministic code proved: `DETERMINISTIC_EXACT` → **`CELL_BOUND`**, `DERIVED_AST` → **`FORMULA_CHECKED`**, `SPAN_QUOTED` → **`SPAN_QUOTED`** (numbers appear verbatim in a cited passage; no table-cell binding), `CONFLICT_FLAGGED` → **`CONFLICT_FLAGGED`**, `UNVERIFIED_WITHHELD` → **`WITHHELD`**.
+- **Static Split-Pane Viewer (`viewer.py`):** Single self-contained HTML file with no runtime dependencies. Left pane: 4-module credit tearsheet (`Debt Maturity Wall`, `Liquidity & Runway`, `Leverage & Interest Coverage`, `Footnote & Covenant Traps`) with badge filters and instant hover tooltips showing the bound `row_header_path`, `col_header_path`, `period_end`, and `scale_exp`. Right pane: the pinned raw EDGAR excerpt scrolled to the cited byte range. An expandable **AST Proof Drawer** shows each formula with clickable leaf operands.
+- **Live-Formula Excel (`excel.py`):** `.xlsx` workbook whose `Derived_Metrics_Live` sheet compiles each `DerivedMetricAST.formula_expr` into a live Excel formula referencing `Bound_Source_Cells`, with zero hardcoded metric outputs.
+- **Persistent `NotRead` Footer:** Pinned accession number, SHA-256 digest, badge counts, repair mode (`Strict Verify` = `WITHHOLD_ONLY`), and every unparsed table or uningested exhibit (e.g., Exhibit 4.x/10.x credit agreements).
+- **Distribution Loop (P0):** Static, shareable teardowns of topical stressed/high-yield 10-K filings shown to credit analysts for discovery interviews, letting them verify any number with one click.
 
 ---
 
@@ -254,19 +264,21 @@ Canonical Python 3.12 Pydantic v2 contracts live in [`src/tieout/schemas.py`](..
 
 | Contract | Purpose & Key Invariants |
 | :--- | :--- |
-| **`PinnedFiling`** | Immutable SEC EDGAR filing record: `filing_id`, `cik`, `accession_number`, `form_type`, `filing_date`, `period_end`, `source_url`, `sha256`, `byte_length`, `local_path`. |
+| **`PinnedFiling`** | Immutable SEC EDGAR filing record: `filing_id`, `cik`, `accession_number`, `form_type`, `filing_date`, `period_end`, `primary_document`, `source_url`, `sha256`, `byte_length`, `local_path`, `pinned_at`. |
 | **`ByteAnchor`** | Lossless raw source pointer: `filing_id`, `raw_byte_start >= 0`, `raw_byte_end > raw_byte_start`, optional `dom_selector`. |
 | **`TypedCell`** | Atomic tabular datum: `cell_id`, `filing_id`, `table_id`, `raw_text`, `decimal_value: Decimal`, `scale_exp: int`, `unit`, `period_type`, `period_start`, `period_end`, `row_header_path`, `col_header_path`, `xbrl_tag`, `footnote_refs`, `source_anchor: ByteAnchor`, `extraction_source` (`IXBRL` \| `HTML_TABLE_PARSER`). |
 | **`CanonicalSpan`** | Normalized narrative unit: `span_id`, `filing_id`, `section_path`, `canonical_text`, `raw_anchor: ByteAnchor`, strictly monotonic `char_to_raw_byte_map`, `prev_span_id`, `next_span_id`. |
-| **`NotReadEntry`** | Explicit accounting for unparsed tables, image schedules, excluded exhibits, or fetch failures (`entry_id`, `filing_id`, `reason`, `location_hint`, optional `raw_anchor`). |
-| **`FilingLedger`** | Immutable container binding `issuer_cik`, `issuer_name`, `issuer_aliases`, `parser_version`, `filings`, `cells`, `spans`, `not_read`. |
+| **`NotReadEntry`** | Explicit accounting for unparsed tables, image schedules, excluded exhibits, or fetch failures (`entry_id`, `filing_id`, `reason` (`IMAGE_TABLE` \| `MALFORMED_TABLE_GRID` \| `EXCLUDED_EXHIBIT` \| `UNSUPPORTED_FORMAT` \| `FETCH_FAILED` \| `UNPARSEABLE_SCALE`), `location_hint`, `detail`, optional `raw_anchor`). |
+| **`FilingLedger`** | Immutable container binding `ledger_id`, `issuer_cik`, `issuer_name`, `issuer_aliases`, `parser_version`, `filings`, `cells`, `spans`, `not_read`. |
 | **`HandleAliasMap`** | Deterministic, strictly bijective per-run mapping between canonical IDs (`c:...`, `s:...`, `m:...`) and short LLM session handles (`c1`, `s1`, `m1`). |
-| **`DerivedMetricAST`** | Acyclic arithmetic node: `metric_id`, `label`, `basis` (`GAAP` \| `NON_GAAP_MANAGEMENT` \| `ANALYST_BRIDGE`), restricted `formula_expr`, typed `operands` (`CELL` \| `METRIC`, no ungrounded raw literals), `result_unit`, deterministically computed `computed_decimal: Decimal | None`, `claimed_display`, `verification_status`. |
-| **`RepairTrace`** | Artifact-only diagnostic log: `trace_id`, `turn_index` (`0` \| `1`), `target_claim_id`, `violation_code`, `offending_fragment`, optional `deterministic_hint`, `candidate_refs`, `repair_triggered` (`D_only` invariant: true iff hint exists and `turn_index == 0`), `post_repair_outcome`. |
-| **`WorkpaperClaim`** | Sole-writer admitted workpaper unit: `claim_id`, `module`, `prose_template`, `cited_cell_ids`, `cited_span_ids`, `cited_metric_ids`, `trust_tier` (`DETERMINISTIC_EXACT` \| `DERIVED_AST` \| `CONFLICT_FLAGGED` \| `UNVERIFIED_WITHHELD`), `conflicts`, `repair_traces`. |
+| **`ClaimProposal`** *(in `verify/bookkeeper.py`)* | Unverified proposer claim entering Layer 2: `claim_id`, `module`, `prose_template`, `cited_cell_ids`, `cited_span_ids`, `cited_metric_ids`, `referenced_entities`, `expected_cell_labels` (cell handle → expected row label, checked in Stage 2.1). |
+| **`DerivedMetricAST`** | Acyclic arithmetic node: `metric_id`, `label`, `basis` (`GAAP` \| `NON_GAAP_MANAGEMENT` \| `ANALYST_BRIDGE`), restricted `formula_expr`, typed `operands` (`CELL` \| `METRIC`, no ungrounded raw literals), `result_unit`, deterministically computed `computed_decimal: Decimal | None`, `claimed_display`, `verification_status` (`PENDING` \| `VERIFIED` \| `MATH_MISMATCH` \| `UNIT_MISMATCH` \| `CYCLE_ERROR` \| `MISSING_OPERAND`). |
+| **`RepairTrace`** | Artifact-only diagnostic log: `trace_id`, `turn_index` (`0` \| `1`), `target_claim_id`, `violation_code` (`ID_UNKNOWN` \| `UNGROUNDED_ENTITY` \| `SMUGGLED_NUMBER` \| `MATH_MISMATCH` \| `UNIT_MISMATCH` \| `SCALE_MISMATCH` \| `MISSING_OPERAND`), `offending_fragment`, optional `deterministic_hint`, `candidate_refs`, `repair_triggered` (`D_only` invariant: true iff hint exists and `turn_index == 0`), `post_repair_outcome`. |
+| **`WorkpaperClaim`** | Sole-writer admitted workpaper unit: `claim_id`, `module`, `prose_template`, `cited_cell_ids`, `cited_span_ids`, `cited_metric_ids`, `trust_tier` (`DETERMINISTIC_EXACT` \| `DERIVED_AST` \| `SPAN_QUOTED` \| `CONFLICT_FLAGGED` \| `UNVERIFIED_WITHHELD`), `conflicts` (`ClaimConflict`: `FACE_VS_CARRYING` \| `RESTRICTED_VS_UNRESTRICTED_CASH` \| `CROSS_FILING_UPDATE` \| `TABLE_VS_PROSE_MISMATCH`), `repair_traces`. |
+| **`WorkpaperBundle`** *(in `export/bundle.py`)* | Layer 3 export payload: filing metadata + SHA-256, claims with user-facing badges, evaluated ASTs, raw byte-annotated EDGAR excerpts, `not_read`, and `repair_mode` (`WITHHOLD_ONLY` default \| `D_ONLY_1TURN`). |
 
 #### Non-Negotiable Epistemic Invariants
-1. **Refusal / Withholding Over Confabulation:** Missing disclosures or claims still failing after turn 1 emit explicit `UNVERIFIED_WITHHELD` or `NOT_READ` gaps—never interpolated guesses.
+1. **Refusal / Withholding Over Confabulation:** Missing disclosures or claims failing verification (on turn 0 under the v1.1 withhold-first default, or after turn 1 when repair is enabled) emit explicit `UNVERIFIED_WITHHELD` or `NOT_READ` gaps—never interpolated guesses.
 2. **Zero Unverified Numeric Smuggling:** No rendered prose may contain an unbound numeric literal outside the explicit structural allowlist.
 3. **Immutable Source-Offset Provenance:** Every `cell_id` and `span_id` resolves deterministically to an exact `[raw_byte_start, raw_byte_end]` range inside a SHA-256-pinned SEC EDGAR filing.
 4. **DAG Acyclicity & Exact `Decimal` Hygiene:** All `DerivedMetricAST` graphs are acyclic, float-free (`Decimal` only), unit-checked, and scale-normalized strictly from `TypedCell.scale_exp`.
