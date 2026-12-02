@@ -369,8 +369,14 @@ def run_proposer_pipeline(
     base_alias_map: HandleAliasMap | None = None,
     turn0_max_tokens: int = 8192,
     turn1_max_tokens: int = 8192,
+    repair_enabled: bool = False,
 ) -> ProposerRunResult:
-    """Execute Turn-0 proposal, Bookkeeper verification, paired redaction, and 1-turn D_only repair."""
+    """Execute Turn-0 proposal, Bookkeeper verification, paired redaction, and optional 1-turn repair.
+
+    Per v1.1 withhold-first policy, ``repair_enabled`` defaults to ``False`` (failing Turn-0
+    claims stay cleanly ``UNVERIFIED_WITHHELD`` with zero repair calls). Pass
+    ``repair_enabled=True`` explicitly to evaluate the bounded 1-turn ``D_only`` repair loop.
+    """
     alias_base = base_alias_map if base_alias_map is not None else HandleAliasMap.from_ledger(ledger)
     rendered = render_ledger_for_proposer(ledger, alias_base)
     filing_id = next(iter(ledger.filings.keys()))
@@ -408,12 +414,30 @@ def run_proposer_pipeline(
         turn0_proposals, turn0_res, alias_map=alias_t0
     )
 
-    # 4. Bounded 1-Turn D_only Repair (ONLY for Turn-0 claims with repair_triggered=True).
-    repair_target_ids = set(turn0_res.claims_needing_repair)
+    # 4. Bounded 1-Turn D_only Repair (ONLY when repair_enabled=True and repair_triggered=True).
+    repair_target_ids = set(turn0_res.claims_needing_repair) if repair_enabled else set()
     turn0_prop_by_id = {p.claim_id: p for p in turn0_proposals}
     turn0_claim_by_id = {c.claim_id: c for c in turn0_res.claims}
 
     if not repair_target_ids:
+        final_t0_claims = turn0_res.claims
+        if not repair_enabled and turn0_res.claims_needing_repair:
+            # Mark skipped Turn-0 hints cleanly WITHHELD in withhold-only mode.
+            final_t0_claims = tuple(
+                c.model_copy(
+                    update={
+                        "repair_traces": tuple(
+                            rt.model_copy(update={"post_repair_outcome": "WITHHELD"})
+                            if rt.post_repair_outcome is None
+                            else rt
+                            for rt in c.repair_traces
+                        )
+                    }
+                )
+                if c.trust_tier == "UNVERIFIED_WITHHELD"
+                else c
+                for c in turn0_res.claims
+            )
         return ProposerRunResult(
             ticker=ticker,
             cik=ledger.issuer_cik,
@@ -426,7 +450,7 @@ def run_proposer_pipeline(
             turn0_proposals=tuple(turn0_proposals),
             turn0_result=turn0_res,
             turn1_result=None,
-            final_claims=turn0_res.claims,
+            final_claims=final_t0_claims,
             final_metrics=turn0_res.metrics,
             redaction_baseline=redaction_res,
             repair_called=False,

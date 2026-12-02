@@ -1,20 +1,22 @@
 # Tieout — Product & System Architecture
 
-> **Status:** `LOCKED — v1.0 (2026-12-01)`  
-> **Initial Wedge:** Public Credit & Distressed-Debt Diligence (Click-to-Verify 10-K Credit Tearsheets)  
-> **Governing Principle:** *Probabilistic models propose analysis; deterministic systems canonicalize filings, verify provenance and arithmetic, drive bounded repair, and decide what is admitted into a workpaper.*
+> **Status:** `LOCKED — v1.1 Business Validation Pivot (2026-12-02)` *(supersedes v1.0 pre-UI gate)*  
+> **Initial Wedge:** Public Credit & Distressed-Debt Diligence (Click-to-Verify 10-K Tearsheets + Live-Formula Audited Excel Workbooks → Exhibit 4.x/10.x Credit Agreement & Indenture Expansion)  
+> **Governing Principle:** *Probabilistic models propose analysis; deterministic systems canonicalize filings, verify provenance, semantic bindings, and arithmetic, withhold cleanly rather than confabulating, and deliver click-to-verify workpapers and live Excel models.*
 
 ---
 
-## Locked Architecture Decisions (v1.0)
+## Locked Architecture Decisions (v1.1 Business Validation Pivot)
 
-Five architectural decisions are frozen before Phase 1 engineering begins:
+Five v1.0 engineering invariants remain locked, updated with five v1.1 business-readiness locks following `M1-v2 PASS` (`m1-freeze-v2`), `M2/M3-v1 FAIL` (`m2-m3-freeze`, which exposed 67% semantic corruption via Candidate-Cell Stuffing during Turn-1 repair), and external product critique:
 
-1. **Language & Core Boundary:** **Python 3.12** for Layer 1 (Typed Filing Ledger) and Layer 2 (Deterministic Verification & `D_only` Repair Engine), keeping the verification kernel pure and cleanly decoupled from I/O and LLM providers. Layer 3 (Workpaper UI) is a thin static TypeScript viewer built only after M1–M4 pass.
-2. **v1 Filing Scope:** Target a **single latest 10-K** per issuer for M1–M3 (Debt Maturity Wall, Liquidity & Runway, Leverage & Interest Coverage, Footnote/Covenant Traps) before adding multi-filing 10-Q/8-K LTM bridging in M4. Every `TypedCell` retains `filing_id`, `period_start`, and `period_end` so multi-filing bridges plug in without schema breakage.
-3. **Strict Zero-LLM Verification (v1):** The quarantined lexical semantic arbiter is **removed from v1**. Residual non-numeric alias misses (`OPEB`, `"The Firm"`) route strictly through the deterministic `D_only` 1-turn repair loop (instructing the proposer to use the filing's canonical term or cite the `CanonicalSpan` defining the alias). A semantic arbiter is reconsidered *only* if M2 empirically proves lexical false alarms degrade coverage below bar.
-4. **Short Session Handle Aliases:** `FilingLedger` stores canonical long IDs (`c:10K25:T14:R04:C02`, `s:10K25:N11:P004`), while the LLM interacts strictly with short local aliases (`[c1]`, `[s1]`, `[m1]`) via a deterministic, bijective per-run `HandleAliasMap`. Layer 2 expands short aliases back to canonical IDs before verification, eliminating `ID_UNKNOWN` typo churn.
-5. **Track A vs. Track B Parser Split:** Use `edgartools` (MIT) for **Track A** iXBRL fact and primary-statement extraction; concentrate custom engineering on **Track B** (deterministic HTML debt-footnote table grid/scale/superscript parser), NFKC/page-break canonical narrative extraction with lossless raw byte-offset maps, and `NotReadManifest`.
+1. **Language & Core Boundary:** **Python 3.12** for Layer 1 (Typed Filing Ledger), Layer 2 (Pure Zero-LLM Verification Kernel), and Layer 3 Export (`src/tieout/export/`: `WorkpaperBundle`, live-formula audited `.xlsx` workbooks, and zero-dependency static split-pane HTML viewers).
+2. **Product-First Build Order (v1.1 Flip):** Drop the v1.0 *"zero Layer 3 UI until M1–M4 pass"* freeze. Ship real, shareable click-to-verify teardowns + live-formula Excel workbooks over pinned 10-Ks (`dist/workpapers/`) **now** to validate analyst demand before investing further cycles in `M3-v2` repair loops or `M4` multi-filing bridges.
+3. **Withhold-First Production Default (`repair_enabled=False`):** Turn-1 `D_only` repair is **disabled by default** in `run_proposer_pipeline` and Layer 3 `WorkpaperBundle` exports (`repair_mode="WITHHOLD_ONLY"`). Failing Turn-0 claims stay cleanly behind `WITHHELD` gap cards rather than risking Turn-1 semantic stuffing; repair re-enables only after passing the new **`M2-B2` semantic misbinding bar (`≤ 2.0%` on admitted claims)**.
+4. **Epistemically Honest Trust Badges & `<500ms` Semantic Transparency:** Layer 3 maps internal `TrustTier` values to honest user-facing badges—**`CELL_BOUND`** (not "verified truth"), **`FORMULA_CHECKED`**, **`CONFLICT_FLAGGED`**, and **`WITHHELD`**—and surfaces the exact bound `row_header_path`, `col_header_path`, `period_end`, and `scale_exp` on instant hover, plus clickable operand trees inside the AST Proof Drawer.
+5. **Wedge → Moat Product Roadmap (Excel + Exhibit 4.x/10.x Debt Docs):** Single-10-K tearsheets + live-formula `.xlsx` exports are the **top-of-funnel wedge** (competing on auditability against 9fin/Octus/CapIQ, not raw extraction). Analyst discovery interviews using live teardowns will determine whether the first paid expansion is **(a) Exhibit 4.x/10.x Credit Agreement & Indenture Click-to-Verify Ingestion** (covenants, baskets, LME blockers, unrestricted subsidiaries—currently logged transparently in `not_read`) or **(b) Multi-Filing 10-Q/8-K LTM & Pro Forma Excel Bridges (`M4`)**.
+
+*(Retained v1.0 technical locks: single-10-K v1 scope with multi-filing-ready `filing_id`/`period_start`/`period_end`, strict zero-LLM Layer 2 verification, bijective short session aliases via `HandleAliasMap`, and `edgartools` Track A + custom Track B HTML debt-footnote parser.)*
 
 ---
 
@@ -282,32 +284,30 @@ Canonical Python 3.12 Pydantic v2 contracts live in [`src/tieout/schemas.py`](..
 3. **Verbatim Quote ≠ Fair Legal Reading:** Layer 3 renders surrounding `prev`/`next` context spans in the right pane and frames Module 4 strictly as *"Disclosed Footnote Flags & Reading Pointers"*—never legal sign-off on LME blockers or covenant compliance.
 4. **Cross-Filing Bridges & Subsequent-Event Refinancings (Deferred to M4):** Single-10-K scope isolates M1–M3 from restatement/YTD-subtraction noise while keeping `filing_id`, `period_start`, and `period_end` schema-ready for Phase 2b/M4.
 
-#### Preregistered, Falsifiable Engineering Milestones (Pre-UI Gate)
+#### Preregistered, Falsifiable Engineering Milestones (v1.1 Re-Ordered for User Validation)
 
-**Zero Layer 3 UI polish begins until M1–M4 pass on strictly issuer-disjoint sealed reserve splits.** Full M1 protocol is locked in [`docs/M1_PREREG.md`](./M1_PREREG.md).
+**v1.1 Pivot:** Layer 3 click-to-verify teardowns and live-formula Excel workbooks (`src/tieout/export/`, `dist/workpapers/`) ship **immediately after M1** for credit-analyst discovery in `WITHHOLD_ONLY` mode. Confirmatory `M2-v2` (on a fresh sealed `reserve_v3_30.json` split, adding explicit **`M2-B2` Semantic Misbinding** grading) and `M3`/`M4` execute only in directions validated by analyst interviews. Full M1 protocol is locked in [`docs/M1_PREREG.md`](./M1_PREREG.md) and M2/M3-v1 in [`docs/M2_M3_PREREG.md`](./M2_M3_PREREG.md).
 
 | Milestone | Scope & Dataset (Issuer-Disjoint) | Pass Bar (Preregistered) | Falsification / Kill Signal |
 | :--- | :--- | :--- | :--- |
-| **M1 — Upstream Ledger Fidelity** | Single latest 10-K per issuer; calibrate on `data/splits/dev_20.json`, freeze parser, evaluate prospectively on sealed `data/splits/reserve_30.json` (30 unseen HY issuers). | `≥95.0%` exact `(decimal_value, scale_exp, period, row/col header)` accuracy on parsed debt/statement tables; `100.0%` raw byte-offset round-trip integrity; `0` silent table drops (`100%` unparseable tables in `not_read`). | `<90%` cell accuracy or any silent column-shift corruption → redesign Track B HTML grid/scale parser before touching Layer 2. |
-| **M2 — Out-of-Sample Zero-LLM Verifier Precision** | Freeze Layer 1 + Layer 2 zero-LLM verifier; run untouched on sealed `reserve_30.json` (single latest 10-K); manual G2b audit of `30` denied + `50` admitted claims. | Out-of-sample G2b manual false-alarm rate **`≤15.0%`** (beating `diligence-gate` Stage 5's `46.7%` baseline); **`0/50`** undetected smuggled prose numbers; `G1` retention `≥80%`. | FA `>20%` → audit whether residual lexical alias misses drive the gap (only empirically valid trigger to reconsider a semantic arbiter). |
-| **M3 — `D_only` 1-Turn Repair vs. Post-Hoc Redaction** | Paired A/B test on sealed `reserve_30.json` (single 10-K) comparing Gate v2.1 post-hoc redaction vs. Tieout 1-turn `D_only` repair (Holm-Bonferroni across ≥2 LLM families). | Zero net active-error tick-up over raw draft (reversing Stage 5's `9→16` / `11→17`); `≥+10 pp` higher verified retention vs. redaction; `≤2.0%` new unverified errors on repaired turns. | Repair increases active errors, exceeds `2%` regression rate, or yields `<+5 pp` lift → drop repair loop and use clean block-level withholding. |
-| **M4 — Multi-Filing LTM Bridge & Conflict Recall** | Extend Layer 1–2 to latest 10-K + subsequent 10-Q + refinancing 8-Ks on 15 unseen stressed/HY issuers (testing `filing_id` / `period_start` / `period_end` extensibility). | `≥90%` 4-module completeness; `≥95%` AST LTM bridge accuracy vs. Excel gold; **`≥85%`** recall surfacing face-vs-carrying and subsequent-event discrepancies as `CONFLICT_FLAGGED` (beating `sear-demo`'s `1/5`). | Conflict recall `<70%` or LTM bridge accuracy `<90%` → ship v1 strictly as single-10-K snapshots until cross-filing alignment passes. |
+| **M1 — Upstream Ledger Fidelity** *(v2 PASS)* | Single latest 10-K per issuer; `dev_50` calibration → prospective `reserve_v2_30.json` (`m1-freeze-v2`). | `≥95.0%` exact `(decimal_value, scale_exp, period, row/col header)` accuracy; `100.0%` raw byte-offset round-trip integrity; `0` silent table drops. | `<90%` cell accuracy or any silent column-shift corruption. |
+| **P0 — Analyst Validation Prototype** *(Active — v1.1)* | 3–5 live click-to-verify 10-K teardowns + live-formula `.xlsx` workbooks (`WITHHOLD_ONLY` mode) shown to 5–10 public/distressed credit analysts. | Qualitative & workflow signal on (a) click-to-verify value vs. 9fin/Octus, (b) live Excel export utility, and (c) priority between Exhibit 4.x/10.x indentures vs. multi-filing LTM bridges. | Analysts view 10-K click-to-verify + Excel export as insufficient wedge → pivot immediately to Exhibit 4.x/10.x debt-document verification before investing in M3/M4. |
+| **M2-v2 — Out-of-Sample Verifier Precision & Semantic Binding** | Fresh sealed `reserve_v3_30.json` (disjoint from `dev_50` + retired `reserve_v2_30`); blind audit of `30` denied + `50` admitted claims. | **`M2-A`** G2b FA `≤15.0%`; **`M2-B`** `0/50` undetected smuggled numbers; **`M2-B2` (New)** `≤2.0%` (`≤1/50`) semantic misbinding errors (wrong cell/operand/direction) on admitted claims; **`M2-C`** `G1` retention `≥80%` on ≥1 model family. | `M2-B2 > 2.0%` or `M2-A > 20.0%` → keep `repair_enabled=False` and tighten closed-vocabulary module schemas. |
+| **M3 — `D_only` 1-Turn Repair vs. Withholding/Redaction** *(Gated on M2-v2)* | Paired A/B test on sealed `reserve_v3_30.json` (only re-enabled if `M2-B2` passes). | `0` net active-error tick-up; `≥+10 pp` lift on families with `<90%` T0 pass; `≤2.0%` new semantic/unverified errors on repaired turns. | Any semantic stuffing regression `>2%` → permanently keep `WITHHOLD_ONLY` mode. |
+| **M4 — Paid Moat Expansion (Exhibit 4.x/10.x Indentures or Multi-Filing LTM)** | Determined by P0 analyst interviews: either byte-anchored Exhibit 4.x/10.x credit-agreement covenant/LME verification OR 10-K + 10-Q + 8-K LTM bridges on 15 unseen HY issuers. | `≥95%` AST LTM accuracy / `≥85%` conflict & covenant-clause recall with `100%` byte-offset provenance. | Recall `<70%` → narrow scope to verified single-surface snapshots. |
 
 ---
 
 ### 5. Phased Build & Coherence Map
 
-#### Solo-Builder Roadmap
-- **Phase 1 — Upstream Typed Filing Ledger & M1 Harness (Active):**
-  - Implement SEC-compliant accession pinner (`src/tieout/edgar/pin.py`), Track A (`edgartools` iXBRL extractor), Track B (custom HTML debt-footnote grid/scale/superscript parser), NFKC/page-break narrative canonicalizer with lossless byte maps, and `NotReadManifest` on `dev_20.json`.
-  - **Exit Gate:** Freeze parser commit and pass **M1** on sealed `reserve_30.json`.
-- **Phase 2 — Zero-LLM Verification Kernel, `D_only` Repair & M2–M4 Benchmarks:**
-  - Implement pure decoupled verification kernel (`HandleAliasMap` expansion, ID/offset check, restricted `Decimal` AST DAG evaluator, prose anti-smuggling scanner, cross-table conflict detector, artifact-only `diagnose()`).
-  - Run preregistered M2 and M3 single-10-K benchmarks against frozen Gate v2.1 baseline, then extend to multi-filing LTM bridges for M4.
-  - **Exit Gate:** Pass **M2**, **M3**, and **M4**.
-- **Phase 3 — Static TypeScript Workpaper UI & Live Public Teardowns:**
-  - Build static split-pane click-to-verify viewer over `WorkpaperBundle` JSON + pinned EDGAR HTML, with expandable AST proof drawer and CSV/Excel export.
-  - Publish 5–10 audited public teardowns on topical stressed/high-yield issuers.
+#### Solo-Builder Roadmap (v1.1)
+- **Phase 1 — Upstream Typed Filing Ledger & M1 Harness (`DONE — m1-freeze-v2 PASS`):**
+  - SEC accession pinner, Track A iXBRL, Track B HTML debt-footnote parser, NFKC narrative canonicalizer with lossless byte maps, and `NotReadManifest`.
+- **Phase 2A — Zero-LLM Verification Kernel & Layer 3 Click-to-Verify / Excel Prototype (`ACTIVE — v1.1`):**
+  - Pure decoupled verification kernel (`src/tieout/verify/`) with AST operand & metric semantic binding guards; **withhold-first default** (`repair_enabled=False`).
+  - Static split-pane click-to-verify HTML viewer + audited live-formula `.xlsx` exporter (`src/tieout/export/`, `scripts/build_workpapers.py`, `dist/workpapers/`) over 3+ real stressed 10-K filings for immediate analyst discovery interviews.
+- **Phase 2B — Confirmatory M2-v2 (`M2-B2` Semantic Binding) & Paid Moat Expansion:**
+  - Driven directly by P0 analyst feedback: seal fresh `reserve_v3_30.json` for confirmatory `M2-v2`, and prioritize **Exhibit 4.x/10.x Credit Agreement & Indenture Verification** vs. **Multi-Filing LTM Excel Bridges (`M4`)**.
 
 #### Explicit Non-Goals (Scope Firewall)
 1. **No open-ended RAG chat box** ("Ask anything about this 10-K").

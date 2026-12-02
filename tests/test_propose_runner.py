@@ -352,7 +352,13 @@ def test_runner_turn1_rescues_actionable_claim_and_cleanly_withholds_unrepaired_
     }
 
     prov = _ScriptedProvider([t0_payload, t1_payload])
-    res = run_proposer_pipeline(ticker="ACME", ledger=ledger, provider=prov, base_alias_map=amap)
+    res = run_proposer_pipeline(
+        ticker="ACME",
+        ledger=ledger,
+        provider=prov,
+        base_alias_map=amap,
+        repair_enabled=True,
+    )
 
     assert len(prov.calls) == 2
     assert res.repair_called is True
@@ -388,3 +394,34 @@ def test_runner_turn1_rescues_actionable_claim_and_cleanly_withholds_unrepaired_
     assert rec_rescue.redacted_sentences == 1
     # Tieout D_only claim retention (2/3 = 66.7%) beats paired Gate v2.1 full-claim retention (1/3 = 33.3%)!
     assert (res.final_admitted_count / len(res.final_claims)) > rb.claim_retention_rate
+
+
+def test_runner_withhold_only_default_skips_turn1_repair() -> None:
+    ledger = _make_ledger()
+    amap = HandleAliasMap.from_ledger(ledger)
+    s1 = amap.to_short("s:10K25:N11:P001")
+
+    # Even when a smuggled number ($450M) has a matching candidate cell (c_mat) and actionable hint,
+    # v1.1 default (repair_enabled=False) withholds cleanly with zero Turn-1 LLM calls.
+    t0_payload = {
+        "derived_metrics": [],
+        "claims": [
+            {
+                "claim_id": "clm_withhold_first",
+                "module": "MATURITY_WALL",
+                "prose_template": f"Scheduled principal due in 2027 totaled $450M [@{s1}].",
+                "cited_cell_ids": [],
+                "cited_span_ids": [s1],
+                "cited_metric_ids": [],
+            }
+        ],
+    }
+    prov = _ScriptedProvider([t0_payload])
+    res = run_proposer_pipeline(ticker="ACME", ledger=ledger, provider=prov, base_alias_map=amap)
+
+    assert len(prov.calls) == 1
+    assert res.repair_called is False
+    assert res.turn1_response is None
+    assert res.final_admitted_count == 0
+    assert res.final_claims[0].trust_tier == "UNVERIFIED_WITHHELD"
+    assert res.final_claims[0].repair_traces[0].post_repair_outcome == "WITHHELD"

@@ -124,6 +124,11 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--tickers", nargs="+", default=["UNIT", "RRC", "VSAT"])
     parser.add_argument("--providers", nargs="+", choices=["gemini", "claude"], default=["gemini", "claude"])
     parser.add_argument("--out-dir", type=Path, default=Path("data/runs/m2_dev_smoke"))
+    parser.add_argument(
+        "--enable-repair",
+        action="store_true",
+        help="Enable bounded 1-turn D_only repair (default: withhold-only per v1.1 policy).",
+    )
     args = parser.parse_args(argv)
 
     # Hard Guardrail: verify sealed reserve_v2_30.json SHA-256 is untouched.
@@ -170,6 +175,7 @@ def main(argv: list[str] | None = None) -> int:
                     ledger=ledger,
                     provider=prov,
                     base_alias_map=alias_map,
+                    repair_enabled=args.enable_repair,
                 )
             except LLMProviderError as exc:
                 msg = f"{label}: ERROR {exc}"
