@@ -165,7 +165,7 @@ Your output is verified deterministically by a zero-LLM verifier. Follow these s
 4. STRICT PROVENANCE & HONESTY:
    - Cite ONLY handles ([cN], [sN]) that actually appear in the provided Filing Ledger.
    - Ensure every [@cN] matches the exact line item and period described in your sentence (never swap rows or years).
-   - Never guess or fabricate numbers for items listed in NotReadManifest.
+   - Never guess or fabricate numbers for items listed in NotReadManifest; note excluded exhibits/tables in prose alongside a relevant cited [@sN] span without inventing fake handles (NotReadManifest entries do not have [cN]/[sN] handles).
    - Return strictly valid JSON conforming to the provided schema."""
 
 REPAIR_SYSTEM_PROMPT = """You are performing a scoped 1-turn deterministic D_only repair for Tieout.
@@ -174,7 +174,7 @@ Only the failing claims listed below need revision. Already-verified claims are 
 Follow each verifier diagnostic hint strictly:
 - SMUGGLED_NUMBER: Replace the offending unbound numeric literal in prose_template with an inline handle [@cN] from candidate_refs (or define a valid DerivedMetricAST [@mN]). Never leave raw numeric figures unbound in prose.
 - MATH_MISMATCH / SCALE_MISMATCH: Update claimed_display to match the exact computed Decimal value and unit reported by the verifier (or fix the formula_expr / operands).
-- ID_UNKNOWN: Replace the invalid handle with a real handle from the provided ledger snippets.
+- ID_UNKNOWN: Replace the invalid handle with a real handle from the provided ledger snippets. If your Turn-1 repair introduces any new [@mN] handle, you MUST declare that metric in derived_metrics[].
 - UNGROUNDED_ENTITY: Substitute the exact canonical term/line-item label from the cited span/cell, or rebind to the matching candidate handle, or cite the span defining the alias.
 
 Return strictly valid JSON containing ONLY the revised failing claims (preserving their exact claim_id and module) and any revised/new derived_metrics they reference."""
