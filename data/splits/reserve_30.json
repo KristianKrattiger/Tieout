@@ -1,0 +1,219 @@
+{
+  "split": "reserve_30",
+  "status": "SEALED_DO_NOT_INSPECT_UNTIL_M1_FREEZE",
+  "seed": "tieout-m1-split-v1-2026-12-01",
+  "hash_rule": "sha256(f'{seed}:{cik}') ascending; first 20 = dev_20, remaining 30 = reserve_30",
+  "count": 30,
+  "issuers": [
+    {
+      "ticker": "KSS",
+      "cik": "0000885639",
+      "issuer_name": "Kohl's Corp",
+      "sector": "retail_leisure",
+      "split_hash": "51b57402d93eaeb5a2f79cca4a0ce98833f49912403b64013543982fab6e48ba"
+    },
+    {
+      "ticker": "JBLU",
+      "cik": "0001158463",
+      "issuer_name": "JetBlue Airways Corp",
+      "sector": "industrials",
+      "split_hash": "54d3fa218570487b9df8b43ad1f87552eac99a285da72ea0022fa4c886bbdce9"
+    },
+    {
+      "ticker": "HTZ",
+      "cik": "0001657853",
+      "issuer_name": "Hertz Global Holdings, Inc",
+      "sector": "industrials",
+      "split_hash": "57fcd5f5aacee44bfa861004c8f6267553715c4869814fb1b031f0ca0d07dc6c"
+    },
+    {
+      "ticker": "CNK",
+      "cik": "0001385280",
+      "issuer_name": "Cinemark Holdings, Inc.",
+      "sector": "media",
+      "split_hash": "58038495ff5c9b2943fc93e41c301e360afdce5292b6d3320d9f8c18083ff935"
+    },
+    {
+      "ticker": "DVA",
+      "cik": "0000927066",
+      "issuer_name": "DaVita Inc.",
+      "sector": "healthcare",
+      "split_hash": "5a9560b65a3a35bf19ed545006b23e662c4ba36925c118d94f59fb962dfb158b"
+    },
+    {
+      "ticker": "VNO",
+      "cik": "0000899689",
+      "issuer_name": "Vornado Realty Trust",
+      "sector": "reits_cre",
+      "split_hash": "5f7b64895523dfa166a78b5c35fb845fb159f57e855982b1255105dea9eb8c25"
+    },
+    {
+      "ticker": "SBGI",
+      "cik": "0001971213",
+      "issuer_name": "Sinclair, Inc.",
+      "sector": "media",
+      "split_hash": "6d95cee1d6236abac77e50b2298977ab7a09ab8f78cbf7bfd4f31f802bcbedb4"
+    },
+    {
+      "ticker": "AAL",
+      "cik": "0000006201",
+      "issuer_name": "American Airlines Group Inc.",
+      "sector": "industrials",
+      "split_hash": "73fe2077c405d8e0adc57e72b0bb8ce8b5ca9a5336de0c1efc8902be32743d98"
+    },
+    {
+      "ticker": "DHC",
+      "cik": "0001075415",
+      "issuer_name": "Diversified Healthcare Trust",
+      "sector": "reits_cre",
+      "split_hash": "807f5542060b49f229c8541beeecccd5e5478f09eeba5095fc3bf6de350093e2"
+    },
+    {
+      "ticker": "MAC",
+      "cik": "0000912242",
+      "issuer_name": "Macerich Co",
+      "sector": "reits_cre",
+      "split_hash": "819e886d54531d36025f46a69b3c09f9ba47fc48d42da3822030a66e8006d4dd"
+    },
+    {
+      "ticker": "AR",
+      "cik": "0001433270",
+      "issuer_name": "Antero Resources Corp",
+      "sector": "energy_power",
+      "split_hash": "82b91a36f0b2d2a7063065a7c6a7391e0c7434f5269649c9213ad91d627942c9"
+    },
+    {
+      "ticker": "AMC",
+      "cik": "0001411579",
+      "issuer_name": "AMC Entertainment Holdings, Inc.",
+      "sector": "retail_leisure",
+      "split_hash": "8867a89493cf41dbdd775ed6d1bfc2e72625f5534929d11f2c1630a9f9e104a6"
+    },
+    {
+      "ticker": "SGRY",
+      "cik": "0001638833",
+      "issuer_name": "Surgery Partners, Inc.",
+      "sector": "healthcare",
+      "split_hash": "911fbe15efbd3bf8c33bdd44b70acb1faa2b1474a5d807973c35197974b6b179"
+    },
+    {
+      "ticker": "SIRI",
+      "cik": "0000908937",
+      "issuer_name": "Sirius XM Holdings Inc.",
+      "sector": "media",
+      "split_hash": "92fe1f340d04c593f0db11f868230ed2dfa6ab1238bf4a157806480ed6e05092"
+    },
+    {
+      "ticker": "CLF",
+      "cik": "0000764065",
+      "issuer_name": "Cleveland-Cliffs Inc.",
+      "sector": "industrials",
+      "split_hash": "93ad423710ea41600e5b20567fd4acf2d8ef58b1930a9dd520f8747e4a369f24"
+    },
+    {
+      "ticker": "CHTR",
+      "cik": "0001091667",
+      "issuer_name": "Charter Communications, Inc.",
+      "sector": "telecom_cable",
+      "split_hash": "9b5099f4b038dcf83c12619f0b3a5371ee8ad32d01eeeeebceb48a3520dfcc8e"
+    },
+    {
+      "ticker": "CCOI",
+      "cik": "0001158324",
+      "issuer_name": "Cogent Communications Holdings, Inc.",
+      "sector": "telecom_cable",
+      "split_hash": "a78724098aa89f86dcec708a4a98d26eb7fde5781c340dcfb5c44dca9a5afe29"
+    },
+    {
+      "ticker": "FUN",
+      "cik": "0001999001",
+      "issuer_name": "Six Flags Entertainment Corporation",
+      "sector": "retail_leisure",
+      "split_hash": "a898d9d455fbdfa4960fbbae12ab7187a27aa0bd48460386d571639a42d48f9c"
+    },
+    {
+      "ticker": "M",
+      "cik": "0000794367",
+      "issuer_name": "Macy's, Inc.",
+      "sector": "retail_leisure",
+      "split_hash": "ab5c680115b11642592f6a5b53d71a9d70f783b3e25952185c7bcabb1b55c577"
+    },
+    {
+      "ticker": "AAP",
+      "cik": "0001158449",
+      "issuer_name": "Advance Auto Parts Inc",
+      "sector": "retail_leisure",
+      "split_hash": "b1ad4d06d2f5f2644d3572c0babd62426ef2ee85fa39541338516ec78bf0cacb"
+    },
+    {
+      "ticker": "SSP",
+      "cik": "0000832428",
+      "issuer_name": "E.W. Scripps Co",
+      "sector": "media",
+      "split_hash": "b8efb540b564076c436f82546b1468f264020417ec9bd485c39b68a5ca98c8e8"
+    },
+    {
+      "ticker": "LUMN",
+      "cik": "0000018926",
+      "issuer_name": "Lumen Technologies, Inc.",
+      "sector": "telecom_cable",
+      "split_hash": "bdd2ac4ac4726d51bf213fe7222358e93e64309dcd8736d14dbe242a5eeea484"
+    },
+    {
+      "ticker": "VTRS",
+      "cik": "0001792044",
+      "issuer_name": "Viatris Inc",
+      "sector": "healthcare",
+      "split_hash": "c4a6a2111d3029a1850cc324b3826c9bada621997b692ec4c20b3a6400250c98"
+    },
+    {
+      "ticker": "BXP",
+      "cik": "0001037540",
+      "issuer_name": "BXP, Inc.",
+      "sector": "reits_cre",
+      "split_hash": "c7da2755ecfa449cda6c9f1f7e33d6b372856c53a87b6e28c602033ed36d32c7"
+    },
+    {
+      "ticker": "PBF",
+      "cik": "0001534504",
+      "issuer_name": "PBF Energy Inc.",
+      "sector": "energy_power",
+      "split_hash": "db12e572dbd357ccb721d24d7f90af13b9f2088db150b6b7ac7fb86c005b726b"
+    },
+    {
+      "ticker": "AES",
+      "cik": "0000874761",
+      "issuer_name": "AES Corp",
+      "sector": "energy_power",
+      "split_hash": "dd6aace97d7d2c3dd317a24849e51e3cbd7040ddaee4ff3412c3898bafae7817"
+    },
+    {
+      "ticker": "GTN",
+      "cik": "0000043196",
+      "issuer_name": "Gray Media, Inc",
+      "sector": "media",
+      "split_hash": "de1c6bbad7fa179e2574f310cc714b64e0caa3debe2288b9e360e4ea883c1e83"
+    },
+    {
+      "ticker": "TDG",
+      "cik": "0001260221",
+      "issuer_name": "TransDigm Group Inc",
+      "sector": "industrials",
+      "split_hash": "e4b96870916db45d03440b5b1bdd8438f3a711b0d6d5072fe45b0b9037dc5622"
+    },
+    {
+      "ticker": "IHRT",
+      "cik": "0001400891",
+      "issuer_name": "iHeartMedia, Inc.",
+      "sector": "media",
+      "split_hash": "ec2c555113861fadddffbc1558827a1c40d246a0726cd38a6505cdd48914e2bf"
+    },
+    {
+      "ticker": "OI",
+      "cik": "0000812074",
+      "issuer_name": "O-I Glass, Inc.",
+      "sector": "industrials",
+      "split_hash": "f2f5f48d6902e7cece859b36a4a8a3ee11233e93a4e00e02ca4514bcaa3be2d1"
+    }
+  ]
+}

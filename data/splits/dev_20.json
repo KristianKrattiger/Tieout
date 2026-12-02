@@ -1,0 +1,149 @@
+{
+  "split": "dev_20",
+  "status": "OPEN_FOR_ENGINEERING",
+  "seed": "tieout-m1-split-v1-2026-12-01",
+  "hash_rule": "sha256(f'{seed}:{cik}') ascending; first 20 = dev_20, remaining 30 = reserve_30",
+  "count": 20,
+  "issuers": [
+    {
+      "ticker": "UNIT",
+      "cik": "0002020795",
+      "issuer_name": "Uniti Group Inc.",
+      "sector": "telecom_cable",
+      "split_hash": "02733286791a4878c6b33d42470237a5d289149374ed7d92fb1b9b840299fee0"
+    },
+    {
+      "ticker": "RRC",
+      "cik": "0000315852",
+      "issuer_name": "Range Resources Corp",
+      "sector": "energy_power",
+      "split_hash": "08e3dcfb6e39ded8b2583c8466d2f155b874efc2f7ca0a8e44012fa0c218a031"
+    },
+    {
+      "ticker": "VSAT",
+      "cik": "0000797721",
+      "issuer_name": "Viasat Inc",
+      "sector": "telecom_cable",
+      "split_hash": "0a300627378b7df83e871700165135dd1695ba530a2646dc6909e9b367fbd453"
+    },
+    {
+      "ticker": "NXST",
+      "cik": "0001142417",
+      "issuer_name": "Nexstar Media Group, Inc.",
+      "sector": "media",
+      "split_hash": "0a72e6d92cc1f8b0f392863730622009a9e08fc4b1a5cbbe547113ba8dbbf854"
+    },
+    {
+      "ticker": "HCA",
+      "cik": "0000860730",
+      "issuer_name": "HCA Healthcare, Inc.",
+      "sector": "healthcare",
+      "split_hash": "0f862cd01fc79b4eae87185d0bec2c3f0ff012fdc220dd05bcdac431a93631c0"
+    },
+    {
+      "ticker": "SVC",
+      "cik": "0000945394",
+      "issuer_name": "Service Properties Trust",
+      "sector": "reits_cre",
+      "split_hash": "1e4480a812c11987e1c5971dec455af2b7569249b27dedeac6d5dc98a561c073"
+    },
+    {
+      "ticker": "CABO",
+      "cik": "0001632127",
+      "issuer_name": "Cable One, Inc.",
+      "sector": "telecom_cable",
+      "split_hash": "22aaba560e2be78b49d4145310a79b12044b6b23e4a0064ab880f762a764ef5b"
+    },
+    {
+      "ticker": "THC",
+      "cik": "0000070318",
+      "issuer_name": "Tenet Healthcare Corp",
+      "sector": "healthcare",
+      "split_hash": "26d31751fb738cbd392dfc218873c9e3bc992f654939265914533dd4695abf7c"
+    },
+    {
+      "ticker": "CVI",
+      "cik": "0001376139",
+      "issuer_name": "CVR Energy Inc",
+      "sector": "energy_power",
+      "split_hash": "2d372e2f14d05c69611a5c17f82ca055453dee851cf892643a28c85e1f15d32e"
+    },
+    {
+      "ticker": "OGN",
+      "cik": "0001821825",
+      "issuer_name": "Organon & Co.",
+      "sector": "healthcare",
+      "split_hash": "2ec8f4881f1c213b08913df97c046ea6bdd6b213f4b705350c33c996f3f449a8"
+    },
+    {
+      "ticker": "CVNA",
+      "cik": "0001690820",
+      "issuer_name": "Carvana Co.",
+      "sector": "retail_leisure",
+      "split_hash": "2f6c9c3d72f3a754025b16a1799bbab093a4df13ff623a9b2a7bb621aced9dc2"
+    },
+    {
+      "ticker": "CZR",
+      "cik": "0001590895",
+      "issuer_name": "Caesars Entertainment, Inc.",
+      "sector": "retail_leisure",
+      "split_hash": "342b7d8dcf20e88f5c20e61174de314cbd9a14cd0e52afa3340a7868b65d6aeb"
+    },
+    {
+      "ticker": "NRG",
+      "cik": "0001013871",
+      "issuer_name": "NRG Energy, Inc.",
+      "sector": "energy_power",
+      "split_hash": "3a0096d000882c6d77e7aed3085c3995b7b72641a31667a50f0da35f6d4a52d1"
+    },
+    {
+      "ticker": "CYH",
+      "cik": "0001108109",
+      "issuer_name": "Community Health Systems Inc",
+      "sector": "healthcare",
+      "split_hash": "3a5f0d3b7ec035a4b7cb049119c5a42b1ce67380c06a9e74f5322335037b4aa6"
+    },
+    {
+      "ticker": "TDS",
+      "cik": "0001051512",
+      "issuer_name": "Telephone & Data Systems Inc",
+      "sector": "telecom_cable",
+      "split_hash": "3c021cf0e5468e50697e362ce48a205279894d8f4007a84557985845125cfc26"
+    },
+    {
+      "ticker": "SLG",
+      "cik": "0001040971",
+      "issuer_name": "SL Green Realty Corp",
+      "sector": "reits_cre",
+      "split_hash": "40d6eab49039091e23425f520960d1f11d7fb9a143d53ecf5607b0293376c17c"
+    },
+    {
+      "ticker": "PEB",
+      "cik": "0001474098",
+      "issuer_name": "Pebblebrook Hotel Trust",
+      "sector": "reits_cre",
+      "split_hash": "41847d995e5fb89223ed233fa1d04ddb1ceecf7e6b7baa4f50b3d7eee9d5cd0c"
+    },
+    {
+      "ticker": "SM",
+      "cik": "0000893538",
+      "issuer_name": "SM Energy Co",
+      "sector": "energy_power",
+      "split_hash": "448e2893860e3969b7b5249a61f4498826f2ee2920c005daab3ab43d049d871e"
+    },
+    {
+      "ticker": "GT",
+      "cik": "0000042582",
+      "issuer_name": "Goodyear Tire & Rubber Co",
+      "sector": "industrials",
+      "split_hash": "4a71cd192998d3deeaa99f275b849631a6996ee7b583714f025c9348cc8697a5"
+    },
+    {
+      "ticker": "W",
+      "cik": "0001616707",
+      "issuer_name": "Wayfair Inc.",
+      "sector": "retail_leisure",
+      "split_hash": "4e5b716a2d8db1e6914abbe26aacbffa1d14d58734f88665aefc9c615783ff3d"
+    }
+  ]
+}

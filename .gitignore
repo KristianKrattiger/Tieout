@@ -14,5 +14,19 @@ desktop.ini
 .env.local
 .env.*.local
 
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+dist/
+build/
+
 # Logs
 *.log
+
+# Cached raw SEC EDGAR filings (large immutable local downloads)
+data/cache/*
+!data/cache/.gitkeep
