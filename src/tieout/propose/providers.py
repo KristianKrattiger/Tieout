@@ -25,8 +25,9 @@ from google.genai import errors as genai_errors
 from google.genai import types as genai_types
 
 ProviderName = Literal["gemini", "claude"]
+GeminiThinkingLevel = Literal["MINIMAL", "LOW", "MEDIUM", "HIGH"]
 
-DEFAULT_GEMINI_MODEL = "gemini-2.5-flash"
+DEFAULT_GEMINI_MODEL = "gemini-3.8-flash"
 DEFAULT_CLAUDE_MODEL = "claude-haiku-4-5"
 
 _RETRYABLE_STATUS_CODES: frozenset[int] = frozenset({429, 500, 502, 503, 504, 529})
@@ -155,7 +156,7 @@ def _call_with_backoff[T](
 
 
 class GeminiProvider:
-    """Google Gemini provider using the official ``google-genai`` SDK (``temperature=0``)."""
+    """Google Gemini provider using the official ``google-genai`` SDK (``thinking_level``)."""
 
     provider: ProviderName = "gemini"
 
@@ -164,6 +165,8 @@ class GeminiProvider:
         *,
         api_key: str | None = None,
         model: str | None = None,
+        thinking_level: GeminiThinkingLevel = "LOW",
+        timeout_s: float = 90.0,
         max_retries: int = 3,
         base_delay_s: float = 1.0,
         client: genai.Client | None = None,
@@ -171,6 +174,7 @@ class GeminiProvider:
     ) -> None:
         load_dotenv(override=False)
         self.model = (model or os.getenv("TIEOUT_GEMINI_MODEL") or DEFAULT_GEMINI_MODEL).strip()
+        self.thinking_level = thinking_level
         self.max_retries = max_retries
         self.base_delay_s = base_delay_s
         self._sleep_fn = sleep_fn
@@ -181,7 +185,10 @@ class GeminiProvider:
             resolved_key = (api_key or os.getenv("GEMINI_API_KEY") or "").strip()
             if not resolved_key:
                 raise LLMProviderError("GEMINI_API_KEY is missing; set it in .env or pass api_key.")
-            self._client = genai.Client(api_key=resolved_key)
+            self._client = genai.Client(
+                api_key=resolved_key,
+                http_options=genai_types.HttpOptions(timeout=int(timeout_s * 1000)),
+            )
 
     def generate(
         self,
@@ -193,8 +200,10 @@ class GeminiProvider:
         max_tokens: int = 4096,
     ) -> LLMResponse:
         config_kwargs: dict[str, Any] = {
-            "temperature": 0.0,
             "max_output_tokens": max_tokens,
+            "thinking_config": genai_types.ThinkingConfig(
+                thinking_level=getattr(genai_types.ThinkingLevel, self.thinking_level)
+            ),
         }
         if system_prompt:
             config_kwargs["system_instruction"] = system_prompt
@@ -248,6 +257,7 @@ class ClaudeProvider:
         *,
         api_key: str | None = None,
         model: str | None = None,
+        timeout_s: float = 90.0,
         max_retries: int = 3,
         base_delay_s: float = 1.0,
         client: anthropic.Anthropic | None = None,
@@ -268,7 +278,9 @@ class ClaudeProvider:
                     "ANTHROPIC_API_KEY is missing; set it in .env or pass api_key."
                 )
             # Disable internal SDK retries so our bounded backoff policy controls retries uniformly.
-            self._client = anthropic.Anthropic(api_key=resolved_key, max_retries=0)
+            self._client = anthropic.Anthropic(
+                api_key=resolved_key, max_retries=0, timeout=timeout_s
+            )
 
     def generate(
         self,

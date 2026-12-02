@@ -9,6 +9,7 @@ import anthropic
 import httpx
 import pytest
 from google.genai import errors as genai_errors
+from google.genai import types as genai_types
 
 from tieout.propose.providers import (
     ClaudeProvider,
@@ -32,7 +33,8 @@ def test_gemini_provider_parses_json_and_retries_429() -> None:
     class _FakeModels:
         def generate_content(self, **kwargs: Any) -> Any:
             attempts["n"] += 1
-            assert kwargs["config"].temperature == 0.0
+            assert kwargs["config"].temperature is None
+            assert kwargs["config"].thinking_config.thinking_level == genai_types.ThinkingLevel.LOW
             assert kwargs["config"].response_mime_type == "application/json"
             if attempts["n"] < 3:
                 raise genai_errors.APIError(
@@ -46,7 +48,7 @@ def test_gemini_provider_parses_json_and_retries_429() -> None:
 
     fake_client = SimpleNamespace(models=_FakeModels())
     provider = GeminiProvider(
-        model="gemini-2.5-flash",
+        model="gemini-3.8-flash",
         client=fake_client,  # type: ignore[arg-type]
         max_retries=3,
         base_delay_s=0.5,
@@ -54,7 +56,7 @@ def test_gemini_provider_parses_json_and_retries_429() -> None:
     )
     resp = provider.generate(user_prompt="ping", json_mode=True)
     assert resp.provider == "gemini"
-    assert resp.model == "gemini-2.5-flash"
+    assert resp.model == "gemini-3.8-flash"
     assert resp.parsed_json == {"ok": True}
     assert resp.input_tokens == 12
     assert resp.output_tokens == 5

@@ -1,0 +1,1875 @@
+{
+  "ticker": "VSAT",
+  "cik": "0000797721",
+  "issuer_name": "Viasat Inc",
+  "provider": "claude",
+  "model": "claude-haiku-4-5",
+  "rendered": {
+    "char_count": 76526,
+    "approx_tokens": 19131,
+    "track_a_tables": 3,
+    "track_b_tables": 7,
+    "cell_count": 346,
+    "span_count": 103,
+    "not_read_count": 1
+  },
+  "telemetry": {
+    "turn0_in_tokens": 23711,
+    "turn0_out_tokens": 7109,
+    "turn0_latency_ms": 61123,
+    "turn1_in_tokens": 18610,
+    "turn1_out_tokens": 4096,
+    "turn1_latency_ms": 35493,
+    "total_in_tokens": 42321,
+    "total_out_tokens": 11205,
+    "total_latency_ms": 96616,
+    "est_cost_usd": 0.07868
+  },
+  "metrics_summary": {
+    "turn0_claims_total": 18,
+    "turn0_passed": 4,
+    "turn0_pass_pct": 22.22,
+    "turn0_violations": {
+      "MISSING_OPERAND": 32,
+      "SMUGGLED_NUMBER": 38,
+      "ID_UNKNOWN": 4
+    },
+    "d_only_triggered": 13,
+    "repair_called": true,
+    "turn1_rescued": 0,
+    "turn1_rescue_pct": 0.0,
+    "final_admitted": 4,
+    "final_admitted_pct": 22.22,
+    "final_tiers": {
+      "UNVERIFIED_WITHHELD": 14,
+      "DETERMINISTIC_EXACT": 4
+    },
+    "redaction_claim_retention_pct": 22.22,
+    "redaction_sentence_retention_pct": 29.73,
+    "redaction_partially_redacted": 2,
+    "redaction_fully_redacted": 12,
+    "parse_warnings": [
+      "derived_metrics[11] has empty operands; skipped.",
+      "derived_metrics[12] has empty operands; skipped.",
+      "turn1: LLM returned non-object JSON payload: NoneType"
+    ]
+  },
+  "final_claims": [
+    {
+      "claim_id": "MATURITY_WALL_1",
+      "module": "MATURITY_WALL",
+      "prose_template": "As of March 31, 2026, Viasat faces a near-term maturity cliff with [@metric:m:10-K_0000797721_000119312526248290:m15] due within the next 12 months, followed by [@metric:m:10-K_0000797721_000119312526248290:m16] maturing in fiscal 2028 and [@metric:m:10-K_0000797721_000119312526248290:m17] maturing in fiscal 2029, with the largest refinancing requirement of [@metric:m:10-K_0000797721_000119312526248290:m18] due in fiscal 2030 [@span:s:10-K_0000797721_000119312526248290:ITEM7_LIQUIDITY:P0018]. The 2027 Notes ([@cell:c:10-K_0000797721_000119312526248290:T043:R12:C01]), 2028 Notes ([@cell:c:10-K_0000797721_000119312526248290:T043:R13:C01]), and Inmarsat 2029 Notes ([@cell:c:10-K_0000797721_000119312526248290:T043:R14:C01]) represent [@metric:m:10-K_0000797721_000119312526248290:m6] of the company's [@metric:m:10-K_0000797721_000119312526248290:m1] total debt principal [@span:s:10-K_0000797721_000119312526248290:NOTE_DEBT:P0041] [@span:s:10-K_0000797721_000119312526248290:NOTE_DEBT:P0049] [@span:s:10-K_0000797721_000119312526248290:NOTE_DEBT:P0056].",
+      "cited_cell_ids": [
+        "c:10-K_0000797721_000119312526248290:T043:R12:C01",
+        "c:10-K_0000797721_000119312526248290:T043:R13:C01",
+        "c:10-K_0000797721_000119312526248290:T043:R14:C01",
+        "c:10-K_0000797721_000119312526248290:T043:R17:C01"
+      ],
+      "cited_span_ids": [
+        "s:10-K_0000797721_000119312526248290:ITEM7_LIQUIDITY:P0018",
+        "s:10-K_0000797721_000119312526248290:NOTE_DEBT:P0041",
+        "s:10-K_0000797721_000119312526248290:NOTE_DEBT:P0049",
+        "s:10-K_0000797721_000119312526248290:NOTE_DEBT:P0056"
+      ],
+      "cited_metric_ids": [
+        "m:10-K_0000797721_000119312526248290:m15",
+        "m:10-K_0000797721_000119312526248290:m16",
+        "m:10-K_0000797721_000119312526248290:m17",
+        "m:10-K_0000797721_000119312526248290:m18",
+        "m:10-K_0000797721_000119312526248290:m1",
+        "m:10-K_0000797721_000119312526248290:m6"
+      ],
+      "trust_tier": "UNVERIFIED_WITHHELD",
+      "conflicts": [],
+      "repair_traces": [
+        {
+          "trace_id": "rt:MATURITY_WALL_1:t0:01",
+          "turn_index": 0,
+          "target_claim_id": "MATURITY_WALL_1",
+          "violation_code": "MISSING_OPERAND",
+          "offending_fragment": "c338",
+          "deterministic_hint": "DerivedMetricAST [m15] references missing or unverified operand 'c338'. Replace with a valid handle from the FilingLedger or verified upstream metric.",
+          "candidate_refs": [],
+          "repair_triggered": true,
+          "post_repair_outcome": "STILL_FAILED"
+        },
+        {
+          "trace_id": "rt:MATURITY_WALL_1:t0:02",
+          "turn_index": 0,
+          "target_claim_id": "MATURITY_WALL_1",
+          "violation_code": "MISSING_OPERAND",
+          "offending_fragment": "c339",
+          "deterministic_hint": "DerivedMetricAST [m16] references missing or unverified operand 'c339'. Replace with a valid handle from the FilingLedger or verified upstream metric.",
+          "candidate_refs": [],
+          "repair_triggered": true,
+          "post_repair_outcome": "STILL_FAILED"
+        },
+        {
+          "trace_id": "rt:MATURITY_WALL_1:t0:03",
+          "turn_index": 0,
+          "target_claim_id": "MATURITY_WALL_1",
+          "violation_code": "MISSING_OPERAND",
+          "offending_fragment": "c340",
+          "deterministic_hint": "DerivedMetricAST [m17] references missing or unverified operand 'c340'. Replace with a valid handle from the FilingLedger or verified upstream metric.",
+          "candidate_refs": [],
+          "repair_triggered": true,
+          "post_repair_outcome": "STILL_FAILED"
+        },
+        {
+          "trace_id": "rt:MATURITY_WALL_1:t0:04",
+          "turn_index": 0,
+          "target_claim_id": "MATURITY_WALL_1",
+          "violation_code": "MISSING_OPERAND",
+          "offending_fragment": "c341",
+          "deterministic_hint": "DerivedMetricAST [m18] references missing or unverified operand 'c341'. Replace with a valid handle from the FilingLedger or verified upstream metric.",
+          "candidate_refs": [],
+          "repair_triggered": true,
+          "post_repair_outcome": "STILL_FAILED"
+        },
+        {
+          "trace_id": "rt:MATURITY_WALL_1:t0:05",
+          "turn_index": 0,
+          "target_claim_id": "MATURITY_WALL_1",
+          "violation_code": "MISSING_OPERAND",
+          "offending_fragment": "c330",
+          "deterministic_hint": "DerivedMetricAST [m1] references missing or unverified operand 'c330'. Replace with a valid handle from the FilingLedger or verified upstream metric.",
+          "candidate_refs": [],
+          "repair_triggered": true,
+          "post_repair_outcome": "STILL_FAILED"
+        },
+        {
+          "trace_id": "rt:MATURITY_WALL_1:t0:06",
+          "turn_index": 0,
+          "target_claim_id": "MATURITY_WALL_1",
+          "violation_code": "MISSING_OPERAND",
+          "offending_fragment": "c320",
+          "deterministic_hint": "DerivedMetricAST [m6] references missing or unverified operand 'c320'. Replace with a valid handle from the FilingLedger or verified upstream metric.",
+          "candidate_refs": [],
+          "repair_triggered": true,
+          "post_repair_outcome": "STILL_FAILED"
+        },
+        {
+          "trace_id": "rt:MATURITY_WALL_1:t0:07",
+          "turn_index": 0,
+          "target_claim_id": "MATURITY_WALL_1",
+          "violation_code": "SMUGGLED_NUMBER",
+          "offending_fragment": "12 months",
+          "deterministic_hint": null,
+          "candidate_refs": [],
+          "repair_triggered": false,
+          "post_repair_outcome": "STILL_FAILED"
+        }
+      ]
+    },
+    {
+      "claim_id": "MATURITY_WALL_2",
+      "module": "MATURITY_WALL",
+      "prose_template": "The 2022 Term Loan Facility ([@cell:c:10-K_0000797721_000119312526248290:T043:R03:C01]) matures on March 4, 2029 with quarterly amortization of $1.75 million [@span:s:10-K_0000797721_000119312526248290:NOTE_DEBT:P0006], while the 2023 Term Loan Facility ([@cell:c:10-K_0000797721_000119312526248290:T043:R04:C01]) matures on May 30, 2030 with quarterly amortization of $1.5 million [@span:s:10-K_0000797721_000119312526248290:NOTE_DEBT:P0011]. The Inmarsat Term Loan Facility ([@cell:c:10-K_0000797721_000119312526248290:T043:R06:C01]) matures on September 28, 2029 with quarterly amortization of $3.25 million [@span:s:10-K_0000797721_000119312526248290:NOTE_DEBT:P0020], and the Ex-Im Credit Facility ([@cell:c:10-K_0000797721_000119312526248290:T043:R07:C01]) matures on November 25, 2033 with 16 semi-annual principal installments commencing May 2026 [@span:s:10-K_0000797721_000119312526248290:NOTE_DEBT:P0029].",
+      "cited_cell_ids": [
+        "c:10-K_0000797721_000119312526248290:T043:R03:C01",
+        "c:10-K_0000797721_000119312526248290:T043:R04:C01",
+        "c:10-K_0000797721_000119312526248290:T043:R06:C01",
+        "c:10-K_0000797721_000119312526248290:T043:R07:C01"
+      ],
+      "cited_span_ids": [
+        "s:10-K_0000797721_000119312526248290:NOTE_DEBT:P0006",
+        "s:10-K_0000797721_000119312526248290:NOTE_DEBT:P0011",
+        "s:10-K_0000797721_000119312526248290:NOTE_DEBT:P0020",
+        "s:10-K_0000797721_000119312526248290:NOTE_DEBT:P0029"
+      ],
+      "cited_metric_ids": [
+        "m:10-K_0000797721_000119312526248290:m7"
+      ],
+      "trust_tier": "UNVERIFIED_WITHHELD",
+      "conflicts": [],
+      "repair_traces": [
+        {
+          "trace_id": "rt:MATURITY_WALL_2:t0:01",
+          "turn_index": 0,
+          "target_claim_id": "MATURITY_WALL_2",
+          "violation_code": "MISSING_OPERAND",
+          "offending_fragment": "c310",
+          "deterministic_hint": "DerivedMetricAST [m7] references missing or unverified operand 'c310'. Replace with a valid handle from the FilingLedger or verified upstream metric.",
+          "candidate_refs": [],
+          "repair_triggered": true,
+          "post_repair_outcome": "STILL_FAILED"
+        },
+        {
+          "trace_id": "rt:MATURITY_WALL_2:t0:02",
+          "turn_index": 0,
+          "target_claim_id": "MATURITY_WALL_2",
+          "violation_code": "SMUGGLED_NUMBER",
+          "offending_fragment": "$1.75 million",
+          "deterministic_hint": null,
+          "candidate_refs": [],
+          "repair_triggered": false,
+          "post_repair_outcome": "STILL_FAILED"
+        },
+        {
+          "trace_id": "rt:MATURITY_WALL_2:t0:03",
+          "turn_index": 0,
+          "target_claim_id": "MATURITY_WALL_2",
+          "violation_code": "SMUGGLED_NUMBER",
+          "offending_fragment": "$1.5 million",
+          "deterministic_hint": null,
+          "candidate_refs": [],
+          "repair_triggered": false,
+          "post_repair_outcome": "STILL_FAILED"
+        },
+        {
+          "trace_id": "rt:MATURITY_WALL_2:t0:04",
+          "turn_index": 0,
+          "target_claim_id": "MATURITY_WALL_2",
+          "violation_code": "SMUGGLED_NUMBER",
+          "offending_fragment": "$3.25 million",
+          "deterministic_hint": null,
+          "candidate_refs": [],
+          "repair_triggered": false,
+          "post_repair_outcome": "STILL_FAILED"
+        },
+        {
+          "trace_id": "rt:MATURITY_WALL_2:t0:05",
+          "turn_index": 0,
+          "target_claim_id": "MATURITY_WALL_2",
+          "violation_code": "SMUGGLED_NUMBER",
+          "offending_fragment": "16",
+          "deterministic_hint": null,
+          "candidate_refs": [],
+          "repair_triggered": false,
+          "post_repair_outcome": "STILL_FAILED"
+        }
+      ]
+    },
+    {
+      "claim_id": "MATURITY_WALL_3",
+      "module": "MATURITY_WALL",
+      "prose_template": "In May 2025, Viasat redeemed in full the remainder of the 5.625% Senior Notes due 2025 ([@cell:c:10-K_0000797721_000119312526248290:T043:R11:C03] as of March 31, 2025), and in November 2025, the company repaid early all $300.0 million of the Original Inmarsat Term Loan Facility, recording a loss of $11.9 million on extinguishment of debt [@span:s:10-K_0000797721_000119312526248290:ITEM7_LIQUIDITY:P0010]. The Viasat Revolving Credit Facility matures on August 24, 2028 (or earlier via springing maturity 91 days prior to certain material debt maturities) [@span:s:10-K_0000797721_000119312526248290:NOTE_DEBT:P0033], while the Inmarsat Revolving Credit Facility matures on March 28, 2027 [@span:s:10-K_0000797721_000119312526248290:NOTE_DEBT:P0019].",
+      "cited_cell_ids": [
+        "c:10-K_0000797721_000119312526248290:T043:R11:C03"
+      ],
+      "cited_span_ids": [
+        "s:10-K_0000797721_000119312526248290:ITEM7_LIQUIDITY:P0010",
+        "s:10-K_0000797721_000119312526248290:NOTE_DEBT:P0019",
+        "s:10-K_0000797721_000119312526248290:NOTE_DEBT:P0033"
+      ],
+      "cited_metric_ids": [],
+      "trust_tier": "UNVERIFIED_WITHHELD",
+      "conflicts": [],
+      "repair_traces": [
+        {
+          "trace_id": "rt:MATURITY_WALL_3:t0:01",
+          "turn_index": 0,
+          "target_claim_id": "MATURITY_WALL_3",
+          "violation_code": "SMUGGLED_NUMBER",
+          "offending_fragment": "$300.0 million",
+          "deterministic_hint": "Unbound numeric literal '$300.0 million' detected in prose. Replace it with a bound ledger handle from candidate_refs: [@c314].",
+          "candidate_refs": [
+            "c314"
+          ],
+          "repair_triggered": true,
+          "post_repair_outcome": "STILL_FAILED"
+        },
+        {
+          "trace_id": "rt:MATURITY_WALL_3:t0:02",
+          "turn_index": 0,
+          "target_claim_id": "MATURITY_WALL_3",
+          "violation_code": "SMUGGLED_NUMBER",
+          "offending_fragment": "$11.9 million",
+          "deterministic_hint": "Unbound numeric literal '$11.9 million' detected in prose. Replace it with a bound ledger handle from candidate_refs: [@c76], [@c177], [@c285].",
+          "candidate_refs": [
+            "c76",
+            "c177",
+            "c285"
+          ],
+          "repair_triggered": true,
+          "post_repair_outcome": "STILL_FAILED"
+        },
+        {
+          "trace_id": "rt:MATURITY_WALL_3:t0:03",
+          "turn_index": 0,
+          "target_claim_id": "MATURITY_WALL_3",
+          "violation_code": "SMUGGLED_NUMBER",
+          "offending_fragment": "91 days",
+          "deterministic_hint": null,
+          "candidate_refs": [],
+          "repair_triggered": false,
+          "post_repair_outcome": "STILL_FAILED"
+        }
+      ]
+    },
+    {
+      "claim_id": "MATURITY_WALL_4",
+      "module": "MATURITY_WALL",
+      "prose_template": "Operating lease obligations total [@cell:c:10-K_0000797721_000119312526248290:T016:R02:C01] due within the next 12 months and [@cell:c:10-K_0000797721_000119312526248290:T016:R02:C02] thereafter [@span:s:10-K_0000797721_000119312526248290:ITEM7_LIQUIDITY:P0020], while finance lease obligations total [@metric:m:10-K_0000797721_000119312526248290:m20] as of March 31, 2026 [@span:s:10-K_0000797721_000119312526248290:NOTE_LEASES:P0002]. The company's weighted average remaining operating lease term is [@metric:m:10-K_0000797721_000119312526248290:m23] with a weighted average discount rate of [@cell:c:10-K_0000797721_000119312526248290:T040:R09:C02], and finance leases have a weighted average remaining term of [@metric:m:10-K_0000797721_000119312526248290:m24] with a discount rate of [@cell:c:10-K_0000797721_000119312526248290:T040:R10:C02] [@span:s:10-K_0000797721_000119312526248290:NOTE_LEASES:P0004].",
+      "cited_cell_ids": [
+        "c:10-K_0000797721_000119312526248290:T016:R02:C01",
+        "c:10-K_0000797721_000119312526248290:T016:R02:C02",
+        "c:10-K_0000797721_000119312526248290:T040:R09:C02",
+        "c:10-K_0000797721_000119312526248290:T040:R10:C02"
+      ],
+      "cited_span_ids": [
+        "s:10-K_0000797721_000119312526248290:ITEM7_LIQUIDITY:P0020",
+        "s:10-K_0000797721_000119312526248290:NOTE_LEASES:P0002",
+        "s:10-K_0000797721_000119312526248290:NOTE_LEASES:P0004"
+      ],
+      "cited_metric_ids": [
+        "m:10-K_0000797721_000119312526248290:m20",
+        "m:10-K_0000797721_000119312526248290:m23",
+        "m:10-K_0000797721_000119312526248290:m24"
+      ],
+      "trust_tier": "UNVERIFIED_WITHHELD",
+      "conflicts": [],
+      "repair_traces": [
+        {
+          "trace_id": "rt:MATURITY_WALL_4:t0:01",
+          "turn_index": 0,
+          "target_claim_id": "MATURITY_WALL_4",
+          "violation_code": "MISSING_OPERAND",
+          "offending_fragment": "c328",
+          "deterministic_hint": "DerivedMetricAST [m20] references missing or unverified operand 'c328'. Replace with a valid handle from the FilingLedger or verified upstream metric.",
+          "candidate_refs": [],
+          "repair_triggered": true,
+          "post_repair_outcome": "STILL_FAILED"
+        },
+        {
+          "trace_id": "rt:MATURITY_WALL_4:t0:02",
+          "turn_index": 0,
+          "target_claim_id": "MATURITY_WALL_4",
+          "violation_code": "MISSING_OPERAND",
+          "offending_fragment": "c265",
+          "deterministic_hint": "DerivedMetricAST [m23] references missing or unverified operand 'c265'. Replace with a valid handle from the FilingLedger or verified upstream metric.",
+          "candidate_refs": [],
+          "repair_triggered": true,
+          "post_repair_outcome": "STILL_FAILED"
+        },
+        {
+          "trace_id": "rt:MATURITY_WALL_4:t0:03",
+          "turn_index": 0,
+          "target_claim_id": "MATURITY_WALL_4",
+          "violation_code": "MISSING_OPERAND",
+          "offending_fragment": "c268",
+          "deterministic_hint": "DerivedMetricAST [m24] references missing or unverified operand 'c268'. Replace with a valid handle from the FilingLedger or verified upstream metric.",
+          "candidate_refs": [],
+          "repair_triggered": true,
+          "post_repair_outcome": "STILL_FAILED"
+        },
+        {
+          "trace_id": "rt:MATURITY_WALL_4:t0:04",
+          "turn_index": 0,
+          "target_claim_id": "MATURITY_WALL_4",
+          "violation_code": "SMUGGLED_NUMBER",
+          "offending_fragment": "12 months",
+          "deterministic_hint": null,
+          "candidate_refs": [],
+          "repair_triggered": false,
+          "post_repair_outcome": "STILL_FAILED"
+        }
+      ]
+    },
+    {
+      "claim_id": "LIQUIDITY_RUNWAY_1",
+      "module": "LIQUIDITY_RUNWAY",
+      "prose_template": "As of March 31, 2026, Viasat maintained [@metric:m:10-K_0000797721_000119312526248290:m11] in unrestricted cash and cash equivalents, with [@m12] available under the Viasat Revolving Credit Facility and [@m13] available under the Inmarsat Revolving Credit Facility, providing total liquidity of [@metric:m:10-K_0000797721_000119312526248290:m14] [@span:s:10-K_0000797721_000119312526248290:ITEM7_LIQUIDITY:P0001]. This represents a $134.7 million increase in cash from March 31, 2025 ([@cell:c:10-K_0000797721_000119312526248290:IX_BS:0001]) [@span:s:10-K_0000797721_000119312526248290:ITEM7_LIQUIDITY:P0012].",
+      "cited_cell_ids": [
+        "c:10-K_0000797721_000119312526248290:IX_BS:0001"
+      ],
+      "cited_span_ids": [
+        "s:10-K_0000797721_000119312526248290:ITEM7_LIQUIDITY:P0001",
+        "s:10-K_0000797721_000119312526248290:ITEM7_LIQUIDITY:P0012"
+      ],
+      "cited_metric_ids": [
+        "m:10-K_0000797721_000119312526248290:m11",
+        "m:10-K_0000797721_000119312526248290:m14"
+      ],
+      "trust_tier": "UNVERIFIED_WITHHELD",
+      "conflicts": [],
+      "repair_traces": [
+        {
+          "trace_id": "rt:LIQUIDITY_RUNWAY_1:t0:01",
+          "turn_index": 0,
+          "target_claim_id": "LIQUIDITY_RUNWAY_1",
+          "violation_code": "ID_UNKNOWN",
+          "offending_fragment": "m12",
+          "deterministic_hint": "Handle 'm12' does not exist in HandleAliasMap. Use a valid 'm' handle (count=28, e.g. m1..m28).",
+          "candidate_refs": [],
+          "repair_triggered": true,
+          "post_repair_outcome": "STILL_FAILED"
+        },
+        {
+          "trace_id": "rt:LIQUIDITY_RUNWAY_1:t0:02",
+          "turn_index": 0,
+          "target_claim_id": "LIQUIDITY_RUNWAY_1",
+          "violation_code": "ID_UNKNOWN",
+          "offending_fragment": "m13",
+          "deterministic_hint": "Handle 'm13' does not exist in HandleAliasMap. Use a valid 'm' handle (count=28, e.g. m1..m28).",
+          "candidate_refs": [],
+          "repair_triggered": true,
+          "post_repair_outcome": "STILL_FAILED"
+        },
+        {
+          "trace_id": "rt:LIQUIDITY_RUNWAY_1:t0:03",
+          "turn_index": 0,
+          "target_claim_id": "LIQUIDITY_RUNWAY_1",
+          "violation_code": "ID_UNKNOWN",
+          "offending_fragment": "m12",
+          "deterministic_hint": "Handle 'm12' does not exist in HandleAliasMap. Use a valid 'm' handle (count=28, e.g. m1..m28).",
+          "candidate_refs": [],
+          "repair_triggered": true,
+          "post_repair_outcome": "STILL_FAILED"
+        },
+        {
+          "trace_id": "rt:LIQUIDITY_RUNWAY_1:t0:04",
+          "turn_index": 0,
+          "target_claim_id": "LIQUIDITY_RUNWAY_1",
+          "violation_code": "ID_UNKNOWN",
+          "offending_fragment": "m13",
+          "deterministic_hint": "Handle 'm13' does not exist in HandleAliasMap. Use a valid 'm' handle (count=28, e.g. m1..m28).",
+          "candidate_refs": [],
+          "repair_triggered": true,
+          "post_repair_outcome": "STILL_FAILED"
+        },
+        {
+          "trace_id": "rt:LIQUIDITY_RUNWAY_1:t0:05",
+          "turn_index": 0,
+          "target_claim_id": "LIQUIDITY_RUNWAY_1",
+          "violation_code": "MISSING_OPERAND",
+          "offending_fragment": "c2",
+          "deterministic_hint": "DerivedMetricAST [m11] references missing or unverified operand 'c2'. Replace with a valid handle from the FilingLedger or verified upstream metric.",
+          "candidate_refs": [],
+          "repair_triggered": true,
+          "post_repair_outcome": "STILL_FAILED"
+        },
+        {
+          "trace_id": "rt:LIQUIDITY_RUNWAY_1:t0:06",
+          "turn_index": 0,
+          "target_claim_id": "LIQUIDITY_RUNWAY_1",
+          "violation_code": "MISSING_OPERAND",
+          "offending_fragment": "c2",
+          "deterministic_hint": "DerivedMetricAST [m14] references missing or unverified operand 'c2'. Replace with a valid handle from the FilingLedger or verified upstream metric.",
+          "candidate_refs": [],
+          "repair_triggered": true,
+          "post_repair_outcome": "STILL_FAILED"
+        },
+        {
+          "trace_id": "rt:LIQUIDITY_RUNWAY_1:t0:07",
+          "turn_index": 0,
+          "target_claim_id": "LIQUIDITY_RUNWAY_1",
+          "violation_code": "SMUGGLED_NUMBER",
+          "offending_fragment": "$134.7 million",
+          "deterministic_hint": "Unbound numeric literal '$134.7 million' detected in prose. Replace it with a bound ledger handle from candidate_refs: [@c143].",
+          "candidate_refs": [
+            "c143"
+          ],
+          "repair_triggered": true,
+          "post_repair_outcome": "STILL_FAILED"
+        }
+      ]
+    },
+    {
+      "claim_id": "LIQUIDITY_RUNWAY_2",
+      "module": "LIQUIDITY_RUNWAY",
+      "prose_template": "Operating cash flow for fiscal year 2026 was [@metric:m:10-K_0000797721_000119312526248290:m8], compared to [@cell:c:10-K_0000797721_000119312526248290:IX_CF:0041] for fiscal year 2025, representing a $681.7 million year-over-year increase driven primarily by a $420.0 million lump sum payment from Ligado received in October 2025 [@span:s:10-K_0000797721_000119312526248290:ITEM7_LIQUIDITY:P0012]. Capital expenditures were [@metric:m:10-K_0000797721_000119312526248290:m9] in fiscal 2026 versus [@cell:c:10-K_0000797721_000119312526248290:IX_CF:0044] in fiscal 2025, resulting in free cash flow of [@metric:m:10-K_0000797721_000119312526248290:m10] [@span:s:10-K_0000797721_000119312526248290:ITEM7_LIQUIDITY:P0016].",
+      "cited_cell_ids": [
+        "c:10-K_0000797721_000119312526248290:IX_CF:0041",
+        "c:10-K_0000797721_000119312526248290:IX_CF:0044"
+      ],
+      "cited_span_ids": [
+        "s:10-K_0000797721_000119312526248290:ITEM7_LIQUIDITY:P0012",
+        "s:10-K_0000797721_000119312526248290:ITEM7_LIQUIDITY:P0016"
+      ],
+      "cited_metric_ids": [
+        "m:10-K_0000797721_000119312526248290:m8",
+        "m:10-K_0000797721_000119312526248290:m9",
+        "m:10-K_0000797721_000119312526248290:m10"
+      ],
+      "trust_tier": "UNVERIFIED_WITHHELD",
+      "conflicts": [],
+      "repair_traces": [
+        {
+          "trace_id": "rt:LIQUIDITY_RUNWAY_2:t0:01",
+          "turn_index": 0,
+          "target_claim_id": "LIQUIDITY_RUNWAY_2",
+          "violation_code": "MISSING_OPERAND",
+          "offending_fragment": "c100",
+          "deterministic_hint": "DerivedMetricAST [m8] references missing or unverified operand 'c100'. Replace with a valid handle from the FilingLedger or verified upstream metric.",
+          "candidate_refs": [],
+          "repair_triggered": true,
+          "post_repair_outcome": "STILL_FAILED"
+        },
+        {
+          "trace_id": "rt:LIQUIDITY_RUNWAY_2:t0:02",
+          "turn_index": 0,
+          "target_claim_id": "LIQUIDITY_RUNWAY_2",
+          "violation_code": "MISSING_OPERAND",
+          "offending_fragment": "c103",
+          "deterministic_hint": "DerivedMetricAST [m9] references missing or unverified operand 'c103'. Replace with a valid handle from the FilingLedger or verified upstream metric.",
+          "candidate_refs": [],
+          "repair_triggered": true,
+          "post_repair_outcome": "STILL_FAILED"
+        },
+        {
+          "trace_id": "rt:LIQUIDITY_RUNWAY_2:t0:03",
+          "turn_index": 0,
+          "target_claim_id": "LIQUIDITY_RUNWAY_2",
+          "violation_code": "MISSING_OPERAND",
+          "offending_fragment": "c100",
+          "deterministic_hint": "DerivedMetricAST [m10] references missing or unverified operand 'c100'. Replace with a valid handle from the FilingLedger or verified upstream metric.",
+          "candidate_refs": [],
+          "repair_triggered": true,
+          "post_repair_outcome": "STILL_FAILED"
+        },
+        {
+          "trace_id": "rt:LIQUIDITY_RUNWAY_2:t0:04",
+          "turn_index": 0,
+          "target_claim_id": "LIQUIDITY_RUNWAY_2",
+          "violation_code": "SMUGGLED_NUMBER",
+          "offending_fragment": "$681.7 million",
+          "deterministic_hint": null,
+          "candidate_refs": [],
+          "repair_triggered": false,
+          "post_repair_outcome": "STILL_FAILED"
+        },
+        {
+          "trace_id": "rt:LIQUIDITY_RUNWAY_2:t0:05",
+          "turn_index": 0,
+          "target_claim_id": "LIQUIDITY_RUNWAY_2",
+          "violation_code": "SMUGGLED_NUMBER",
+          "offending_fragment": "$420.0 million",
+          "deterministic_hint": null,
+          "candidate_refs": [],
+          "repair_triggered": false,
+          "post_repair_outcome": "STILL_FAILED"
+        }
+      ]
+    },
+    {
+      "claim_id": "LIQUIDITY_RUNWAY_3",
+      "module": "LIQUIDITY_RUNWAY",
+      "prose_template": "Cash used in investing activities was $759.0 million in fiscal 2026 versus $758.4 million in fiscal 2025, with the company receiving $203.0 million in proceeds from the sale of its equity method investment in Navarino UK in March 2026 [@span:s:10-K_0000797721_000119312526248290:ITEM7_LIQUIDITY:P0013]. Cash used in financing activities was $694.4 million in fiscal 2026 versus $442.6 million in fiscal 2025, primarily due to early repayment of the Original Inmarsat Term Loan Facility and $59.7 million in distributions to minority shareholders, partially offset by $175.9 million in proceeds from the Ex-Im Credit Facility [@span:s:10-K_0000797721_000119312526248290:ITEM7_LIQUIDITY:P0014].",
+      "cited_cell_ids": [],
+      "cited_span_ids": [
+        "s:10-K_0000797721_000119312526248290:ITEM7_LIQUIDITY:P0013",
+        "s:10-K_0000797721_000119312526248290:ITEM7_LIQUIDITY:P0014"
+      ],
+      "cited_metric_ids": [],
+      "trust_tier": "UNVERIFIED_WITHHELD",
+      "conflicts": [],
+      "repair_traces": [
+        {
+          "trace_id": "rt:LIQUIDITY_RUNWAY_3:t0:01",
+          "turn_index": 0,
+          "target_claim_id": "LIQUIDITY_RUNWAY_3",
+          "violation_code": "SMUGGLED_NUMBER",
+          "offending_fragment": "$759.0 million",
+          "deterministic_hint": "Unbound numeric literal '$759.0 million' detected in prose. Replace it with a bound ledger handle from candidate_refs: [@c115].",
+          "candidate_refs": [
+            "c115"
+          ],
+          "repair_triggered": true,
+          "post_repair_outcome": "STILL_FAILED"
+        },
+        {
+          "trace_id": "rt:LIQUIDITY_RUNWAY_3:t0:02",
+          "turn_index": 0,
+          "target_claim_id": "LIQUIDITY_RUNWAY_3",
+          "violation_code": "SMUGGLED_NUMBER",
+          "offending_fragment": "$758.4 million",
+          "deterministic_hint": "Unbound numeric literal '$758.4 million' detected in prose. Replace it with a bound ledger handle from candidate_refs: [@c114].",
+          "candidate_refs": [
+            "c114"
+          ],
+          "repair_triggered": true,
+          "post_repair_outcome": "STILL_FAILED"
+        },
+        {
+          "trace_id": "rt:LIQUIDITY_RUNWAY_3:t0:03",
+          "turn_index": 0,
+          "target_claim_id": "LIQUIDITY_RUNWAY_3",
+          "violation_code": "SMUGGLED_NUMBER",
+          "offending_fragment": "$203.0 million",
+          "deterministic_hint": "Unbound numeric literal '$203.0 million' detected in prose. Replace it with a bound ledger handle from candidate_refs: [@c107].",
+          "candidate_refs": [
+            "c107"
+          ],
+          "repair_triggered": true,
+          "post_repair_outcome": "STILL_FAILED"
+        },
+        {
+          "trace_id": "rt:LIQUIDITY_RUNWAY_3:t0:04",
+          "turn_index": 0,
+          "target_claim_id": "LIQUIDITY_RUNWAY_3",
+          "violation_code": "SMUGGLED_NUMBER",
+          "offending_fragment": "$694.4 million",
+          "deterministic_hint": "Unbound numeric literal '$694.4 million' detected in prose. Replace it with a bound ledger handle from candidate_refs: [@c137].",
+          "candidate_refs": [
+            "c137"
+          ],
+          "repair_triggered": true,
+          "post_repair_outcome": "STILL_FAILED"
+        },
+        {
+          "trace_id": "rt:LIQUIDITY_RUNWAY_3:t0:05",
+          "turn_index": 0,
+          "target_claim_id": "LIQUIDITY_RUNWAY_3",
+          "violation_code": "SMUGGLED_NUMBER",
+          "offending_fragment": "$442.6 million",
+          "deterministic_hint": "Unbound numeric literal '$442.6 million' detected in prose. Replace it with a bound ledger handle from candidate_refs: [@c136], [@c319].",
+          "candidate_refs": [
+            "c136",
+            "c319"
+          ],
+          "repair_triggered": true,
+          "post_repair_outcome": "STILL_FAILED"
+        },
+        {
+          "trace_id": "rt:LIQUIDITY_RUNWAY_3:t0:06",
+          "turn_index": 0,
+          "target_claim_id": "LIQUIDITY_RUNWAY_3",
+          "violation_code": "SMUGGLED_NUMBER",
+          "offending_fragment": "$59.7 million",
+          "deterministic_hint": "Unbound numeric literal '$59.7 million' detected in prose. Replace it with a bound ledger handle from candidate_refs: [@c81], [@c125].",
+          "candidate_refs": [
+            "c81",
+            "c125"
+          ],
+          "repair_triggered": true,
+          "post_repair_outcome": "STILL_FAILED"
+        },
+        {
+          "trace_id": "rt:LIQUIDITY_RUNWAY_3:t0:07",
+          "turn_index": 0,
+          "target_claim_id": "LIQUIDITY_RUNWAY_3",
+          "violation_code": "SMUGGLED_NUMBER",
+          "offending_fragment": "$175.9 million",
+          "deterministic_hint": "Unbound numeric literal '$175.9 million' detected in prose. Replace it with a bound ledger handle from candidate_refs: [@c121].",
+          "candidate_refs": [
+            "c121"
+          ],
+          "repair_triggered": true,
+          "post_repair_outcome": "STILL_FAILED"
+        }
+      ]
+    },
+    {
+      "claim_id": "LIQUIDITY_RUNWAY_4",
+      "module": "LIQUIDITY_RUNWAY",
+      "prose_template": "Management believes the company has adequate sources of funding to meet anticipated operating requirements for the next 12 months, including cash on hand of [@metric:m:10-K_0000797721_000119312526248290:m11], borrowing capacity of [@metric:m:10-K_0000797721_000119312526248290:m14], and cash expected to be provided by operating activities [@span:s:10-K_0000797721_000119312526248290:ITEM7_LIQUIDITY:P0011]. Cash paid for interest (net of amounts capitalized) was [@cell:c:10-K_0000797721_000119312526248290:IX_CF:0088] in fiscal 2026 versus [@cell:c:10-K_0000797721_000119312526248290:IX_CF:0087] in fiscal 2025, and cash paid for income taxes was [@cell:c:10-K_0000797721_000119312526248290:IX_CF:0091] versus [@cell:c:10-K_0000797721_000119312526248290:IX_CF:0090] in the prior year [@span:s:10-K_0000797721_000119312526248290:ITEM7_LIQUIDITY:P0012].",
+      "cited_cell_ids": [
+        "c:10-K_0000797721_000119312526248290:IX_CF:0087",
+        "c:10-K_0000797721_000119312526248290:IX_CF:0088",
+        "c:10-K_0000797721_000119312526248290:IX_CF:0090",
+        "c:10-K_0000797721_000119312526248290:IX_CF:0091"
+      ],
+      "cited_span_ids": [
+        "s:10-K_0000797721_000119312526248290:ITEM7_LIQUIDITY:P0011",
+        "s:10-K_0000797721_000119312526248290:ITEM7_LIQUIDITY:P0012"
+      ],
+      "cited_metric_ids": [
+        "m:10-K_0000797721_000119312526248290:m11",
+        "m:10-K_0000797721_000119312526248290:m14"
+      ],
+      "trust_tier": "UNVERIFIED_WITHHELD",
+      "conflicts": [],
+      "repair_traces": [
+        {
+          "trace_id": "rt:LIQUIDITY_RUNWAY_4:t0:01",
+          "turn_index": 0,
+          "target_claim_id": "LIQUIDITY_RUNWAY_4",
+          "violation_code": "MISSING_OPERAND",
+          "offending_fragment": "c2",
+          "deterministic_hint": "DerivedMetricAST [m11] references missing or unverified operand 'c2'. Replace with a valid handle from the FilingLedger or verified upstream metric.",
+          "candidate_refs": [],
+          "repair_triggered": true,
+          "post_repair_outcome": "STILL_FAILED"
+        },
+        {
+          "trace_id": "rt:LIQUIDITY_RUNWAY_4:t0:02",
+          "turn_index": 0,
+          "target_claim_id": "LIQUIDITY_RUNWAY_4",
+          "violation_code": "MISSING_OPERAND",
+          "offending_fragment": "c2",
+          "deterministic_hint": "DerivedMetricAST [m14] references missing or unverified operand 'c2'. Replace with a valid handle from the FilingLedger or verified upstream metric.",
+          "candidate_refs": [],
+          "repair_triggered": true,
+          "post_repair_outcome": "STILL_FAILED"
+        },
+        {
+          "trace_id": "rt:LIQUIDITY_RUNWAY_4:t0:03",
+          "turn_index": 0,
+          "target_claim_id": "LIQUIDITY_RUNWAY_4",
+          "violation_code": "SMUGGLED_NUMBER",
+          "offending_fragment": "12 months",
+          "deterministic_hint": null,
+          "candidate_refs": [],
+          "repair_triggered": false,
+          "post_repair_outcome": "STILL_FAILED"
+        }
+      ]
+    },
+    {
+      "claim_id": "LEVERAGE_COVERAGE_1",
+      "module": "LEVERAGE_COVERAGE",
+      "prose_template": "As of March 31, 2026, total debt principal was [@metric:m:10-K_0000797721_000119312526248290:m1], comprised of [@metric:m:10-K_0000797721_000119312526248290:m6] in senior notes (2027 Notes [@cell:c:10-K_0000797721_000119312526248290:T043:R12:C01], 2028 Notes [@cell:c:10-K_0000797721_000119312526248290:T043:R13:C01], Inmarsat 2029 Notes [@cell:c:10-K_0000797721_000119312526248290:T043:R14:C01], and 2031 Notes [@cell:c:10-K_0000797721_000119312526248290:T043:R15:C01]) and [@metric:m:10-K_0000797721_000119312526248290:m7] in term loan facilities (2022 Term Loan [@cell:c:10-K_0000797721_000119312526248290:T043:R03:C01], 2023 Term Loan [@cell:c:10-K_0000797721_000119312526248290:T043:R04:C01], Inmarsat Term Loan [@cell:c:10-K_0000797721_000119312526248290:T043:R06:C01], and Ex-Im Credit Facility [@cell:c:10-K_0000797721_000119312526248290:T043:R07:C01]), plus [@metric:m:10-K_0000797721_000119312526248290:m20] in finance lease obligations [@span:s:10-K_0000797721_000119312526248290:ITEM7_LIQUIDITY:P0018].",
+      "cited_cell_ids": [
+        "c:10-K_0000797721_000119312526248290:T043:R03:C01",
+        "c:10-K_0000797721_000119312526248290:T043:R04:C01",
+        "c:10-K_0000797721_000119312526248290:T043:R06:C01",
+        "c:10-K_0000797721_000119312526248290:T043:R07:C01",
+        "c:10-K_0000797721_000119312526248290:T043:R12:C01",
+        "c:10-K_0000797721_000119312526248290:T043:R13:C01",
+        "c:10-K_0000797721_000119312526248290:T043:R14:C01",
+        "c:10-K_0000797721_000119312526248290:T043:R15:C01"
+      ],
+      "cited_span_ids": [
+        "s:10-K_0000797721_000119312526248290:ITEM7_LIQUIDITY:P0018"
+      ],
+      "cited_metric_ids": [
+        "m:10-K_0000797721_000119312526248290:m1",
+        "m:10-K_0000797721_000119312526248290:m6",
+        "m:10-K_0000797721_000119312526248290:m7",
+        "m:10-K_0000797721_000119312526248290:m20"
+      ],
+      "trust_tier": "UNVERIFIED_WITHHELD",
+      "conflicts": [],
+      "repair_traces": [
+        {
+          "trace_id": "rt:LEVERAGE_COVERAGE_1:t0:01",
+          "turn_index": 0,
+          "target_claim_id": "LEVERAGE_COVERAGE_1",
+          "violation_code": "MISSING_OPERAND",
+          "offending_fragment": "c330",
+          "deterministic_hint": "DerivedMetricAST [m1] references missing or unverified operand 'c330'. Replace with a valid handle from the FilingLedger or verified upstream metric.",
+          "candidate_refs": [],
+          "repair_triggered": true,
+          "post_repair_outcome": "STILL_FAILED"
+        },
+        {
+          "trace_id": "rt:LEVERAGE_COVERAGE_1:t0:02",
+          "turn_index": 0,
+          "target_claim_id": "LEVERAGE_COVERAGE_1",
+          "violation_code": "MISSING_OPERAND",
+          "offending_fragment": "c320",
+          "deterministic_hint": "DerivedMetricAST [m6] references missing or unverified operand 'c320'. Replace with a valid handle from the FilingLedger or verified upstream metric.",
+          "candidate_refs": [],
+          "repair_triggered": true,
+          "post_repair_outcome": "STILL_FAILED"
+        },
+        {
+          "trace_id": "rt:LEVERAGE_COVERAGE_1:t0:03",
+          "turn_index": 0,
+          "target_claim_id": "LEVERAGE_COVERAGE_1",
+          "violation_code": "MISSING_OPERAND",
+          "offending_fragment": "c310",
+          "deterministic_hint": "DerivedMetricAST [m7] references missing or unverified operand 'c310'. Replace with a valid handle from the FilingLedger or verified upstream metric.",
+          "candidate_refs": [],
+          "repair_triggered": true,
+          "post_repair_outcome": "STILL_FAILED"
+        },
+        {
+          "trace_id": "rt:LEVERAGE_COVERAGE_1:t0:04",
+          "turn_index": 0,
+          "target_claim_id": "LEVERAGE_COVERAGE_1",
+          "violation_code": "MISSING_OPERAND",
+          "offending_fragment": "c328",
+          "deterministic_hint": "DerivedMetricAST [m20] references missing or unverified operand 'c328'. Replace with a valid handle from the FilingLedger or verified upstream metric.",
+          "candidate_refs": [],
+          "repair_triggered": true,
+          "post_repair_outcome": "STILL_FAILED"
+        }
+      ]
+    },
+    {
+      "claim_id": "LEVERAGE_COVERAGE_2",
+      "module": "LEVERAGE_COVERAGE",
+      "prose_template": "Net debt was [@metric:m:10-K_0000797721_000119312526248290:m2], calculated as total debt of [@metric:m:10-K_0000797721_000119312526248290:m1] less unrestricted cash of [@metric:m:10-K_0000797721_000119312526248290:m11], implying a net leverage ratio of [@metric:m:10-K_0000797721_000119312526248290:m3] based on fiscal 2026 operating income of [@metric:m:10-K_0000797721_000119312526248290:m28] [@span:s:10-K_0000797721_000119312526248290:ITEM7_LIQUIDITY:P0018]. This elevated leverage reflects the company's integration of the Inmarsat acquisition and substantial satellite construction investments, with interest expense of [@metric:m:10-K_0000797721_000119312526248290:m29] in fiscal 2026 [@span:s:10-K_0000797721_000119312526248290:ITEM7_LIQUIDITY:P0012].",
+      "cited_cell_ids": [],
+      "cited_span_ids": [
+        "s:10-K_0000797721_000119312526248290:ITEM7_LIQUIDITY:P0018",
+        "s:10-K_0000797721_000119312526248290:ITEM7_LIQUIDITY:P0012"
+      ],
+      "cited_metric_ids": [
+        "m:10-K_0000797721_000119312526248290:m2",
+        "m:10-K_0000797721_000119312526248290:m1",
+        "m:10-K_0000797721_000119312526248290:m11",
+        "m:10-K_0000797721_000119312526248290:m3",
+        "m:10-K_0000797721_000119312526248290:m28",
+        "m:10-K_0000797721_000119312526248290:m29"
+      ],
+      "trust_tier": "UNVERIFIED_WITHHELD",
+      "conflicts": [],
+      "repair_traces": [
+        {
+          "trace_id": "rt:LEVERAGE_COVERAGE_2:t0:01",
+          "turn_index": 0,
+          "target_claim_id": "LEVERAGE_COVERAGE_2",
+          "violation_code": "MISSING_OPERAND",
+          "offending_fragment": "c330",
+          "deterministic_hint": "DerivedMetricAST [m2] references missing or unverified operand 'c330'. Replace with a valid handle from the FilingLedger or verified upstream metric.",
+          "candidate_refs": [],
+          "repair_triggered": true,
+          "post_repair_outcome": "STILL_FAILED"
+        },
+        {
+          "trace_id": "rt:LEVERAGE_COVERAGE_2:t0:02",
+          "turn_index": 0,
+          "target_claim_id": "LEVERAGE_COVERAGE_2",
+          "violation_code": "MISSING_OPERAND",
+          "offending_fragment": "c330",
+          "deterministic_hint": "DerivedMetricAST [m1] references missing or unverified operand 'c330'. Replace with a valid handle from the FilingLedger or verified upstream metric.",
+          "candidate_refs": [],
+          "repair_triggered": true,
+          "post_repair_outcome": "STILL_FAILED"
+        },
+        {
+          "trace_id": "rt:LEVERAGE_COVERAGE_2:t0:03",
+          "turn_index": 0,
+          "target_claim_id": "LEVERAGE_COVERAGE_2",
+          "violation_code": "MISSING_OPERAND",
+          "offending_fragment": "c2",
+          "deterministic_hint": "DerivedMetricAST [m11] references missing or unverified operand 'c2'. Replace with a valid handle from the FilingLedger or verified upstream metric.",
+          "candidate_refs": [],
+          "repair_triggered": true,
+          "post_repair_outcome": "STILL_FAILED"
+        },
+        {
+          "trace_id": "rt:LEVERAGE_COVERAGE_2:t0:04",
+          "turn_index": 0,
+          "target_claim_id": "LEVERAGE_COVERAGE_2",
+          "violation_code": "MISSING_OPERAND",
+          "offending_fragment": "m:10-K_0000797721_000119312526248290:m2",
+          "deterministic_hint": "DerivedMetricAST [m3] references missing or unverified operand 'm:10-K_0000797721_000119312526248290:m2'. Replace with a valid handle from the FilingLedger or verified upstream metric.",
+          "candidate_refs": [],
+          "repair_triggered": true,
+          "post_repair_outcome": "STILL_FAILED"
+        },
+        {
+          "trace_id": "rt:LEVERAGE_COVERAGE_2:t0:05",
+          "turn_index": 0,
+          "target_claim_id": "LEVERAGE_COVERAGE_2",
+          "violation_code": "MISSING_OPERAND",
+          "offending_fragment": "c169",
+          "deterministic_hint": "DerivedMetricAST [m28] references missing or unverified operand 'c169'. Replace with a valid handle from the FilingLedger or verified upstream metric.",
+          "candidate_refs": [],
+          "repair_triggered": true,
+          "post_repair_outcome": "STILL_FAILED"
+        },
+        {
+          "trace_id": "rt:LEVERAGE_COVERAGE_2:t0:06",
+          "turn_index": 0,
+          "target_claim_id": "LEVERAGE_COVERAGE_2",
+          "violation_code": "MISSING_OPERAND",
+          "offending_fragment": "c175",
+          "deterministic_hint": "DerivedMetricAST [m29] references missing or unverified operand 'c175'. Replace with a valid handle from the FilingLedger or verified upstream metric.",
+          "candidate_refs": [],
+          "repair_triggered": true,
+          "post_repair_outcome": "STILL_FAILED"
+        }
+      ]
+    },
+    {
+      "claim_id": "LEVERAGE_COVERAGE_3",
+      "module": "LEVERAGE_COVERAGE",
+      "prose_template": "Interest coverage (operating income to interest expense) was [@metric:m:10-K_0000797721_000119312526248290:m4] for fiscal 2026, reflecting operating income of [@metric:m:10-K_0000797721_000119312526248290:m28] against interest expense of [@metric:m:10-K_0000797721_000119312526248290:m29], indicating limited debt service capacity from operations [@span:s:10-K_0000797721_000119312526248290:ITEM7_LIQUIDITY:P0012]. The company's debt-to-equity ratio was [@metric:m:10-K_0000797721_000119312526248290:m26], with total stockholders' equity of [@metric:m:10-K_0000797721_000119312526248290:m25] as of March 31, 2026 [@span:s:10-K_0000797721_000119312526248290:ITEM7_LIQUIDITY:P0018].",
+      "cited_cell_ids": [],
+      "cited_span_ids": [
+        "s:10-K_0000797721_000119312526248290:ITEM7_LIQUIDITY:P0012",
+        "s:10-K_0000797721_000119312526248290:ITEM7_LIQUIDITY:P0018"
+      ],
+      "cited_metric_ids": [
+        "m:10-K_0000797721_000119312526248290:m4",
+        "m:10-K_0000797721_000119312526248290:m28",
+        "m:10-K_0000797721_000119312526248290:m29",
+        "m:10-K_0000797721_000119312526248290:m26",
+        "m:10-K_0000797721_000119312526248290:m25"
+      ],
+      "trust_tier": "UNVERIFIED_WITHHELD",
+      "conflicts": [],
+      "repair_traces": [
+        {
+          "trace_id": "rt:LEVERAGE_COVERAGE_3:t0:01",
+          "turn_index": 0,
+          "target_claim_id": "LEVERAGE_COVERAGE_3",
+          "violation_code": "MISSING_OPERAND",
+          "offending_fragment": "c169",
+          "deterministic_hint": "DerivedMetricAST [m4] references missing or unverified operand 'c169'. Replace with a valid handle from the FilingLedger or verified upstream metric.",
+          "candidate_refs": [],
+          "repair_triggered": true,
+          "post_repair_outcome": "STILL_FAILED"
+        },
+        {
+          "trace_id": "rt:LEVERAGE_COVERAGE_3:t0:02",
+          "turn_index": 0,
+          "target_claim_id": "LEVERAGE_COVERAGE_3",
+          "violation_code": "MISSING_OPERAND",
+          "offending_fragment": "c169",
+          "deterministic_hint": "DerivedMetricAST [m28] references missing or unverified operand 'c169'. Replace with a valid handle from the FilingLedger or verified upstream metric.",
+          "candidate_refs": [],
+          "repair_triggered": true,
+          "post_repair_outcome": "STILL_FAILED"
+        },
+        {
+          "trace_id": "rt:LEVERAGE_COVERAGE_3:t0:03",
+          "turn_index": 0,
+          "target_claim_id": "LEVERAGE_COVERAGE_3",
+          "violation_code": "MISSING_OPERAND",
+          "offending_fragment": "c175",
+          "deterministic_hint": "DerivedMetricAST [m29] references missing or unverified operand 'c175'. Replace with a valid handle from the FilingLedger or verified upstream metric.",
+          "candidate_refs": [],
+          "repair_triggered": true,
+          "post_repair_outcome": "STILL_FAILED"
+        },
+        {
+          "trace_id": "rt:LEVERAGE_COVERAGE_3:t0:04",
+          "turn_index": 0,
+          "target_claim_id": "LEVERAGE_COVERAGE_3",
+          "violation_code": "MISSING_OPERAND",
+          "offending_fragment": "c330",
+          "deterministic_hint": "DerivedMetricAST [m26] references missing or unverified operand 'c330'. Replace with a valid handle from the FilingLedger or verified upstream metric.",
+          "candidate_refs": [],
+          "repair_triggered": true,
+          "post_repair_outcome": "STILL_FAILED"
+        },
+        {
+          "trace_id": "rt:LEVERAGE_COVERAGE_3:t0:05",
+          "turn_index": 0,
+          "target_claim_id": "LEVERAGE_COVERAGE_3",
+          "violation_code": "MISSING_OPERAND",
+          "offending_fragment": "c52",
+          "deterministic_hint": "DerivedMetricAST [m25] references missing or unverified operand 'c52'. Replace with a valid handle from the FilingLedger or verified upstream metric.",
+          "candidate_refs": [],
+          "repair_triggered": true,
+          "post_repair_outcome": "STILL_FAILED"
+        }
+      ]
+    },
+    {
+      "claim_id": "LEVERAGE_COVERAGE_4",
+      "module": "LEVERAGE_COVERAGE",
+      "prose_template": "The 2022 Term Loan Facility bears interest at an effective rate of 8.82% [@span:s:10-K_0000797721_000119312526248290:NOTE_DEBT:P0007], the 2023 Term Loan Facility at 9.29% [@span:s:10-K_0000797721_000119312526248290:NOTE_DEBT:P0012], the Inmarsat Term Loan Facility at 9.11% [@span:s:10-K_0000797721_000119312526248290:NOTE_DEBT:P0021], and the Ex-Im Credit Facility at 7.52% [@span:s:10-K_0000797721_000119312526248290:NOTE_DEBT:P0029]. The senior notes bear fixed rates ranging from 5.625% (2027 Notes [@span:s:10-K_0000797721_000119312526248290:NOTE_DEBT:P0042]) to 9.000% (Inmarsat 2029 Notes [@span:s:10-K_0000797721_000119312526248290:NOTE_DEBT:P0057]), with the 2028 Notes at 6.500% [@span:s:10-K_0000797721_000119312526248290:NOTE_DEBT:P0050] and 2031 Notes at 7.500% [@span:s:10-K_0000797721_000119312526248290:NOTE_DEBT:P0063].",
+      "cited_cell_ids": [],
+      "cited_span_ids": [
+        "s:10-K_0000797721_000119312526248290:NOTE_DEBT:P0007",
+        "s:10-K_0000797721_000119312526248290:NOTE_DEBT:P0012",
+        "s:10-K_0000797721_000119312526248290:NOTE_DEBT:P0021",
+        "s:10-K_0000797721_000119312526248290:NOTE_DEBT:P0029",
+        "s:10-K_0000797721_000119312526248290:NOTE_DEBT:P0042",
+        "s:10-K_0000797721_000119312526248290:NOTE_DEBT:P0050",
+        "s:10-K_0000797721_000119312526248290:NOTE_DEBT:P0057",
+        "s:10-K_0000797721_000119312526248290:NOTE_DEBT:P0063"
+      ],
+      "cited_metric_ids": [],
+      "trust_tier": "UNVERIFIED_WITHHELD",
+      "conflicts": [],
+      "repair_traces": [
+        {
+          "trace_id": "rt:LEVERAGE_COVERAGE_4:t0:01",
+          "turn_index": 0,
+          "target_claim_id": "LEVERAGE_COVERAGE_4",
+          "violation_code": "SMUGGLED_NUMBER",
+          "offending_fragment": "8.82%",
+          "deterministic_hint": null,
+          "candidate_refs": [],
+          "repair_triggered": false,
+          "post_repair_outcome": "WITHHELD"
+        },
+        {
+          "trace_id": "rt:LEVERAGE_COVERAGE_4:t0:02",
+          "turn_index": 0,
+          "target_claim_id": "LEVERAGE_COVERAGE_4",
+          "violation_code": "SMUGGLED_NUMBER",
+          "offending_fragment": "9.29%",
+          "deterministic_hint": null,
+          "candidate_refs": [],
+          "repair_triggered": false,
+          "post_repair_outcome": "WITHHELD"
+        },
+        {
+          "trace_id": "rt:LEVERAGE_COVERAGE_4:t0:03",
+          "turn_index": 0,
+          "target_claim_id": "LEVERAGE_COVERAGE_4",
+          "violation_code": "SMUGGLED_NUMBER",
+          "offending_fragment": "9.11%",
+          "deterministic_hint": null,
+          "candidate_refs": [],
+          "repair_triggered": false,
+          "post_repair_outcome": "WITHHELD"
+        },
+        {
+          "trace_id": "rt:LEVERAGE_COVERAGE_4:t0:04",
+          "turn_index": 0,
+          "target_claim_id": "LEVERAGE_COVERAGE_4",
+          "violation_code": "SMUGGLED_NUMBER",
+          "offending_fragment": "7.52%",
+          "deterministic_hint": null,
+          "candidate_refs": [],
+          "repair_triggered": false,
+          "post_repair_outcome": "WITHHELD"
+        },
+        {
+          "trace_id": "rt:LEVERAGE_COVERAGE_4:t0:05",
+          "turn_index": 0,
+          "target_claim_id": "LEVERAGE_COVERAGE_4",
+          "violation_code": "SMUGGLED_NUMBER",
+          "offending_fragment": "5.625%",
+          "deterministic_hint": null,
+          "candidate_refs": [],
+          "repair_triggered": false,
+          "post_repair_outcome": "WITHHELD"
+        },
+        {
+          "trace_id": "rt:LEVERAGE_COVERAGE_4:t0:06",
+          "turn_index": 0,
+          "target_claim_id": "LEVERAGE_COVERAGE_4",
+          "violation_code": "SMUGGLED_NUMBER",
+          "offending_fragment": "9.000%",
+          "deterministic_hint": null,
+          "candidate_refs": [],
+          "repair_triggered": false,
+          "post_repair_outcome": "WITHHELD"
+        },
+        {
+          "trace_id": "rt:LEVERAGE_COVERAGE_4:t0:07",
+          "turn_index": 0,
+          "target_claim_id": "LEVERAGE_COVERAGE_4",
+          "violation_code": "SMUGGLED_NUMBER",
+          "offending_fragment": "6.500%",
+          "deterministic_hint": null,
+          "candidate_refs": [],
+          "repair_triggered": false,
+          "post_repair_outcome": "WITHHELD"
+        },
+        {
+          "trace_id": "rt:LEVERAGE_COVERAGE_4:t0:08",
+          "turn_index": 0,
+          "target_claim_id": "LEVERAGE_COVERAGE_4",
+          "violation_code": "SMUGGLED_NUMBER",
+          "offending_fragment": "7.500%",
+          "deterministic_hint": null,
+          "candidate_refs": [],
+          "repair_triggered": false,
+          "post_repair_outcome": "WITHHELD"
+        }
+      ]
+    },
+    {
+      "claim_id": "COVENANT_TRAPS_1",
+      "module": "COVENANT_TRAPS",
+      "prose_template": "The 2022 Term Loan Facility and 2023 Term Loan Facility contain covenants restricting the company's ability to incur additional debt, grant liens, sell assets, make investments, pay dividends, and make certain other restricted payments [@span:s:10-K_0000797721_000119312526248290:NOTE_DEBT:P0008] [@span:s:10-K_0000797721_000119312526248290:NOTE_DEBT:P0013]. The company was in compliance with all covenants under these facilities as of March 31, 2026 [@span:s:10-K_0000797721_000119312526248290:NOTE_DEBT:P0008] [@span:s:10-K_0000797721_000119312526248290:NOTE_DEBT:P0013].",
+      "cited_cell_ids": [],
+      "cited_span_ids": [
+        "s:10-K_0000797721_000119312526248290:NOTE_DEBT:P0008",
+        "s:10-K_0000797721_000119312526248290:NOTE_DEBT:P0013"
+      ],
+      "cited_metric_ids": [],
+      "trust_tier": "DETERMINISTIC_EXACT",
+      "conflicts": [],
+      "repair_traces": []
+    },
+    {
+      "claim_id": "COVENANT_TRAPS_2",
+      "module": "COVENANT_TRAPS",
+      "prose_template": "The Inmarsat Secured Credit Facilities contain covenants restricting Inmarsat's ability to incur additional debt, grant liens, sell assets, make investments and acquisitions, pay dividends, and make certain other restricted payments, with additional covenants regarding total net leverage ratio and interest coverage ratio applicable to the Inmarsat Revolving Credit Facility [@span:s:10-K_0000797721_000119312526248290:NOTE_DEBT:P0022]. The borrowers were in compliance with all covenants as of March 31, 2026 [@span:s:10-K_0000797721_000119312526248290:NOTE_DEBT:P0022].",
+      "cited_cell_ids": [],
+      "cited_span_ids": [
+        "s:10-K_0000797721_000119312526248290:NOTE_DEBT:P0022"
+      ],
+      "cited_metric_ids": [],
+      "trust_tier": "DETERMINISTIC_EXACT",
+      "conflicts": [],
+      "repair_traces": []
+    },
+    {
+      "claim_id": "COVENANT_TRAPS_3",
+      "module": "COVENANT_TRAPS",
+      "prose_template": "The Viasat Revolving Credit Facility contains covenants regarding a maximum total leverage ratio and minimum interest coverage ratio, as well as restrictions on incurring additional debt, granting liens, selling assets, making investments and acquisitions, making capital expenditures, paying dividends, and making certain other restricted payments [@span:s:10-K_0000797721_000119312526248290:NOTE_DEBT:P0036]. The company was in compliance with all covenants under the Viasat Revolving Credit Facility as of March 31, 2026 [@span:s:10-K_0000797721_000119312526248290:NOTE_DEBT:P0036].",
+      "cited_cell_ids": [],
+      "cited_span_ids": [
+        "s:10-K_0000797721_000119312526248290:NOTE_DEBT:P0036"
+      ],
+      "cited_metric_ids": [],
+      "trust_tier": "DETERMINISTIC_EXACT",
+      "conflicts": [],
+      "repair_traces": []
+    },
+    {
+      "claim_id": "COVENANT_TRAPS_4",
+      "module": "COVENANT_TRAPS",
+      "prose_template": "The Ex-Im Credit Facility contains covenants regarding Viasat's maximum total leverage ratio and minimum interest coverage ratio, as well as restrictions on selling assets, making investments and acquisitions, making capital expenditures, granting liens, paying dividends, and making certain other restricted payments [@span:s:10-K_0000797721_000119312526248290:NOTE_DEBT:P0030]. The company was in compliance with its covenants under the Ex-Im Credit Facility as of March 31, 2026 [@span:s:10-K_0000797721_000119312526248290:NOTE_DEBT:P0030]. The indentures governing the senior notes (2027 Notes [@span:s:10-K_0000797721_000119312526248290:NOTE_DEBT:P0046], 2028 Notes [@span:s:10-K_0000797721_000119312526248290:NOTE_DEBT:P0052], Inmarsat 2029 Notes [@span:s:10-K_0000797721_000119312526248290:NOTE_DEBT:P0059], and 2031 Notes [@span:s:10-K_0000797721_000119312526248290:NOTE_DEBT:P0066]) contain similar restrictive covenants limiting the company's and its restricted subsidiaries' ability to incur additional debt, issue redeemable stock, pay dividends, make investments, grant liens, sell assets, and enter into affiliate transactions.",
+      "cited_cell_ids": [],
+      "cited_span_ids": [
+        "s:10-K_0000797721_000119312526248290:NOTE_DEBT:P0030",
+        "s:10-K_0000797721_000119312526248290:NOTE_DEBT:P0046",
+        "s:10-K_0000797721_000119312526248290:NOTE_DEBT:P0052",
+        "s:10-K_0000797721_000119312526248290:NOTE_DEBT:P0059",
+        "s:10-K_0000797721_000119312526248290:NOTE_DEBT:P0066"
+      ],
+      "cited_metric_ids": [],
+      "trust_tier": "DETERMINISTIC_EXACT",
+      "conflicts": [],
+      "repair_traces": []
+    },
+    {
+      "claim_id": "COVENANT_TRAPS_5",
+      "module": "COVENANT_TRAPS",
+      "prose_template": "In June 2025, Inmarsat agreed to a binding term sheet with Ligado Networks and AST & Science to settle Inmarsat's opposition to Ligado's planned restructuring, with expected aggregate payments of $568 million in fiscal 2026, consisting of a $420 million lump sum payment received in October 2025, a $100 million payment due in March 2026 (remaining outstanding pending resolution of certain matters), and quarterly payments of approximately $16 million starting September 30, 2025 with a 3% annual escalator through 2107 [@span:s:10-K_0000797721_000119312526248290:ITEM7_LIQUIDITY:P0007]. In December 2025, the company completed the sale of its equity method investment in Navarino UK to Sogra Bidco Limited for $203.0 million, recognizing a gain of $168.1 million [@span:s:10-K_0000797721_000119312526248290:ITEM7_LIQUIDITY:P0008].",
+      "cited_cell_ids": [],
+      "cited_span_ids": [
+        "s:10-K_0000797721_000119312526248290:ITEM7_LIQUIDITY:P0007",
+        "s:10-K_0000797721_000119312526248290:ITEM7_LIQUIDITY:P0008"
+      ],
+      "cited_metric_ids": [],
+      "trust_tier": "UNVERIFIED_WITHHELD",
+      "conflicts": [],
+      "repair_traces": [
+        {
+          "trace_id": "rt:COVENANT_TRAPS_5:t0:01",
+          "turn_index": 0,
+          "target_claim_id": "COVENANT_TRAPS_5",
+          "violation_code": "SMUGGLED_NUMBER",
+          "offending_fragment": "$568 million",
+          "deterministic_hint": null,
+          "candidate_refs": [],
+          "repair_triggered": false,
+          "post_repair_outcome": "STILL_FAILED"
+        },
+        {
+          "trace_id": "rt:COVENANT_TRAPS_5:t0:02",
+          "turn_index": 0,
+          "target_claim_id": "COVENANT_TRAPS_5",
+          "violation_code": "SMUGGLED_NUMBER",
+          "offending_fragment": "$420 million",
+          "deterministic_hint": null,
+          "candidate_refs": [],
+          "repair_triggered": false,
+          "post_repair_outcome": "STILL_FAILED"
+        },
+        {
+          "trace_id": "rt:COVENANT_TRAPS_5:t0:03",
+          "turn_index": 0,
+          "target_claim_id": "COVENANT_TRAPS_5",
+          "violation_code": "SMUGGLED_NUMBER",
+          "offending_fragment": "$100 million",
+          "deterministic_hint": "Unbound numeric literal '$100 million' detected in prose. Replace it with a bound ledger handle from candidate_refs: [@c75], [@c176].",
+          "candidate_refs": [
+            "c75",
+            "c176"
+          ],
+          "repair_triggered": true,
+          "post_repair_outcome": "STILL_FAILED"
+        },
+        {
+          "trace_id": "rt:COVENANT_TRAPS_5:t0:04",
+          "turn_index": 0,
+          "target_claim_id": "COVENANT_TRAPS_5",
+          "violation_code": "SMUGGLED_NUMBER",
+          "offending_fragment": "$16 million",
+          "deterministic_hint": "Unbound numeric literal '$16 million' detected in prose. Replace it with a bound ledger handle from candidate_refs: [@c226], [@c253], [@c280].",
+          "candidate_refs": [
+            "c226",
+            "c253",
+            "c280"
+          ],
+          "repair_triggered": true,
+          "post_repair_outcome": "STILL_FAILED"
+        },
+        {
+          "trace_id": "rt:COVENANT_TRAPS_5:t0:05",
+          "turn_index": 0,
+          "target_claim_id": "COVENANT_TRAPS_5",
+          "violation_code": "SMUGGLED_NUMBER",
+          "offending_fragment": "3%",
+          "deterministic_hint": null,
+          "candidate_refs": [],
+          "repair_triggered": false,
+          "post_repair_outcome": "STILL_FAILED"
+        },
+        {
+          "trace_id": "rt:COVENANT_TRAPS_5:t0:06",
+          "turn_index": 0,
+          "target_claim_id": "COVENANT_TRAPS_5",
+          "violation_code": "SMUGGLED_NUMBER",
+          "offending_fragment": "$203.0 million",
+          "deterministic_hint": "Unbound numeric literal '$203.0 million' detected in prose. Replace it with a bound ledger handle from candidate_refs: [@c107].",
+          "candidate_refs": [
+            "c107"
+          ],
+          "repair_triggered": true,
+          "post_repair_outcome": "STILL_FAILED"
+        },
+        {
+          "trace_id": "rt:COVENANT_TRAPS_5:t0:07",
+          "turn_index": 0,
+          "target_claim_id": "COVENANT_TRAPS_5",
+          "violation_code": "SMUGGLED_NUMBER",
+          "offending_fragment": "$168.1 million",
+          "deterministic_hint": "Unbound numeric literal '$168.1 million' detected in prose. Replace it with a bound ledger handle from candidate_refs: [@c74].",
+          "candidate_refs": [
+            "c74"
+          ],
+          "repair_triggered": true,
+          "post_repair_outcome": "STILL_FAILED"
+        }
+      ]
+    },
+    {
+      "claim_id": "COVENANT_TRAPS_6",
+      "module": "COVENANT_TRAPS",
+      "prose_template": "The company's consolidated balance sheet included $2.4 billion of 'other liabilities' as of March 31, 2026 ([@cell:c:10-K_0000797721_000119312526248290:IX_BS:0038]) versus $2.2 billion as of March 31, 2025 ([@cell:c:10-K_0000797721_000119312526248290:IX_BS:0037]), which primarily consisted of deferred income taxes and the long-term portion of deferred revenues [@span:s:10-K_0000797721_000119312526248290:ITEM7_LIQUIDITY:P0023]. The company had no material off-balance sheet arrangements as of March 31, 2026 as defined in Regulation S-K Item 303(b) other than contractual obligations disclosed in the notes [@span:s:10-K_0000797721_000119312526248290:ITEM7_LIQUIDITY:P0025]. Certain indentures and credit agreements (including Exhibit 10-24) were excluded from this analysis per NotReadManifest; contractual basket caps and LME terms remain unverified.",
+      "cited_cell_ids": [
+        "c:10-K_0000797721_000119312526248290:IX_BS:0037",
+        "c:10-K_0000797721_000119312526248290:IX_BS:0038"
+      ],
+      "cited_span_ids": [
+        "s:10-K_0000797721_000119312526248290:ITEM7_LIQUIDITY:P0023",
+        "s:10-K_0000797721_000119312526248290:ITEM7_LIQUIDITY:P0025"
+      ],
+      "cited_metric_ids": [],
+      "trust_tier": "UNVERIFIED_WITHHELD",
+      "conflicts": [],
+      "repair_traces": [
+        {
+          "trace_id": "rt:COVENANT_TRAPS_6:t0:01",
+          "turn_index": 0,
+          "target_claim_id": "COVENANT_TRAPS_6",
+          "violation_code": "SMUGGLED_NUMBER",
+          "offending_fragment": "$2.4 billion",
+          "deterministic_hint": "Unbound numeric literal '$2.4 billion' detected in prose. Replace it with a bound ledger handle from candidate_refs: [@c38], [@c117].",
+          "candidate_refs": [
+            "c38",
+            "c117"
+          ],
+          "repair_triggered": true,
+          "post_repair_outcome": "STILL_FAILED"
+        },
+        {
+          "trace_id": "rt:COVENANT_TRAPS_6:t0:02",
+          "turn_index": 0,
+          "target_claim_id": "COVENANT_TRAPS_6",
+          "violation_code": "SMUGGLED_NUMBER",
+          "offending_fragment": "$2.2 billion",
+          "deterministic_hint": "Unbound numeric literal '$2.2 billion' detected in prose. Replace it with a bound ledger handle from candidate_refs: [@c37].",
+          "candidate_refs": [
+            "c37"
+          ],
+          "repair_triggered": true,
+          "post_repair_outcome": "STILL_FAILED"
+        },
+        {
+          "trace_id": "rt:COVENANT_TRAPS_6:t0:03",
+          "turn_index": 0,
+          "target_claim_id": "COVENANT_TRAPS_6",
+          "violation_code": "SMUGGLED_NUMBER",
+          "offending_fragment": "-24",
+          "deterministic_hint": null,
+          "candidate_refs": [],
+          "repair_triggered": false,
+          "post_repair_outcome": "STILL_FAILED"
+        }
+      ]
+    }
+  ],
+  "final_metrics": {
+    "m:10-K_0000797721_000119312526248290:m1": {
+      "metric_id": "m:10-K_0000797721_000119312526248290:m1",
+      "label": "Total Debt Principal (Gross)",
+      "basis": "GAAP",
+      "formula_expr": "c330",
+      "operands": {
+        "total_debt_gross": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0000797721_000119312526248290:T043:R17:C01"
+        }
+      },
+      "result_unit": "USD",
+      "computed_decimal": null,
+      "claimed_display": "$6,585.1M",
+      "verification_status": "MISSING_OPERAND"
+    },
+    "m:10-K_0000797721_000119312526248290:m10": {
+      "metric_id": "m:10-K_0000797721_000119312526248290:m10",
+      "label": "Free Cash Flow (OCF - CapEx)",
+      "basis": "ANALYST_BRIDGE",
+      "formula_expr": "c100 - c103",
+      "operands": {
+        "ocf": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0000797721_000119312526248290:IX_CF:0042"
+        },
+        "capex": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0000797721_000119312526248290:IX_CF:0045"
+        }
+      },
+      "result_unit": "USD",
+      "computed_decimal": null,
+      "claimed_display": "$597.1M",
+      "verification_status": "MISSING_OPERAND"
+    },
+    "m:10-K_0000797721_000119312526248290:m11": {
+      "metric_id": "m:10-K_0000797721_000119312526248290:m11",
+      "label": "Unrestricted Cash & Equivalents",
+      "basis": "GAAP",
+      "formula_expr": "c2",
+      "operands": {
+        "cash": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0000797721_000119312526248290:IX_BS:0002"
+        }
+      },
+      "result_unit": "USD",
+      "computed_decimal": null,
+      "claimed_display": "$1,746.8M",
+      "verification_status": "MISSING_OPERAND"
+    },
+    "m:10-K_0000797721_000119312526248290:m14": {
+      "metric_id": "m:10-K_0000797721_000119312526248290:m14",
+      "label": "Total Liquidity (Cash + Revolver Availability)",
+      "basis": "ANALYST_BRIDGE",
+      "formula_expr": "c2 + 598200 + 550000",
+      "operands": {
+        "cash": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0000797721_000119312526248290:IX_BS:0002"
+        }
+      },
+      "result_unit": "USD",
+      "computed_decimal": null,
+      "claimed_display": "$2,895.0M",
+      "verification_status": "MISSING_OPERAND"
+    },
+    "m:10-K_0000797721_000119312526248290:m15": {
+      "metric_id": "m:10-K_0000797721_000119312526248290:m15",
+      "label": "Debt Maturing Next 12 Months (Principal)",
+      "basis": "GAAP",
+      "formula_expr": "c338",
+      "operands": {
+        "debt_due_2027": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0000797721_000119312526248290:T044:R02:C01"
+        }
+      },
+      "result_unit": "USD",
+      "computed_decimal": null,
+      "claimed_display": "$57.8M",
+      "verification_status": "MISSING_OPERAND"
+    },
+    "m:10-K_0000797721_000119312526248290:m16": {
+      "metric_id": "m:10-K_0000797721_000119312526248290:m16",
+      "label": "Debt Maturing FY2028 (Principal)",
+      "basis": "GAAP",
+      "formula_expr": "c339",
+      "operands": {
+        "debt_due_2028": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0000797721_000119312526248290:T044:R03:C01"
+        }
+      },
+      "result_unit": "USD",
+      "computed_decimal": null,
+      "claimed_display": "$655.3M",
+      "verification_status": "MISSING_OPERAND"
+    },
+    "m:10-K_0000797721_000119312526248290:m17": {
+      "metric_id": "m:10-K_0000797721_000119312526248290:m17",
+      "label": "Debt Maturing FY2029 (Principal)",
+      "basis": "GAAP",
+      "formula_expr": "c340",
+      "operands": {
+        "debt_due_2029": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0000797721_000119312526248290:T044:R04:C01"
+        }
+      },
+      "result_unit": "USD",
+      "computed_decimal": null,
+      "claimed_display": "$1,108.7M",
+      "verification_status": "MISSING_OPERAND"
+    },
+    "m:10-K_0000797721_000119312526248290:m18": {
+      "metric_id": "m:10-K_0000797721_000119312526248290:m18",
+      "label": "Debt Maturing FY2030 (Principal)",
+      "basis": "GAAP",
+      "formula_expr": "c341",
+      "operands": {
+        "debt_due_2030": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0000797721_000119312526248290:T044:R05:C01"
+        }
+      },
+      "result_unit": "USD",
+      "computed_decimal": null,
+      "claimed_display": "$3,246.7M",
+      "verification_status": "MISSING_OPERAND"
+    },
+    "m:10-K_0000797721_000119312526248290:m19": {
+      "metric_id": "m:10-K_0000797721_000119312526248290:m19",
+      "label": "Operating Lease Obligations (Next 12M)",
+      "basis": "GAAP",
+      "formula_expr": "c239",
+      "operands": {
+        "op_lease_12m": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0000797721_000119312526248290:T016:R02:C01"
+        }
+      },
+      "result_unit": "USD",
+      "computed_decimal": null,
+      "claimed_display": "$92.7M",
+      "verification_status": "MISSING_OPERAND"
+    },
+    "m:10-K_0000797721_000119312526248290:m2": {
+      "metric_id": "m:10-K_0000797721_000119312526248290:m2",
+      "label": "Net Debt",
+      "basis": "ANALYST_BRIDGE",
+      "formula_expr": "c330 - c2",
+      "operands": {
+        "total_debt_gross": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0000797721_000119312526248290:T043:R17:C01"
+        },
+        "cash_equiv": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0000797721_000119312526248290:IX_BS:0002"
+        }
+      },
+      "result_unit": "USD",
+      "computed_decimal": null,
+      "claimed_display": "$4,838.3M",
+      "verification_status": "MISSING_OPERAND"
+    },
+    "m:10-K_0000797721_000119312526248290:m20": {
+      "metric_id": "m:10-K_0000797721_000119312526248290:m20",
+      "label": "Finance Lease Obligations (Total)",
+      "basis": "GAAP",
+      "formula_expr": "c328",
+      "operands": {
+        "fin_lease_total": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0000797721_000119312526248290:T043:R16:C01"
+        }
+      },
+      "result_unit": "USD",
+      "computed_decimal": null,
+      "claimed_display": "$139.0M",
+      "verification_status": "MISSING_OPERAND"
+    },
+    "m:10-K_0000797721_000119312526248290:m21": {
+      "metric_id": "m:10-K_0000797721_000119312526248290:m21",
+      "label": "Total Operating Lease ROU Assets",
+      "basis": "GAAP",
+      "formula_expr": "c14",
+      "operands": {
+        "op_lease_rou": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0000797721_000119312526248290:IX_BS:0014"
+        }
+      },
+      "result_unit": "USD",
+      "computed_decimal": null,
+      "claimed_display": "$428.0M",
+      "verification_status": "MISSING_OPERAND"
+    },
+    "m:10-K_0000797721_000119312526248290:m22": {
+      "metric_id": "m:10-K_0000797721_000119312526248290:m22",
+      "label": "Non-Current Operating Lease Liabilities",
+      "basis": "GAAP",
+      "formula_expr": "c36",
+      "operands": {
+        "op_lease_noncurrent": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0000797721_000119312526248290:IX_BS:0036"
+        }
+      },
+      "result_unit": "USD",
+      "computed_decimal": null,
+      "claimed_display": "$430.1M",
+      "verification_status": "MISSING_OPERAND"
+    },
+    "m:10-K_0000797721_000119312526248290:m23": {
+      "metric_id": "m:10-K_0000797721_000119312526248290:m23",
+      "label": "Weighted Avg Remaining Operating Lease Term",
+      "basis": "GAAP",
+      "formula_expr": "c265",
+      "operands": {
+        "op_lease_term_yrs": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0000797721_000119312526248290:T040:R05:C02"
+        }
+      },
+      "result_unit": "YEARS",
+      "computed_decimal": null,
+      "claimed_display": "8.2 years",
+      "verification_status": "MISSING_OPERAND"
+    },
+    "m:10-K_0000797721_000119312526248290:m24": {
+      "metric_id": "m:10-K_0000797721_000119312526248290:m24",
+      "label": "Weighted Avg Remaining Finance Lease Term",
+      "basis": "GAAP",
+      "formula_expr": "c268",
+      "operands": {
+        "fin_lease_term_yrs": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0000797721_000119312526248290:T040:R06:C01"
+        }
+      },
+      "result_unit": "YEARS",
+      "computed_decimal": null,
+      "claimed_display": "13.4 years",
+      "verification_status": "MISSING_OPERAND"
+    },
+    "m:10-K_0000797721_000119312526248290:m25": {
+      "metric_id": "m:10-K_0000797721_000119312526248290:m25",
+      "label": "Total Stockholders' Equity",
+      "basis": "GAAP",
+      "formula_expr": "c52",
+      "operands": {
+        "equity": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0000797721_000119312526248290:IX_BS:0052"
+        }
+      },
+      "result_unit": "USD",
+      "computed_decimal": null,
+      "claimed_display": "$4,660.3M",
+      "verification_status": "MISSING_OPERAND"
+    },
+    "m:10-K_0000797721_000119312526248290:m26": {
+      "metric_id": "m:10-K_0000797721_000119312526248290:m26",
+      "label": "Debt-to-Equity Ratio",
+      "basis": "ANALYST_BRIDGE",
+      "formula_expr": "c330 / c52",
+      "operands": {
+        "total_debt": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0000797721_000119312526248290:T043:R17:C01"
+        },
+        "equity": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0000797721_000119312526248290:IX_BS:0052"
+        }
+      },
+      "result_unit": "RATIO",
+      "computed_decimal": null,
+      "claimed_display": "1.41x",
+      "verification_status": "MISSING_OPERAND"
+    },
+    "m:10-K_0000797721_000119312526248290:m27": {
+      "metric_id": "m:10-K_0000797721_000119312526248290:m27",
+      "label": "Total Revenues (FY2026)",
+      "basis": "GAAP",
+      "formula_expr": "c157",
+      "operands": {
+        "revenues": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0000797721_000119312526248290:IX_IS:0003"
+        }
+      },
+      "result_unit": "USD",
+      "computed_decimal": null,
+      "claimed_display": "$4,640.3M",
+      "verification_status": "MISSING_OPERAND"
+    },
+    "m:10-K_0000797721_000119312526248290:m28": {
+      "metric_id": "m:10-K_0000797721_000119312526248290:m28",
+      "label": "Operating Income (Loss) (FY2026)",
+      "basis": "GAAP",
+      "formula_expr": "c169",
+      "operands": {
+        "op_income": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0000797721_000119312526248290:IX_IS:0015"
+        }
+      },
+      "result_unit": "USD",
+      "computed_decimal": null,
+      "claimed_display": "$108.1M",
+      "verification_status": "MISSING_OPERAND"
+    },
+    "m:10-K_0000797721_000119312526248290:m29": {
+      "metric_id": "m:10-K_0000797721_000119312526248290:m29",
+      "label": "Interest Expense (FY2026)",
+      "basis": "GAAP",
+      "formula_expr": "c175",
+      "operands": {
+        "int_exp": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0000797721_000119312526248290:IX_IS:0021"
+        }
+      },
+      "result_unit": "USD",
+      "computed_decimal": null,
+      "claimed_display": "$360.3M",
+      "verification_status": "MISSING_OPERAND"
+    },
+    "m:10-K_0000797721_000119312526248290:m3": {
+      "metric_id": "m:10-K_0000797721_000119312526248290:m3",
+      "label": "Total Leverage (Net Debt / Operating Income)",
+      "basis": "ANALYST_BRIDGE",
+      "formula_expr": "m2 / c169",
+      "operands": {
+        "net_debt": {
+          "ref_type": "METRIC",
+          "ref_id": "m:10-K_0000797721_000119312526248290:m2"
+        },
+        "operating_income": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0000797721_000119312526248290:IX_IS:0015"
+        }
+      },
+      "result_unit": "RATIO",
+      "computed_decimal": null,
+      "claimed_display": "44.7x",
+      "verification_status": "MISSING_OPERAND"
+    },
+    "m:10-K_0000797721_000119312526248290:m30": {
+      "metric_id": "m:10-K_0000797721_000119312526248290:m30",
+      "label": "Cash Paid for Interest (FY2026)",
+      "basis": "GAAP",
+      "formula_expr": "c146",
+      "operands": {
+        "cash_int_paid": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0000797721_000119312526248290:IX_CF:0088"
+        }
+      },
+      "result_unit": "USD",
+      "computed_decimal": null,
+      "claimed_display": "$326.5M",
+      "verification_status": "MISSING_OPERAND"
+    },
+    "m:10-K_0000797721_000119312526248290:m4": {
+      "metric_id": "m:10-K_0000797721_000119312526248290:m4",
+      "label": "Interest Coverage (Operating Income / Interest Expense)",
+      "basis": "GAAP",
+      "formula_expr": "c169 / c175",
+      "operands": {
+        "operating_income": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0000797721_000119312526248290:IX_IS:0015"
+        },
+        "interest_expense": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0000797721_000119312526248290:IX_IS:0021"
+        }
+      },
+      "result_unit": "RATIO",
+      "computed_decimal": null,
+      "claimed_display": "0.30x",
+      "verification_status": "MISSING_OPERAND"
+    },
+    "m:10-K_0000797721_000119312526248290:m5": {
+      "metric_id": "m:10-K_0000797721_000119312526248290:m5",
+      "label": "Current Portion of LT Debt",
+      "basis": "GAAP",
+      "formula_expr": "c28",
+      "operands": {
+        "current_debt": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0000797721_000119312526248290:IX_BS:0028"
+        }
+      },
+      "result_unit": "USD",
+      "computed_decimal": null,
+      "claimed_display": "$57.8M",
+      "verification_status": "MISSING_OPERAND"
+    },
+    "m:10-K_0000797721_000119312526248290:m6": {
+      "metric_id": "m:10-K_0000797721_000119312526248290:m6",
+      "label": "Senior Notes Outstanding (2027, 2028, 2029, 2031)",
+      "basis": "GAAP",
+      "formula_expr": "c320 + c322 + c324 + c326",
+      "operands": {
+        "notes_2027": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0000797721_000119312526248290:T043:R12:C01"
+        },
+        "notes_2028": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0000797721_000119312526248290:T043:R13:C01"
+        },
+        "notes_2029": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0000797721_000119312526248290:T043:R14:C01"
+        },
+        "notes_2031": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0000797721_000119312526248290:T043:R15:C01"
+        }
+      },
+      "result_unit": "USD",
+      "computed_decimal": null,
+      "claimed_display": "$3,708.4M",
+      "verification_status": "MISSING_OPERAND"
+    },
+    "m:10-K_0000797721_000119312526248290:m7": {
+      "metric_id": "m:10-K_0000797721_000119312526248290:m7",
+      "label": "Term Loan Facilities Outstanding (2022, 2023, Inmarsat, Ex-Im)",
+      "basis": "GAAP",
+      "formula_expr": "c310 + c312 + c315 + c317",
+      "operands": {
+        "term_2022": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0000797721_000119312526248290:T043:R03:C01"
+        },
+        "term_2023": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0000797721_000119312526248290:T043:R04:C01"
+        },
+        "term_inmarsat": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0000797721_000119312526248290:T043:R06:C01"
+        },
+        "term_exim": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0000797721_000119312526248290:T043:R07:C01"
+        }
+      },
+      "result_unit": "USD",
+      "computed_decimal": null,
+      "claimed_display": "$2,737.8M",
+      "verification_status": "MISSING_OPERAND"
+    },
+    "m:10-K_0000797721_000119312526248290:m8": {
+      "metric_id": "m:10-K_0000797721_000119312526248290:m8",
+      "label": "Operating Cash Flow",
+      "basis": "GAAP",
+      "formula_expr": "c100",
+      "operands": {
+        "ocf": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0000797721_000119312526248290:IX_CF:0042"
+        }
+      },
+      "result_unit": "USD",
+      "computed_decimal": null,
+      "claimed_display": "$1,589.9M",
+      "verification_status": "MISSING_OPERAND"
+    },
+    "m:10-K_0000797721_000119312526248290:m9": {
+      "metric_id": "m:10-K_0000797721_000119312526248290:m9",
+      "label": "Capital Expenditures",
+      "basis": "GAAP",
+      "formula_expr": "c103",
+      "operands": {
+        "capex": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0000797721_000119312526248290:IX_CF:0045"
+        }
+      },
+      "result_unit": "USD",
+      "computed_decimal": null,
+      "claimed_display": "$992.8M",
+      "verification_status": "MISSING_OPERAND"
+    }
+  },
+  "redaction_records": [
+    {
+      "claim_id": "MATURITY_WALL_1",
+      "retained_sentences": 0,
+      "redacted_sentences": 2,
+      "redacted_prose": "[REDACTED] [REDACTED]"
+    },
+    {
+      "claim_id": "MATURITY_WALL_2",
+      "retained_sentences": 0,
+      "redacted_sentences": 2,
+      "redacted_prose": "[REDACTED] [REDACTED]"
+    },
+    {
+      "claim_id": "MATURITY_WALL_3",
+      "retained_sentences": 0,
+      "redacted_sentences": 2,
+      "redacted_prose": "[REDACTED] [REDACTED]"
+    },
+    {
+      "claim_id": "MATURITY_WALL_4",
+      "retained_sentences": 0,
+      "redacted_sentences": 2,
+      "redacted_prose": "[REDACTED] [REDACTED]"
+    },
+    {
+      "claim_id": "LIQUIDITY_RUNWAY_1",
+      "retained_sentences": 0,
+      "redacted_sentences": 2,
+      "redacted_prose": "[REDACTED] [REDACTED]"
+    },
+    {
+      "claim_id": "LIQUIDITY_RUNWAY_2",
+      "retained_sentences": 0,
+      "redacted_sentences": 2,
+      "redacted_prose": "[REDACTED] [REDACTED]"
+    },
+    {
+      "claim_id": "LIQUIDITY_RUNWAY_3",
+      "retained_sentences": 0,
+      "redacted_sentences": 2,
+      "redacted_prose": "[REDACTED] [REDACTED]"
+    },
+    {
+      "claim_id": "LIQUIDITY_RUNWAY_4",
+      "retained_sentences": 1,
+      "redacted_sentences": 1,
+      "redacted_prose": "[REDACTED] Cash paid for interest (net of amounts capitalized) was [@c146] in fiscal 2026 versus [@c145] in fiscal 2025, and cash paid for income taxes was [@c149] versus [@c148] in the prior year [@s12]"
+    },
+    {
+      "claim_id": "LEVERAGE_COVERAGE_1",
+      "retained_sentences": 0,
+      "redacted_sentences": 1,
+      "redacted_prose": "[REDACTED]"
+    },
+    {
+      "claim_id": "LEVERAGE_COVERAGE_2",
+      "retained_sentences": 0,
+      "redacted_sentences": 2,
+      "redacted_prose": "[REDACTED] [REDACTED]"
+    },
+    {
+      "claim_id": "LEVERAGE_COVERAGE_3",
+      "retained_sentences": 0,
+      "redacted_sentences": 2,
+      "redacted_prose": "[REDACTED] [REDACTED]"
+    },
+    {
+      "claim_id": "LEVERAGE_COVERAGE_4",
+      "retained_sentences": 0,
+      "redacted_sentences": 2,
+      "redacted_prose": "[REDACTED] [REDACTED]"
+    },
+    {
+      "claim_id": "COVENANT_TRAPS_1",
+      "retained_sentences": 2,
+      "redacted_sentences": 0,
+      "redacted_prose": "The 2022 Term Loan Facility and 2023 Term Loan Facility contain covenants restricting the company's ability to incur additional debt, grant liens, sell assets, make investments, pay dividends, and make certain other restricted payments [@s35] [@s40]. The company was in compliance with all covenants under these facilities as of March 31, 2026 [@s35] [@s40]."
+    },
+    {
+      "claim_id": "COVENANT_TRAPS_2",
+      "retained_sentences": 2,
+      "redacted_sentences": 0,
+      "redacted_prose": "The Inmarsat Secured Credit Facilities contain covenants restricting Inmarsat's ability to incur additional debt, grant liens, sell assets, make investments and acquisitions, pay dividends, and make certain other restricted payments, with additional covenants regarding total net leverage ratio and interest coverage ratio applicable to the Inmarsat Revolving Credit Facility [@s49]. The borrowers were in compliance with all covenants as of March 31, 2026 [@s49]."
+    },
+    {
+      "claim_id": "COVENANT_TRAPS_3",
+      "retained_sentences": 2,
+      "redacted_sentences": 0,
+      "redacted_prose": "The Viasat Revolving Credit Facility contains covenants regarding a maximum total leverage ratio and minimum interest coverage ratio, as well as restrictions on incurring additional debt, granting liens, selling assets, making investments and acquisitions, making capital expenditures, paying dividends, and making certain other restricted payments [@s63]. The company was in compliance with all covenants under the Viasat Revolving Credit Facility as of March 31, 2026 [@s63]."
+    },
+    {
+      "claim_id": "COVENANT_TRAPS_4",
+      "retained_sentences": 3,
+      "redacted_sentences": 0,
+      "redacted_prose": "The Ex-Im Credit Facility contains covenants regarding Viasat's maximum total leverage ratio and minimum interest coverage ratio, as well as restrictions on selling assets, making investments and acquisitions, making capital expenditures, granting liens, paying dividends, and making certain other restricted payments [@s57]. The company was in compliance with its covenants under the Ex-Im Credit Facility as of March 31, 2026 [@s57]. The indentures governing the senior notes (2027 Notes [@s73], 2028 Notes [@s79], Inmarsat 2029 Notes [@s86], and 2031 Notes [@s93]) contain similar restrictive covenants limiting the company's and its restricted subsidiaries' ability to incur additional debt, issue redeemable stock, pay dividends, make investments, grant liens, sell assets, and enter into affiliate transactions."
+    },
+    {
+      "claim_id": "COVENANT_TRAPS_5",
+      "retained_sentences": 0,
+      "redacted_sentences": 2,
+      "redacted_prose": "[REDACTED] [REDACTED]"
+    },
+    {
+      "claim_id": "COVENANT_TRAPS_6",
+      "retained_sentences": 1,
+      "redacted_sentences": 2,
+      "redacted_prose": "[REDACTED] The company had no material off-balance sheet arrangements as of March 31, 2026 as defined in Regulation S-K Item 303(b) other than contractual obligations disclosed in the notes [@s25] [REDACTED]"
+    }
+  ]
+}

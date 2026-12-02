@@ -59,12 +59,12 @@ def main(argv: list[str] | None = None) -> int:
         all_ok = False
     else:
         try:
-            gem = GeminiProvider(model=cfg.gemini_model)
+            gem = GeminiProvider(model=cfg.gemini_model, timeout_s=20.0, max_retries=2)
             resp = gem.generate(
                 user_prompt=_PING_PROMPT,
                 json_mode=True,
                 json_schema=_PING_SCHEMA,
-                max_tokens=64,
+                max_tokens=256,
             )
             valid = isinstance(resp.parsed_json, dict) and resp.parsed_json.get("ok") is True
             status = "OK" if valid else f"UNEXPECTED_JSON ({resp.raw_text!r})"
@@ -83,7 +83,7 @@ def main(argv: list[str] | None = None) -> int:
         all_ok = False
     else:
         try:
-            cl = ClaudeProvider(model=cfg.claude_model)
+            cl = ClaudeProvider(model=cfg.claude_model, timeout_s=20.0, max_retries=2)
             resp = cl.generate(
                 user_prompt=_PING_PROMPT,
                 json_mode=True,
