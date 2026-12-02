@@ -315,10 +315,38 @@ _VIEWER_JS = r"""
     .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
     .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
 
+  const modeLabel = (mode) => (mode === "WITHHOLD_ONLY" ? "Strict Verify" : "Guided Repair");
+
   const shortSec = (sectionPath) => {
     if (!sectionPath || !sectionPath.length) return "Filing Note";
+    const joined = sectionPath.join(" ");
+    if (/LiquidityAndCapitalResources|Liquidity and Capital Resources/i.test(joined)) {
+      return "Item 7 · Liquidity";
+    }
+    if (/SubsequentEvents|Subsequent Events/i.test(joined)) {
+      return "Subsequent Events";
+    }
+    if (/Lease/i.test(joined)) {
+      return "Leases Footnote";
+    }
+    if (/LongTermDebtTextBlock|DebtDisclosureTextBlock|Debt Footnote|\bNOTE_DEBT\b/i.test(joined)) {
+      return "Debt Footnote";
+    }
+    const readable = sectionPath.find(p => p && !p.includes(":"));
+    if (readable) {
+      return readable
+        .replace(/^Item\s+\d+[A-Z]?\s*[-–—·]\s*/i, "")
+        .replace(/^NOTE_/i, "Note ")
+        .replace(/^ITEM7_/i, "Item 7 · ")
+        .replace(/_/g, " ")
+        .trim();
+    }
     const s = sectionPath[sectionPath.length - 1];
-    return s.replace(/^NOTE_/i, "Note ").replace(/^ITEM7_/i, "Item 7 ").replace(/_/g, " ");
+    return s
+      .replace(/^[a-z0-9_-]+:/i, "")
+      .replace(/TextBlock$/i, "")
+      .replace(/([a-z])([A-Z])/g, "$1 $2")
+      .trim() || "Filing Note";
   };
 
   function renderProseWithChips(template) {
@@ -397,11 +425,18 @@ _VIEWER_JS = r"""
         const isWithheld = c.badge_code === "WITHHELD";
         let bodyHtml = "";
         if (isWithheld) {
-          const traces = (c.repair_traces || []).map(rt =>
+          const seenTraces = new Set();
+          const uniqueTraces = (c.repair_traces || []).filter(rt => {
+            const key = `${rt.violation_code}||${rt.offending_fragment}||${rt.post_repair_outcome || ""}`;
+            if (seenTraces.has(key)) return false;
+            seenTraces.add(key);
+            return true;
+          });
+          const traces = uniqueTraces.map(rt =>
             `<li><strong>${esc(rt.violation_code)}</strong>: fragment <code>${esc(rt.offending_fragment)}</code>${rt.post_repair_outcome ? ` (${esc(rt.post_repair_outcome)})` : ""}</li>`
           ).join("");
           bodyHtml = `<div class="withheld-body">
-            <strong>Withheld cleanly (${esc(BUNDLE.repair_mode)} mode)</strong> — failed deterministic verification; never spliced with <code>[REDACTED]</code>.
+            <strong>Withheld cleanly (${esc(modeLabel(BUNDLE.repair_mode))})</strong> — failed deterministic verification; never spliced with <code>[REDACTED]</code>.
             ${traces ? `<ul class="withheld-traces">${traces}</ul>` : ""}
             <details class="draft-toggle">
               <summary>View unverified draft (for analyst audit only)</summary>
@@ -593,6 +628,7 @@ _VIEWER_JS = r"""
     } else if (kind === "span" && BUNDLE.spans[refId]) {
       const sp = BUNDLE.spans[refId];
       content = `<div class="tt-hdr">${esc((sp.section_path || []).join(" › "))}</div>
+        <div class="tt-mono">${esc(sp.span_id)}</div>
         <div>${esc(sp.canonical_text.slice(0, 180))}${sp.canonical_text.length > 180 ? "…" : ""}</div>`;
     }
     if (!content) return;
@@ -638,6 +674,12 @@ _VIEWER_JS = r"""
 """
 
 
+def _format_mode_label(repair_mode: str, *, full: bool = False) -> str:
+    """Return clean analyst-facing label for internal verification policy codes."""
+    base = "Strict Verify" if repair_mode == "WITHHOLD_ONLY" else "Guided Repair"
+    return f"{base} · Zero-Guess" if full else base
+
+
 def render_workpaper_html(bundle: WorkpaperBundle, *, index_href: str = "index.html") -> str:
     """Render a standalone, offline-ready split-pane click-to-verify HTML page."""
     d = bundle.to_dict()
@@ -667,7 +709,7 @@ def render_workpaper_html(bundle: WorkpaperBundle, *, index_href: str = "index.h
       </div>
     </div>
     <div class="top-actions">
-      <span class="mode-pill">{html.escape(d['repair_mode'])} · ZERO-LLM VERIFIER</span>
+      <span class="mode-pill">{html.escape(_format_mode_label(d['repair_mode'], full=True))}</span>
       <a class="btn btn-primary" href="{html.escape(xlsx_name)}" download>↓ Audited Excel (.xlsx)</a>
       <a class="btn btn-ghost" href="{html.escape(filing['source_url'])}" target="_blank" rel="noopener">SEC EDGAR ↗</a>
     </div>
@@ -734,7 +776,7 @@ def render_index_html(entries: Sequence[dict[str, Any]]) -> str:
               <h2>{html.escape(iss['name'])}</h2>
               <div class="sub">Form {html.escape(fil['form_type'])} · Filed {html.escape(fil['filing_date'])} · Acc {html.escape(fil['accession_number'])}</div>
             </div>
-            <span class="mode">{html.escape(b['repair_mode'])}</span>
+            <span class="mode">{html.escape(_format_mode_label(b['repair_mode']))}</span>
           </div>
           <div class="stats">
             <div><div class="k">Admitted</div><div class="v">{s['admitted_claims']}/{s['total_claims']} ({s['admitted_pct']}%)</div></div>
@@ -791,7 +833,7 @@ def render_index_html(entries: Sequence[dict[str, Any]]) -> str:
   <main>
     <div class="wrap">
       <div class="grid">{"".join(cards)}</div>
-      <p class="note"><strong>Verification Policy (v1.1 Withhold-First):</strong> Generated with deterministic zero-LLM verification over Layer 1 typed filing ledgers. Hover any inline chip to inspect its bound row/column header in &lt;500ms; click to highlight the exact raw EDGAR table cell or narrative passage.</p>
+      <p class="note">Verified directly against raw SEC EDGAR 10-K filings. Hover any chip to inspect its source row/column; click to highlight the exact table cell or passage.</p>
     </div>
   </main>
 </body>

@@ -32,6 +32,7 @@ from tieout.verify.ast_eval import ASTViolation, parse_claimed_display
 
 _MAX_RELATIVE_ROUNDING_ERR = Decimal("0.005")  # 0.5% cap prevents $2.0B matching $1,959M (2.05%)
 _SHARP_MATH_DIVERGENCE_RATIO = Decimal("0.25")  # >25% divergence -> verify operands first!
+_SHORT_HANDLE_RE = re.compile(r"^(c|s|m)[1-9][0-9]*$")
 
 _DIR_NEG_KWS: tuple[str, ...] = (
     "decrease",
@@ -435,7 +436,8 @@ def _build_hint_and_candidates(
     if code == "ID_UNKNOWN":
         frag = event.offending_fragment
         if alias_map is not None:
-            prefix = frag[0] if frag and frag[0] in ("c", "s", "m") else None
+            m_short = _SHORT_HANDLE_RE.match(frag)
+            prefix = m_short.group(1) if m_short else None
             if prefix is not None:
                 valid = [k for k in alias_map.short_to_canonical if k.startswith(prefix)]
                 if valid:

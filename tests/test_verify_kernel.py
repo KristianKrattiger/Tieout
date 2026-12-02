@@ -1400,3 +1400,48 @@ class TestRealCachedFilingSmoke:
         assert math_tr.violation_code == "MATH_MISMATCH"
         assert math_tr.deterministic_hint is not None
         assert math_tr.repair_triggered is True
+
+
+class TestIdUnknownPrefixGuard:
+    def test_uncited_claim_ids_do_not_trigger_c_handle_hint(self) -> None:
+        ledger = _make_synthetic_ledger(include_face_conflict=False)
+        alias_map = HandleAliasMap.from_ledger(ledger)
+
+        proposals = [
+            ClaimProposal(
+                claim_id="claim_12",
+                module="COVENANT_TRAPS",
+                prose_template="No financial covenants were disclosed in the reviewed passages.",
+            ),
+            ClaimProposal(
+                claim_id="claim_13",
+                module="MATURITY_WALL",
+                prose_template="Senior credit agreement exhibit was excluded from scope.",
+            ),
+            ClaimProposal(
+                claim_id="bad_handle_claim",
+                module="LEVERAGE_COVERAGE",
+                prose_template="Total long-term debt was [@c999].",
+            ),
+        ]
+
+        res = verify_workpaper(proposals, [], ledger, alias_map=alias_map, turn_index=0)
+        by_id = {c.claim_id: c for c in res.claims}
+
+        for cid in ("claim_12", "claim_13"):
+            claim = by_id[cid]
+            assert claim.trust_tier == "UNVERIFIED_WITHHELD"
+            id_traces = [t for t in claim.repair_traces if t.violation_code == "ID_UNKNOWN"]
+            assert id_traces
+            for tr in id_traces:
+                assert tr.deterministic_hint is not None
+                assert "Use a valid 'c' handle" not in tr.deterministic_hint
+                assert "HandleAliasMap" in tr.deterministic_hint
+
+        # Genuine unknown short handle c999 MUST still emit the 'c' handle range hint.
+        bad = by_id["bad_handle_claim"]
+        assert bad.trust_tier == "UNVERIFIED_WITHHELD"
+        c999_traces = [t for t in bad.repair_traces if t.violation_code == "ID_UNKNOWN" and t.offending_fragment == "c999"]
+        assert c999_traces
+        assert c999_traces[0].deterministic_hint is not None
+        assert "Use a valid 'c' handle" in c999_traces[0].deterministic_hint

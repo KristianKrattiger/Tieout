@@ -251,3 +251,95 @@ def test_format_cell_display_units(tmp_path: Path) -> None:
     cells = list(ledger.cells.values())
     assert format_cell_display(cells[0]) == "$53.5M"
     assert format_cell_display(cells[1]) == "$1,000.0M"
+
+
+def test_ui_copy_span_labels_and_trace_deduplication(tmp_path: Path) -> None:
+    ledger, claims, metrics = _make_fixture(tmp_path)
+    # Add a withheld claim with duplicate Turn 0 + Turn 1 ID_UNKNOWN traces (like UNIT claim_12).
+    dup_claim = WorkpaperClaim(
+        claim_id="claim_12",
+        module="COVENANT_TRAPS",
+        prose_template="Uncited covenant statement.",
+        trust_tier="UNVERIFIED_WITHHELD",
+        repair_traces=(
+            RepairTrace(
+                trace_id="rt:claim_12:t0:01",
+                turn_index=0,
+                target_claim_id="claim_12",
+                violation_code="ID_UNKNOWN",
+                offending_fragment="claim_12",
+                deterministic_hint="Invalid or unknown reference 'claim_12'. Cite only existing handles.",
+                candidate_refs=(),
+                repair_triggered=True,
+                post_repair_outcome="STILL_FAILED",
+            ),
+            RepairTrace(
+                trace_id="rt:claim_12:t1:01",
+                turn_index=1,
+                target_claim_id="claim_12",
+                violation_code="ID_UNKNOWN",
+                offending_fragment="claim_12",
+                deterministic_hint="Invalid or unknown reference 'claim_12'. Cite only existing handles.",
+                candidate_refs=(),
+                repair_triggered=False,
+                post_repair_outcome="STILL_FAILED",
+            ),
+        ),
+    )
+    bundle = build_workpaper_bundle(
+        ticker="SMPL",
+        ledger=ledger,
+        claims=[*claims, dup_claim],
+        metrics=metrics,
+        provider="gemini",
+        model="gemini-3.5-flash",
+        repair_mode="WITHHOLD_ONLY",
+    )
+
+    # 1. Clean analyst-facing copy in HTML workpaper & index
+    html_out = render_workpaper_html(bundle)
+    assert '<span class="mode-pill">Strict Verify · Zero-Guess</span>' in html_out
+    assert "WITHHOLD_ONLY · ZERO-LLM VERIFIER" not in html_out
+    assert "Item 7 · Liquidity" in html_out
+    assert "Debt Footnote" in html_out
+    assert "Subsequent Events" in html_out
+    assert "Leases Footnote" in html_out
+    assert "seenTraces" in html_out
+    assert "${esc(sp.span_id)}" in html_out
+
+    idx_html = render_index_html(
+        [{"bundle": bundle, "html_filename": "smpl.html", "xlsx_filename": "smpl.xlsx"}]
+    )
+    assert '<span class="mode">Strict Verify</span>' in idx_html
+    assert "WITHHOLD_ONLY" not in idx_html
+    assert "v1.1 Withhold-First" not in idx_html
+    assert (
+        "Verified directly against raw SEC EDGAR 10-K filings. "
+        "Hover any chip to inspect its source row/column; "
+        "click to highlight the exact table cell or passage."
+    ) in idx_html
+
+    # 2. Deduplicated trace rows in Excel Not_Read_&_Audit_Log and Executive_Tearsheet
+    xlsx_path = export_workpaper_xlsx(bundle, tmp_path / "smpl_dedup.xlsx")
+    wb = load_workbook(xlsx_path, data_only=False)
+    ws_exec = wb["Executive_Tearsheet"]
+    assert "Strict Verify" in str(ws_exec["A2"].value)
+    assert "WITHHOLD_ONLY" not in str(ws_exec["A2"].value)
+
+    claim12_notes = [
+        ws_exec.cell(row=r, column=6).value
+        for r in range(10, ws_exec.max_row + 1)
+        if ws_exec.cell(row=r, column=2).value == "claim_12"
+    ]
+    assert len(claim12_notes) == 1
+    assert str(claim12_notes[0]).count("ID_UNKNOWN") == 1
+
+    ws_audit = wb["Not_Read_&_Audit_Log"]
+    claim12_audit_rows = [
+        [ws_audit.cell(row=r, column=c).value for c in range(1, 6)]
+        for r in range(2, ws_audit.max_row + 1)
+        if ws_audit.cell(row=r, column=2).value == "claim_12"
+    ]
+    assert len(claim12_audit_rows) == 1
+    assert claim12_audit_rows[0][2] == "ID_UNKNOWN"
+    assert claim12_audit_rows[0][3] == "claim_12"

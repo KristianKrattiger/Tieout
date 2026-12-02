@@ -390,10 +390,11 @@ def export_workpaper_xlsx(bundle: WorkpaperBundle, out_path: Path) -> Path:
     ws_exec.row_dimensions[1].height = 30
 
     ws_exec.merge_cells("A2:F2")
+    mode_label = "Strict Verify" if data["repair_mode"] == "WITHHOLD_ONLY" else "Guided Repair"
     scell = ws_exec["A2"]
     scell.value = (
         f"Form {filing['form_type']} · Filed {filing['filing_date']} · "
-        f"Accession {filing['accession_number']} · Mode: {data['repair_mode']} · "
+        f"Accession {filing['accession_number']} · Mode: {mode_label} · "
         f"SHA-256: {filing['sha256'][:16]}…"
     )
     scell.fill = _NAVY_FILL
@@ -444,12 +445,17 @@ def export_workpaper_xlsx(bundle: WorkpaperBundle, out_path: Path) -> Path:
         for cf in claim["conflicts"]:
             notes.append(f"[CONFLICT: {cf['conflict_type']}] {cf['summary']}")
         if claim["badge_code"] == "WITHHELD":
+            seen_note_keys: set[tuple[str, str]] = set()
             for rt in claim["repair_traces"]:
+                nkey = (rt["violation_code"], rt["offending_fragment"])
+                if nkey in seen_note_keys:
+                    continue
+                seen_note_keys.add(nkey)
                 notes.append(f"[{rt['violation_code']}] '{rt['offending_fragment']}' -> WITHHELD")
         prose_display = (
             claim["plain_prose"]
             if claim["badge_code"] != "WITHHELD"
-            else f"[WITHHELD — not admitted in {data['repair_mode']} mode]\nDraft preview: {claim['plain_prose']}"
+            else f"[WITHHELD — not admitted in {mode_label} mode]\nDraft preview: {claim['plain_prose']}"
         )
         counts_txt = (
             f"{len(claim['cited_cell_ids'])} cells · "
@@ -503,16 +509,31 @@ def export_workpaper_xlsx(bundle: WorkpaperBundle, out_path: Path) -> Path:
                 ws_audit.cell(row=arow, column=3).fill = _WARN_FILL
         arow += 1
 
+    seen_audit_traces: set[tuple[str, str, str, str]] = set()
     for claim in data["claims"]:
         if claim["badge_code"] == "WITHHELD":
             for rt in claim["repair_traces"]:
+                detail = rt["deterministic_hint"] or "Withheld cleanly (no deterministic hint / strict verify mode)"
+                if (
+                    rt["violation_code"] == "ID_UNKNOWN"
+                    and rt["offending_fragment"] == claim["claim_id"]
+                    and "Use a valid 'c' handle" in detail
+                ):
+                    detail = (
+                        f"Invalid or unknown reference {rt['offending_fragment']!r}. "
+                        f"Cite only existing handles present in the pinned FilingLedger / HandleAliasMap."
+                    )
+                tkey = (claim["claim_id"], rt["violation_code"], rt["offending_fragment"], detail)
+                if tkey in seen_audit_traces:
+                    continue
+                seen_audit_traces.add(tkey)
                 ws_audit.append(
                     [
                         "WITHHELD_TRACE",
                         claim["claim_id"],
                         rt["violation_code"],
                         rt["offending_fragment"],
-                        rt["deterministic_hint"] or "Withheld cleanly (no deterministic hint / withhold-only mode)",
+                        detail,
                     ]
                 )
                 for col in range(1, 6):
