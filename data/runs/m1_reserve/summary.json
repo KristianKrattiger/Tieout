@@ -1,0 +1,1063 @@
+{
+  "run_at_utc": "2026-12-02T02:49:41.574318+00:00",
+  "freeze_tag": "m1-freeze",
+  "freeze_sha": "a6ab2a5d254a3e93e9997d77623da4e767eb2025",
+  "prng_seed_hex": "a6ab2a5d254a3e93",
+  "reserve_split_sha256": "927ff34fc0f9e56488f29369f8f411566930667d35f2e253c22e1bca80beca28",
+  "issuer_count": 30,
+  "totals": {
+    "track_a_cells": 7524,
+    "track_b_cells": 6257,
+    "narrative_spans": 3521,
+    "m1b_checked": 17302,
+    "m1b_passed": 17302,
+    "m1c_target_tables": 475,
+    "m1c_target_images": 2,
+    "m1c_silent_drops": 0,
+    "alias_bijective_all": true,
+    "sampled_audit_cells": 300
+  },
+  "anomalies": {
+    "scale0_large_usd_debt": {
+      "count": 101,
+      "issuers": 9,
+      "top_issuers": {
+        "AAL": 45,
+        "CNK": 18,
+        "SSP": 12,
+        "AMC": 10,
+        "DVA": 6,
+        "OI": 5,
+        "BXP": 2,
+        "GTN": 2,
+        "DHC": 1
+      },
+      "examples": [
+        {
+          "ticker": "CNK",
+          "table_id": "T018",
+          "raw_text": "1,903.7",
+          "decimal_value": "1903.7",
+          "row": "Total long-term debt carrying value",
+          "col": [
+            "December 31,",
+            "2024"
+          ]
+        },
+        {
+          "ticker": "CNK",
+          "table_id": "T018",
+          "raw_text": "1,870.4",
+          "decimal_value": "1870.4",
+          "row": "Long-term debt, less current portion, net of unamo",
+          "col": [
+            "December 31,",
+            "2024"
+          ]
+        },
+        {
+          "ticker": "CNK",
+          "table_id": "T076",
+          "raw_text": "460.0",
+          "decimal_value": "460.0",
+          "row": "Cinemark Holdings, Inc. 4.50% convertible senior n",
+          "col": [
+            "December 31,",
+            "2024"
+          ]
+        },
+        {
+          "ticker": "CNK",
+          "table_id": "T076",
+          "raw_text": "638.7",
+          "decimal_value": "638.7",
+          "row": "Cinemark USA, Inc. term loan due May 2030",
+          "col": [
+            "December 31,",
+            "2024"
+          ]
+        },
+        {
+          "ticker": "CNK",
+          "table_id": "T076",
+          "raw_text": "632.3",
+          "decimal_value": "632.3",
+          "row": "Cinemark USA, Inc. term loan due May 2030",
+          "col": [
+            "December 31,",
+            "2025"
+          ]
+        }
+      ]
+    },
+    "unknown_period_debt_mat": {
+      "count": 722,
+      "issuers": 28,
+      "top_issuers": {
+        "AMC": 200,
+        "LUMN": 87,
+        "OI": 53,
+        "BXP": 49,
+        "SSP": 48,
+        "SBGI": 47,
+        "AES": 37,
+        "DHC": 30,
+        "CCOI": 28,
+        "HTZ": 26
+      },
+      "examples": [
+        {
+          "ticker": "JBLU",
+          "table_id": "T020",
+          "raw_text": "41",
+          "row": "Total",
+          "col": [
+            "Airbus A220"
+          ]
+        },
+        {
+          "ticker": "JBLU",
+          "table_id": "T020",
+          "raw_text": "45",
+          "row": "Total",
+          "col": [
+            "Airbus A321neo (3)"
+          ]
+        },
+        {
+          "ticker": "JBLU",
+          "table_id": "T020",
+          "raw_text": "86",
+          "row": "Total",
+          "col": [
+            "Total"
+          ]
+        },
+        {
+          "ticker": "HTZ",
+          "table_id": "T034",
+          "raw_text": "11,679",
+          "row": "Debt obligation",
+          "col": [
+            "Total"
+          ]
+        },
+        {
+          "ticker": "HTZ",
+          "table_id": "T034",
+          "raw_text": "1,250",
+          "row": "Interest on debt",
+          "col": [
+            "Total"
+          ]
+        }
+      ]
+    },
+    "placeholder_col_header": {
+      "count": 888,
+      "issuers": 20,
+      "top_issuers": {
+        "AMC": 267,
+        "CCOI": 136,
+        "CHTR": 99,
+        "AR": 92,
+        "OI": 80,
+        "SSP": 47,
+        "AAL": 24,
+        "FUN": 23,
+        "VNO": 17,
+        "MAC": 17
+      },
+      "examples": [
+        {
+          "ticker": "HTZ",
+          "table_id": "T085",
+          "raw_text": "11.3",
+          "row": "Weighted-average remaining lease term (in years)",
+          "col": [
+            "col_3"
+          ]
+        },
+        {
+          "ticker": "HTZ",
+          "table_id": "T085",
+          "raw_text": "11.65",
+          "row": "Weighted-average discount rate",
+          "col": [
+            "col_3"
+          ]
+        },
+        {
+          "ticker": "HTZ",
+          "table_id": "T086",
+          "raw_text": "610",
+          "row": "2026",
+          "col": [
+            "col_3"
+          ]
+        },
+        {
+          "ticker": "HTZ",
+          "table_id": "T086",
+          "raw_text": "515",
+          "row": "2027",
+          "col": [
+            "col_3"
+          ]
+        },
+        {
+          "ticker": "HTZ",
+          "table_id": "T086",
+          "raw_text": "434",
+          "row": "2028",
+          "col": [
+            "col_3"
+          ]
+        }
+      ]
+    },
+    "unit_other_monetary": {
+      "count": 0,
+      "issuers": 0,
+      "top_issuers": {},
+      "examples": []
+    },
+    "unlabeled_row": {
+      "count": 121,
+      "issuers": 14,
+      "top_issuers": {
+        "DVA": 26,
+        "MAC": 20,
+        "M": 19,
+        "VNO": 12,
+        "TDG": 8,
+        "CHTR": 7,
+        "HTZ": 6,
+        "AAL": 6,
+        "PBF": 6,
+        "DHC": 4
+      },
+      "examples": [
+        {
+          "ticker": "HTZ",
+          "table_id": "T062",
+          "raw_text": "1,537",
+          "row": "Total / subtotal (unlabeled row 22)",
+          "col": [
+            "December 31, 2025"
+          ]
+        },
+        {
+          "ticker": "HTZ",
+          "table_id": "T062",
+          "raw_text": "2,350",
+          "row": "Total / subtotal (unlabeled row 22)",
+          "col": [
+            "December 31, 2024"
+          ]
+        },
+        {
+          "ticker": "HTZ",
+          "table_id": "T063",
+          "raw_text": "8,349",
+          "row": "Total / subtotal (unlabeled row 16)",
+          "col": [
+            "December 31, 2025"
+          ]
+        },
+        {
+          "ticker": "HTZ",
+          "table_id": "T063",
+          "raw_text": "7,081",
+          "row": "Total / subtotal (unlabeled row 16)",
+          "col": [
+            "December 31, 2024"
+          ]
+        },
+        {
+          "ticker": "HTZ",
+          "table_id": "T063",
+          "raw_text": "1,793",
+          "row": "Total / subtotal (unlabeled row 26)",
+          "col": [
+            "December 31, 2025"
+          ]
+        }
+      ]
+    }
+  },
+  "issuers": [
+    {
+      "ticker": "KSS",
+      "cik": "0000885639",
+      "issuer_name": "Kohl's Corp",
+      "sector": "retail_leisure",
+      "accession": "0001193125-26-115982",
+      "filing_date": "2026-03-19",
+      "period_end": "2026-01-31",
+      "track_a_cells": 169,
+      "track_b_cells": 72,
+      "narrative_spans": 56,
+      "not_read_total": 4,
+      "not_read_by_reason": {
+        "IMAGE_TABLE": 1,
+        "UNSUPPORTED_FORMAT": 2,
+        "EXCLUDED_EXHIBIT": 1
+      },
+      "m1b_checked": 297,
+      "m1b_passed": 297,
+      "m1b_failures": [],
+      "m1c_target_tables": 6,
+      "m1c_target_images": 1,
+      "m1c_silent_drops": 0,
+      "m1c_drop_details": [],
+      "alias_bijective": true,
+      "sampled_audit_cells": 10,
+      "elapsed_s": 2.493
+    },
+    {
+      "ticker": "JBLU",
+      "cik": "0001158463",
+      "issuer_name": "JetBlue Airways Corp",
+      "sector": "industrials",
+      "accession": "0001158463-26-000007",
+      "filing_date": "2026-02-12",
+      "period_end": "2025-12-31",
+      "track_a_cells": 268,
+      "track_b_cells": 217,
+      "narrative_spans": 184,
+      "not_read_total": 15,
+      "not_read_by_reason": {
+        "EXCLUDED_EXHIBIT": 15
+      },
+      "m1b_checked": 669,
+      "m1b_passed": 669,
+      "m1b_failures": [],
+      "m1c_target_tables": 12,
+      "m1c_target_images": 0,
+      "m1c_silent_drops": 0,
+      "m1c_drop_details": [],
+      "alias_bijective": true,
+      "sampled_audit_cells": 10,
+      "elapsed_s": 2.387
+    },
+    {
+      "ticker": "HTZ",
+      "cik": "0001657853",
+      "issuer_name": "Hertz Global Holdings, Inc",
+      "sector": "industrials",
+      "accession": "0001657853-26-000008",
+      "filing_date": "2026-02-26",
+      "period_end": "2025-12-31",
+      "track_a_cells": 249,
+      "track_b_cells": 365,
+      "narrative_spans": 300,
+      "not_read_total": 3,
+      "not_read_by_reason": {
+        "EXCLUDED_EXHIBIT": 3
+      },
+      "m1b_checked": 914,
+      "m1b_passed": 914,
+      "m1b_failures": [],
+      "m1c_target_tables": 24,
+      "m1c_target_images": 0,
+      "m1c_silent_drops": 0,
+      "m1c_drop_details": [],
+      "alias_bijective": true,
+      "sampled_audit_cells": 10,
+      "elapsed_s": 3.8
+    },
+    {
+      "ticker": "CNK",
+      "cik": "0001385280",
+      "issuer_name": "Cinemark Holdings, Inc.",
+      "sector": "media",
+      "accession": "0001193125-26-056015",
+      "filing_date": "2026-02-18",
+      "period_end": "2025-12-31",
+      "track_a_cells": 82,
+      "track_b_cells": 200,
+      "narrative_spans": 165,
+      "not_read_total": 3,
+      "not_read_by_reason": {
+        "EXCLUDED_EXHIBIT": 3
+      },
+      "m1b_checked": 447,
+      "m1b_passed": 447,
+      "m1b_failures": [],
+      "m1c_target_tables": 17,
+      "m1c_target_images": 0,
+      "m1c_silent_drops": 0,
+      "m1c_drop_details": [],
+      "alias_bijective": true,
+      "sampled_audit_cells": 10,
+      "elapsed_s": 4.639
+    },
+    {
+      "ticker": "DVA",
+      "cik": "0000927066",
+      "issuer_name": "DaVita Inc.",
+      "sector": "healthcare",
+      "accession": "0000927066-26-000012",
+      "filing_date": "2026-02-11",
+      "period_end": "2025-12-31",
+      "track_a_cells": 305,
+      "track_b_cells": 340,
+      "narrative_spans": 101,
+      "not_read_total": 16,
+      "not_read_by_reason": {
+        "UNSUPPORTED_FORMAT": 13,
+        "UNPARSEABLE_SCALE": 2,
+        "EXCLUDED_EXHIBIT": 1
+      },
+      "m1b_checked": 746,
+      "m1b_passed": 746,
+      "m1b_failures": [],
+      "m1c_target_tables": 21,
+      "m1c_target_images": 0,
+      "m1c_silent_drops": 0,
+      "m1c_drop_details": [],
+      "alias_bijective": true,
+      "sampled_audit_cells": 10,
+      "elapsed_s": 3.018
+    },
+    {
+      "ticker": "VNO",
+      "cik": "0000899689",
+      "issuer_name": "Vornado Realty Trust",
+      "sector": "reits_cre",
+      "accession": "0000899689-26-000009",
+      "filing_date": "2026-02-09",
+      "period_end": "2025-12-31",
+      "track_a_cells": 317,
+      "track_b_cells": 254,
+      "narrative_spans": 142,
+      "not_read_total": 6,
+      "not_read_by_reason": {
+        "EXCLUDED_EXHIBIT": 6
+      },
+      "m1b_checked": 713,
+      "m1b_passed": 713,
+      "m1b_failures": [],
+      "m1c_target_tables": 12,
+      "m1c_target_images": 0,
+      "m1c_silent_drops": 0,
+      "m1c_drop_details": [],
+      "alias_bijective": true,
+      "sampled_audit_cells": 10,
+      "elapsed_s": 5.751
+    },
+    {
+      "ticker": "SBGI",
+      "cik": "0001971213",
+      "issuer_name": "Sinclair, Inc.",
+      "sector": "media",
+      "accession": "0001971213-26-000012",
+      "filing_date": "2026-02-27",
+      "period_end": "2025-12-31",
+      "track_a_cells": 259,
+      "track_b_cells": 346,
+      "narrative_spans": 186,
+      "not_read_total": 9,
+      "not_read_by_reason": {
+        "IMAGE_TABLE": 1,
+        "UNSUPPORTED_FORMAT": 8
+      },
+      "m1b_checked": 791,
+      "m1b_passed": 791,
+      "m1b_failures": [],
+      "m1c_target_tables": 23,
+      "m1c_target_images": 1,
+      "m1c_silent_drops": 0,
+      "m1c_drop_details": [],
+      "alias_bijective": true,
+      "sampled_audit_cells": 10,
+      "elapsed_s": 7.353
+    },
+    {
+      "ticker": "AAL",
+      "cik": "0000006201",
+      "issuer_name": "American Airlines Group Inc.",
+      "sector": "industrials",
+      "accession": "0000006201-26-000014",
+      "filing_date": "2026-02-18",
+      "period_end": "2025-12-31",
+      "track_a_cells": 226,
+      "track_b_cells": 404,
+      "narrative_spans": 218,
+      "not_read_total": 4,
+      "not_read_by_reason": {
+        "UNSUPPORTED_FORMAT": 4
+      },
+      "m1b_checked": 848,
+      "m1b_passed": 848,
+      "m1b_failures": [],
+      "m1c_target_tables": 26,
+      "m1c_target_images": 0,
+      "m1c_silent_drops": 0,
+      "m1c_drop_details": [],
+      "alias_bijective": true,
+      "sampled_audit_cells": 10,
+      "elapsed_s": 3.691
+    },
+    {
+      "ticker": "DHC",
+      "cik": "0001075415",
+      "issuer_name": "Diversified Healthcare Trust",
+      "sector": "reits_cre",
+      "accession": "0001075415-26-000013",
+      "filing_date": "2026-02-24",
+      "period_end": "2025-12-31",
+      "track_a_cells": 247,
+      "track_b_cells": 213,
+      "narrative_spans": 34,
+      "not_read_total": 0,
+      "not_read_by_reason": {},
+      "m1b_checked": 494,
+      "m1b_passed": 494,
+      "m1b_failures": [],
+      "m1c_target_tables": 6,
+      "m1c_target_images": 0,
+      "m1c_silent_drops": 0,
+      "m1c_drop_details": [],
+      "alias_bijective": true,
+      "sampled_audit_cells": 10,
+      "elapsed_s": 4.358
+    },
+    {
+      "ticker": "MAC",
+      "cik": "0000912242",
+      "issuer_name": "Macerich Co",
+      "sector": "reits_cre",
+      "accession": "0000912242-26-000016",
+      "filing_date": "2026-02-20",
+      "period_end": "2025-12-31",
+      "track_a_cells": 249,
+      "track_b_cells": 248,
+      "narrative_spans": 66,
+      "not_read_total": 0,
+      "not_read_by_reason": {},
+      "m1b_checked": 563,
+      "m1b_passed": 563,
+      "m1b_failures": [],
+      "m1c_target_tables": 10,
+      "m1c_target_images": 0,
+      "m1c_silent_drops": 0,
+      "m1c_drop_details": [],
+      "alias_bijective": true,
+      "sampled_audit_cells": 10,
+      "elapsed_s": 4.048
+    },
+    {
+      "ticker": "AR",
+      "cik": "0001433270",
+      "issuer_name": "Antero Resources Corp",
+      "sector": "energy_power",
+      "accession": "0001104659-26-013386",
+      "filing_date": "2026-02-11",
+      "period_end": "2025-12-31",
+      "track_a_cells": 280,
+      "track_b_cells": 92,
+      "narrative_spans": 42,
+      "not_read_total": 10,
+      "not_read_by_reason": {
+        "UNSUPPORTED_FORMAT": 10
+      },
+      "m1b_checked": 414,
+      "m1b_passed": 414,
+      "m1b_failures": [],
+      "m1c_target_tables": 14,
+      "m1c_target_images": 0,
+      "m1c_silent_drops": 0,
+      "m1c_drop_details": [],
+      "alias_bijective": true,
+      "sampled_audit_cells": 10,
+      "elapsed_s": 3.366
+    },
+    {
+      "ticker": "AMC",
+      "cik": "0001411579",
+      "issuer_name": "AMC Entertainment Holdings, Inc.",
+      "sector": "retail_leisure",
+      "accession": "0001411579-26-000016",
+      "filing_date": "2026-02-23",
+      "period_end": "2025-12-31",
+      "track_a_cells": 243,
+      "track_b_cells": 267,
+      "narrative_spans": 140,
+      "not_read_total": 12,
+      "not_read_by_reason": {
+        "UNSUPPORTED_FORMAT": 12
+      },
+      "m1b_checked": 650,
+      "m1b_passed": 650,
+      "m1b_failures": [],
+      "m1c_target_tables": 25,
+      "m1c_target_images": 0,
+      "m1c_silent_drops": 0,
+      "m1c_drop_details": [],
+      "alias_bijective": true,
+      "sampled_audit_cells": 10,
+      "elapsed_s": 3.146
+    },
+    {
+      "ticker": "SGRY",
+      "cik": "0001638833",
+      "issuer_name": "Surgery Partners, Inc.",
+      "sector": "healthcare",
+      "accession": "0001638833-26-000008",
+      "filing_date": "2026-03-02",
+      "period_end": "2025-12-31",
+      "track_a_cells": 238,
+      "track_b_cells": 165,
+      "narrative_spans": 71,
+      "not_read_total": 0,
+      "not_read_by_reason": {},
+      "m1b_checked": 474,
+      "m1b_passed": 474,
+      "m1b_failures": [],
+      "m1c_target_tables": 11,
+      "m1c_target_images": 0,
+      "m1c_silent_drops": 0,
+      "m1c_drop_details": [],
+      "alias_bijective": true,
+      "sampled_audit_cells": 10,
+      "elapsed_s": 2.282
+    },
+    {
+      "ticker": "SIRI",
+      "cik": "0000908937",
+      "issuer_name": "Sirius XM Holdings Inc.",
+      "sector": "media",
+      "accession": "0000908937-26-000006",
+      "filing_date": "2026-02-05",
+      "period_end": "2025-12-31",
+      "track_a_cells": 225,
+      "track_b_cells": 116,
+      "narrative_spans": 62,
+      "not_read_total": 4,
+      "not_read_by_reason": {
+        "UNSUPPORTED_FORMAT": 1,
+        "EXCLUDED_EXHIBIT": 3
+      },
+      "m1b_checked": 403,
+      "m1b_passed": 403,
+      "m1b_failures": [],
+      "m1c_target_tables": 10,
+      "m1c_target_images": 0,
+      "m1c_silent_drops": 0,
+      "m1c_drop_details": [],
+      "alias_bijective": true,
+      "sampled_audit_cells": 10,
+      "elapsed_s": 3.019
+    },
+    {
+      "ticker": "CLF",
+      "cik": "0000764065",
+      "issuer_name": "Cleveland-Cliffs Inc.",
+      "sector": "industrials",
+      "accession": "0000764065-26-000025",
+      "filing_date": "2026-02-09",
+      "period_end": "2025-12-31",
+      "track_a_cells": 241,
+      "track_b_cells": 197,
+      "narrative_spans": 122,
+      "not_read_total": 1,
+      "not_read_by_reason": {
+        "UNSUPPORTED_FORMAT": 1
+      },
+      "m1b_checked": 560,
+      "m1b_passed": 560,
+      "m1b_failures": [],
+      "m1c_target_tables": 15,
+      "m1c_target_images": 0,
+      "m1c_silent_drops": 0,
+      "m1c_drop_details": [],
+      "alias_bijective": true,
+      "sampled_audit_cells": 10,
+      "elapsed_s": 3.084
+    },
+    {
+      "ticker": "CHTR",
+      "cik": "0001091667",
+      "issuer_name": "Charter Communications, Inc.",
+      "sector": "telecom_cable",
+      "accession": "0001091667-26-000017",
+      "filing_date": "2026-01-30",
+      "period_end": "2025-12-31",
+      "track_a_cells": 182,
+      "track_b_cells": 205,
+      "narrative_spans": 116,
+      "not_read_total": 0,
+      "not_read_by_reason": {},
+      "m1b_checked": 503,
+      "m1b_passed": 503,
+      "m1b_failures": [],
+      "m1c_target_tables": 8,
+      "m1c_target_images": 0,
+      "m1c_silent_drops": 0,
+      "m1c_drop_details": [],
+      "alias_bijective": true,
+      "sampled_audit_cells": 10,
+      "elapsed_s": 2.533
+    },
+    {
+      "ticker": "CCOI",
+      "cik": "0001158324",
+      "issuer_name": "Cogent Communications Holdings, Inc.",
+      "sector": "telecom_cable",
+      "accession": "0001104659-26-017968",
+      "filing_date": "2026-02-20",
+      "period_end": "2025-12-31",
+      "track_a_cells": 223,
+      "track_b_cells": 136,
+      "narrative_spans": 110,
+      "not_read_total": 46,
+      "not_read_by_reason": {
+        "UNSUPPORTED_FORMAT": 46
+      },
+      "m1b_checked": 469,
+      "m1b_passed": 469,
+      "m1b_failures": [],
+      "m1c_target_tables": 54,
+      "m1c_target_images": 0,
+      "m1c_silent_drops": 0,
+      "m1c_drop_details": [],
+      "alias_bijective": true,
+      "sampled_audit_cells": 10,
+      "elapsed_s": 2.378
+    },
+    {
+      "ticker": "FUN",
+      "cik": "0001999001",
+      "issuer_name": "Six Flags Entertainment Corporation",
+      "sector": "retail_leisure",
+      "accession": "0001999001-26-000048",
+      "filing_date": "2026-02-26",
+      "period_end": "2025-12-31",
+      "track_a_cells": 293,
+      "track_b_cells": 176,
+      "narrative_spans": 67,
+      "not_read_total": 0,
+      "not_read_by_reason": {},
+      "m1b_checked": 536,
+      "m1b_passed": 536,
+      "m1b_failures": [],
+      "m1c_target_tables": 7,
+      "m1c_target_images": 0,
+      "m1c_silent_drops": 0,
+      "m1c_drop_details": [],
+      "alias_bijective": true,
+      "sampled_audit_cells": 10,
+      "elapsed_s": 2.614
+    },
+    {
+      "ticker": "M",
+      "cik": "0000794367",
+      "issuer_name": "Macy's, Inc.",
+      "sector": "retail_leisure",
+      "accession": "0001628280-26-021721",
+      "filing_date": "2026-03-27",
+      "period_end": "2026-01-31",
+      "track_a_cells": 209,
+      "track_b_cells": 258,
+      "narrative_spans": 79,
+      "not_read_total": 6,
+      "not_read_by_reason": {
+        "UNSUPPORTED_FORMAT": 6
+      },
+      "m1b_checked": 546,
+      "m1b_passed": 546,
+      "m1b_failures": [],
+      "m1c_target_tables": 21,
+      "m1c_target_images": 0,
+      "m1c_silent_drops": 0,
+      "m1c_drop_details": [],
+      "alias_bijective": true,
+      "sampled_audit_cells": 10,
+      "elapsed_s": 3.113
+    },
+    {
+      "ticker": "AAP",
+      "cik": "0001158449",
+      "issuer_name": "Advance Auto Parts Inc",
+      "sector": "retail_leisure",
+      "accession": "0001193125-26-051305",
+      "filing_date": "2026-02-13",
+      "period_end": "2026-01-03",
+      "track_a_cells": 241,
+      "track_b_cells": 177,
+      "narrative_spans": 117,
+      "not_read_total": 2,
+      "not_read_by_reason": {
+        "UNSUPPORTED_FORMAT": 1,
+        "EXCLUDED_EXHIBIT": 1
+      },
+      "m1b_checked": 535,
+      "m1b_passed": 535,
+      "m1b_failures": [],
+      "m1c_target_tables": 11,
+      "m1c_target_images": 0,
+      "m1c_silent_drops": 0,
+      "m1c_drop_details": [],
+      "alias_bijective": true,
+      "sampled_audit_cells": 10,
+      "elapsed_s": 2.157
+    },
+    {
+      "ticker": "SSP",
+      "cik": "0000832428",
+      "issuer_name": "E.W. Scripps Co",
+      "sector": "media",
+      "accession": "0000832428-26-000010",
+      "filing_date": "2026-02-27",
+      "period_end": "2025-12-31",
+      "track_a_cells": 248,
+      "track_b_cells": 125,
+      "narrative_spans": 55,
+      "not_read_total": 0,
+      "not_read_by_reason": {},
+      "m1b_checked": 428,
+      "m1b_passed": 428,
+      "m1b_failures": [],
+      "m1c_target_tables": 6,
+      "m1c_target_images": 0,
+      "m1c_silent_drops": 0,
+      "m1c_drop_details": [],
+      "alias_bijective": true,
+      "sampled_audit_cells": 10,
+      "elapsed_s": 3.569
+    },
+    {
+      "ticker": "LUMN",
+      "cik": "0000018926",
+      "issuer_name": "Lumen Technologies, Inc.",
+      "sector": "telecom_cable",
+      "accession": "0000018926-26-000014",
+      "filing_date": "2026-02-20",
+      "period_end": "2025-12-31",
+      "track_a_cells": 234,
+      "track_b_cells": 236,
+      "narrative_spans": 278,
+      "not_read_total": 1,
+      "not_read_by_reason": {
+        "UNSUPPORTED_FORMAT": 1
+      },
+      "m1b_checked": 748,
+      "m1b_passed": 748,
+      "m1b_failures": [],
+      "m1c_target_tables": 18,
+      "m1c_target_images": 0,
+      "m1c_silent_drops": 0,
+      "m1c_drop_details": [],
+      "alias_bijective": true,
+      "sampled_audit_cells": 10,
+      "elapsed_s": 6.718
+    },
+    {
+      "ticker": "VTRS",
+      "cik": "0001792044",
+      "issuer_name": "Viatris Inc",
+      "sector": "healthcare",
+      "accession": "0001792044-26-000013",
+      "filing_date": "2026-02-26",
+      "period_end": "2025-12-31",
+      "track_a_cells": 234,
+      "track_b_cells": 115,
+      "narrative_spans": 132,
+      "not_read_total": 0,
+      "not_read_by_reason": {},
+      "m1b_checked": 481,
+      "m1b_passed": 481,
+      "m1b_failures": [],
+      "m1c_target_tables": 9,
+      "m1c_target_images": 0,
+      "m1c_silent_drops": 0,
+      "m1c_drop_details": [],
+      "alias_bijective": true,
+      "sampled_audit_cells": 10,
+      "elapsed_s": 3.259
+    },
+    {
+      "ticker": "BXP",
+      "cik": "0001037540",
+      "issuer_name": "BXP, Inc.",
+      "sector": "reits_cre",
+      "accession": "0001037540-26-000006",
+      "filing_date": "2026-02-27",
+      "period_end": "2025-12-31",
+      "track_a_cells": 401,
+      "track_b_cells": 417,
+      "narrative_spans": 157,
+      "not_read_total": 8,
+      "not_read_by_reason": {
+        "UNPARSEABLE_SCALE": 8
+      },
+      "m1b_checked": 975,
+      "m1b_passed": 975,
+      "m1b_failures": [],
+      "m1c_target_tables": 16,
+      "m1c_target_images": 0,
+      "m1c_silent_drops": 0,
+      "m1c_drop_details": [],
+      "alias_bijective": true,
+      "sampled_audit_cells": 10,
+      "elapsed_s": 3.986
+    },
+    {
+      "ticker": "PBF",
+      "cik": "0001534504",
+      "issuer_name": "PBF Energy Inc.",
+      "sector": "energy_power",
+      "accession": "0001534504-26-000010",
+      "filing_date": "2026-02-12",
+      "period_end": "2025-12-31",
+      "track_a_cells": 312,
+      "track_b_cells": 142,
+      "narrative_spans": 99,
+      "not_read_total": 0,
+      "not_read_by_reason": {},
+      "m1b_checked": 553,
+      "m1b_passed": 553,
+      "m1b_failures": [],
+      "m1c_target_tables": 11,
+      "m1c_target_images": 0,
+      "m1c_silent_drops": 0,
+      "m1c_drop_details": [],
+      "alias_bijective": true,
+      "sampled_audit_cells": 10,
+      "elapsed_s": 2.998
+    },
+    {
+      "ticker": "AES",
+      "cik": "0000874761",
+      "issuer_name": "AES Corp",
+      "sector": "energy_power",
+      "accession": "0000874761-26-000063",
+      "filing_date": "2026-03-02",
+      "period_end": "2025-12-31",
+      "track_a_cells": 366,
+      "track_b_cells": 154,
+      "narrative_spans": 64,
+      "not_read_total": 9,
+      "not_read_by_reason": {
+        "UNSUPPORTED_FORMAT": 9
+      },
+      "m1b_checked": 584,
+      "m1b_passed": 584,
+      "m1b_failures": [],
+      "m1c_target_tables": 18,
+      "m1c_target_images": 0,
+      "m1c_silent_drops": 0,
+      "m1c_drop_details": [],
+      "alias_bijective": true,
+      "sampled_audit_cells": 10,
+      "elapsed_s": 5.196
+    },
+    {
+      "ticker": "GTN",
+      "cik": "0000043196",
+      "issuer_name": "Gray Media, Inc",
+      "sector": "media",
+      "accession": "0001437749-26-005803",
+      "filing_date": "2026-02-26",
+      "period_end": "2025-12-31",
+      "track_a_cells": 273,
+      "track_b_cells": 133,
+      "narrative_spans": 61,
+      "not_read_total": 25,
+      "not_read_by_reason": {
+        "UNSUPPORTED_FORMAT": 25
+      },
+      "m1b_checked": 467,
+      "m1b_passed": 467,
+      "m1b_failures": [],
+      "m1c_target_tables": 32,
+      "m1c_target_images": 0,
+      "m1c_silent_drops": 0,
+      "m1c_drop_details": [],
+      "alias_bijective": true,
+      "sampled_audit_cells": 10,
+      "elapsed_s": 2.632
+    },
+    {
+      "ticker": "TDG",
+      "cik": "0001260221",
+      "issuer_name": "TransDigm Group Inc",
+      "sector": "industrials",
+      "accession": "0001260221-26-000077",
+      "filing_date": "2026-11-10",
+      "period_end": "2026-09-30",
+      "track_a_cells": 229,
+      "track_b_cells": 292,
+      "narrative_spans": 111,
+      "not_read_total": 5,
+      "not_read_by_reason": {
+        "UNSUPPORTED_FORMAT": 4,
+        "EXCLUDED_EXHIBIT": 1
+      },
+      "m1b_checked": 632,
+      "m1b_passed": 632,
+      "m1b_failures": [],
+      "m1c_target_tables": 20,
+      "m1c_target_images": 0,
+      "m1c_silent_drops": 0,
+      "m1c_drop_details": [],
+      "alias_bijective": true,
+      "sampled_audit_cells": 10,
+      "elapsed_s": 3.348
+    },
+    {
+      "ticker": "IHRT",
+      "cik": "0001400891",
+      "issuer_name": "iHeartMedia, Inc.",
+      "sector": "media",
+      "accession": "0001628280-26-013221",
+      "filing_date": "2026-03-02",
+      "period_end": "2025-12-31",
+      "track_a_cells": 253,
+      "track_b_cells": 115,
+      "narrative_spans": 171,
+      "not_read_total": 7,
+      "not_read_by_reason": {
+        "EXCLUDED_EXHIBIT": 7
+      },
+      "m1b_checked": 539,
+      "m1b_passed": 539,
+      "m1b_failures": [],
+      "m1c_target_tables": 8,
+      "m1c_target_images": 0,
+      "m1c_silent_drops": 0,
+      "m1c_drop_details": [],
+      "alias_bijective": true,
+      "sampled_audit_cells": 10,
+      "elapsed_s": 3.647
+    },
+    {
+      "ticker": "OI",
+      "cik": "0000812074",
+      "issuer_name": "O-I Glass, Inc.",
+      "sector": "industrials",
+      "accession": "0001104659-26-014319",
+      "filing_date": "2026-02-12",
+      "period_end": "2025-12-31",
+      "track_a_cells": 228,
+      "track_b_cells": 80,
+      "narrative_spans": 15,
+      "not_read_total": 3,
+      "not_read_by_reason": {
+        "UNSUPPORTED_FORMAT": 3
+      },
+      "m1b_checked": 323,
+      "m1b_passed": 323,
+      "m1b_failures": [],
+      "m1c_target_tables": 4,
+      "m1c_target_images": 0,
+      "m1c_silent_drops": 0,
+      "m1c_drop_details": [],
+      "alias_bijective": true,
+      "sampled_audit_cells": 10,
+      "elapsed_s": 3.903
+    }
+  ]
+}

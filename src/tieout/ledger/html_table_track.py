@@ -48,17 +48,33 @@ from tieout.schemas import (
     UnitType,
 )
 
-_TR_RE = re.compile(rb"<tr\b[^>]*>([\s\S]*?)</tr>", re.IGNORECASE)
+_TR_RE = re.compile(rb"<tr\b([^>]*)>([\s\S]*?)</tr>", re.IGNORECASE)
 # Support both XHTML self-closing (<td colspan="3"/>) and paired (<td>...</td>) cells.
 _TD_TH_RE = re.compile(rb"<(td|th)\b([^>]*?)(?:/>|>([\s\S]*?)</\1>)", re.IGNORECASE)
 _ATTR_RE = re.compile(rb"""([A-Za-z_][\w:.-]*)\s*=\s*(?:"([^"]*)"|'([^']*)')""")
 _SUP_RE = re.compile(rb"<sup\b[^>]*>([\s\S]*?)</sup>", re.IGNORECASE)
+_HIDDEN_SPAN_RE = re.compile(
+    rb"<span\b[^>]*visibility\s*:\s*hidden[^>]*>[\s\S]*?</span>", re.IGNORECASE
+)
+_HIDDEN_TR_STYLE_RE = re.compile(rb"height\s*:\s*(?:0|1)(?:\.0+)?pt\b", re.IGNORECASE)
 _IX_SCALE_RE = re.compile(
     rb"<ix:nonFraction\b[^>]*\bscale\s*=\s*(?:\"([+-]?\d+)\"|'([+-]?\d+)')",
     re.IGNORECASE,
 )
 _TAG_STRIP_RE = re.compile(rb"<[^>]+>")
 _LEAF_TEXT_RE = re.compile(rb">([^<>]+)<")
+_ZERO_WIDTH_RE = re.compile(r"[\u200b\u200c\u200d\ufeff\u2060]+")
+_PAGE_BREAK_BETWEEN_RE = re.compile(
+    r"^(?:(?:F-)?\d{1,3}|Table\s+of\s+Contents|\(continued\)|continued|[-–—\s]*\d{1,3}[-–—\s]*|"
+    r"(?:F-)?\d{1,3}\s+Table\s+of\s+Contents|Table\s+of\s+Contents\s+(?:F-)?\d{1,3})*$",
+    re.IGNORECASE,
+)
+_STANDALONE_FN_MARKER_RE = re.compile(r"^\(\s*(?:[a-z]{1,2}|[1-9]|1[0-5])\s*\)$", re.IGNORECASE)
+_COUNT_COL_RE = re.compile(
+    r"\b(?:number\s+of\s+(?:properties|hotels|stores|aircraft|units|locations|facilities|buildings|leases|loans)"
+    r"|property\s+count|aircraft|airbus|boeing|fleet\s+count|fleet)\b",
+    re.IGNORECASE,
+)
 
 _SCALE_BILLIONS_RE = re.compile(r"(?:\bin\s+billions\b|\(\s*(?:\$|dollars?\s+in\s+)?billions\b)", re.IGNORECASE)
 _SCALE_MILLIONS_RE = re.compile(r"(?:\bin\s+millions\b|\(\s*(?:\$|dollars?\s+in\s+)?millions\b)", re.IGNORECASE)
@@ -147,6 +163,7 @@ class HTMLTableTrackResult:
 
 def _norm_text(s: str) -> str:
     s = unicodedata.normalize("NFKC", s)
+    s = _ZERO_WIDTH_RE.sub("", s)
     s = s.replace("\u00a0", " ").replace("\u2019", "'").replace("\u2018", "'")
     s = s.replace("\u201c", '"').replace("\u201d", '"')
     return re.sub(r"\s+", " ", s).strip()
@@ -207,8 +224,13 @@ def _parse_table_rows(raw_bytes: bytes, table_span: RawTableSpan) -> list[list[_
     table_bytes = raw_bytes[table_span.byte_start : table_span.byte_end]
     rows: list[list[_RawCell]] = []
     for tr_m in _TR_RE.finditer(table_bytes):
-        tr_inner = tr_m.group(1)
-        tr_inner_base = table_span.byte_start + tr_m.start(1)
+        tr_attrs = tr_m.group(1)
+        tr_inner = tr_m.group(2)
+        tr_inner_base = table_span.byte_start + tr_m.start(2)
+        is_hidden_spacer_tr = bool(
+            _HIDDEN_TR_STYLE_RE.search(tr_attrs)
+            and b"overflow:hidden" in tr_inner.lower().replace(b" ", b"")
+        )
         row_cells: list[_RawCell] = []
         for td_m in _TD_TH_RE.finditer(tr_inner):
             tag = td_m.group(1).decode("ascii").lower()
@@ -222,8 +244,9 @@ def _parse_table_rows(raw_bytes: bytes, table_span: RawTableSpan) -> list[list[_
                 rowspan, colspan = -1, -1
 
             sup_refs: list[str] = []
-            if not is_self_closing:
-                for sm in _SUP_RE.finditer(raw_inner):
+            if not is_self_closing and not is_hidden_spacer_tr:
+                cleaned_inner = _HIDDEN_SPAN_RE.sub(b"", raw_inner)
+                for sm in _SUP_RE.finditer(cleaned_inner):
                     stxt = _norm_text(
                         html_lib.unescape(
                             _TAG_STRIP_RE.sub(b"", sm.group(1)).decode("utf-8", errors="replace")
@@ -232,7 +255,7 @@ def _parse_table_rows(raw_bytes: bytes, table_span: RawTableSpan) -> list[list[_
                     if stxt:
                         sup_refs.append(stxt)
 
-                inner_no_sup = _SUP_RE.sub(b" ", raw_inner)
+                inner_no_sup = _SUP_RE.sub(b" ", cleaned_inner)
                 txt = _norm_text(
                     html_lib.unescape(
                         _TAG_STRIP_RE.sub(b" ", inner_no_sup).decode("utf-8", errors="replace")
@@ -404,7 +427,8 @@ def _collapse_and_merge_columns(
             joined = " ".join(parts).strip()
             has_curr = any(sym in joined for sym in _CURRENCY_SYMBOLS)
             has_pct = "%" in joined
-            is_paren = "(" in joined and ")" in joined and not _INLINE_FN_TRAIL_RE.fullmatch(joined)
+            joined_no_fn = _INLINE_FN_TRAIL_RE.sub("", joined).strip()
+            is_paren = "(" in joined_no_fn and ")" in joined_no_fn
 
             # Pick the primary numeric _RawCell for exact raw_text + ByteAnchor.
             primary = raw_cells[0]
@@ -451,8 +475,9 @@ def _detect_table_scale(
     preceding_context: str,
     header_texts: list[str],
     modal_ix_scale: int | None = None,
+    section_opening_context: str = "",
 ) -> tuple[int | None, bool]:
-    """Detect ``(scale_exp, is_ambiguous)`` from header rows, inline iXBRL, and pre-table context."""
+    """Detect ``(scale_exp, is_ambiguous)`` from header rows, inline iXBRL, and pre-table/section context."""
     header_joined = " ".join(header_texts)
     found_in_header: set[int] = set()
     if _SCALE_BILLIONS_RE.search(header_joined):
@@ -485,6 +510,20 @@ def _detect_table_scale(
         matches.sort(key=lambda x: x[0])
         return matches[-1][1], False
 
+    # Fall back to section-opening banner (e.g. Note opening "in millions" / "in thousands").
+    if section_opening_context:
+        sec_matches: list[tuple[int, int]] = []
+        for regex, exp in (
+            (_SCALE_BILLIONS_RE, 9),
+            (_SCALE_MILLIONS_RE, 6),
+            (_SCALE_THOUSANDS_RE, 3),
+        ):
+            for m in regex.finditer(section_opening_context[:1_200]):
+                sec_matches.append((m.end(), exp))
+        if sec_matches:
+            sec_matches.sort(key=lambda x: x[0])
+            return sec_matches[-1][1], False
+
     return 0, False
 
 
@@ -502,6 +541,19 @@ def _distinct_right_cells(lrow: list[_LogicalCell]) -> list[_LogicalCell]:
     return out
 
 
+def _row_has_numeric_data(right_cells: list[_LogicalCell]) -> bool:
+    """Return True if any right-side cell holds a formatted numeric datum (not a bare header year)."""
+    for cell in right_cells:
+        t = _INLINE_FN_TRAIL_RE.sub("", cell.text).strip()
+        if not t or t in _ZERO_DASHES:
+            continue
+        if (
+            "," in t or "." in t or cell.has_currency or cell.is_paren_neg or cell.has_percent
+        ) and _is_numeric_like(t):
+            return True
+    return False
+
+
 def _is_header_row(
     lrow: list[_LogicalCell],
     row_idx: int,
@@ -511,25 +563,39 @@ def _is_header_row(
     texts = [c.text for c in lrow if c.text]
     if not texts:
         return True
-    if row_idx >= 6:
+    if row_idx >= 7:
         return False
 
     right_cells = _distinct_right_cells(lrow)
 
     # If any distinct right-side column has a formatted monetary/decimal figure, it's a data row.
-    for cell in right_cells:
-        t = _INLINE_FN_TRAIL_RE.sub("", cell.text).strip()
-        if not t or t in _ZERO_DASHES:
-            continue
-        if (
-            "," in t or "." in t or cell.has_currency or cell.is_paren_neg or cell.has_percent
-        ) and _is_numeric_like(t):
-            return False
+    if _row_has_numeric_data(right_cells):
+        return False
 
-    # Title banner row inside <table> (text only in col 0, all right cols empty, followed by header rows).
+    col0_low = lrow[0].text.lower()
     non_empty_right = [c.text for c in right_cells if c.text]
-    if row_idx <= 3 and lrow[0].text and not non_empty_right and next_rows:
+
+    # Explicit belt-and-suspenders guard (RC3 AMC T248): scale banner in col 0 + bare years on right -> ALWAYS header.
+    if (
+        _SCALE_MILLIONS_RE.search(col0_low)
+        or _SCALE_THOUSANDS_RE.search(col0_low)
+        or _SCALE_BILLIONS_RE.search(col0_low)
+    ) and (
+        not non_empty_right
+        or all(
+            _YEAR_RE.fullmatch(t) or _YEAR_RANGE_RE.fullmatch(t) or not _is_numeric_like(t)
+            for t in non_empty_right
+        )
+    ):
+        return True
+
+    # Multi-line split header lookahead (RC1 AMC T252 / RC2 SSP T045 / CZR T048):
+    # Top row with zero numeric data cells followed within 2 rows by an explicit header/scale/year row.
+    if row_idx <= 4 and next_rows and not any(_is_numeric_like(t) and not _YEAR_RE.fullmatch(t) for t in non_empty_right):
         for nr in next_rows[:2]:
+            nr_right_cells = _distinct_right_cells(nr)
+            if _row_has_numeric_data(nr_right_cells):
+                break
             nr_joined = " ".join(c.text for c in nr if c.text).lower()
             if any(
                 kw in nr_joined
@@ -547,10 +613,15 @@ def _is_header_row(
                     "(thousands)",
                     "principal",
                     "maturity",
+                    "1 year",
+                    "2 & 3",
+                    "4 & 5",
+                    "repurchased",
+                    "exchanged",
                 )
             ):
                 return True
-            nr_right = [c.text for c in _distinct_right_cells(nr) if c.text]
+            nr_right = [c.text for c in nr_right_cells if c.text]
             if nr_right and all(_YEAR_RE.fullmatch(t) for t in nr_right):
                 return True
 
@@ -597,12 +668,20 @@ def _is_header_row(
             "3 - 5 years",
             "1 - 3 years",
             "more than 5 years",
+            "more than five years",
+            "indicated market price",
             "final maturity",
+            "less than",
+            "1 year",
+            "2 & 3",
+            "4 & 5",
+            "number of properties",
+            "airbus",
+            "boeing",
         )
     ):
-        col0 = lrow[0].text.lower()
         return not (
-            ("thereafter" in col0 or _YEAR_RE.search(col0))
+            ("thereafter" in col0_low or _YEAR_RE.search(col0_low))
             and any(_is_numeric_like(c.text) for c in right_cells)
         )
 
@@ -649,7 +728,11 @@ def _extract_period(
         return "MATURITY_BUCKET", None, "1-3Y"
     if re.search(r"\b3\s*(?:-|–|—|to)\s*5\s*years?\b", col_low):
         return "MATURITY_BUCKET", None, "3-5Y"
-    if re.search(r"\b(?:more\s+than|over|after)\s+5\s*years?\b", col_low):
+    if re.search(r"\byears?\s+2\s*(?:&|and)\s*3\b", col_low):
+        return "MATURITY_BUCKET", None, "2-3Y"
+    if re.search(r"\byears?\s+4\s*(?:&|and)\s*5\b", col_low):
+        return "MATURITY_BUCKET", None, "4-5Y"
+    if re.search(r"\b(?:more\s+than|over|after)\s+(?:5|five)\s*years?\b", col_low):
         return "MATURITY_BUCKET", None, "GT_5Y"
     if re.search(r"\bshort[- ]term\b", col_low) and any(
         kw in both_lower for kw in ("payment", "due by period", "maturit", "commitment", "obligation")
@@ -846,6 +929,7 @@ def _infer_unit_and_scale(
             "change %",
             "percentage",
             "redemption price",
+            "indicated market price",
         )
     ):
         return "PERCENT", 0
@@ -875,13 +959,31 @@ def _infer_unit_and_scale(
     ):
         return "YEARS", 0
 
+    # Explicit count columns (aircraft orders, property counts, fleet) -> COUNT, scale_exp=0 (RC3).
+    if not lcell.has_currency and (
+        _COUNT_COL_RE.search(col_low)
+        or (
+            not is_explicit_monetary_col
+            and _COUNT_COL_RE.search(preceding_context[-220:])
+            and not any(kw in col_low for kw in ("$", "dollar", "million", "thousand"))
+        )
+    ):
+        return "COUNT", 0
+
     if not is_explicit_monetary_col and (
         re.search(r"\bratio\b|\bcoverage\b|\bleverage\b", col_low)
         or re.search(r"\bratio\b", row_leaf_low)
     ):
         return "RATIO", 0
 
-    if _PER_UNIT_RE.search(col_low) or _PER_UNIT_RE.search(preceding_context[-250:]):
+    # Per-unit pricing override ONLY on explicit column/row labels (never unrelated pre-table prose
+    # like "(in millions, except per share data)" and never overriding positive inline iXBRL scale).
+    has_positive_ix_scale = lcell.ix_scale is not None and lcell.ix_scale > 0
+    if (
+        not has_positive_ix_scale
+        and "except per" not in col_low
+        and (_PER_UNIT_RE.search(col_low) or _PER_UNIT_RE.search(row_leaf_low))
+    ):
         return "USD", 0
 
     resolved_scale = (
@@ -896,6 +998,35 @@ def _infer_unit_and_scale(
     if "shares" in col_low and not lcell.has_currency:
         return "SHARES", resolved_scale
     return "USD", resolved_scale
+
+
+def _distinct_active_data_cols(
+    logical_rows: list[list[_LogicalCell]],
+    data_start_idx: int,
+) -> list[int]:
+    """Return ordered column indices that own at least one distinct non-empty data cell."""
+    if not logical_rows:
+        return []
+    n_lcols = len(logical_rows[0])
+    active: list[int] = []
+    for c_idx in range(n_lcols):
+        owns_distinct = False
+        for lrow in logical_rows[data_start_idx:]:
+            cell = lrow[c_idx]
+            if not cell.text or cell.anchor_end <= cell.anchor_start:
+                continue
+            # Ensure this cell's raw anchor was not already claimed by an earlier column in the row.
+            if any(
+                lrow[prev_c].anchor_end > lrow[prev_c].anchor_start
+                and lrow[prev_c].anchor_start == cell.anchor_start
+                for prev_c in range(c_idx)
+            ):
+                continue
+            owns_distinct = True
+            break
+        if owns_distinct:
+            active.append(c_idx)
+    return active
 
 
 def _overlaps_any(start: int, end: int, ranges: tuple[tuple[int, int], ...]) -> bool:
@@ -960,6 +1091,13 @@ def extract_html_tables(
             )
         )
 
+    # Track immediately preceding parsed table per section_key for page-break continuation inheritance (RC2).
+    # Maps section_key -> (prev_tbl_end, prev_col_headers, prev_active_col_headers, prev_table_scale, prev_n_lcols).
+    prev_table_by_sec: dict[
+        str, tuple[int, list[tuple[str, ...]], list[tuple[str, ...]], int, int]
+    ] = {}
+    sec_opening_cache: dict[tuple[str, int], str] = {}
+
     # 2. Parse every leaf <table> inside target credit sections (skipping Track A statement tables).
     for tbl in all_tables:
         sec = _section_for_pos(tbl.byte_start, sections)
@@ -1020,9 +1158,17 @@ def extract_html_tables(
             )
             continue
 
-        preceding_ctx = strip_html_text(raw_bytes[max(0, tbl.byte_start - 2_600) : tbl.byte_start])
+        preceding_ctx = _norm_text(
+            strip_html_text(raw_bytes[max(0, tbl.byte_start - 2_600) : tbl.byte_start])
+        )
+        sec_cache_key = (sec.section_key, sec.byte_start)
+        if sec_cache_key not in sec_opening_cache:
+            sec_opening_cache[sec_cache_key] = _norm_text(
+                strip_html_text(raw_bytes[sec.byte_start : min(sec.byte_end, sec.byte_start + 3_000)])
+            )
+        sec_opening_ctx = sec_opening_cache[sec_cache_key]
 
-        # Split header rows vs data rows (passing lookahead rows so table title banners are detected).
+        # Split header rows vs data rows (passing lookahead rows so multi-line & title banners are detected).
         header_rows: list[list[_LogicalCell]] = []
         data_start_idx = 0
         for r_idx, lrow in enumerate(logical_rows):
@@ -1032,7 +1178,7 @@ def extract_html_tables(
             else:
                 break
 
-        # Compute modal positive iXBRL scale across monetary cells in the table (Fix #3).
+        # Compute modal positive iXBRL scale across monetary cells in the table.
         ix_scale_counts: dict[int, int] = {}
         for lrow in logical_rows[data_start_idx:]:
             for lc in lrow[1:]:
@@ -1044,7 +1190,10 @@ def extract_html_tables(
 
         header_texts = [c.text for hr in header_rows for c in hr if c.text]
         table_scale, scale_ambiguous = _detect_table_scale(
-            preceding_ctx, header_texts, modal_ix_scale=modal_ix_scale
+            preceding_ctx,
+            header_texts,
+            modal_ix_scale=modal_ix_scale,
+            section_opening_context=sec_opening_ctx,
         )
         if scale_ambiguous or table_scale is None:
             nr_seq += 1
@@ -1069,6 +1218,36 @@ def extract_html_tables(
                 if t and (not parts or parts[-1] != t):
                     parts.append(t)
             col_headers_by_col.append(tuple(parts) if parts else (f"col_{c_idx}",))
+
+        # Page-break continuation inheritance (RC2: CHTR T024, BXP T048, GTN T072).
+        cur_active_cols = _distinct_active_data_cols(logical_rows, data_start_idx)
+        is_page_break_cont = False
+        prev_info = prev_table_by_sec.get(sec.section_key)
+        if prev_info is not None:
+            prev_end, prev_col_headers, prev_active_headers, prev_scale, prev_n_lcols = prev_info
+            if tbl.byte_start >= prev_end:
+                between_txt = _norm_text(strip_html_text(raw_bytes[prev_end : tbl.byte_start]))
+                is_page_break_cont = bool(
+                    _PAGE_BREAK_BETWEEN_RE.fullmatch(between_txt)
+                    or (len(between_txt) < 100 and "." not in between_txt)
+                )
+                has_only_placeholder_hdrs = all(
+                    len(ch) == 1 and bool(re.fullmatch(r"col_\d+", ch[0]))
+                    for ch in col_headers_by_col[1:]
+                )
+                if is_page_break_cont and has_only_placeholder_hdrs:
+                    if n_lcols == prev_n_lcols:
+                        col_headers_by_col = [(*ch, "(continued)") for ch in prev_col_headers]
+                    elif cur_active_cols and len(cur_active_cols) == len(prev_active_headers):
+                        for active_pos, c_idx in enumerate(cur_active_cols):
+                            col_headers_by_col[c_idx] = (
+                                *prev_active_headers[active_pos],
+                                "(continued)",
+                            )
+                if table_scale == 0 and prev_scale > 0 and (
+                    is_page_break_cont or (tbl.byte_start - prev_end) < 25_000
+                ):
+                    table_scale = prev_scale
 
         # Walk data rows, tracking hierarchical row section headers.
         table_cells: list[TypedCell] = []
@@ -1107,9 +1286,34 @@ def extract_html_tables(
             else:
                 row_path = (sec.section_label, row_label)
 
+            # Unify attributes across lrow cells sharing the exact same raw anchor_start
+            # (fixes RC3 JBLU T039 where colspan="2" '5.0' and merged '5.0 %' share anchor_start).
+            anchor_group_meta: dict[int, tuple[bool, bool, bool, tuple[str, ...], int | None]] = {}
+            for lc in lrow[1:]:
+                if lc.anchor_end <= lc.anchor_start:
+                    continue
+                prev_m = anchor_group_meta.get(lc.anchor_start)
+                if prev_m is None:
+                    anchor_group_meta[lc.anchor_start] = (
+                        lc.has_currency,
+                        lc.has_percent,
+                        lc.is_paren_neg,
+                        lc.sup_refs,
+                        lc.ix_scale,
+                    )
+                else:
+                    anchor_group_meta[lc.anchor_start] = (
+                        prev_m[0] or lc.has_currency,
+                        prev_m[1] or lc.has_percent,
+                        prev_m[2] or lc.is_paren_neg,
+                        tuple(dict.fromkeys([*prev_m[3], *lc.sup_refs])),
+                        prev_m[4] if prev_m[4] is not None else lc.ix_scale,
+                    )
+
             # Guard (Fix #1): Never emit col 0's spanned duplicate (e.g., maturity year "2029")
             # or emit the same underlying raw HTML cell twice in one row.
             seen_row_anchors: set[int] = {col0_anchor} if col0_anchor >= 0 else set()
+            row_emitted_start_idx = len(table_cells)
 
             for c_idx in range(1, n_lcols):
                 lcell = lrow[c_idx]
@@ -1119,20 +1323,59 @@ def extract_html_tables(
                     continue
                 seen_row_anchors.add(lcell.anchor_start)
 
-                dec_val, cell_fn_refs, num_token = _parse_cell_number(lcell)
+                col_path = col_headers_by_col[c_idx]
+                is_placeholder_col = len(col_path) == 1 and bool(re.fullmatch(r"col_\d+", col_path[0]))
+
+                # RC3 VNO T089: Standalone narrow footnote-marker cell like "(2)" immediately after
+                # a numeric cell attaches to the preceding cell's footnote_refs instead of emitting -2 USD.
+                if (
+                    _STANDALONE_FN_MARKER_RE.fullmatch(lcell.text)
+                    and not lcell.has_currency
+                    and (is_placeholder_col or len(table_cells) > row_emitted_start_idx)
+                    and len(table_cells) > row_emitted_start_idx
+                ):
+                    prev_cell = table_cells[-1]
+                    merged_fn = tuple(dict.fromkeys([*prev_cell.footnote_refs, lcell.text]))
+                    table_cells[-1] = prev_cell.model_copy(update={"footnote_refs": merged_fn})
+                    continue
+
+                # Apply unified same-anchor flags + immediate-neighbor bare '%' check (RC3 JBLU T039).
+                g_curr, g_pct, g_paren, g_sups, g_ixs = anchor_group_meta[lcell.anchor_start]
+                if not g_pct:
+                    for nxt_i in range(c_idx + 1, min(n_lcols, c_idx + 3)):
+                        nxt_c = lrow[nxt_i]
+                        if not nxt_c.text:
+                            continue
+                        if nxt_c.text == "%":
+                            g_pct = True
+                        break
+
+                merged_lcell = _LogicalCell(
+                    text=lcell.text,
+                    raw_text_candidate=lcell.raw_text_candidate,
+                    anchor_start=lcell.anchor_start,
+                    anchor_end=lcell.anchor_end,
+                    sup_refs=g_sups,
+                    has_currency=g_curr,
+                    has_percent=g_pct,
+                    is_paren_neg=g_paren,
+                    is_header_like=lcell.is_header_like,
+                    ix_scale=g_ixs,
+                )
+
+                dec_val, cell_fn_refs, num_token = _parse_cell_number(merged_lcell)
                 if dec_val is None:
                     continue
 
                 raw_text, b_start, b_end = _extract_verbatim_text_anchor(
                     raw_bytes,
-                    lcell.anchor_start,
-                    lcell.anchor_end,
-                    num_token or lcell.raw_text_candidate,
+                    merged_lcell.anchor_start,
+                    merged_lcell.anchor_end,
+                    num_token or merged_lcell.raw_text_candidate,
                 )
-                col_path = col_headers_by_col[c_idx]
                 p_type, p_start, p_end = _extract_period(row_path, col_path, preceding_ctx)
                 unit, scale_exp = _infer_unit_and_scale(
-                    lcell, row_path, col_path, table_scale, preceding_ctx
+                    merged_lcell, row_path, col_path, table_scale, preceding_ctx
                 )
                 all_fn_refs = tuple(dict.fromkeys([*row_label_fn_refs, *cell_fn_refs]))
 
@@ -1166,6 +1409,18 @@ def extract_html_tables(
         if table_cells:
             cells.extend(table_cells)
             parsed_anchors.append((tbl.byte_start, tbl.byte_end))
+            # Save clean base headers (strip '(continued)' tag before cascading further).
+            base_hdrs = [
+                tuple(x for x in ch if x != "(continued)") or ch for ch in col_headers_by_col
+            ]
+            active_hdrs = [base_hdrs[c_idx] for c_idx in cur_active_cols]
+            prev_table_by_sec[sec.section_key] = (
+                tbl.byte_end,
+                base_hdrs,
+                active_hdrs,
+                table_scale,
+                n_lcols,
+            )
         else:
             # Table had >=2 columns but yielded zero numeric cells (e.g., footnote legend or text-only table).
             nr_seq += 1

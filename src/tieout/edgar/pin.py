@@ -57,8 +57,10 @@ def normalize_cik(cik: str | int) -> str:
     return digits.zfill(10)
 
 
-def load_sealed_reserve_ciks(reserve_split_path: Path = Path("data/splits/reserve_30.json")) -> frozenset[str]:
-    """Load CIKs from the sealed reserve split to prevent accidental peeking."""
+def load_sealed_reserve_ciks(
+    reserve_split_path: Path = Path("data/splits/reserve_v2_30.json"),
+) -> frozenset[str]:
+    """Load CIKs from the active sealed reserve split to prevent accidental peeking."""
     if not reserve_split_path.exists():
         return frozenset()
     data = json.loads(reserve_split_path.read_text(encoding="utf-8"))
@@ -161,8 +163,8 @@ class EdgarPinner:
     def _assert_not_sealed(self, cik_padded: str) -> None:
         if cik_padded in self._blocked_ciks:
             raise EdgarPinError(
-                f"REFUSED: CIK {cik_padded} belongs to sealed reserve_30.json. "
-                "Do not pin or inspect reserve issuers before m1-freeze."
+                f"REFUSED: CIK {cik_padded} belongs to sealed reserve_v2_30.json. "
+                "Do not pin or inspect reserve issuers before m1-freeze-v2."
             )
 
     def _get(self, url: str) -> httpx.Response:

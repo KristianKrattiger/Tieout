@@ -27,7 +27,7 @@ from tieout.ledger.sections import (
 )
 from tieout.schemas import FilingLedger, HandleAliasMap, PinnedFiling
 
-EXPECTED_RESERVE_SHA256 = "927ff34fc0f9e56488f29369f8f411566930667d35f2e253c22e1bca80beca28"
+EXPECTED_RESERVE_V2_SHA256 = "24eb8de9135ead9a6312c712ae7bec2e24fee6e021f8b4240686ae7cb81dfafa"
 
 
 @dataclass(frozen=True)
@@ -52,13 +52,13 @@ class IssuerM1Report:
 
 
 def verify_reserve_seal(repo_root: Path) -> None:
-    """Hard guardrail: prove reserve_30.json is untouched and zero reserve CIKs are cached."""
-    res_path = repo_root / "data/splits/reserve_30.json"
+    """Hard guardrail: prove reserve_v2_30.json is untouched and zero reserve CIKs are cached."""
+    res_path = repo_root / "data/splits/reserve_v2_30.json"
     actual_sha = hashlib.sha256(res_path.read_bytes()).hexdigest()
-    if actual_sha != EXPECTED_RESERVE_SHA256:
+    if actual_sha != EXPECTED_RESERVE_V2_SHA256:
         raise RuntimeError(
-            f"RESERVE SEAL VIOLATION: reserve_30.json sha256={actual_sha}, "
-            f"expected {EXPECTED_RESERVE_SHA256}"
+            f"RESERVE SEAL VIOLATION: reserve_v2_30.json sha256={actual_sha}, "
+            f"expected {EXPECTED_RESERVE_V2_SHA256}"
         )
     res_data = json.loads(res_path.read_text(encoding="utf-8"))
     cache_dir = repo_root / "data/cache"
@@ -67,7 +67,7 @@ def verify_reserve_seal(repo_root: Path) -> None:
             cik_dir = cache_dir / item["cik"]
             if cik_dir.exists():
                 raise RuntimeError(
-                    f"RESERVE SEAL VIOLATION: sealed reserve CIK {item['cik']} ({item['ticker']}) "
+                    f"RESERVE SEAL VIOLATION: sealed reserve_v2 CIK {item['cik']} ({item['ticker']}) "
                     f"found in {cik_dir}"
                 )
 
@@ -181,9 +181,9 @@ def _check_m1c(
     return len(target_tables), len(target_images), drops
 
 
-def run_verification(*, limit: int, repo_root: Path) -> list[IssuerM1Report]:
+def run_verification(*, split_path: Path, limit: int, repo_root: Path) -> list[IssuerM1Report]:
     verify_reserve_seal(repo_root)
-    dev_data = json.loads((repo_root / "data/splits/dev_20.json").read_text(encoding="utf-8"))
+    dev_data = json.loads(split_path.read_text(encoding="utf-8"))
     issuers = dev_data["issuers"][:limit]
 
     reports: list[IssuerM1Report] = []
@@ -235,16 +235,26 @@ def run_verification(*, limit: int, repo_root: Path) -> list[IssuerM1Report]:
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Run automated M1-B / M1-C harness on dev_20.json")
-    parser.add_argument("--limit", type=int, default=3, help="Number of dev_20 issuers to evaluate (1..20)")
+    parser = argparse.ArgumentParser(description="Run automated M1-B / M1-C harness on dev splits")
+    parser.add_argument(
+        "--split",
+        type=str,
+        default="data/splits/dev_50.json",
+        help="Path to dev split manifest (e.g., data/splits/dev_50.json)",
+    )
+    parser.add_argument("--limit", type=int, default=50, help="Number of dev issuers to evaluate (1..50)")
     args = parser.parse_args()
-    if not (1 <= args.limit <= 20):
-        raise SystemExit("--limit must be between 1 and 20")
+    if not (1 <= args.limit <= 50):
+        raise SystemExit("--limit must be between 1 and 50")
 
     repo_root = Path(__file__).resolve().parents[1]
-    reports = run_verification(limit=args.limit, repo_root=repo_root)
+    split_path = repo_root / args.split
+    reports = run_verification(split_path=split_path, limit=args.limit, repo_root=repo_root)
 
-    print(f"Reserve Seal Verified: reserve_30.json SHA-256 == {EXPECTED_RESERVE_SHA256[:12]}... (0 cached)\n")
+    print(
+        f"Reserve Seal Verified: reserve_v2_30.json SHA-256 == "
+        f"{EXPECTED_RESERVE_V2_SHA256[:12]}... (0 cached)\n"
+    )
     header = (
         f"{'Ticker':<6} {'Accession':<21} {'TrkA':>5} {'TrkB':>5} {'Spans':>5} "
         f"{'NR':>3} {'M1-B Pass':>12} {'Tbls/Imgs':>9} {'Drops':>5} {'Alias':>5} {'Time':>6}"

@@ -309,10 +309,136 @@ class TestTrackBDevAuditRegressions:
             cache_dir=tmp_path,
             user_agent="TieoutTest researcher@krattiger.dev",
         )
-        assert "0001091667" in pinner_default._blocked_ciks
+        # 0000797468 (OXY) is inside sealed reserve_v2_30.json.
+        assert "0000797468" in pinner_default._blocked_ciks
         pinner_open = EdgarPinner(
             cache_dir=tmp_path,
             user_agent="TieoutTest researcher@krattiger.dev",
             allow_reserve=True,
         )
         assert pinner_open._blocked_ciks == frozenset()
+
+    def test_zero_width_space_hidden_spacer_rows_and_header_years_not_emitted(self) -> None:
+        # RC1 (AR/AMC/CCOI/OI) + RC3 (AMC T248 header years).
+        raw_html = (
+            b"<html><body>"
+            b"<ix:nonNumeric name='us-gaap:DebtDisclosureTextBlock'>"
+            b"<table>"
+            b'<tr style="height:1pt;"><td><div style="height:1pt;overflow:hidden;">&#8203;</div></td>'
+            b'<td><div style="height:1pt;overflow:hidden;">&#8203;</div></td>'
+            b'<td><div style="height:1pt;overflow:hidden;">&#8203;</div></td></tr>'
+            b'<tr><td><span style="visibility:hidden;">&#8203;</span></td>'
+            b"<td colspan='2'>December 31,</td></tr>"
+            b"<tr><td><b>(In millions)</b></td><td>2025</td><td>2024</td></tr>"
+            b"<tr><td>Senior Notes due 2029</td><td>( 14.6 )</td><td>( 20.9 )</td></tr>"
+            b"</table></ix:nonNumeric></body></html>"
+        )
+        filing = _make_filing(raw_html)
+        res = extract_html_tables(filing, raw_html)
+        # Bare header years 2025/2024 must NOT be emitted as USD cells; only -14.6 and -20.9.
+        assert len(res.cells) == 2
+        vals = {c.decimal_value: c for c in res.cells}
+        assert set(vals.keys()) == {Decimal("-14.6"), Decimal("-20.9")}
+        assert vals[Decimal("-14.6")].scale_exp == 6
+        assert vals[Decimal("-14.6")].period_end == "2025-12-31"
+        assert vals[Decimal("-14.6")].col_header_path == ("December 31,", "2025")
+
+    def test_page_break_continuation_inherits_headers_and_scale(self) -> None:
+        # RC2 (CHTR T024 / BXP T048 / GTN T072): continuation table after bare page number '51'.
+        raw_html = (
+            b"<html><body>"
+            b"<ix:nonNumeric name='us-gaap:DebtDisclosureTextBlock'>"
+            b"<p>Long-term debt consisted of the following (in millions):</p>"
+            b"<table>"
+            b"<tr><td>Tranche</td><td>Principal</td><td>Carrying Value</td></tr>"
+            b"<tr><td>6.000% senior notes due 2028</td><td>1,000</td><td>992</td></tr>"
+            b"</table>"
+            b"<div>51</div>"
+            b"<table>"
+            b"<tr><td>7.375% senior notes due 2031</td><td>1,100</td><td>1,092</td></tr>"
+            b"</table></ix:nonNumeric></body></html>"
+        )
+        filing = _make_filing(raw_html)
+        res = extract_html_tables(filing, raw_html)
+        by_val = {c.decimal_value: c for c in res.cells}
+        c_cont = by_val[Decimal(1100)]
+        assert c_cont.scale_exp == 6
+        assert c_cont.col_header_path == ("Principal", "(continued)")
+        assert by_val[Decimal(1092)].col_header_path == ("Carrying Value", "(continued)")
+
+    def test_inline_percent_count_columns_and_standalone_footnote_cells(self) -> None:
+        # RC3: JBLU T039 colspan+%, JBLU T020 / DHC T060 COUNT cols, VNO T089 standalone '(2)'.
+        raw_html = (
+            b"<html><body>"
+            b"<ix:nonNumeric name='us-gaap:DebtDisclosureTextBlock'>"
+            b"<p>Debt and contractual schedules (in millions):</p>"
+            b"<table>"
+            b"<tr><td>Facility</td><td>December 31, 2025</td><td colspan='3'>December 31, 2025</td></tr>"
+            b"<tr><td>Fixed rate notes</td><td>$43</td><td colspan='2'>5.0</td><td>%</td></tr>"
+            b"</table>"
+            b"<p>Firm aircraft orders include the following aircraft:</p>"
+            b"<table>"
+            b"<tr><td>Year</td><td>Airbus A220</td><td>Number of Properties Secured</td></tr>"
+            b"<tr><td>2026</td><td>14</td><td>8</td></tr>"
+            b"</table>"
+            b"<p>Maturities of unsecured debt (in thousands):</p>"
+            b"<table>"
+            b"<tr><td>Year Ended December 31,</td><td>Unsecured Debt</td><td></td></tr>"
+            b"<tr><td>2027</td><td>1,520,420</td><td>(2)</td></tr>"
+            b"</table></ix:nonNumeric></body></html>"
+        )
+        filing = _make_filing(raw_html)
+        res = extract_html_tables(filing, raw_html)
+        by_val = {c.decimal_value: c for c in res.cells}
+
+        # JBLU inline %: 5.0 -> PERCENT e0, NOT USD e6.
+        assert by_val[Decimal("5.0")].unit == "PERCENT"
+        assert by_val[Decimal("5.0")].scale_exp == 0
+
+        # JBLU/DHC count columns: 14 and 8 -> COUNT e0, NOT USD.
+        assert by_val[Decimal(14)].unit == "COUNT"
+        assert by_val[Decimal(14)].scale_exp == 0
+        assert by_val[Decimal(8)].unit == "COUNT"
+        assert by_val[Decimal(8)].scale_exp == 0
+
+        # VNO standalone '(2)': attached to 1,520,420 footnote_refs, NEVER emitted as -2 USD.
+        assert Decimal(-2) not in by_val
+        assert by_val[Decimal(1520420)].footnote_refs == ("(2)",)
+
+    def test_continuation_active_col_alignment_written_five_and_indicated_market_price(self) -> None:
+        # CHTR T023->T024 active-col alignment when continuation drops '$' spacer column,
+        # MAC T024 'More than five years' -> GT_5Y, OI T105 'Indicated Market Price' -> PERCENT e0.
+        raw_html = (
+            b"<html><body>"
+            b"<ix:nonNumeric name='us-gaap:DebtDisclosureTextBlock'>"
+            b"<p>Long-term debt (in millions):</p>"
+            b"<table>"
+            b"<tr><td>Tranche</td><td colspan='2'>Principal</td><td colspan='2'>Accreted Value</td></tr>"
+            b"<tr><td>5.500% notes due 2028</td><td>$</td><td>750</td><td>$</td><td>744</td></tr>"
+            b"</table>"
+            b"<div>51</div>"
+            b"<table>"
+            b"<tr><td>7.375% notes due 2031</td><td>1,100</td><td>1,092</td></tr>"
+            b"</table>"
+            b"<p>Payment due by period (in thousands):</p>"
+            b"<table>"
+            b"<tr><td>Obligation</td><td>More than five years</td><td>Indicated Market Price</td></tr>"
+            b"<tr><td>Total</td><td>1,157,793</td><td>103.21</td></tr>"
+            b"</table></ix:nonNumeric></body></html>"
+        )
+        filing = _make_filing(raw_html)
+        res = extract_html_tables(filing, raw_html)
+        by_val = {c.decimal_value: c for c in res.cells}
+
+        # Continuation aligned by distinct active data cols despite dropped '$' columns.
+        assert by_val[Decimal(1100)].col_header_path == ("Principal", "(continued)")
+        assert by_val[Decimal(1100)].scale_exp == 6
+        assert by_val[Decimal(1092)].col_header_path == ("Accreted Value", "(continued)")
+
+        # MAC T024: 'More than five years' -> GT_5Y (takes precedence over Total row).
+        assert by_val[Decimal(1157793)].period_type == "MATURITY_BUCKET"
+        assert by_val[Decimal(1157793)].period_end == "GT_5Y"
+
+        # OI T105: 'Indicated Market Price' -> PERCENT e0 (not e0 USD).
+        assert by_val[Decimal("103.21")].unit == "PERCENT"
+        assert by_val[Decimal("103.21")].scale_exp == 0

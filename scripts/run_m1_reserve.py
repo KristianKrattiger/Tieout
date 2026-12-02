@@ -14,6 +14,7 @@ Enforces docs/M1_PREREG.md strictly:
 
 from __future__ import annotations
 
+import argparse
 import hashlib
 import json
 import random
@@ -37,7 +38,10 @@ from tieout.ledger.sections import (
 )
 from tieout.schemas import FilingLedger, HandleAliasMap, PinnedFiling, TypedCell
 
-EXPECTED_RESERVE_SHA256 = "927ff34fc0f9e56488f29369f8f411566930667d35f2e253c22e1bca80beca28"
+DEFAULT_RESERVE_SPLIT = "data/splits/reserve_v2_30.json"
+DEFAULT_OUT_DIR = "data/runs/m1_v2_reserve"
+DEFAULT_FREEZE_TAG = "m1-freeze-v2"
+DEFAULT_EXPECTED_SHA256 = "24eb8de9135ead9a6312c712ae7bec2e24fee6e021f8b4240686ae7cb81dfafa"
 _TR_RE = re.compile(rb"<tr\b[^>]*>[\s\S]*?</tr>", re.IGNORECASE)
 
 
@@ -80,20 +84,25 @@ def _git(repo_root: Path, *args: str) -> str:
     return res.stdout.strip()
 
 
-def verify_freeze_boundary(repo_root: Path) -> str:
-    """Verify reserve_30.json SHA-256 and confirm src/tieout matches m1-freeze."""
-    res_path = repo_root / "data/splits/reserve_30.json"
-    actual_sha = hashlib.sha256(res_path.read_bytes()).hexdigest()
-    if actual_sha != EXPECTED_RESERVE_SHA256:
+def verify_freeze_boundary(
+    repo_root: Path,
+    *,
+    split_path: Path,
+    freeze_tag: str,
+    expected_sha256: str,
+) -> str:
+    """Verify reserve split SHA-256 and confirm src/tieout matches the freeze tag."""
+    actual_sha = hashlib.sha256(split_path.read_bytes()).hexdigest()
+    if actual_sha != expected_sha256:
         raise RuntimeError(
-            f"reserve_30.json SHA-256 mismatch: got {actual_sha}, expected {EXPECTED_RESERVE_SHA256}"
+            f"{split_path.name} SHA-256 mismatch: got {actual_sha}, expected {expected_sha256}"
         )
 
-    freeze_sha = _git(repo_root, "rev-parse", "m1-freeze^{commit}")
-    diff_src = _git(repo_root, "diff", "m1-freeze", "--", "src/tieout")
+    freeze_sha = _git(repo_root, "rev-parse", f"{freeze_tag}^{{commit}}")
+    diff_src = _git(repo_root, "diff", freeze_tag, "--", "src/tieout")
     if diff_src:
         raise RuntimeError(
-            "FREEZE VIOLATION: src/tieout/ differs from tagged commit m1-freeze. "
+            f"FREEZE VIOLATION: src/tieout/ differs from tagged commit {freeze_tag}. "
             "No parser edits are permitted for prospective M1 confirmatory scoring."
         )
     return freeze_sha
@@ -327,18 +336,21 @@ def _auto_flags(c: TypedCell) -> str:
 def _write_audit_markdown(
     out_path: Path,
     *,
+    split_name: str,
+    freeze_tag: str,
     freeze_sha: str,
+    expected_sha256: str,
     seed_int: int,
     audit_rows: list[dict[str, object]],
 ) -> None:
     lines: list[str] = [
-        "# M1-A Prospective Gold Audit Sheet (`reserve_30.json`, N = 300)",
+        f"# M1-A Prospective Gold Audit Sheet (`{split_name}`, N = {len(audit_rows)})",
         "",
-        f"- **Frozen Commit (`m1-freeze`):** `{freeze_sha}`",
+        f"- **Frozen Commit (`{freeze_tag}`):** `{freeze_sha}`",
         f"- **Deterministic PRNG Seed:** `0x{freeze_sha[:16]}` (`{seed_int}`)",
-        f"- **Reserve Split SHA-256:** `{EXPECTED_RESERVE_SHA256}`",
+        f"- **Reserve Split SHA-256:** `{expected_sha256}`",
         f"- **Total Sampled Cells:** `{len(audit_rows)}` (10 per issuer: 2 A-BS, 2 A-CF, 3 B-FAC, 3 B-MAT)",
-        "- **Pass Bar (`docs/M1_PREREG.md` §4):** Exact match on `(decimal_value, scale_exp, period, row/col headers)` `>= 95.0%` (`>= 285 / 300`), `0` silent column-shift corruptions.",
+        "- **Pass Bar (`docs/M1_V2_PREREG.md` §3):** Exact match on `(decimal_value, scale_exp, unit, period, row/col headers)` `>= 95.0%` (`>= 285 / 300`), `0` silent column-shift corruptions.",
         "",
         "---",
         "",
@@ -380,15 +392,28 @@ def _write_audit_markdown(
 
 
 def main() -> int:
+    parser = argparse.ArgumentParser(description="Run prospective M1 confirmatory evaluation on sealed reserve split")
+    parser.add_argument("--split", default=DEFAULT_RESERVE_SPLIT, help="Path to sealed reserve split JSON")
+    parser.add_argument("--out-dir", default=DEFAULT_OUT_DIR, help="Output directory for frozen run artifacts")
+    parser.add_argument("--tag", default=DEFAULT_FREEZE_TAG, help="Annotated git freeze tag")
+    parser.add_argument("--expected-sha256", default=DEFAULT_EXPECTED_SHA256, help="Expected reserve split SHA-256")
+    args = parser.parse_args()
+
     repo_root = Path(__file__).resolve().parents[1]
-    freeze_sha = verify_freeze_boundary(repo_root)
+    split_path = repo_root / args.split
+    freeze_sha = verify_freeze_boundary(
+        repo_root,
+        split_path=split_path,
+        freeze_tag=args.tag,
+        expected_sha256=args.expected_sha256,
+    )
     seed_int = int(freeze_sha[:16], 16)
     rng = random.Random(seed_int)
 
-    reserve_data = json.loads((repo_root / "data/splits/reserve_30.json").read_text(encoding="utf-8"))
+    reserve_data = json.loads(split_path.read_text(encoding="utf-8"))
     issuers = reserve_data["issuers"]
 
-    out_dir = repo_root / "data/runs/m1_reserve"
+    out_dir = repo_root / args.out_dir
     out_dir.mkdir(parents=True, exist_ok=True)
 
     reports: list[ReserveIssuerReport] = []
@@ -578,10 +603,11 @@ def main() -> int:
     }
     summary_payload = {
         "run_at_utc": datetime.now(UTC).isoformat(),
-        "freeze_tag": "m1-freeze",
+        "freeze_tag": args.tag,
         "freeze_sha": freeze_sha,
         "prng_seed_hex": freeze_sha[:16],
-        "reserve_split_sha256": EXPECTED_RESERVE_SHA256,
+        "reserve_split": split_path.name,
+        "reserve_split_sha256": args.expected_sha256,
         "issuer_count": len(reports),
         "totals": {
             "track_a_cells": sum(r.track_a_cells for r in reports),
@@ -603,9 +629,11 @@ def main() -> int:
     (out_dir / "m1_a_audit_300.json").write_text(
         json.dumps(
             {
+                "freeze_tag": args.tag,
                 "freeze_sha": freeze_sha,
                 "prng_seed_hex": freeze_sha[:16],
-                "reserve_split_sha256": EXPECTED_RESERVE_SHA256,
+                "reserve_split": split_path.name,
+                "reserve_split_sha256": args.expected_sha256,
                 "count": len(audit_rows),
                 "rows": audit_rows,
             },
@@ -616,15 +644,18 @@ def main() -> int:
     )
     _write_audit_markdown(
         out_dir / "m1_a_audit_300.md",
+        split_name=split_path.name,
+        freeze_tag=args.tag,
         freeze_sha=freeze_sha,
+        expected_sha256=args.expected_sha256,
         seed_int=seed_int,
         audit_rows=audit_rows,
     )
 
     # Print compact console report.
-    print(f"m1-freeze SHA: {freeze_sha}")
-    print(f"reserve_30.json SHA-256 verified: {EXPECTED_RESERVE_SHA256}")
-    print(f"PRNG seed (m1-freeze[:16]): 0x{freeze_sha[:16]} -> sampled {len(audit_rows)} audit cells\n")
+    print(f"{args.tag} SHA: {freeze_sha}")
+    print(f"{split_path.name} SHA-256 verified: {args.expected_sha256}")
+    print(f"PRNG seed ({args.tag}[:16]): 0x{freeze_sha[:16]} -> sampled {len(audit_rows)} audit cells\n")
 
     header = (
         f"{'Ticker':<6} {'Accession':<21} {'TrkA':>5} {'TrkB':>5} {'Spans':>5} "

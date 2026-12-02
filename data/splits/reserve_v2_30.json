@@ -1,0 +1,219 @@
+{
+  "split": "reserve_v2_30",
+  "status": "SEALED_DO_NOT_INSPECT_UNTIL_M1_FREEZE_V2",
+  "seed": "tieout-m1-v2-reserve-2026-12-01",
+  "hash_rule": "sha256(f'{seed}:{cik}') ascending; strictly disjoint from dev_50.json",
+  "count": 30,
+  "issuers": [
+    {
+      "ticker": "FOXA",
+      "cik": "0001754301",
+      "issuer_name": "Fox Corp",
+      "sector": "media",
+      "split_hash": "039b6b684ec2af4af14c98b76bbdb095f8948e01b697b116c467be446a6cee1b"
+    },
+    {
+      "ticker": "BYD",
+      "cik": "0000906553",
+      "issuer_name": "BOYD GAMING CORP",
+      "sector": "retail_leisure",
+      "split_hash": "051d5e35bbfd61371f18bd0487f1573b17fa77e3b18d59d8b00b9247338b9081"
+    },
+    {
+      "ticker": "BAX",
+      "cik": "0000010456",
+      "issuer_name": "BAXTER INTERNATIONAL INC",
+      "sector": "healthcare",
+      "split_hash": "0673a5d57c531b1574fa40afbb3b44d741fe7d158f9dacf1c3804d0d4a9e7eab"
+    },
+    {
+      "ticker": "MGM",
+      "cik": "0000789570",
+      "issuer_name": "MGM Resorts International",
+      "sector": "retail_leisure",
+      "split_hash": "06aa003e5b0f3aaa1aa6fcb4ecccdc375166ece6372e8dc9b6b1896c37b5da33"
+    },
+    {
+      "ticker": "HIW",
+      "cik": "0000921082",
+      "issuer_name": "HIGHWOODS PROPERTIES, INC.",
+      "sector": "reits_cre",
+      "split_hash": "0a8989b1a272f9fdc134c29e3cf27b6ba9a93ee920eb64eaac726a3668bd2cc9"
+    },
+    {
+      "ticker": "RLJ",
+      "cik": "0001511337",
+      "issuer_name": "RLJ Lodging Trust",
+      "sector": "reits_cre",
+      "split_hash": "26408407b82984659ade2ef38b7c848be9ca24546595d9d26e4b65983f6ebc3e"
+    },
+    {
+      "ticker": "UAL",
+      "cik": "0000100517",
+      "issuer_name": "United Airlines Holdings, Inc.",
+      "sector": "industrials",
+      "split_hash": "3ee1de7537af9ffca4c21c6a7d5ed2412a7b0b1d2ec45691e17c539e357da6a0"
+    },
+    {
+      "ticker": "EHC",
+      "cik": "0000785161",
+      "issuer_name": "Encompass Health Corp",
+      "sector": "healthcare",
+      "split_hash": "3fdc0c4d7d0f0df2f5a6adac5d3c9a2cd9aa91f850a4609e3ab9636403507d27"
+    },
+    {
+      "ticker": "CCI",
+      "cik": "0001051470",
+      "issuer_name": "CROWN CASTLE INC.",
+      "sector": "telecom_cable",
+      "split_hash": "43bbac9d261919c6c41056b594d7a2f90790f01c43d9ec3c83819ed41c4f4964"
+    },
+    {
+      "ticker": "CAR",
+      "cik": "0000723612",
+      "issuer_name": "AVIS BUDGET GROUP, INC.",
+      "sector": "industrials",
+      "split_hash": "4f4598ebd3d0213ace055a60c94ceb1dc3b36ee5f33e3a75079e4d4c542be8c9"
+    },
+    {
+      "ticker": "IRDM",
+      "cik": "0001418819",
+      "issuer_name": "Iridium Communications Inc.",
+      "sector": "telecom_cable",
+      "split_hash": "4f460e8192ec3342792e8223fac75a0e83bc727c27b09f4b6b8997a58f8567cc"
+    },
+    {
+      "ticker": "OHI",
+      "cik": "0000888491",
+      "issuer_name": "OMEGA HEALTHCARE INVESTORS INC",
+      "sector": "reits_cre",
+      "split_hash": "57f16a8464ed010ba764039749f38a9521084cb92aa9edd418b52a0907222bed"
+    },
+    {
+      "ticker": "XHR",
+      "cik": "0001616000",
+      "issuer_name": "Xenia Hotels & Resorts, Inc.",
+      "sector": "reits_cre",
+      "split_hash": "5ac85b320762f56eed79b3ada5a467c6632e499265a5c44281ef933502568e2d"
+    },
+    {
+      "ticker": "OXY",
+      "cik": "0000797468",
+      "issuer_name": "OCCIDENTAL PETROLEUM CORP /DE/",
+      "sector": "energy_power",
+      "split_hash": "6b0852a6566ebb4112e918a23d83d14fbd160ccca5a3b3da5a2c391869c0bfb2"
+    },
+    {
+      "ticker": "MSGE",
+      "cik": "0001952073",
+      "issuer_name": "Madison Square Garden Entertainment Corp.",
+      "sector": "media",
+      "split_hash": "6d8bcd98fe3c3d6010676de39ae0c3a6edf4426f58531cba40e5d8afe4064fe7"
+    },
+    {
+      "ticker": "BALL",
+      "cik": "0000009389",
+      "issuer_name": "BALL Corp",
+      "sector": "industrials",
+      "split_hash": "94ecf95e542a95c76cb92055238696354332dd2baf6c8afcd088b580d5c2e09b"
+    },
+    {
+      "ticker": "CC",
+      "cik": "0001627223",
+      "issuer_name": "Chemours Co",
+      "sector": "industrials",
+      "split_hash": "9c9df41dc88b1221fb6ac17943ad864bfc6198f0a078fa5ab765776833edbadf"
+    },
+    {
+      "ticker": "GOGO",
+      "cik": "0001537054",
+      "issuer_name": "Gogo Inc.",
+      "sector": "telecom_cable",
+      "split_hash": "aab5cc1f4da385d94605cd2193c845b656e402ef5ebce55675e4d6cc2184cb8f"
+    },
+    {
+      "ticker": "PENN",
+      "cik": "0000921738",
+      "issuer_name": "PENN Entertainment, Inc.",
+      "sector": "retail_leisure",
+      "split_hash": "b27589a3e7e9578e82bf7185fa16b7b01c352d8b4635e3f4e4ea8b915baf37e4"
+    },
+    {
+      "ticker": "LYV",
+      "cik": "0001335258",
+      "issuer_name": "Live Nation Entertainment, Inc.",
+      "sector": "media",
+      "split_hash": "b5b93d6c0bcee190fd2b07bc82faaa16fefbf083ac712e0fef6b40350db842dd"
+    },
+    {
+      "ticker": "ACHC",
+      "cik": "0001520697",
+      "issuer_name": "Acadia Healthcare Company, Inc.",
+      "sector": "healthcare",
+      "split_hash": "bfe1810ef624b3daa0bdeae9735fe86f430796614c416315a30f1344d8d54e16"
+    },
+    {
+      "ticker": "WYNN",
+      "cik": "0001174922",
+      "issuer_name": "WYNN RESORTS LTD",
+      "sector": "retail_leisure",
+      "split_hash": "c04775133d31bac027830f4fd218655cd4b5456e46a20c2eff931f4bdd906397"
+    },
+    {
+      "ticker": "OLN",
+      "cik": "0000074303",
+      "issuer_name": "OLIN Corp",
+      "sector": "industrials",
+      "split_hash": "ca94be9f5a61a0d6f9837f31eb90da8981d5adf54e3a8d01c95dd38abeb30aa4"
+    },
+    {
+      "ticker": "EQT",
+      "cik": "0000033213",
+      "issuer_name": "EQT Corp",
+      "sector": "energy_power",
+      "split_hash": "d0e1ab55585514e6d0c6dbab4df28d17d02afc297cbf5a3ada9228964b9585cd"
+    },
+    {
+      "ticker": "KRC",
+      "cik": "0001025996",
+      "issuer_name": "KILROY REALTY CORP",
+      "sector": "reits_cre",
+      "split_hash": "d3ded0a1814619baba04338ce4c6222a24be1ee9327cc70f78e0292755401b1d"
+    },
+    {
+      "ticker": "UHS",
+      "cik": "0000352915",
+      "issuer_name": "UNIVERSAL HEALTH SERVICES INC",
+      "sector": "healthcare",
+      "split_hash": "d57907e771ed1c9c51f08fef21c217880245a1431adada8814e1839bc95639c6"
+    },
+    {
+      "ticker": "SBAC",
+      "cik": "0001034054",
+      "issuer_name": "SBA COMMUNICATIONS CORP",
+      "sector": "telecom_cable",
+      "split_hash": "d5c1f82ec599038ad8cb18abe8f069325cd7f5c5038f7f07d6b2b90566d0952f"
+    },
+    {
+      "ticker": "APA",
+      "cik": "0001841666",
+      "issuer_name": "APA Corp",
+      "sector": "energy_power",
+      "split_hash": "d6a14b5999ad5307d2c562bf2b4f5edde967167dec61f81d43ef6caec10f3d82"
+    },
+    {
+      "ticker": "PCG",
+      "cik": "0001004980",
+      "issuer_name": "PG&E Corp",
+      "sector": "energy_power",
+      "split_hash": "e250bb28dd043c76e777aa4a42424831f7f1a94a8973bbee1fcb585704d5c19f"
+    },
+    {
+      "ticker": "TRGP",
+      "cik": "0001389170",
+      "issuer_name": "Targa Resources Corp.",
+      "sector": "energy_power",
+      "split_hash": "e4a9f15609213aaaa3ad11b11bf26f8f8e32f3e2726da0fa4d4734a808fb5d69"
+    }
+  ]
+}
