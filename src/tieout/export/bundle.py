@@ -52,6 +52,15 @@ HONEST_BADGE_META: dict[TrustTier, dict[str, str]] = {
             "Expand the proof drawer to inspect each operand's source header and live formula."
         ),
     },
+    "SPAN_QUOTED": {
+        "code": "SPAN_QUOTED",
+        "label": "Span-Quoted",
+        "description": (
+            "Grounded in byte-anchored narrative filing passages with no structured table cell "
+            "binding; any numbers appear verbatim in the cited span. Click any § chip to inspect "
+            "the surrounding 10-K passage."
+        ),
+    },
     "CONFLICT_FLAGGED": {
         "code": "CONFLICT_FLAGGED",
         "label": "Conflict Flagged",
@@ -600,19 +609,25 @@ def build_workpaper_bundle(
     tier_counts: dict[str, int] = {
         "CELL_BOUND": 0,
         "FORMULA_CHECKED": 0,
+        "SPAN_QUOTED": 0,
         "CONFLICT_FLAGGED": 0,
         "WITHHELD": 0,
     }
     claims_out: list[dict[str, Any]] = []
     for c in effective_claims:
-        badge = HONEST_BADGE_META[c.trust_tier]
+        effective_tier: TrustTier = (
+            "SPAN_QUOTED"
+            if c.trust_tier == "DETERMINISTIC_EXACT" and not c.cited_cell_ids and not c.cited_metric_ids
+            else c.trust_tier
+        )
+        badge = HONEST_BADGE_META[effective_tier]
         tier_counts[badge["code"]] += 1
         claims_out.append(
             {
                 "claim_id": c.claim_id,
                 "module": c.module,
                 "module_title": MODULE_TITLES.get(c.module, c.module),
-                "trust_tier": c.trust_tier,
+                "trust_tier": effective_tier,
                 "badge_code": badge["code"],
                 "badge_label": badge["label"],
                 "badge_description": badge["description"],

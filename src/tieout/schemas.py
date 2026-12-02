@@ -66,11 +66,13 @@ CreditModule = Literal[
 TrustTier = Literal[
     "DETERMINISTIC_EXACT",
     "DERIVED_AST",
+    "SPAN_QUOTED",
     "CONFLICT_FLAGGED",
     "UNVERIFIED_WITHHELD",
 ]
 ConflictType = Literal[
     "FACE_VS_CARRYING",
+    "RESTRICTED_VS_UNRESTRICTED_CASH",
     "CROSS_FILING_UPDATE",
     "TABLE_VS_PROSE_MISMATCH",
 ]

@@ -26,6 +26,7 @@ _SUBHEADER_FILL = PatternFill("solid", fgColor="E9EFF6")
 _ZEBRA_FILL = PatternFill("solid", fgColor="F7F9FC")
 _OK_FILL = PatternFill("solid", fgColor="E6F4EA")
 _AST_FILL = PatternFill("solid", fgColor="E8F0FE")
+_SPAN_FILL = PatternFill("solid", fgColor="F3F0FF")
 _WARN_FILL = PatternFill("solid", fgColor="FEF7E0")
 _GAP_FILL = PatternFill("solid", fgColor="FCE8E6")
 
@@ -55,6 +56,7 @@ _EXCEL_FUNC_MAP: dict[str, str] = {
 _BADGE_STYLE: dict[str, tuple[PatternFill, Font]] = {
     "CELL_BOUND": (_OK_FILL, Font(name="Calibri", size=9, bold=True, color="137333")),
     "FORMULA_CHECKED": (_AST_FILL, Font(name="Calibri", size=9, bold=True, color="1967D2")),
+    "SPAN_QUOTED": (_SPAN_FILL, Font(name="Calibri", size=9, bold=True, color="5B21B6")),
     "CONFLICT_FLAGGED": (_WARN_FILL, Font(name="Calibri", size=9, bold=True, color="B06000")),
     "WITHHELD": (_GAP_FILL, Font(name="Calibri", size=9, bold=True, color="C5221F")),
 }
@@ -405,7 +407,7 @@ def export_workpaper_xlsx(bundle: WorkpaperBundle, out_path: Path) -> Path:
     meta_rows = [
         ("CIK / Primary Doc", f"{issuer['cik']} / {filing['primary_document']}", "SEC EDGAR URL", filing["source_url"]),
         ("Proposer / Verifier", f"{data['generator']['model']} / Zero-LLM Decimal Kernel", "Admitted Claims", f"{summary['admitted_claims']} / {summary['total_claims']} ({summary['admitted_pct']}%)"),
-        ("Cell-Bound / Formula-Checked", f"{badges['CELL_BOUND']} Cell-Bound · {badges['FORMULA_CHECKED']} Formula-Checked", "Conflicts / Withheld", f"{badges['CONFLICT_FLAGGED']} Conflict-Flagged · {badges['WITHHELD']} Withheld"),
+        ("Badges (Admitted)", f"{badges['CELL_BOUND']} Cell-Bound · {badges['FORMULA_CHECKED']} Formula-Checked · {badges['SPAN_QUOTED']} Span-Quoted", "Conflicts / Withheld", f"{badges['CONFLICT_FLAGGED']} Conflict-Flagged · {badges['WITHHELD']} Withheld"),
         ("Not-Read Accounting", f"{summary['not_read_total']} entries (see Tab 4 — Exhibit 4.x/10.x indentures & unparsed tables)", "Bound Source Cells", f"{summary['cited_cells_count']} cited cells · {summary['cited_metrics_count']} live AST formulas"),
     ]
     for r_off, (k1, v1, k2, v2) in enumerate(meta_rows, start=4):

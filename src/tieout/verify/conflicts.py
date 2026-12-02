@@ -5,7 +5,7 @@ single pinned 10-K ``FilingLedger``:
 1. Balance Sheet total debt carrying value vs. Debt Footnote aggregate principal face value
    (``FACE_VS_CARRYING``).
 2. Balance Sheet unrestricted Cash & cash equivalents vs. Cash Flow / Note Cash +
-   Restricted Cash totals (``TABLE_VS_PROSE_MISMATCH``).
+   Restricted Cash totals (``RESTRICTED_VS_UNRESTRICTED_CASH``).
 
 Materiality bar (exact Decimal): discrepancy must exceed **both** ``> 1%`` of the larger
 balance AND ``> $1,000,000`` (``$1M``). Both handles are preserved side-by-side so claims
@@ -335,7 +335,7 @@ def _find_cash_vs_restricted_pair(
         )
         if is_mat:
             return LedgerConflictPair(
-                conflict_type="TABLE_VS_PROSE_MISMATCH",
+                conflict_type="RESTRICTED_VS_UNRESTRICTED_CASH",
                 surface_a_cell_ids=(best_unres.cell_id,),
                 surface_b_cell_ids=(best_total.cell_id,),
                 value_a=best_unres.scaled_value,

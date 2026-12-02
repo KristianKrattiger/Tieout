@@ -373,7 +373,7 @@ def test_runner_turn1_rescues_actionable_claim_and_cleanly_withholds_unrepaired_
     assert res.final_admitted_count == 2
 
     by_id = {c.claim_id: c for c in res.final_claims}
-    assert by_id["clm_ok"].trust_tier == "DETERMINISTIC_EXACT"
+    assert by_id["clm_ok"].trust_tier == "SPAN_QUOTED"
     assert by_id["clm_rescue"].trust_tier == "DETERMINISTIC_EXACT"
     assert by_id["clm_rescue"].repair_traces[0].post_repair_outcome == "RESOLVED"
     assert by_id["clm_still_bad"].trust_tier == "UNVERIFIED_WITHHELD"

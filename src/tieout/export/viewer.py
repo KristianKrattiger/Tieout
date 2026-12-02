@@ -98,6 +98,7 @@ html, body {
 .dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
 .dot-cell { background: #16a34a; }
 .dot-metric { background: #2563eb; }
+.dot-span { background: #7c3aed; }
 .dot-conflict { background: #d97706; }
 .dot-withheld { background: #dc2626; }
 .meta-note { font-size: 12px; color: var(--muted); }
@@ -142,6 +143,7 @@ html, body {
 }
 .badge-CELL_BOUND { background: var(--cell-bg); color: var(--cell-ink); border-color: var(--cell-border); }
 .badge-FORMULA_CHECKED { background: var(--metric-bg); color: var(--metric-ink); border-color: var(--metric-border); }
+.badge-SPAN_QUOTED { background: var(--span-bg); color: var(--span-ink); border-color: var(--span-border); }
 .badge-CONFLICT_FLAGGED { background: var(--warn-bg); color: var(--warn-ink); border-color: var(--warn-border); }
 .badge-WITHHELD { background: var(--gap-bg); color: var(--gap-ink); border-color: var(--gap-border); }
 
@@ -720,6 +722,7 @@ def render_workpaper_html(bundle: WorkpaperBundle, *, index_href: str = "index.h
       <button type="button" class="filter-pill active" data-filter="ALL">All ({summary['total_claims']})</button>
       <button type="button" class="filter-pill" data-filter="CELL_BOUND"><span class="dot dot-cell"></span>Cell-Bound ({bc['CELL_BOUND']})</button>
       <button type="button" class="filter-pill" data-filter="FORMULA_CHECKED"><span class="dot dot-metric"></span>Formula-Checked ({bc['FORMULA_CHECKED']})</button>
+      <button type="button" class="filter-pill" data-filter="SPAN_QUOTED"><span class="dot dot-span"></span>Span-Quoted ({bc['SPAN_QUOTED']})</button>
       <button type="button" class="filter-pill" data-filter="CONFLICT_FLAGGED"><span class="dot dot-conflict"></span>Conflict ({bc['CONFLICT_FLAGGED']})</button>
       <button type="button" class="filter-pill" data-filter="WITHHELD"><span class="dot dot-withheld"></span>Withheld ({bc['WITHHELD']})</button>
     </div>
@@ -782,6 +785,7 @@ def render_index_html(entries: Sequence[dict[str, Any]]) -> str:
             <div><div class="k">Admitted</div><div class="v">{s['admitted_claims']}/{s['total_claims']} ({s['admitted_pct']}%)</div></div>
             <div><div class="k">Cell-Bound</div><div class="v" style="color:#0f5f2e">{bc['CELL_BOUND']}</div></div>
             <div><div class="k">Formula-Checked</div><div class="v" style="color:#174ea6">{bc['FORMULA_CHECKED']}</div></div>
+            <div><div class="k">Span-Quoted</div><div class="v" style="color:#5b21b6">{bc['SPAN_QUOTED']}</div></div>
             <div><div class="k">Withheld</div><div class="v" style="color:#991b1b">{bc['WITHHELD']}</div></div>
             <div><div class="k">Not-Read Exhibits</div><div class="v" style="color:#92400e">{ex_cnt}</div></div>
           </div>

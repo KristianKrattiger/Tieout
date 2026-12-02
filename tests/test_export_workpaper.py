@@ -343,3 +343,59 @@ def test_ui_copy_span_labels_and_trace_deduplication(tmp_path: Path) -> None:
     assert len(claim12_audit_rows) == 1
     assert claim12_audit_rows[0][2] == "ID_UNKNOWN"
     assert claim12_audit_rows[0][3] == "claim_12"
+
+
+def test_span_only_claims_map_to_span_quoted_badge_not_cell_bound(tmp_path: Path) -> None:
+    ledger, claims, metrics = _make_fixture(tmp_path)
+    span_id = next(iter(ledger.spans))
+    # Both explicit SPAN_QUOTED and legacy DETERMINISTIC_EXACT with 0 cells must get SPAN_QUOTED badge.
+    span_explicit = WorkpaperClaim(
+        claim_id="S1",
+        module="COVENANT_TRAPS",
+        prose_template=f"The credit agreement caps leverage at 5.00 to 1.00 [@span:{span_id}].",
+        cited_span_ids=(span_id,),
+        trust_tier="SPAN_QUOTED",
+    )
+    span_legacy = WorkpaperClaim(
+        claim_id="S2",
+        module="COVENANT_TRAPS",
+        prose_template=f"Leverage cap disclosed in narrative [@span:{span_id}].",
+        cited_span_ids=(span_id,),
+        trust_tier="DETERMINISTIC_EXACT",
+    )
+    bundle = build_workpaper_bundle(
+        ticker="SMPL",
+        ledger=ledger,
+        claims=[*claims, span_explicit, span_legacy],
+        metrics=metrics,
+        provider="gemini",
+        model="gemini-3.5-flash",
+        repair_mode="WITHHOLD_ONLY",
+    )
+    d = bundle.to_dict()
+    assert d["summary"]["badge_counts"]["CELL_BOUND"] == 0
+    assert d["summary"]["badge_counts"]["SPAN_QUOTED"] == 2
+    by_id = {c["claim_id"]: c for c in d["claims"]}
+    assert by_id["S1"]["badge_code"] == "SPAN_QUOTED"
+    assert by_id["S1"]["badge_label"] == "Span-Quoted"
+    assert by_id["S2"]["badge_code"] == "SPAN_QUOTED"
+    assert by_id["S2"]["trust_tier"] == "SPAN_QUOTED"
+
+    html_out = render_workpaper_html(bundle)
+    assert 'data-filter="SPAN_QUOTED"' in html_out
+    assert "Span-Quoted (2)" in html_out
+
+    idx_html = render_index_html(
+        [{"bundle": bundle, "html_filename": "smpl.html", "xlsx_filename": "smpl.xlsx"}]
+    )
+    assert '<div class="k">Span-Quoted</div>' in idx_html
+
+    xlsx_path = export_workpaper_xlsx(bundle, tmp_path / "smpl_span.xlsx")
+    wb = load_workbook(xlsx_path, data_only=False)
+    ws_exec = wb["Executive_Tearsheet"]
+    badges_by_cid = {
+        ws_exec.cell(row=r, column=2).value: ws_exec.cell(row=r, column=3).value
+        for r in range(10, ws_exec.max_row + 1)
+    }
+    assert badges_by_cid["S1"] == "Span-Quoted"
+    assert badges_by_cid["S2"] == "Span-Quoted"

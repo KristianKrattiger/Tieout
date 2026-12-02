@@ -1195,7 +1195,8 @@ class TestAdversarialSwapConflictsAndDOnly:
         pairs = detect_ledger_conflicts(ledger)
         types = {p.conflict_type for p in pairs}
         assert "FACE_VS_CARRYING" in types
-        assert "TABLE_VS_PROSE_MISMATCH" in types
+        assert "RESTRICTED_VS_UNRESTRICTED_CASH" in types
+        assert "TABLE_VS_PROSE_MISMATCH" not in types
 
         prop_debt = ClaimProposal(
             claim_id="clm_bs_debt",
@@ -1216,6 +1217,7 @@ class TestAdversarialSwapConflictsAndDOnly:
         assert by_id["clm_bs_debt"].conflicts[0].conflicting_ref_id == "c:10K25:T14:R09:C01"
 
         assert by_id["clm_bs_cash"].trust_tier == "CONFLICT_FLAGGED"
+        assert by_id["clm_bs_cash"].conflicts[0].conflict_type == "RESTRICTED_VS_UNRESTRICTED_CASH"
         assert by_id["clm_bs_cash"].conflicts[0].conflicting_ref_id == "c:10K25:CF:R01:C01"
 
     def test_d_only_repair_triggers_only_with_hint_at_turn0_and_withholds_cleanly_at_turn1(self) -> None:
@@ -1445,3 +1447,33 @@ class TestIdUnknownPrefixGuard:
         assert c999_traces
         assert c999_traces[0].deterministic_hint is not None
         assert "Use a valid 'c' handle" in c999_traces[0].deterministic_hint
+
+    def test_span_only_claim_receives_span_quoted_tier_not_deterministic_exact(self) -> None:
+        ledger = _make_synthetic_ledger(include_face_conflict=False)
+        alias_map = HandleAliasMap.from_ledger(ledger)
+        s_debt = alias_map.to_short("s:10K25:N11:P001")
+        c_mat = alias_map.to_short("c:10K25:T14:R02:C01")
+
+        proposals = [
+            ClaimProposal(
+                claim_id="span_only",
+                module="COVENANT_TRAPS",
+                prose_template=(
+                    f"Acme Holdings Inc. issued 5.500% Senior Notes due 2028 under a springing "
+                    f"leverage covenant in the Revolving Credit Facility [@{s_debt}]."
+                ),
+            ),
+            ClaimProposal(
+                claim_id="cell_bound",
+                module="MATURITY_WALL",
+                prose_template=f"Maturities in 2027 totaled [@{c_mat}] [@{s_debt}].",
+            ),
+        ]
+
+        res = verify_workpaper(proposals, [], ledger, alias_map=alias_map, turn_index=0)
+        by_id = {c.claim_id: c for c in res.claims}
+        assert by_id["span_only"].trust_tier == "SPAN_QUOTED"
+        assert by_id["span_only"].cited_cell_ids == ()
+        assert len(by_id["span_only"].cited_span_ids) == 1
+        assert by_id["cell_bound"].trust_tier == "DETERMINISTIC_EXACT"
+        assert len(by_id["cell_bound"].cited_cell_ids) == 1

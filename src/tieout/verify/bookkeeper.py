@@ -939,8 +939,10 @@ def verify_workpaper(
             trust_tier = "CONFLICT_FLAGGED"
         elif valid_metrics_t:
             trust_tier = "DERIVED_AST"
-        else:
+        elif valid_cells_t:
             trust_tier = "DETERMINISTIC_EXACT"
+        else:
+            trust_tier = "SPAN_QUOTED"
 
         admitted_or_withheld.append(
             WorkpaperClaim(
