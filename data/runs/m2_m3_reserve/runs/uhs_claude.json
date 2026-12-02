@@ -1,0 +1,847 @@
+{
+  "status": "ok",
+  "ticker": "UHS",
+  "cik": "0000352915",
+  "issuer_name": "UNIVERSAL HEALTH SERVICES INC",
+  "provider": "claude",
+  "model": "claude-haiku-4-5",
+  "rendered": {
+    "char_count": 34108,
+    "approx_tokens": 8527,
+    "track_a_tables": 3,
+    "track_b_tables": 6,
+    "cell_count": 378,
+    "span_count": 29,
+    "not_read_count": 1
+  },
+  "telemetry": {
+    "turn0_in_tokens": 13670,
+    "turn0_out_tokens": 3970,
+    "turn0_latency_ms": 38058,
+    "turn1_in_tokens": 4452,
+    "turn1_out_tokens": 979,
+    "turn1_latency_ms": 10181,
+    "total_in_tokens": 18122,
+    "total_out_tokens": 4949,
+    "total_latency_ms": 48239,
+    "est_cost_usd": 0.034294
+  },
+  "metrics_summary": {
+    "turn0_claims_total": 13,
+    "turn0_passed": 7,
+    "turn0_pass_pct": 53.85,
+    "turn0_violations": {
+      "SMUGGLED_NUMBER": 11,
+      "MATH_MISMATCH": 1,
+      "MISSING_OPERAND": 3
+    },
+    "d_only_triggered": 3,
+    "repair_called": true,
+    "turn1_rescued": 0,
+    "turn1_rescue_pct": 0.0,
+    "final_claims_total": 13,
+    "final_admitted": 7,
+    "final_admitted_pct": 53.85,
+    "final_tiers": {
+      "DERIVED_AST": 1,
+      "UNVERIFIED_WITHHELD": 6,
+      "DETERMINISTIC_EXACT": 5,
+      "CONFLICT_FLAGGED": 1
+    },
+    "conflict_flagged_count": 1,
+    "redaction_claim_retention_pct": 53.85,
+    "redaction_sentence_retention_pct": 64.29,
+    "redaction_total_sentences": 28,
+    "redaction_retained_sentences": 18,
+    "redaction_partially_redacted": 3,
+    "redaction_fully_redacted": 3,
+    "parse_warnings": []
+  },
+  "final_claims": [
+    {
+      "claim_id": "MW1",
+      "module": "MATURITY_WALL",
+      "prose_template": "As of December 31, 2025, UHS faces a material near-term maturity cliff with [@metric:m:10-K_0000352915_000119312526071676:m7] due in 2026, primarily driven by the [@span:s:10-K_0000352915_000119312526071676:NOTE_DEBT:P0009] 1.65% Senior Secured Notes maturing in September 2026. This represents a significant refinancing obligation within twelve months, requiring either debt replacement or cash deployment of approximately [@cell:c:10-K_0000352915_000119312526071676:T069:R02:C01] in principal repayment.",
+      "cited_cell_ids": [
+        "c:10-K_0000352915_000119312526071676:T069:R02:C01",
+        "c:10-K_0000352915_000119312526071676:IX_BS:0046"
+      ],
+      "cited_span_ids": [
+        "s:10-K_0000352915_000119312526071676:NOTE_DEBT:P0009"
+      ],
+      "cited_metric_ids": [
+        "m:10-K_0000352915_000119312526071676:m7"
+      ],
+      "trust_tier": "DERIVED_AST",
+      "conflicts": [],
+      "repair_traces": []
+    },
+    {
+      "claim_id": "MW2",
+      "module": "MATURITY_WALL",
+      "prose_template": "The Tranche A Term Loan, with [@metric:m:10-K_0000352915_000119312526071676:m13] outstanding as of December 31, 2025, carries scheduled quarterly amortization of $7.5 million through September 2026, stepping to $15.0 million quarterly thereafter through June 2029 per [@span:s:10-K_0000352915_000119312526071676:NOTE_DEBT:P0004]. The balloon maturity of approximately $975 million is due September 26, 2029, creating a secondary refinancing cliff at the Credit Agreement maturity date [@span:s:10-K_0000352915_000119312526071676:NOTE_DEBT:P0003].",
+      "cited_cell_ids": [
+        "c:10-K_0000352915_000119312526071676:T068:R06:C01"
+      ],
+      "cited_span_ids": [
+        "s:10-K_0000352915_000119312526071676:NOTE_DEBT:P0003",
+        "s:10-K_0000352915_000119312526071676:NOTE_DEBT:P0004"
+      ],
+      "cited_metric_ids": [
+        "m:10-K_0000352915_000119312526071676:m13"
+      ],
+      "trust_tier": "UNVERIFIED_WITHHELD",
+      "conflicts": [],
+      "repair_traces": [
+        {
+          "trace_id": "rt:MW2:t0:01",
+          "turn_index": 0,
+          "target_claim_id": "MW2",
+          "violation_code": "SMUGGLED_NUMBER",
+          "offending_fragment": "$975 million",
+          "deterministic_hint": null,
+          "candidate_refs": [],
+          "repair_triggered": false,
+          "post_repair_outcome": "WITHHELD"
+        }
+      ]
+    },
+    {
+      "claim_id": "MW3",
+      "module": "MATURITY_WALL",
+      "prose_template": "Beyond 2026, material maturities include [@cell:c:10-K_0000352915_000119312526071676:T069:R05:C01] of 4.625% Senior Secured Notes due October 2029 [@span:s:10-K_0000352915_000119312526071676:NOTE_DEBT:P0010], [@cell:c:10-K_0000352915_000119312526071676:T069:R06:C01] of 2.65% Senior Secured Notes due October 2030 [@span:s:10-K_0000352915_000119312526071676:NOTE_DEBT:P0011], and [@cell:c:10-K_0000352915_000119312526071676:T069:R07:C01] of aggregate principal due in later years. The 2029 maturity concentration creates a refinancing risk window in late 2028\u20132029 requiring approximately [@cell:c:10-K_0000352915_000119312526071676:T069:R05:C01] in debt replacement or cash generation.",
+      "cited_cell_ids": [
+        "c:10-K_0000352915_000119312526071676:T069:R05:C01",
+        "c:10-K_0000352915_000119312526071676:T069:R06:C01",
+        "c:10-K_0000352915_000119312526071676:T069:R07:C01"
+      ],
+      "cited_span_ids": [
+        "s:10-K_0000352915_000119312526071676:NOTE_DEBT:P0010",
+        "s:10-K_0000352915_000119312526071676:NOTE_DEBT:P0011"
+      ],
+      "cited_metric_ids": [],
+      "trust_tier": "DETERMINISTIC_EXACT",
+      "conflicts": [],
+      "repair_traces": []
+    },
+    {
+      "claim_id": "LR1",
+      "module": "LIQUIDITY_RUNWAY",
+      "prose_template": "As of December 31, 2025, UHS maintains unrestricted cash and cash equivalents of [@metric:m:10-K_0000352915_000119312526071676:m8], supplemented by [@metric:m:10-K_0000352915_000119312526071676:m11] of available capacity under the $1.3 billion revolving credit facility (net of [@metric:m:10-K_0000352915_000119312526071676:m10] drawn and $3 million of letters of credit outstanding per [@span:s:10-K_0000352915_000119312526071676:NOTE_DEBT:P0003]). Combined liquidity of [@metric:m:10-K_0000352915_000119312526071676:m12] provides approximately [@metric:m:10-K_0000352915_000119312526071676:m13] of coverage against the 2026 maturity obligation of [@metric:m:10-K_0000352915_000119312526071676:m7].",
+      "cited_cell_ids": [],
+      "cited_span_ids": [
+        "s:10-K_0000352915_000119312526071676:NOTE_DEBT:P0003"
+      ],
+      "cited_metric_ids": [
+        "m:10-K_0000352915_000119312526071676:m8",
+        "m:10-K_0000352915_000119312526071676:m11",
+        "m:10-K_0000352915_000119312526071676:m10",
+        "m:10-K_0000352915_000119312526071676:m12",
+        "m:10-K_0000352915_000119312526071676:m13",
+        "m:10-K_0000352915_000119312526071676:m7"
+      ],
+      "trust_tier": "UNVERIFIED_WITHHELD",
+      "conflicts": [],
+      "repair_traces": [
+        {
+          "trace_id": "rt:LR1:t0:01",
+          "turn_index": 0,
+          "target_claim_id": "LR1",
+          "violation_code": "MATH_MISMATCH",
+          "offending_fragment": "1300000",
+          "deterministic_hint": null,
+          "candidate_refs": [],
+          "repair_triggered": false,
+          "post_repair_outcome": "STILL_FAILED"
+        },
+        {
+          "trace_id": "rt:LR1:t0:02",
+          "turn_index": 0,
+          "target_claim_id": "LR1",
+          "violation_code": "MISSING_OPERAND",
+          "offending_fragment": "m:10-K_0000352915_000119312526071676:m11",
+          "deterministic_hint": "DerivedMetricAST [m12] references missing or unverified operand 'm:10-K_0000352915_000119312526071676:m11'. Replace with a valid handle from the FilingLedger or verified upstream metric.",
+          "candidate_refs": [],
+          "repair_triggered": true,
+          "post_repair_outcome": "STILL_FAILED"
+        },
+        {
+          "trace_id": "rt:LR1:t0:03",
+          "turn_index": 0,
+          "target_claim_id": "LR1",
+          "violation_code": "SMUGGLED_NUMBER",
+          "offending_fragment": "6.1 months",
+          "deterministic_hint": null,
+          "candidate_refs": [],
+          "repair_triggered": false,
+          "post_repair_outcome": "STILL_FAILED"
+        },
+        {
+          "trace_id": "rt:LR1:t1:01",
+          "turn_index": 1,
+          "target_claim_id": "LR1",
+          "violation_code": "MATH_MISMATCH",
+          "offending_fragment": "1300000",
+          "deterministic_hint": null,
+          "candidate_refs": [],
+          "repair_triggered": false,
+          "post_repair_outcome": "STILL_FAILED"
+        },
+        {
+          "trace_id": "rt:LR1:t1:02",
+          "turn_index": 1,
+          "target_claim_id": "LR1",
+          "violation_code": "MISSING_OPERAND",
+          "offending_fragment": "m:10-K_0000352915_000119312526071676:m11",
+          "deterministic_hint": "DerivedMetricAST [m12] references missing or unverified operand 'm:10-K_0000352915_000119312526071676:m11'. Replace with a valid handle from the FilingLedger or verified upstream metric.",
+          "candidate_refs": [],
+          "repair_triggered": false,
+          "post_repair_outcome": "STILL_FAILED"
+        }
+      ]
+    },
+    {
+      "claim_id": "LR2",
+      "module": "LIQUIDITY_RUNWAY",
+      "prose_template": "Operating cash flow for fiscal 2025 was [@metric:m:10-K_0000352915_000119312526071676:m5], while capital expenditures totaled [@cell:c:10-K_0000352915_000119312526071676:IX_CF:0051], yielding free cash flow of [@metric:m:10-K_0000352915_000119312526071676:m6]. This FCF generation, combined with [@metric:m:10-K_0000352915_000119312526071676:m12] in available liquidity, supports near-term debt service and refinancing capacity, though the company deployed [@cell:c:10-K_0000352915_000119312526071676:IX_CF:0087] for share repurchases and [@cell:c:10-K_0000352915_000119312526071676:IX_CF:0090] in dividends during 2025, reducing cash retention.",
+      "cited_cell_ids": [
+        "c:10-K_0000352915_000119312526071676:IX_CF:0051",
+        "c:10-K_0000352915_000119312526071676:IX_CF:0087",
+        "c:10-K_0000352915_000119312526071676:IX_CF:0090"
+      ],
+      "cited_span_ids": [],
+      "cited_metric_ids": [
+        "m:10-K_0000352915_000119312526071676:m5",
+        "m:10-K_0000352915_000119312526071676:m6",
+        "m:10-K_0000352915_000119312526071676:m12"
+      ],
+      "trust_tier": "UNVERIFIED_WITHHELD",
+      "conflicts": [],
+      "repair_traces": [
+        {
+          "trace_id": "rt:LR2:t0:01",
+          "turn_index": 0,
+          "target_claim_id": "LR2",
+          "violation_code": "MISSING_OPERAND",
+          "offending_fragment": "m:10-K_0000352915_000119312526071676:m11",
+          "deterministic_hint": "DerivedMetricAST [m12] references missing or unverified operand 'm:10-K_0000352915_000119312526071676:m11'. Replace with a valid handle from the FilingLedger or verified upstream metric.",
+          "candidate_refs": [],
+          "repair_triggered": true,
+          "post_repair_outcome": "STILL_FAILED"
+        },
+        {
+          "trace_id": "rt:LR2:t1:01",
+          "turn_index": 1,
+          "target_claim_id": "LR2",
+          "violation_code": "MISSING_OPERAND",
+          "offending_fragment": "m:10-K_0000352915_000119312526071676:m11",
+          "deterministic_hint": "DerivedMetricAST [m12] references missing or unverified operand 'm:10-K_0000352915_000119312526071676:m11'. Replace with a valid handle from the FilingLedger or verified upstream metric.",
+          "candidate_refs": [],
+          "repair_triggered": false,
+          "post_repair_outcome": "STILL_FAILED"
+        }
+      ]
+    },
+    {
+      "claim_id": "LR3",
+      "module": "LIQUIDITY_RUNWAY",
+      "prose_template": "The company's operating lease obligations total [@metric:m:10-K_0000352915_000119312526071676:m14] as of December 31, 2025, with annual cash outflows for operating leases of [@cell:c:10-K_0000352915_000119312526071676:T083:R05:C01] in 2025 per [@span:s:10-K_0000352915_000119312526071676:NOTE_LEASES:P0009]. Finance lease obligations of [@cell:c:10-K_0000352915_000119312526071676:T084:R18:C01] (current [@cell:c:10-K_0000352915_000119312526071676:T084:R16:C01] and noncurrent [@cell:c:10-K_0000352915_000119312526071676:T084:R17:C01]) add approximately [@cell:c:10-K_0000352915_000119312526071676:T082:R11:C01] in annual finance lease costs. These lease commitments, while material, are subordinate to debt service and do not materially constrain liquidity runway given [@metric:m:10-K_0000352915_000119312526071676:m12] available.",
+      "cited_cell_ids": [
+        "c:10-K_0000352915_000119312526071676:T083:R05:C01",
+        "c:10-K_0000352915_000119312526071676:T084:R18:C01",
+        "c:10-K_0000352915_000119312526071676:T084:R16:C01",
+        "c:10-K_0000352915_000119312526071676:T084:R17:C01",
+        "c:10-K_0000352915_000119312526071676:T082:R11:C01"
+      ],
+      "cited_span_ids": [
+        "s:10-K_0000352915_000119312526071676:NOTE_LEASES:P0009"
+      ],
+      "cited_metric_ids": [
+        "m:10-K_0000352915_000119312526071676:m14",
+        "m:10-K_0000352915_000119312526071676:m12"
+      ],
+      "trust_tier": "UNVERIFIED_WITHHELD",
+      "conflicts": [],
+      "repair_traces": [
+        {
+          "trace_id": "rt:LR3:t0:01",
+          "turn_index": 0,
+          "target_claim_id": "LR3",
+          "violation_code": "MISSING_OPERAND",
+          "offending_fragment": "m:10-K_0000352915_000119312526071676:m11",
+          "deterministic_hint": "DerivedMetricAST [m12] references missing or unverified operand 'm:10-K_0000352915_000119312526071676:m11'. Replace with a valid handle from the FilingLedger or verified upstream metric.",
+          "candidate_refs": [],
+          "repair_triggered": true,
+          "post_repair_outcome": "STILL_FAILED"
+        },
+        {
+          "trace_id": "rt:LR3:t1:01",
+          "turn_index": 1,
+          "target_claim_id": "LR3",
+          "violation_code": "MISSING_OPERAND",
+          "offending_fragment": "m:10-K_0000352915_000119312526071676:m11",
+          "deterministic_hint": "DerivedMetricAST [m12] references missing or unverified operand 'm:10-K_0000352915_000119312526071676:m11'. Replace with a valid handle from the FilingLedger or verified upstream metric.",
+          "candidate_refs": [],
+          "repair_triggered": false,
+          "post_repair_outcome": "STILL_FAILED"
+        }
+      ]
+    },
+    {
+      "claim_id": "LC1",
+      "module": "LEVERAGE_COVERAGE",
+      "prose_template": "Total debt (principal) as of December 31, 2025 stands at [@metric:m:10-K_0000352915_000119312526071676:m1], with net debt of [@metric:m:10-K_0000352915_000119312526071676:m2] after deducting [@metric:m:10-K_0000352915_000119312526071676:m8] in cash. Operating income for fiscal 2025 was [@cell:c:10-K_0000352915_000119312526071676:IX_IS:0024], implying a leverage ratio of [@metric:m:10-K_0000352915_000119312526071676:m3], which is moderate for a healthcare services operator but elevated relative to investment-grade thresholds per [@span:s:10-K_0000352915_000119312526071676:NOTE_DEBT:P0014] collateral release conditions.",
+      "cited_cell_ids": [
+        "c:10-K_0000352915_000119312526071676:T068:R13:C01",
+        "c:10-K_0000352915_000119312526071676:IX_BS:0003",
+        "c:10-K_0000352915_000119312526071676:IX_IS:0024"
+      ],
+      "cited_span_ids": [
+        "s:10-K_0000352915_000119312526071676:NOTE_DEBT:P0014"
+      ],
+      "cited_metric_ids": [
+        "m:10-K_0000352915_000119312526071676:m1",
+        "m:10-K_0000352915_000119312526071676:m2",
+        "m:10-K_0000352915_000119312526071676:m8",
+        "m:10-K_0000352915_000119312526071676:m3"
+      ],
+      "trust_tier": "CONFLICT_FLAGGED",
+      "conflicts": [
+        {
+          "conflicting_ref_id": "c:10-K_0000352915_000119312526071676:IX_CF:0108",
+          "conflict_type": "TABLE_VS_PROSE_MISMATCH",
+          "summary": "Unrestricted Cash (Cash and cash equivalents) ($137.8M) differs from Total Cash & Restricted Cash (Increase in cash, cash equivalents and restricted cash) ($46.6M) by $91.2M (66.20%)."
+        }
+      ],
+      "repair_traces": []
+    },
+    {
+      "claim_id": "LC2",
+      "module": "LEVERAGE_COVERAGE",
+      "prose_template": "Interest coverage remains robust at [@metric:m:10-K_0000352915_000119312526071676:m4] (operating income of [@cell:c:10-K_0000352915_000119312526071676:IX_IS:0024] divided by interest expense of [@cell:c:10-K_0000352915_000119312526071676:IX_IS:0027] for fiscal 2025), well above distressed thresholds. However, this metric is sensitive to operating margin compression; a 10% decline in operating income would reduce coverage to approximately 11.5x, still adequate but approaching caution levels for leveraged healthcare operators.",
+      "cited_cell_ids": [
+        "c:10-K_0000352915_000119312526071676:IX_IS:0024",
+        "c:10-K_0000352915_000119312526071676:IX_IS:0027"
+      ],
+      "cited_span_ids": [],
+      "cited_metric_ids": [
+        "m:10-K_0000352915_000119312526071676:m4"
+      ],
+      "trust_tier": "UNVERIFIED_WITHHELD",
+      "conflicts": [],
+      "repair_traces": [
+        {
+          "trace_id": "rt:LC2:t0:01",
+          "turn_index": 0,
+          "target_claim_id": "LC2",
+          "violation_code": "SMUGGLED_NUMBER",
+          "offending_fragment": "10%",
+          "deterministic_hint": null,
+          "candidate_refs": [],
+          "repair_triggered": false,
+          "post_repair_outcome": "WITHHELD"
+        },
+        {
+          "trace_id": "rt:LC2:t0:02",
+          "turn_index": 0,
+          "target_claim_id": "LC2",
+          "violation_code": "SMUGGLED_NUMBER",
+          "offending_fragment": "11.5x",
+          "deterministic_hint": null,
+          "candidate_refs": [],
+          "repair_triggered": false,
+          "post_repair_outcome": "WITHHELD"
+        }
+      ]
+    },
+    {
+      "claim_id": "LC3",
+      "module": "LEVERAGE_COVERAGE",
+      "prose_template": "The company's debt structure includes [@cell:c:10-K_0000352915_000119312526071676:T068:R08:C01] of 2.65% Senior Secured Notes due 2030, [@cell:c:10-K_0000352915_000119312526071676:T068:R11:C01] of 4.625% Senior Secured Notes due 2029, and [@cell:c:10-K_0000352915_000119312526071676:T068:R12:C01] of 5.050% Senior Secured Notes due 2034, all carrying weighted average rates of approximately 3.5%\u20135.1%. Combined with [@metric:m:10-K_0000352915_000119312526071676:m13] of Tranche A Term Loan borrowings at SOFR + 1.25% (approximately 6.5% as of December 31, 2025), the blended cost of debt is approximately 4.0% per [@span:s:10-K_0000352915_000119312526071676:NOTE_DEBT:P0005], providing some interest rate cushion.",
+      "cited_cell_ids": [
+        "c:10-K_0000352915_000119312526071676:T068:R08:C01",
+        "c:10-K_0000352915_000119312526071676:T068:R11:C01",
+        "c:10-K_0000352915_000119312526071676:T068:R12:C01",
+        "c:10-K_0000352915_000119312526071676:T068:R06:C01"
+      ],
+      "cited_span_ids": [
+        "s:10-K_0000352915_000119312526071676:NOTE_DEBT:P0005"
+      ],
+      "cited_metric_ids": [
+        "m:10-K_0000352915_000119312526071676:m13"
+      ],
+      "trust_tier": "UNVERIFIED_WITHHELD",
+      "conflicts": [],
+      "repair_traces": [
+        {
+          "trace_id": "rt:LC3:t0:01",
+          "turn_index": 0,
+          "target_claim_id": "LC3",
+          "violation_code": "SMUGGLED_NUMBER",
+          "offending_fragment": "2.65%",
+          "deterministic_hint": null,
+          "candidate_refs": [],
+          "repair_triggered": false,
+          "post_repair_outcome": "WITHHELD"
+        },
+        {
+          "trace_id": "rt:LC3:t0:02",
+          "turn_index": 0,
+          "target_claim_id": "LC3",
+          "violation_code": "SMUGGLED_NUMBER",
+          "offending_fragment": "4.625%",
+          "deterministic_hint": null,
+          "candidate_refs": [],
+          "repair_triggered": false,
+          "post_repair_outcome": "WITHHELD"
+        },
+        {
+          "trace_id": "rt:LC3:t0:03",
+          "turn_index": 0,
+          "target_claim_id": "LC3",
+          "violation_code": "SMUGGLED_NUMBER",
+          "offending_fragment": "5.050%",
+          "deterministic_hint": null,
+          "candidate_refs": [],
+          "repair_triggered": false,
+          "post_repair_outcome": "WITHHELD"
+        },
+        {
+          "trace_id": "rt:LC3:t0:04",
+          "turn_index": 0,
+          "target_claim_id": "LC3",
+          "violation_code": "SMUGGLED_NUMBER",
+          "offending_fragment": "3.5%",
+          "deterministic_hint": null,
+          "candidate_refs": [],
+          "repair_triggered": false,
+          "post_repair_outcome": "WITHHELD"
+        },
+        {
+          "trace_id": "rt:LC3:t0:05",
+          "turn_index": 0,
+          "target_claim_id": "LC3",
+          "violation_code": "SMUGGLED_NUMBER",
+          "offending_fragment": "5.1%",
+          "deterministic_hint": null,
+          "candidate_refs": [],
+          "repair_triggered": false,
+          "post_repair_outcome": "WITHHELD"
+        },
+        {
+          "trace_id": "rt:LC3:t0:06",
+          "turn_index": 0,
+          "target_claim_id": "LC3",
+          "violation_code": "SMUGGLED_NUMBER",
+          "offending_fragment": "6.5%",
+          "deterministic_hint": null,
+          "candidate_refs": [],
+          "repair_triggered": false,
+          "post_repair_outcome": "WITHHELD"
+        },
+        {
+          "trace_id": "rt:LC3:t0:07",
+          "turn_index": 0,
+          "target_claim_id": "LC3",
+          "violation_code": "SMUGGLED_NUMBER",
+          "offending_fragment": "4.0%",
+          "deterministic_hint": null,
+          "candidate_refs": [],
+          "repair_triggered": false,
+          "post_repair_outcome": "WITHHELD"
+        }
+      ]
+    },
+    {
+      "claim_id": "CT1",
+      "module": "COVENANT_TRAPS",
+      "prose_template": "The Credit Agreement, as amended by the Tenth Amendment in September 2024 [@span:s:10-K_0000352915_000119312526071676:NOTE_DEBT:P0003], includes a maximum leverage covenant and a material adverse change clause that must be represented at each draw per [@span:s:10-K_0000352915_000119312526071676:NOTE_DEBT:P0007]. UHS was in compliance with all required covenants as of December 31, 2025 and December 31, 2024. However, the specific leverage threshold, financial maintenance ratios, and MAC definition are contained in Exhibit 10.1 (uhs-ex10_1.htm), which was excluded from this analysis per NotReadManifest; actual covenant headroom and trigger mechanics remain unverified.",
+      "cited_cell_ids": [],
+      "cited_span_ids": [
+        "s:10-K_0000352915_000119312526071676:NOTE_DEBT:P0003",
+        "s:10-K_0000352915_000119312526071676:NOTE_DEBT:P0007"
+      ],
+      "cited_metric_ids": [],
+      "trust_tier": "DETERMINISTIC_EXACT",
+      "conflicts": [],
+      "repair_traces": []
+    },
+    {
+      "claim_id": "CT2",
+      "module": "COVENANT_TRAPS",
+      "prose_template": "All senior secured notes (2026, 2029, 2030, 2032, and 2034 tranches) are guaranteed on a senior secured basis by material subsidiaries and secured by first-priority liens on substantially all assets, subject to permitted liens and exclusions for patient receivables sold to receivables facilities, real property, and certain joint-venture assets per [@span:s:10-K_0000352915_000119312526071676:NOTE_DEBT:P0014]. The liens will be released upon achievement of investment-grade ratings, absence of defaults, and release of first-lien collateral, creating a potential refinancing constraint if ratings remain sub-investment-grade.",
+      "cited_cell_ids": [],
+      "cited_span_ids": [
+        "s:10-K_0000352915_000119312526071676:NOTE_DEBT:P0014"
+      ],
+      "cited_metric_ids": [],
+      "trust_tier": "DETERMINISTIC_EXACT",
+      "conflicts": [],
+      "repair_traces": []
+    },
+    {
+      "claim_id": "CT3",
+      "module": "COVENANT_TRAPS",
+      "prose_template": "Operating leases with Universal Health Realty Income Trust (UHRIT) represent a contingent obligation structure; five hospital facilities are held under operating leases with two expiring in 2026, two in 2033, and one in 2040 per [@span:s:10-K_0000352915_000119312526071676:NOTE_LEASES:P0006]. Additionally, a failed sale-leaseback transaction with UHRIT completed in December 2021 resulted in approximately [@cell:c:10-K_0000352915_000119312526071676:IX_BS:0070] of financial liabilities recorded as debt as of December 31, 2025, with lease payments treated as interest expense per [@span:s:10-K_0000352915_000119312526071676:NOTE_DEBT:P0015]. This structure creates embedded refinancing risk if UHRIT lease terms are not renewed or if the purchase option is not exercised.",
+      "cited_cell_ids": [
+        "c:10-K_0000352915_000119312526071676:IX_BS:0070"
+      ],
+      "cited_span_ids": [
+        "s:10-K_0000352915_000119312526071676:NOTE_DEBT:P0015",
+        "s:10-K_0000352915_000119312526071676:NOTE_LEASES:P0006"
+      ],
+      "cited_metric_ids": [],
+      "trust_tier": "DETERMINISTIC_EXACT",
+      "conflicts": [],
+      "repair_traces": []
+    },
+    {
+      "claim_id": "CT4",
+      "module": "COVENANT_TRAPS",
+      "prose_template": "The Credit Agreement is secured by certain assets excluding substantially all patient-related accounts receivable of acute care hospitals (if sold to a receivables facility), certain real estate, and assets held in joint ventures per [@span:s:10-K_0000352915_000119312526071676:NOTE_DEBT:P0006]. This carve-out limits collateral coverage and may constrain future receivables securitization capacity. Additionally, the Credit Agreement contains restrictions on asset sales, mergers, change of ownership, liens, indebtedness, affiliate transactions, dividends, and stock repurchases per [@span:s:10-K_0000352915_000119312526071676:NOTE_DEBT:P0007], though the specific baskets and thresholds are contained in excluded Exhibit 10.1 and remain unverified.}",
+      "cited_cell_ids": [],
+      "cited_span_ids": [
+        "s:10-K_0000352915_000119312526071676:NOTE_DEBT:P0006",
+        "s:10-K_0000352915_000119312526071676:NOTE_DEBT:P0007"
+      ],
+      "cited_metric_ids": [],
+      "trust_tier": "DETERMINISTIC_EXACT",
+      "conflicts": [],
+      "repair_traces": []
+    }
+  ],
+  "final_metrics": {
+    "m:10-K_0000352915_000119312526071676:m1": {
+      "metric_id": "m:10-K_0000352915_000119312526071676:m1",
+      "label": "Total Debt (Principal)",
+      "basis": "GAAP",
+      "formula_expr": "total_debt_before_costs",
+      "operands": {
+        "total_debt_before_costs": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0000352915_000119312526071676:T068:R13:C01"
+        }
+      },
+      "result_unit": "USD",
+      "computed_decimal": "4768261000",
+      "claimed_display": "$4,768.3M",
+      "verification_status": "VERIFIED"
+    },
+    "m:10-K_0000352915_000119312526071676:m10": {
+      "metric_id": "m:10-K_0000352915_000119312526071676:m10",
+      "label": "Revolver Drawn",
+      "basis": "GAAP",
+      "formula_expr": "revolver_drawn",
+      "operands": {
+        "revolver_drawn": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0000352915_000119312526071676:T068:R07:C01"
+        }
+      },
+      "result_unit": "USD",
+      "computed_decimal": "408400000",
+      "claimed_display": "$408.4M",
+      "verification_status": "VERIFIED"
+    },
+    "m:10-K_0000352915_000119312526071676:m11": {
+      "metric_id": "m:10-K_0000352915_000119312526071676:m11",
+      "label": "Revolver Available Capacity (Net)",
+      "basis": "NON_GAAP_MANAGEMENT",
+      "formula_expr": "1300000 - revolver_drawn - lc_outstanding",
+      "operands": {
+        "revolver_drawn": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0000352915_000119312526071676:T068:R07:C01"
+        },
+        "lc_outstanding": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0000352915_000119312526071676:T068:R07:C01"
+        }
+      },
+      "result_unit": "USD",
+      "computed_decimal": null,
+      "claimed_display": "$889.0M",
+      "verification_status": "MATH_MISMATCH"
+    },
+    "m:10-K_0000352915_000119312526071676:m12": {
+      "metric_id": "m:10-K_0000352915_000119312526071676:m12",
+      "label": "Total Liquidity (Cash + Revolver Available)",
+      "basis": "NON_GAAP_MANAGEMENT",
+      "formula_expr": "cash + revolver_available",
+      "operands": {
+        "cash": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0000352915_000119312526071676:IX_BS:0003"
+        },
+        "revolver_available": {
+          "ref_type": "METRIC",
+          "ref_id": "m:10-K_0000352915_000119312526071676:m11"
+        }
+      },
+      "result_unit": "USD",
+      "computed_decimal": null,
+      "claimed_display": "$1,026.8M",
+      "verification_status": "MISSING_OPERAND"
+    },
+    "m:10-K_0000352915_000119312526071676:m13": {
+      "metric_id": "m:10-K_0000352915_000119312526071676:m13",
+      "label": "Tranche A Term Loan Outstanding",
+      "basis": "GAAP",
+      "formula_expr": "tranche_a_outstanding",
+      "operands": {
+        "tranche_a_outstanding": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0000352915_000119312526071676:T068:R06:C01"
+        }
+      },
+      "result_unit": "USD",
+      "computed_decimal": "1162500000",
+      "claimed_display": "$1,162.5M",
+      "verification_status": "VERIFIED"
+    },
+    "m:10-K_0000352915_000119312526071676:m14": {
+      "metric_id": "m:10-K_0000352915_000119312526071676:m14",
+      "label": "Total Operating Lease Liabilities",
+      "basis": "GAAP",
+      "formula_expr": "op_lease_current + op_lease_noncurrent",
+      "operands": {
+        "op_lease_current": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0000352915_000119312526071676:T084:R07:C01"
+        },
+        "op_lease_noncurrent": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0000352915_000119312526071676:T084:R08:C01"
+        }
+      },
+      "result_unit": "USD",
+      "computed_decimal": "413952000",
+      "claimed_display": "$414.0M",
+      "verification_status": "VERIFIED"
+    },
+    "m:10-K_0000352915_000119312526071676:m2": {
+      "metric_id": "m:10-K_0000352915_000119312526071676:m2",
+      "label": "Net Debt",
+      "basis": "GAAP",
+      "formula_expr": "total_debt_before_costs - cash",
+      "operands": {
+        "total_debt_before_costs": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0000352915_000119312526071676:T068:R13:C01"
+        },
+        "cash": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0000352915_000119312526071676:IX_BS:0003"
+        }
+      },
+      "result_unit": "USD",
+      "computed_decimal": "4630464000",
+      "claimed_display": "$4,630.5M",
+      "verification_status": "VERIFIED"
+    },
+    "m:10-K_0000352915_000119312526071676:m3": {
+      "metric_id": "m:10-K_0000352915_000119312526071676:m3",
+      "label": "Leverage Ratio (Net Debt / Operating Income)",
+      "basis": "ANALYST_BRIDGE",
+      "formula_expr": "net_debt / operating_income",
+      "operands": {
+        "net_debt": {
+          "ref_type": "METRIC",
+          "ref_id": "m:10-K_0000352915_000119312526071676:m2"
+        },
+        "operating_income": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0000352915_000119312526071676:IX_IS:0024"
+        }
+      },
+      "result_unit": "RATIO",
+      "computed_decimal": "2.322181127022615175913922413",
+      "claimed_display": "2.32x",
+      "verification_status": "VERIFIED"
+    },
+    "m:10-K_0000352915_000119312526071676:m4": {
+      "metric_id": "m:10-K_0000352915_000119312526071676:m4",
+      "label": "Interest Coverage (Operating Income / Interest Expense)",
+      "basis": "GAAP",
+      "formula_expr": "operating_income / interest_expense",
+      "operands": {
+        "operating_income": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0000352915_000119312526071676:IX_IS:0024"
+        },
+        "interest_expense": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0000352915_000119312526071676:IX_IS:0027"
+        }
+      },
+      "result_unit": "RATIO",
+      "computed_decimal": "12.77657815823871645692903094",
+      "claimed_display": "12.78x",
+      "verification_status": "VERIFIED"
+    },
+    "m:10-K_0000352915_000119312526071676:m5": {
+      "metric_id": "m:10-K_0000352915_000119312526071676:m5",
+      "label": "Operating Cash Flow",
+      "basis": "GAAP",
+      "formula_expr": "ocf_2025",
+      "operands": {
+        "ocf_2025": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0000352915_000119312526071676:IX_CF:0048"
+        }
+      },
+      "result_unit": "USD",
+      "computed_decimal": "1864397000",
+      "claimed_display": "$1,864.4M",
+      "verification_status": "VERIFIED"
+    },
+    "m:10-K_0000352915_000119312526071676:m6": {
+      "metric_id": "m:10-K_0000352915_000119312526071676:m6",
+      "label": "Free Cash Flow (OCF - Capex)",
+      "basis": "ANALYST_BRIDGE",
+      "formula_expr": "ocf - capex",
+      "operands": {
+        "ocf": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0000352915_000119312526071676:IX_CF:0048"
+        },
+        "capex": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0000352915_000119312526071676:IX_CF:0051"
+        }
+      },
+      "result_unit": "USD",
+      "computed_decimal": "849245000",
+      "claimed_display": "$849.2M",
+      "verification_status": "VERIFIED"
+    },
+    "m:10-K_0000352915_000119312526071676:m7": {
+      "metric_id": "m:10-K_0000352915_000119312526071676:m7",
+      "label": "Current Maturities of LT Debt",
+      "basis": "GAAP",
+      "formula_expr": "current_debt_2026",
+      "operands": {
+        "current_debt_2026": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0000352915_000119312526071676:T069:R02:C01"
+        }
+      },
+      "result_unit": "USD",
+      "computed_decimal": "748975000",
+      "claimed_display": "$749.0M",
+      "verification_status": "VERIFIED"
+    },
+    "m:10-K_0000352915_000119312526071676:m8": {
+      "metric_id": "m:10-K_0000352915_000119312526071676:m8",
+      "label": "Unrestricted Cash & Equivalents",
+      "basis": "GAAP",
+      "formula_expr": "cash_2025",
+      "operands": {
+        "cash_2025": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0000352915_000119312526071676:IX_BS:0003"
+        }
+      },
+      "result_unit": "USD",
+      "computed_decimal": "137797000",
+      "claimed_display": "$137.8M",
+      "verification_status": "VERIFIED"
+    },
+    "m:10-K_0000352915_000119312526071676:m9": {
+      "metric_id": "m:10-K_0000352915_000119312526071676:m9",
+      "label": "Revolver Availability (Gross Capacity)",
+      "basis": "GAAP",
+      "formula_expr": "revolver_capacity",
+      "operands": {
+        "revolver_capacity": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0000352915_000119312526071676:T068:R07:C01"
+        }
+      },
+      "result_unit": "USD",
+      "computed_decimal": "408400000",
+      "claimed_display": "$1,300.0M",
+      "verification_status": "MATH_MISMATCH"
+    }
+  },
+  "redaction_records": [
+    {
+      "claim_id": "MW1",
+      "retained_sentences": 1,
+      "redacted_sentences": 0,
+      "redacted_prose": "As of December 31, 2025, UHS faces a material near-term maturity cliff with [@m7] due in 2026, primarily driven by the [@s9] 1.65% Senior Secured Notes maturing in September 2026. This represents a significant refinancing obligation within twelve months, requiring either debt replacement or cash deployment of approximately [@c291] in principal repayment."
+    },
+    {
+      "claim_id": "MW2",
+      "retained_sentences": 1,
+      "redacted_sentences": 1,
+      "redacted_prose": "The Tranche A Term Loan, with [@m13] outstanding as of December 31, 2025, carries scheduled quarterly amortization of $7.5 million through September 2026, stepping to $15.0 million quarterly thereafter through June 2029 per [@s4] [REDACTED]"
+    },
+    {
+      "claim_id": "MW3",
+      "retained_sentences": 2,
+      "redacted_sentences": 0,
+      "redacted_prose": "Beyond 2026, material maturities include [@c294] of 4.625% Senior Secured Notes due October 2029 [@s10], [@c295] of 2.65% Senior Secured Notes due October 2030 [@s11], and [@c296] of aggregate principal due in later years. The 2029 maturity concentration creates a refinancing risk window in late 2028\u20132029 requiring approximately [@c294] in debt replacement or cash generation."
+    },
+    {
+      "claim_id": "LR1",
+      "retained_sentences": 0,
+      "redacted_sentences": 2,
+      "redacted_prose": "[REDACTED] [REDACTED]"
+    },
+    {
+      "claim_id": "LR2",
+      "retained_sentences": 0,
+      "redacted_sentences": 2,
+      "redacted_prose": "[REDACTED] [REDACTED]"
+    },
+    {
+      "claim_id": "LR3",
+      "retained_sentences": 1,
+      "redacted_sentences": 2,
+      "redacted_prose": "[REDACTED] Finance lease obligations of [@c351] (current [@c347] and noncurrent [@c349]) add approximately [@c315] in annual finance lease costs [REDACTED]"
+    },
+    {
+      "claim_id": "LC1",
+      "retained_sentences": 2,
+      "redacted_sentences": 0,
+      "redacted_prose": "Total debt (principal) as of December 31, 2025 stands at [@m1], with net debt of [@m2] after deducting [@m8] in cash. Operating income for fiscal 2025 was [@c228], implying a leverage ratio of [@m3], which is moderate for a healthcare services operator but elevated relative to investment-grade thresholds per [@s14] collateral release conditions."
+    },
+    {
+      "claim_id": "LC2",
+      "retained_sentences": 1,
+      "redacted_sentences": 1,
+      "redacted_prose": "Interest coverage remains robust at [@m4] (operating income of [@c228] divided by interest expense of [@c231] for fiscal 2025), well above distressed thresholds [REDACTED]"
+    },
+    {
+      "claim_id": "LC3",
+      "retained_sentences": 0,
+      "redacted_sentences": 2,
+      "redacted_prose": "[REDACTED] [REDACTED]"
+    },
+    {
+      "claim_id": "CT1",
+      "retained_sentences": 2,
+      "redacted_sentences": 0,
+      "redacted_prose": "The Credit Agreement, as amended by the Tenth Amendment in September 2024 [@s3], includes a maximum leverage covenant and a material adverse change clause that must be represented at each draw per [@s7]. UHS was in compliance with all required covenants as of December 31, 2025 and December 31, 2024. However, the specific leverage threshold, financial maintenance ratios, and MAC definition are contained in Exhibit 10.1 (uhs-ex10_1.htm), which was excluded from this analysis per NotReadManifest; actual covenant headroom and trigger mechanics remain unverified."
+    },
+    {
+      "claim_id": "CT2",
+      "retained_sentences": 2,
+      "redacted_sentences": 0,
+      "redacted_prose": "All senior secured notes (2026, 2029, 2030, 2032, and 2034 tranches) are guaranteed on a senior secured basis by material subsidiaries and secured by first-priority liens on substantially all assets, subject to permitted liens and exclusions for patient receivables sold to receivables facilities, real property, and certain joint-venture assets per [@s14]. The liens will be released upon achievement of investment-grade ratings, absence of defaults, and release of first-lien collateral, creating a potential refinancing constraint if ratings remain sub-investment-grade."
+    },
+    {
+      "claim_id": "CT3",
+      "retained_sentences": 3,
+      "redacted_sentences": 0,
+      "redacted_prose": "Operating leases with Universal Health Realty Income Trust (UHRIT) represent a contingent obligation structure; five hospital facilities are held under operating leases with two expiring in 2026, two in 2033, and one in 2040 per [@s23]. Additionally, a failed sale-leaseback transaction with UHRIT completed in December 2021 resulted in approximately [@c70] of financial liabilities recorded as debt as of December 31, 2025, with lease payments treated as interest expense per [@s15]. This structure creates embedded refinancing risk if UHRIT lease terms are not renewed or if the purchase option is not exercised."
+    },
+    {
+      "claim_id": "CT4",
+      "retained_sentences": 3,
+      "redacted_sentences": 0,
+      "redacted_prose": "The Credit Agreement is secured by certain assets excluding substantially all patient-related accounts receivable of acute care hospitals (if sold to a receivables facility), certain real estate, and assets held in joint ventures per [@s6]. This carve-out limits collateral coverage and may constrain future receivables securitization capacity. Additionally, the Credit Agreement contains restrictions on asset sales, mergers, change of ownership, liens, indebtedness, affiliate transactions, dividends, and stock repurchases per [@s7], though the specific baskets and thresholds are contained in excluded Exhibit 10.1 and remain unverified.}"
+    }
+  ]
+}

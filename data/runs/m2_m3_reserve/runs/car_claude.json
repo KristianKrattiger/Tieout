@@ -1,0 +1,1052 @@
+{
+  "status": "ok",
+  "ticker": "CAR",
+  "cik": "0000723612",
+  "issuer_name": "AVIS BUDGET GROUP, INC.",
+  "provider": "claude",
+  "model": "claude-haiku-4-5",
+  "rendered": {
+    "char_count": 60477,
+    "approx_tokens": 15119,
+    "track_a_tables": 3,
+    "track_b_tables": 16,
+    "cell_count": 576,
+    "span_count": 88,
+    "not_read_count": 7
+  },
+  "telemetry": {
+    "turn0_in_tokens": 21572,
+    "turn0_out_tokens": 5246,
+    "turn0_latency_ms": 47166,
+    "turn1_in_tokens": 7399,
+    "turn1_out_tokens": 1441,
+    "turn1_latency_ms": 13621,
+    "total_in_tokens": 28971,
+    "total_out_tokens": 6687,
+    "total_latency_ms": 60787,
+    "est_cost_usd": 0.049925
+  },
+  "metrics_summary": {
+    "turn0_claims_total": 17,
+    "turn0_passed": 9,
+    "turn0_pass_pct": 52.94,
+    "turn0_violations": {
+      "SMUGGLED_NUMBER": 4,
+      "UNGROUNDED_ENTITY": 3,
+      "MATH_MISMATCH": 4
+    },
+    "d_only_triggered": 6,
+    "repair_called": true,
+    "turn1_rescued": 3,
+    "turn1_rescue_pct": 50.0,
+    "final_claims_total": 17,
+    "final_admitted": 12,
+    "final_admitted_pct": 70.59,
+    "final_tiers": {
+      "DERIVED_AST": 5,
+      "DETERMINISTIC_EXACT": 6,
+      "UNVERIFIED_WITHHELD": 5,
+      "CONFLICT_FLAGGED": 1
+    },
+    "conflict_flagged_count": 1,
+    "redaction_claim_retention_pct": 52.94,
+    "redaction_sentence_retention_pct": 70.0,
+    "redaction_total_sentences": 40,
+    "redaction_retained_sentences": 28,
+    "redaction_partially_redacted": 4,
+    "redaction_fully_redacted": 4,
+    "parse_warnings": []
+  },
+  "final_claims": [
+    {
+      "claim_id": "c1",
+      "module": "MATURITY_WALL",
+      "prose_template": "As of December 31, 2025, Avis Budget Group faces a near-term corporate debt maturity wall with [@metric:m:10-K_0000723612_000072361226000012:m9] due in 2026, followed by [@metric:m:10-K_0000723612_000072361226000012:m10] in 2027 and [@metric:m:10-K_0000723612_000072361226000012:m11] in 2028. The most significant refinancing cliff occurs in 2029 when [@metric:m:10-K_0000723612_000072361226000012:m12] matures [@span:s:10-K_0000723612_000072361226000012:NOTE_DEBT:P0007] [@span:s:10-K_0000723612_000072361226000012:NOTE_DEBT:P0010]. Vehicle program debt maturities are substantially larger, with [@metric:m:10-K_0000723612_000072361226000012:m13] due in 2026 and [@metric:m:10-K_0000723612_000072361226000012:m14] due in 2027, reflecting the asset-backed securitization structure financing the rental fleet [@span:s:10-K_0000723612_000072361226000012:NOTE_DEBT:P0029].",
+      "cited_cell_ids": [
+        "c:10-K_0000723612_000072361226000012:T095:R02:C03",
+        "c:10-K_0000723612_000072361226000012:T095:R03:C03",
+        "c:10-K_0000723612_000072361226000012:T095:R04:C03",
+        "c:10-K_0000723612_000072361226000012:T095:R05:C03",
+        "c:10-K_0000723612_000072361226000012:T100:R02:C03",
+        "c:10-K_0000723612_000072361226000012:T100:R03:C03"
+      ],
+      "cited_span_ids": [
+        "s:10-K_0000723612_000072361226000012:NOTE_DEBT:P0007",
+        "s:10-K_0000723612_000072361226000012:NOTE_DEBT:P0010",
+        "s:10-K_0000723612_000072361226000012:NOTE_DEBT:P0029"
+      ],
+      "cited_metric_ids": [
+        "m:10-K_0000723612_000072361226000012:m9",
+        "m:10-K_0000723612_000072361226000012:m10",
+        "m:10-K_0000723612_000072361226000012:m11",
+        "m:10-K_0000723612_000072361226000012:m12",
+        "m:10-K_0000723612_000072361226000012:m13",
+        "m:10-K_0000723612_000072361226000012:m14"
+      ],
+      "trust_tier": "DERIVED_AST",
+      "conflicts": [],
+      "repair_traces": []
+    },
+    {
+      "claim_id": "c2",
+      "module": "MATURITY_WALL",
+      "prose_template": "In May 2025, Avis issued [@cell:c:10-K_0000723612_000072361226000012:T094:R10:C06] of 8.375% Senior Notes due June 2032, extending the maturity profile and reducing near-term refinancing pressure [@span:s:10-K_0000723612_000072361226000012:NOTE_DEBT:P0014]. The company also redeemed [@cell:c:10-K_0000723612_000072361226000012:T094:R03:C11] of 5.750% Senior Notes due July 2027 in June 2025 [@span:s:10-K_0000723612_000072361226000012:ITEM7_LIQUIDITY:P0004], demonstrating active debt management to smooth the maturity schedule.",
+      "cited_cell_ids": [
+        "c:10-K_0000723612_000072361226000012:T094:R10:C06",
+        "c:10-K_0000723612_000072361226000012:T094:R03:C11"
+      ],
+      "cited_span_ids": [
+        "s:10-K_0000723612_000072361226000012:NOTE_DEBT:P0014",
+        "s:10-K_0000723612_000072361226000012:ITEM7_LIQUIDITY:P0004"
+      ],
+      "cited_metric_ids": [],
+      "trust_tier": "DETERMINISTIC_EXACT",
+      "conflicts": [],
+      "repair_traces": []
+    },
+    {
+      "claim_id": "c3",
+      "module": "MATURITY_WALL",
+      "prose_template": "The floating rate term loan was amended in July 2025, extending its maturity from August 2027 to July 2032 at SOFR plus 2.50% [@span:s:10-K_0000723612_000072361226000012:ITEM7_LIQUIDITY:P0005], materially reducing refinancing risk in the 2027\u20132029 window. As of December 31, 2025, the loan bore interest at 6.22% with [@cell:c:10-K_0000723612_000072361226000012:T094:R11:C06] outstanding [@span:s:10-K_0000723612_000072361226000012:NOTE_DEBT:P0004].",
+      "cited_cell_ids": [
+        "c:10-K_0000723612_000072361226000012:T094:R11:C06"
+      ],
+      "cited_span_ids": [
+        "s:10-K_0000723612_000072361226000012:ITEM7_LIQUIDITY:P0005",
+        "s:10-K_0000723612_000072361226000012:NOTE_DEBT:P0004"
+      ],
+      "cited_metric_ids": [],
+      "trust_tier": "UNVERIFIED_WITHHELD",
+      "conflicts": [],
+      "repair_traces": [
+        {
+          "trace_id": "rt:c3:t0:01",
+          "turn_index": 0,
+          "target_claim_id": "c3",
+          "violation_code": "SMUGGLED_NUMBER",
+          "offending_fragment": "2.50%",
+          "deterministic_hint": null,
+          "candidate_refs": [],
+          "repair_triggered": false,
+          "post_repair_outcome": "WITHHELD"
+        },
+        {
+          "trace_id": "rt:c3:t0:02",
+          "turn_index": 0,
+          "target_claim_id": "c3",
+          "violation_code": "SMUGGLED_NUMBER",
+          "offending_fragment": "6.22%",
+          "deterministic_hint": null,
+          "candidate_refs": [],
+          "repair_triggered": false,
+          "post_repair_outcome": "WITHHELD"
+        }
+      ]
+    },
+    {
+      "claim_id": "l1",
+      "module": "LIQUIDITY_RUNWAY",
+      "prose_template": "As of December 31, 2025, Avis Budget Group maintained [@metric:m:10-K_0000723612_000072361226000012:m5] of total unrestricted liquidity, comprising [@cell:c:10-K_0000723612_000072361226000012:IX_BS:0002] in cash and cash equivalents and [@cell:c:10-K_0000723612_000072361226000012:T096:R02:C09] of available capacity under the senior revolving credit facility [@span:s:10-K_0000723612_000072361226000012:ITEM7_LIQUIDITY:P0018]. This liquidity position is modest relative to near-term debt service obligations and vehicle program refinancing needs.",
+      "cited_cell_ids": [
+        "c:10-K_0000723612_000072361226000012:IX_BS:0002",
+        "c:10-K_0000723612_000072361226000012:T096:R02:C09"
+      ],
+      "cited_span_ids": [
+        "s:10-K_0000723612_000072361226000012:ITEM7_LIQUIDITY:P0018"
+      ],
+      "cited_metric_ids": [
+        "m:10-K_0000723612_000072361226000012:m5"
+      ],
+      "trust_tier": "UNVERIFIED_WITHHELD",
+      "conflicts": [],
+      "repair_traces": [
+        {
+          "trace_id": "rt:l1:t0:01",
+          "turn_index": 0,
+          "target_claim_id": "l1",
+          "violation_code": "UNGROUNDED_ENTITY",
+          "offending_fragment": "cash and cash equivalents",
+          "deterministic_hint": "Entity/label 'cash and cash equivalents' does not match the cited cell/span canonical headers (Entity-number swap detected: prose names 'cash and cash equivalents', but bound cell c:10-K_0000723612_000072361226000012:T096:R02:C09 is labeled 'Senior revolving credit facility maturing 2028'.). Rebind to a matching canonical handle ([@c1], [@c2]) or substitute the exact canonical term from the cited span/cell.",
+          "candidate_refs": [
+            "c1",
+            "c2"
+          ],
+          "repair_triggered": true,
+          "post_repair_outcome": "STILL_FAILED"
+        },
+        {
+          "trace_id": "rt:l1:t1:01",
+          "turn_index": 1,
+          "target_claim_id": "l1",
+          "violation_code": "UNGROUNDED_ENTITY",
+          "offending_fragment": "cash and cash equivalents",
+          "deterministic_hint": "Entity/label 'cash and cash equivalents' does not match the cited cell/span canonical headers (Entity-number swap detected: prose names 'cash and cash equivalents', but bound cell c:10-K_0000723612_000072361226000012:T096:R02:C09 is labeled 'Senior revolving credit facility maturing 2028'.). Rebind to a matching canonical handle ([@c1], [@c2]) or substitute the exact canonical term from the cited span/cell.",
+          "candidate_refs": [
+            "c1",
+            "c2"
+          ],
+          "repair_triggered": false,
+          "post_repair_outcome": "STILL_FAILED"
+        }
+      ]
+    },
+    {
+      "claim_id": "l2",
+      "module": "LIQUIDITY_RUNWAY",
+      "prose_template": "Operating cash flow for 2025 was [@metric:m:10-K_0000723612_000072361226000012:m6], down marginally from [@cell:c:10-K_0000723612_000072361226000012:T034:R04:C08] in 2024, while property and equipment capex was [@metric:m:10-K_0000723612_000072361226000012:m7], yielding free cash flow of [@metric:m:10-K_0000723612_000072361226000012:m8] [@span:s:10-K_0000723612_000072361226000012:ITEM7_LIQUIDITY:P0010]. However, this operating cash generation is substantially offset by vehicle program investments of [@cell:c:10-K_0000723612_000072361226000012:IX_CF:0069] and proceeds from vehicle dispositions of [@cell:c:10-K_0000723612_000072361226000012:IX_CF:0072], resulting in net investing cash outflow of [@cell:c:10-K_0000723612_000072361226000012:IX_CF:0084].",
+      "cited_cell_ids": [
+        "c:10-K_0000723612_000072361226000012:T034:R04:C08",
+        "c:10-K_0000723612_000072361226000012:IX_CF:0069",
+        "c:10-K_0000723612_000072361226000012:IX_CF:0072",
+        "c:10-K_0000723612_000072361226000012:IX_CF:0084"
+      ],
+      "cited_span_ids": [
+        "s:10-K_0000723612_000072361226000012:ITEM7_LIQUIDITY:P0010"
+      ],
+      "cited_metric_ids": [
+        "m:10-K_0000723612_000072361226000012:m6",
+        "m:10-K_0000723612_000072361226000012:m7",
+        "m:10-K_0000723612_000072361226000012:m8"
+      ],
+      "trust_tier": "UNVERIFIED_WITHHELD",
+      "conflicts": [],
+      "repair_traces": [
+        {
+          "trace_id": "rt:l2:t0:01",
+          "turn_index": 0,
+          "target_claim_id": "l2",
+          "violation_code": "UNGROUNDED_ENTITY",
+          "offending_fragment": "operating",
+          "deterministic_hint": "Entity/label 'operating' does not match the cited cell/span canonical headers (Entity-number swap detected: prose names 'operating', but bound cell c:10-K_0000723612_000072361226000012:IX_CF:0069 is labeled 'Investment in vehicles'.). Rebind to a matching canonical handle ([@c219], [@c220], [@c221]) or substitute the exact canonical term from the cited span/cell.",
+          "candidate_refs": [
+            "c219",
+            "c220",
+            "c221"
+          ],
+          "repair_triggered": true,
+          "post_repair_outcome": "STILL_FAILED"
+        },
+        {
+          "trace_id": "rt:l2:t1:01",
+          "turn_index": 1,
+          "target_claim_id": "l2",
+          "violation_code": "UNGROUNDED_ENTITY",
+          "offending_fragment": "operating",
+          "deterministic_hint": "Entity/label 'operating' does not match the cited cell/span canonical headers (Entity-number swap detected: prose names 'operating', but bound cell c:10-K_0000723612_000072361226000012:IX_CF:0069 is labeled 'Investment in vehicles'.). Rebind to a matching canonical handle ([@c219], [@c220], [@c221]) or substitute the exact canonical term from the cited span/cell.",
+          "candidate_refs": [
+            "c219",
+            "c220",
+            "c221"
+          ],
+          "repair_triggered": false,
+          "post_repair_outcome": "STILL_FAILED"
+        }
+      ]
+    },
+    {
+      "claim_id": "l3",
+      "module": "LIQUIDITY_RUNWAY",
+      "prose_template": "The company's liquidity is dependent on continued access to asset-backed securitization markets for vehicle program financing. During 2025, Avis Budget Rental Car Funding (AESOP) LLC issued approximately [@cell:c:10-K_0000723612_000072361226000012:T098:R11:C08] of asset-backed notes with weighted average interest rate of [@cell:c:10-K_0000723612_000072361226000012:T098:R11:C06] and expected final payment dates ranging from August 2027 to February 2031 [@span:s:10-K_0000723612_000072361226000012:ITEM7_LIQUIDITY:P0007]. In December 2025, Interpace Funding LLC issued [@cell:c:10-K_0000723612_000072361226000012:T100:R02:C03] of alternative funding asset-backed securities with a targeted two-year term, demonstrating market access but also refinancing concentration risk [@span:s:10-K_0000723612_000072361226000012:ITEM7_LIQUIDITY:P0006].",
+      "cited_cell_ids": [
+        "c:10-K_0000723612_000072361226000012:T098:R11:C08",
+        "c:10-K_0000723612_000072361226000012:T098:R11:C06",
+        "c:10-K_0000723612_000072361226000012:T100:R02:C03"
+      ],
+      "cited_span_ids": [
+        "s:10-K_0000723612_000072361226000012:ITEM7_LIQUIDITY:P0007",
+        "s:10-K_0000723612_000072361226000012:ITEM7_LIQUIDITY:P0006"
+      ],
+      "cited_metric_ids": [],
+      "trust_tier": "UNVERIFIED_WITHHELD",
+      "conflicts": [],
+      "repair_traces": [
+        {
+          "trace_id": "rt:l3:t0:01",
+          "turn_index": 0,
+          "target_claim_id": "l3",
+          "violation_code": "UNGROUNDED_ENTITY",
+          "offending_fragment": "budget",
+          "deterministic_hint": "Entity/label 'budget' does not match the cited cell/span canonical headers (Entity-number swap detected: prose names 'budget', but bound cell c:10-K_0000723612_000072361226000012:T098:R11:C08 is labeled 'Total / subtotal (unlabeled row 11)'.). Rebind to a matching canonical handle ([@c312], [@c313], [@c314]) or substitute the exact canonical term from the cited span/cell.",
+          "candidate_refs": [
+            "c312",
+            "c313",
+            "c314"
+          ],
+          "repair_triggered": true,
+          "post_repair_outcome": "STILL_FAILED"
+        },
+        {
+          "trace_id": "rt:l3:t0:02",
+          "turn_index": 0,
+          "target_claim_id": "l3",
+          "violation_code": "SMUGGLED_NUMBER",
+          "offending_fragment": "5.33%",
+          "deterministic_hint": "Unbound numeric literal '5.33%' detected in prose. Replace it with a bound ledger handle from candidate_refs: [@c496].",
+          "candidate_refs": [
+            "c496"
+          ],
+          "repair_triggered": true,
+          "post_repair_outcome": "STILL_FAILED"
+        },
+        {
+          "trace_id": "rt:l3:t1:01",
+          "turn_index": 1,
+          "target_claim_id": "l3",
+          "violation_code": "UNGROUNDED_ENTITY",
+          "offending_fragment": "budget",
+          "deterministic_hint": "Entity/label 'budget' does not match the cited cell/span canonical headers (Entity-number swap detected: prose names 'budget', but bound cell c:10-K_0000723612_000072361226000012:T098:R11:C08 is labeled 'Total / subtotal (unlabeled row 11)'.). Rebind to a matching canonical handle ([@c312], [@c313], [@c314]) or substitute the exact canonical term from the cited span/cell.",
+          "candidate_refs": [
+            "c312",
+            "c313",
+            "c314"
+          ],
+          "repair_triggered": false,
+          "post_repair_outcome": "STILL_FAILED"
+        }
+      ]
+    },
+    {
+      "claim_id": "l4",
+      "module": "LIQUIDITY_RUNWAY",
+      "prose_template": "The senior revolving credit facility has [@metric:m:10-K_0000723612_000072361226000012:m20] utilization of letters of credit, with [@cell:c:10-K_0000723612_000072361226000012:T096:R02:C07] issued against [@cell:c:10-K_0000723612_000072361226000012:T096:R02:C03] total capacity, leaving only [@cell:c:10-K_0000723612_000072361226000012:T096:R02:C09] available [@span:s:10-K_0000723612_000072361226000012:NOTE_DEBT:P0022]. This tight utilization constrains incremental liquidity cushion and may limit flexibility in adverse scenarios.",
+      "cited_cell_ids": [
+        "c:10-K_0000723612_000072361226000012:T096:R02:C03",
+        "c:10-K_0000723612_000072361226000012:T096:R02:C07",
+        "c:10-K_0000723612_000072361226000012:T096:R02:C09"
+      ],
+      "cited_span_ids": [
+        "s:10-K_0000723612_000072361226000012:NOTE_DEBT:P0022"
+      ],
+      "cited_metric_ids": [
+        "m:10-K_0000723612_000072361226000012:m20"
+      ],
+      "trust_tier": "DERIVED_AST",
+      "conflicts": [],
+      "repair_traces": []
+    },
+    {
+      "claim_id": "lv1",
+      "module": "LEVERAGE_COVERAGE",
+      "prose_template": "As of December 31, 2025, total indebtedness was [@metric:m:10-K_0000723612_000072361226000012:m4], comprising corporate debt of [@metric:m:10-K_0000723612_000072361226000012:m2], vehicle program debt of [@cell:c:10-K_0000723612_000072361226000012:IX_BS:0052], and related-party debt due to Avis Budget Rental Car Funding (AESOP) LLC of [@cell:c:10-K_0000723612_000072361226000012:IX_BS:0054]. Net corporate debt stood at [@metric:m:10-K_0000723612_000072361226000012:m1] after deducting unrestricted cash of [@cell:c:10-K_0000723612_000072361226000012:IX_BS:0002] [@span:s:10-K_0000723612_000072361226000012:ITEM7_LIQUIDITY:P0015].",
+      "cited_cell_ids": [
+        "c:10-K_0000723612_000072361226000012:IX_BS:0052",
+        "c:10-K_0000723612_000072361226000012:IX_BS:0054",
+        "c:10-K_0000723612_000072361226000012:IX_BS:0002"
+      ],
+      "cited_span_ids": [
+        "s:10-K_0000723612_000072361226000012:ITEM7_LIQUIDITY:P0015"
+      ],
+      "cited_metric_ids": [
+        "m:10-K_0000723612_000072361226000012:m4",
+        "m:10-K_0000723612_000072361226000012:m2",
+        "m:10-K_0000723612_000072361226000012:m1"
+      ],
+      "trust_tier": "CONFLICT_FLAGGED",
+      "conflicts": [
+        {
+          "conflicting_ref_id": "c:10-K_0000723612_000072361226000012:T034:R10:C03",
+          "conflict_type": "TABLE_VS_PROSE_MISMATCH",
+          "summary": "Unrestricted Cash (Cash and cash equivalents) ($519.0M) differs from Total Cash & Restricted Cash (Cash and cash equivalents, program and restricted cash, end of period) ($0.0M) by $519.0M (100.00%)."
+        }
+      ],
+      "repair_traces": [
+        {
+          "trace_id": "rt:lv1:t0:01",
+          "turn_index": 0,
+          "target_claim_id": "lv1",
+          "violation_code": "MATH_MISMATCH",
+          "offending_fragment": "$25,269M",
+          "deterministic_hint": "Metric [m4] math mismatch: exact computed Decimal value is 25261000000 (USD), which does not match claimed_display '$25,269M' within half-ULP rounding. Correct claimed_display or fix the formula/operands.",
+          "candidate_refs": [
+            "m4"
+          ],
+          "repair_triggered": true,
+          "post_repair_outcome": "RESOLVED"
+        }
+      ]
+    },
+    {
+      "claim_id": "lv2",
+      "module": "LEVERAGE_COVERAGE",
+      "prose_template": "For 2025, revenues were [@cell:c:10-K_0000723612_000072361226000012:IX_IS:0003] against operating expenses of [@cell:c:10-K_0000723612_000072361226000012:IX_IS:0006], SG&A of [@cell:c:10-K_0000723612_000072361226000012:IX_IS:0012], vehicle depreciation of [@cell:c:10-K_0000723612_000072361226000012:IX_IS:0009], and non-vehicle depreciation of [@cell:c:10-K_0000723612_000072361226000012:IX_IS:0018], yielding an EBITDA proxy of [@metric:m:10-K_0000723612_000072361226000012:m15]. Corporate interest expense was [@metric:m:10-K_0000723612_000072361226000012:m16], while total cash interest paid was [@metric:m:10-K_0000723612_000072361226000012:m17], reflecting the burden of [@metric:m:10-K_0000723612_000072361226000012:m4] in total debt [@span:s:10-K_0000723612_000072361226000012:ITEM7_LIQUIDITY:P0016].",
+      "cited_cell_ids": [
+        "c:10-K_0000723612_000072361226000012:IX_IS:0003",
+        "c:10-K_0000723612_000072361226000012:IX_IS:0006",
+        "c:10-K_0000723612_000072361226000012:IX_IS:0012",
+        "c:10-K_0000723612_000072361226000012:IX_IS:0009",
+        "c:10-K_0000723612_000072361226000012:IX_IS:0018"
+      ],
+      "cited_span_ids": [
+        "s:10-K_0000723612_000072361226000012:ITEM7_LIQUIDITY:P0016"
+      ],
+      "cited_metric_ids": [
+        "m:10-K_0000723612_000072361226000012:m15",
+        "m:10-K_0000723612_000072361226000012:m16",
+        "m:10-K_0000723612_000072361226000012:m17",
+        "m:10-K_0000723612_000072361226000012:m4"
+      ],
+      "trust_tier": "DERIVED_AST",
+      "conflicts": [],
+      "repair_traces": [
+        {
+          "trace_id": "rt:lv2:t0:01",
+          "turn_index": 0,
+          "target_claim_id": "lv2",
+          "violation_code": "MATH_MISMATCH",
+          "offending_fragment": "$3,552M",
+          "deterministic_hint": "Metric [m15] math mismatch: exact computed Decimal value is 7594000000 (USD), which does not match claimed_display '$3,552M' within half-ULP rounding. Correct claimed_display or fix the formula/operands.",
+          "candidate_refs": [
+            "m15"
+          ],
+          "repair_triggered": true,
+          "post_repair_outcome": "RESOLVED"
+        },
+        {
+          "trace_id": "rt:lv2:t0:02",
+          "turn_index": 0,
+          "target_claim_id": "lv2",
+          "violation_code": "MATH_MISMATCH",
+          "offending_fragment": "$25,269M",
+          "deterministic_hint": "Metric [m4] math mismatch: exact computed Decimal value is 25261000000 (USD), which does not match claimed_display '$25,269M' within half-ULP rounding. Correct claimed_display or fix the formula/operands.",
+          "candidate_refs": [
+            "m4"
+          ],
+          "repair_triggered": true,
+          "post_repair_outcome": "RESOLVED"
+        }
+      ]
+    },
+    {
+      "claim_id": "lv3",
+      "module": "LEVERAGE_COVERAGE",
+      "prose_template": "The company reported a net loss of [@cell:c:10-K_0000723612_000072361226000012:IX_IS:0048] for 2025, compared to a net loss of [@cell:c:10-K_0000723612_000072361226000012:IX_IS:0047] in 2024, driven by impairment charges of [@cell:c:10-K_0000723612_000072361226000012:IX_IS:0027] and restructuring costs of [@cell:c:10-K_0000723612_000072361226000012:IX_IS:0030]. This negative earnings trajectory, combined with [@metric:m:10-K_0000723612_000072361226000012:m4] in total debt, indicates material leverage stress and limited debt service capacity from earnings [@span:s:10-K_0000723612_000072361226000012:ITEM7_LIQUIDITY:P0015].",
+      "cited_cell_ids": [
+        "c:10-K_0000723612_000072361226000012:IX_IS:0048",
+        "c:10-K_0000723612_000072361226000012:IX_IS:0047",
+        "c:10-K_0000723612_000072361226000012:IX_IS:0027",
+        "c:10-K_0000723612_000072361226000012:IX_IS:0030"
+      ],
+      "cited_span_ids": [
+        "s:10-K_0000723612_000072361226000012:ITEM7_LIQUIDITY:P0015"
+      ],
+      "cited_metric_ids": [
+        "m:10-K_0000723612_000072361226000012:m4"
+      ],
+      "trust_tier": "DERIVED_AST",
+      "conflicts": [],
+      "repair_traces": [
+        {
+          "trace_id": "rt:lv3:t0:01",
+          "turn_index": 0,
+          "target_claim_id": "lv3",
+          "violation_code": "MATH_MISMATCH",
+          "offending_fragment": "$25,269M",
+          "deterministic_hint": "Metric [m4] math mismatch: exact computed Decimal value is 25261000000 (USD), which does not match claimed_display '$25,269M' within half-ULP rounding. Correct claimed_display or fix the formula/operands.",
+          "candidate_refs": [
+            "m4"
+          ],
+          "repair_triggered": true,
+          "post_repair_outcome": "RESOLVED"
+        }
+      ]
+    },
+    {
+      "claim_id": "lv4",
+      "module": "LEVERAGE_COVERAGE",
+      "prose_template": "Operating lease obligations represent a significant off-balance-sheet leverage component, with operating lease ROU assets of [@metric:m:10-K_0000723612_000072361226000012:m18] and corresponding liabilities of [@metric:m:10-K_0000723612_000072361226000012:m19], reflecting a weighted average remaining lease term of [@cell:c:10-K_0000723612_000072361226000012:T070:R10:C03] years at a weighted average discount rate of [@cell:c:10-K_0000723612_000072361226000012:T070:R11:C03] [@span:s:10-K_0000723612_000072361226000012:NOTE_LEASES:P0002]. These lease commitments total [@cell:c:10-K_0000723612_000072361226000012:T072:R08:C03] in undiscounted future payments, adding material fixed obligations beyond traditional debt.",
+      "cited_cell_ids": [
+        "c:10-K_0000723612_000072361226000012:T070:R10:C03",
+        "c:10-K_0000723612_000072361226000012:T070:R11:C03",
+        "c:10-K_0000723612_000072361226000012:T072:R08:C03"
+      ],
+      "cited_span_ids": [
+        "s:10-K_0000723612_000072361226000012:NOTE_LEASES:P0002"
+      ],
+      "cited_metric_ids": [
+        "m:10-K_0000723612_000072361226000012:m18",
+        "m:10-K_0000723612_000072361226000012:m19"
+      ],
+      "trust_tier": "DERIVED_AST",
+      "conflicts": [],
+      "repair_traces": []
+    },
+    {
+      "claim_id": "cv1",
+      "module": "COVENANT_TRAPS",
+      "prose_template": "The senior credit facility contains a maximum consolidated first lien leverage ratio requirement [@span:s:10-K_0000723612_000072361226000012:NOTE_DEBT:P0024]. As of December 31, 2025, the company was in compliance with all financial covenants governing its indebtedness [@span:s:10-K_0000723612_000072361226000012:ITEM7_LIQUIDITY:P0019]. However, the leverage covenant is a springing trap that could be triggered by deterioration in EBITDA or increases in debt, particularly if vehicle residual values decline or used vehicle market conditions worsen [@span:s:10-K_0000723612_000072361226000012:ITEM7_LIQUIDITY:P0017].",
+      "cited_cell_ids": [],
+      "cited_span_ids": [
+        "s:10-K_0000723612_000072361226000012:NOTE_DEBT:P0024",
+        "s:10-K_0000723612_000072361226000012:ITEM7_LIQUIDITY:P0019",
+        "s:10-K_0000723612_000072361226000012:ITEM7_LIQUIDITY:P0017"
+      ],
+      "cited_metric_ids": [],
+      "trust_tier": "DETERMINISTIC_EXACT",
+      "conflicts": [],
+      "repair_traces": []
+    },
+    {
+      "claim_id": "cv2",
+      "module": "COVENANT_TRAPS",
+      "prose_template": "The debt agreements contain restrictive covenants including restrictions on dividends paid to the parent by certain subsidiaries, incurrence of additional indebtedness and liens, acquisitions, mergers, liquidations, and sale-leaseback transactions [@span:s:10-K_0000723612_000072361226000012:NOTE_DEBT:P0024]. The vehicle program debt agreements also contain similar restrictions and in some cases require compliance with certain financial requirements [@span:s:10-K_0000723612_000072361226000012:NOTE_DEBT:P0053]. As of December 31, 2025, the company was not aware of any instances of non-compliance [@span:s:10-K_0000723612_000072361226000012:NOTE_DEBT:P0053].",
+      "cited_cell_ids": [],
+      "cited_span_ids": [
+        "s:10-K_0000723612_000072361226000012:NOTE_DEBT:P0024",
+        "s:10-K_0000723612_000072361226000012:NOTE_DEBT:P0053"
+      ],
+      "cited_metric_ids": [],
+      "trust_tier": "DETERMINISTIC_EXACT",
+      "conflicts": [],
+      "repair_traces": []
+    },
+    {
+      "claim_id": "cv3",
+      "module": "COVENANT_TRAPS",
+      "prose_template": "Avis Budget Rental Car Funding (AESOP) LLC is an unconsolidated bankruptcy remote special purpose entity that issues debt to finance vehicle acquisitions through AESOP Leasing LP, a consolidated subsidiary [@span:s:10-K_0000723612_000072361226000012:NOTE_DEBT:P0029]. The vehicles and related assets of AESOP Leasing, totaling approximately [@cell:c:10-K_0000723612_000072361226000012:IX_BS:0027] as of December 31, 2025, collateralize the debt issued by Avis Budget Rental Car Funding. The creditors of AESOP Leasing and Avis Budget Rental Car Funding have no recourse to the parent company's general credit, creating a structural subordination trap for corporate creditors [@span:s:10-K_0000723612_000072361226000012:NOTE_DEBT:P0029].",
+      "cited_cell_ids": [
+        "c:10-K_0000723612_000072361226000012:IX_BS:0027"
+      ],
+      "cited_span_ids": [
+        "s:10-K_0000723612_000072361226000012:NOTE_DEBT:P0029"
+      ],
+      "cited_metric_ids": [],
+      "trust_tier": "DETERMINISTIC_EXACT",
+      "conflicts": [],
+      "repair_traces": []
+    },
+    {
+      "claim_id": "cv4",
+      "module": "COVENANT_TRAPS",
+      "prose_template": "The company has guaranteed residual values on certain vehicle operating leases. As of December 31, 2024, the company had guaranteed up to [@cell:c:10-K_0000723612_000072361226000012:IX_BS:0030] of residual values for vehicles under operating leases [@span:s:10-K_0000723612_000072361226000012:NOTE_LEASES:P0003]. As of December 31, 2025, no such guarantees were outstanding, but this represents a contingent liability trap if market conditions deteriorate and residual values fall below guaranteed levels [@span:s:10-K_0000723612_000072361226000012:NOTE_LEASES:P0003].",
+      "cited_cell_ids": [
+        "c:10-K_0000723612_000072361226000012:IX_BS:0030"
+      ],
+      "cited_span_ids": [
+        "s:10-K_0000723612_000072361226000012:NOTE_LEASES:P0003"
+      ],
+      "cited_metric_ids": [],
+      "trust_tier": "DETERMINISTIC_EXACT",
+      "conflicts": [],
+      "repair_traces": []
+    },
+    {
+      "claim_id": "cv5",
+      "module": "COVENANT_TRAPS",
+      "prose_template": "The company's liquidity and debt service capacity are materially dependent on manufacturer repurchase and guaranteed depreciation agreements on approximately [@cell:c:10-K_0000723612_000072361226000012:IX_BS:0027] of vehicles held by AESOP Leasing [@span:s:10-K_0000723612_000072361226000012:NOTE_DEBT:P0029]. Deterioration in manufacturer support or inability of manufacturers to honor these obligations would create a significant covenant trap and liquidity crisis. Additionally, the company notes that disruption in the credit markets or negative credit events could impair its ability to refinance vehicle program debt [@span:s:10-K_0000723612_000072361226000012:ITEM7_LIQUIDITY:P0017].",
+      "cited_cell_ids": [
+        "c:10-K_0000723612_000072361226000012:IX_BS:0027"
+      ],
+      "cited_span_ids": [
+        "s:10-K_0000723612_000072361226000012:NOTE_DEBT:P0029",
+        "s:10-K_0000723612_000072361226000012:ITEM7_LIQUIDITY:P0017"
+      ],
+      "cited_metric_ids": [],
+      "trust_tier": "DETERMINISTIC_EXACT",
+      "conflicts": [],
+      "repair_traces": []
+    },
+    {
+      "claim_id": "cv6",
+      "module": "COVENANT_TRAPS",
+      "prose_template": "Certain debt indentures and credit agreements, including those governing the Interpace Ventures transaction and related asset-backed securitization facilities, are excluded from this analysis per NotReadManifest (Exhibits 10101\u201310104, 1020, 107). Contractual basket caps, leverage maintenance thresholds, and other material covenant terms in these exhibits remain unverified and may contain additional springing or financial maintenance covenants not disclosed in the 10-K narrative [@span:s:10-K_0000723612_000072361226000012:ITEM7_LIQUIDITY:P0006].",
+      "cited_cell_ids": [],
+      "cited_span_ids": [
+        "s:10-K_0000723612_000072361226000012:ITEM7_LIQUIDITY:P0006"
+      ],
+      "cited_metric_ids": [],
+      "trust_tier": "UNVERIFIED_WITHHELD",
+      "conflicts": [],
+      "repair_traces": [
+        {
+          "trace_id": "rt:cv6:t0:01",
+          "turn_index": 0,
+          "target_claim_id": "cv6",
+          "violation_code": "SMUGGLED_NUMBER",
+          "offending_fragment": "107",
+          "deterministic_hint": null,
+          "candidate_refs": [],
+          "repair_triggered": false,
+          "post_repair_outcome": "WITHHELD"
+        }
+      ]
+    }
+  ],
+  "final_metrics": {
+    "m:10-K_0000723612_000072361226000012:m10": {
+      "metric_id": "m:10-K_0000723612_000072361226000012:m10",
+      "label": "Corporate Debt Maturity 2027",
+      "basis": "GAAP",
+      "formula_expr": "debt_2027",
+      "operands": {
+        "debt_2027": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0000723612_000072361226000012:T095:R03:C03"
+        }
+      },
+      "result_unit": "USD",
+      "computed_decimal": "668000000",
+      "claimed_display": "$668M",
+      "verification_status": "VERIFIED"
+    },
+    "m:10-K_0000723612_000072361226000012:m11": {
+      "metric_id": "m:10-K_0000723612_000072361226000012:m11",
+      "label": "Corporate Debt Maturity 2028",
+      "basis": "GAAP",
+      "formula_expr": "debt_2028",
+      "operands": {
+        "debt_2028": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0000723612_000072361226000012:T095:R04:C03"
+        }
+      },
+      "result_unit": "USD",
+      "computed_decimal": "522000000",
+      "claimed_display": "$522M",
+      "verification_status": "VERIFIED"
+    },
+    "m:10-K_0000723612_000072361226000012:m12": {
+      "metric_id": "m:10-K_0000723612_000072361226000012:m12",
+      "label": "Corporate Debt Maturity 2029",
+      "basis": "GAAP",
+      "formula_expr": "debt_2029",
+      "operands": {
+        "debt_2029": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0000723612_000072361226000012:T095:R05:C03"
+        }
+      },
+      "result_unit": "USD",
+      "computed_decimal": "1322000000",
+      "claimed_display": "$1,322M",
+      "verification_status": "VERIFIED"
+    },
+    "m:10-K_0000723612_000072361226000012:m13": {
+      "metric_id": "m:10-K_0000723612_000072361226000012:m13",
+      "label": "Vehicle Program Debt Maturity 2026",
+      "basis": "GAAP",
+      "formula_expr": "veh_debt_2026",
+      "operands": {
+        "veh_debt_2026": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0000723612_000072361226000012:T100:R02:C03"
+        }
+      },
+      "result_unit": "USD",
+      "computed_decimal": "6289000000",
+      "claimed_display": "$6,289M",
+      "verification_status": "VERIFIED"
+    },
+    "m:10-K_0000723612_000072361226000012:m14": {
+      "metric_id": "m:10-K_0000723612_000072361226000012:m14",
+      "label": "Vehicle Program Debt Maturity 2027",
+      "basis": "GAAP",
+      "formula_expr": "veh_debt_2027",
+      "operands": {
+        "veh_debt_2027": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0000723612_000072361226000012:T100:R03:C03"
+        }
+      },
+      "result_unit": "USD",
+      "computed_decimal": "5855000000",
+      "claimed_display": "$5,855M",
+      "verification_status": "VERIFIED"
+    },
+    "m:10-K_0000723612_000072361226000012:m15": {
+      "metric_id": "m:10-K_0000723612_000072361226000012:m15",
+      "label": "EBITDA Proxy (Operating Income + D&A)",
+      "basis": "NON_GAAP_MANAGEMENT",
+      "formula_expr": "revenues - operating_exp - sga + veh_depr + nv_depr",
+      "operands": {
+        "revenues": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0000723612_000072361226000012:IX_IS:0003"
+        },
+        "operating_exp": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0000723612_000072361226000012:IX_IS:0006"
+        },
+        "sga": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0000723612_000072361226000012:IX_IS:0012"
+        },
+        "veh_depr": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0000723612_000072361226000012:IX_IS:0009"
+        },
+        "nv_depr": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0000723612_000072361226000012:IX_IS:0018"
+        }
+      },
+      "result_unit": "USD",
+      "computed_decimal": "7594000000",
+      "claimed_display": "$7,594M",
+      "verification_status": "VERIFIED"
+    },
+    "m:10-K_0000723612_000072361226000012:m16": {
+      "metric_id": "m:10-K_0000723612_000072361226000012:m16",
+      "label": "Interest Expense (Corporate Debt)",
+      "basis": "GAAP",
+      "formula_expr": "int_exp_2025",
+      "operands": {
+        "int_exp_2025": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0000723612_000072361226000012:IX_IS:0021"
+        }
+      },
+      "result_unit": "USD",
+      "computed_decimal": "422000000",
+      "claimed_display": "$422M",
+      "verification_status": "VERIFIED"
+    },
+    "m:10-K_0000723612_000072361226000012:m17": {
+      "metric_id": "m:10-K_0000723612_000072361226000012:m17",
+      "label": "Total Interest Paid (Cash)",
+      "basis": "GAAP",
+      "formula_expr": "int_paid_2025",
+      "operands": {
+        "int_paid_2025": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0000723612_000072361226000012:IX_CF:0129"
+        }
+      },
+      "result_unit": "USD",
+      "computed_decimal": "1297000000",
+      "claimed_display": "$1,297M",
+      "verification_status": "VERIFIED"
+    },
+    "m:10-K_0000723612_000072361226000012:m18": {
+      "metric_id": "m:10-K_0000723612_000072361226000012:m18",
+      "label": "Operating Lease ROU Assets",
+      "basis": "GAAP",
+      "formula_expr": "rou_assets",
+      "operands": {
+        "rou_assets": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0000723612_000072361226000012:IX_BS:0012"
+        }
+      },
+      "result_unit": "USD",
+      "computed_decimal": "3239000000",
+      "claimed_display": "$3,239M",
+      "verification_status": "VERIFIED"
+    },
+    "m:10-K_0000723612_000072361226000012:m19": {
+      "metric_id": "m:10-K_0000723612_000072361226000012:m19",
+      "label": "Operating Lease Liabilities (Total)",
+      "basis": "GAAP",
+      "formula_expr": "rou_liab_st + rou_liab_lt",
+      "operands": {
+        "rou_liab_st": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0000723612_000072361226000012:T070:R06:C03"
+        },
+        "rou_liab_lt": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0000723612_000072361226000012:T070:R07:C03"
+        }
+      },
+      "result_unit": "USD",
+      "computed_decimal": "3294000000",
+      "claimed_display": "$3,294M",
+      "verification_status": "VERIFIED"
+    },
+    "m:10-K_0000723612_000072361226000012:m2": {
+      "metric_id": "m:10-K_0000723612_000072361226000012:m2",
+      "label": "Total Corporate Debt (Carrying)",
+      "basis": "GAAP",
+      "formula_expr": "st_debt + lt_debt",
+      "operands": {
+        "st_debt": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0000723612_000072361226000012:IX_BS:0040"
+        },
+        "lt_debt": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0000723612_000072361226000012:IX_BS:0044"
+        }
+      },
+      "result_unit": "USD",
+      "computed_decimal": "6073000000",
+      "claimed_display": "$6,073M",
+      "verification_status": "VERIFIED"
+    },
+    "m:10-K_0000723612_000072361226000012:m1": {
+      "metric_id": "m:10-K_0000723612_000072361226000012:m1",
+      "label": "Net Debt (Corporate)",
+      "basis": "GAAP",
+      "formula_expr": "corp_debt - unrestricted_cash",
+      "operands": {
+        "corp_debt": {
+          "ref_type": "METRIC",
+          "ref_id": "m:10-K_0000723612_000072361226000012:m2"
+        },
+        "unrestricted_cash": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0000723612_000072361226000012:IX_BS:0002"
+        }
+      },
+      "result_unit": "USD",
+      "computed_decimal": "5554000000",
+      "claimed_display": "$5,554M",
+      "verification_status": "VERIFIED"
+    },
+    "m:10-K_0000723612_000072361226000012:m20": {
+      "metric_id": "m:10-K_0000723612_000072361226000012:m20",
+      "label": "Revolver Utilization Rate",
+      "basis": "GAAP",
+      "formula_expr": "lc_issued / revolver_capacity * 100",
+      "operands": {
+        "lc_issued": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0000723612_000072361226000012:T096:R02:C07"
+        },
+        "revolver_capacity": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0000723612_000072361226000012:T096:R02:C03"
+        }
+      },
+      "result_unit": "PERCENT",
+      "computed_decimal": "85.0500",
+      "claimed_display": "85.1%",
+      "verification_status": "VERIFIED"
+    },
+    "m:10-K_0000723612_000072361226000012:m3": {
+      "metric_id": "m:10-K_0000723612_000072361226000012:m3",
+      "label": "Total Debt (Corporate + Vehicle Programs)",
+      "basis": "GAAP",
+      "formula_expr": "corp_debt + vehicle_debt",
+      "operands": {
+        "corp_debt": {
+          "ref_type": "METRIC",
+          "ref_id": "m:10-K_0000723612_000072361226000012:m2"
+        },
+        "vehicle_debt": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0000723612_000072361226000012:IX_BS:0052"
+        }
+      },
+      "result_unit": "USD",
+      "computed_decimal": "10865000000",
+      "claimed_display": "$10,865M",
+      "verification_status": "VERIFIED"
+    },
+    "m:10-K_0000723612_000072361226000012:m4": {
+      "metric_id": "m:10-K_0000723612_000072361226000012:m4",
+      "label": "Total Indebtedness (All Debt)",
+      "basis": "GAAP",
+      "formula_expr": "corp_debt + vehicle_debt + aesop_debt",
+      "operands": {
+        "corp_debt": {
+          "ref_type": "METRIC",
+          "ref_id": "m:10-K_0000723612_000072361226000012:m2"
+        },
+        "vehicle_debt": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0000723612_000072361226000012:IX_BS:0052"
+        },
+        "aesop_debt": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0000723612_000072361226000012:IX_BS:0054"
+        }
+      },
+      "result_unit": "USD",
+      "computed_decimal": "25261000000",
+      "claimed_display": "$25,261M",
+      "verification_status": "VERIFIED"
+    },
+    "m:10-K_0000723612_000072361226000012:m5": {
+      "metric_id": "m:10-K_0000723612_000072361226000012:m5",
+      "label": "Unrestricted Liquidity",
+      "basis": "GAAP",
+      "formula_expr": "cash + revolver_avail",
+      "operands": {
+        "cash": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0000723612_000072361226000012:IX_BS:0002"
+        },
+        "revolver_avail": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0000723612_000072361226000012:T096:R02:C09"
+        }
+      },
+      "result_unit": "USD",
+      "computed_decimal": "818000000",
+      "claimed_display": "$818M",
+      "verification_status": "VERIFIED"
+    },
+    "m:10-K_0000723612_000072361226000012:m6": {
+      "metric_id": "m:10-K_0000723612_000072361226000012:m6",
+      "label": "Operating Cash Flow",
+      "basis": "GAAP",
+      "formula_expr": "ocf_2025",
+      "operands": {
+        "ocf_2025": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0000723612_000072361226000012:IX_CF:0051"
+        }
+      },
+      "result_unit": "USD",
+      "computed_decimal": "3296000000",
+      "claimed_display": "$3,296M",
+      "verification_status": "VERIFIED"
+    },
+    "m:10-K_0000723612_000072361226000012:m7": {
+      "metric_id": "m:10-K_0000723612_000072361226000012:m7",
+      "label": "Capex (Property & Equipment)",
+      "basis": "GAAP",
+      "formula_expr": "capex_2025",
+      "operands": {
+        "capex_2025": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0000723612_000072361226000012:IX_CF:0054"
+        }
+      },
+      "result_unit": "USD",
+      "computed_decimal": "218000000",
+      "claimed_display": "$218M",
+      "verification_status": "VERIFIED"
+    },
+    "m:10-K_0000723612_000072361226000012:m8": {
+      "metric_id": "m:10-K_0000723612_000072361226000012:m8",
+      "label": "Free Cash Flow (Operating less Capex)",
+      "basis": "GAAP",
+      "formula_expr": "ocf - capex",
+      "operands": {
+        "ocf": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0000723612_000072361226000012:IX_CF:0051"
+        },
+        "capex": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0000723612_000072361226000012:IX_CF:0054"
+        }
+      },
+      "result_unit": "USD",
+      "computed_decimal": "3078000000",
+      "claimed_display": "$3,078M",
+      "verification_status": "VERIFIED"
+    },
+    "m:10-K_0000723612_000072361226000012:m9": {
+      "metric_id": "m:10-K_0000723612_000072361226000012:m9",
+      "label": "Corporate Debt Maturity 2026",
+      "basis": "GAAP",
+      "formula_expr": "debt_2026",
+      "operands": {
+        "debt_2026": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0000723612_000072361226000012:T095:R02:C03"
+        }
+      },
+      "result_unit": "USD",
+      "computed_decimal": "24000000",
+      "claimed_display": "$24M",
+      "verification_status": "VERIFIED"
+    }
+  },
+  "redaction_records": [
+    {
+      "claim_id": "c1",
+      "retained_sentences": 2,
+      "redacted_sentences": 0,
+      "redacted_prose": "As of December 31, 2025, Avis Budget Group faces a near-term corporate debt maturity wall with [@m9] due in 2026, followed by [@m10] in 2027 and [@m11] in 2028. The most significant refinancing cliff occurs in 2029 when [@m12] matures [@s28] [@s31]. Vehicle program debt maturities are substantially larger, with [@m13] due in 2026 and [@m14] due in 2027, reflecting the asset-backed securitization structure financing the rental fleet [@s50]."
+    },
+    {
+      "claim_id": "c2",
+      "retained_sentences": 2,
+      "redacted_sentences": 0,
+      "redacted_prose": "In May 2025, Avis issued [@c442] of 8.375% Senior Notes due June 2032, extending the maturity profile and reducing near-term refinancing pressure [@s35]. The company also redeemed [@c429] of 5.750% Senior Notes due July 2027 in June 2025 [@s4], demonstrating active debt management to smooth the maturity schedule."
+    },
+    {
+      "claim_id": "c3",
+      "retained_sentences": 0,
+      "redacted_sentences": 2,
+      "redacted_prose": "[REDACTED] [REDACTED]"
+    },
+    {
+      "claim_id": "l1",
+      "retained_sentences": 1,
+      "redacted_sentences": 1,
+      "redacted_prose": "[REDACTED] This liquidity position is modest relative to near-term debt service obligations and vehicle program refinancing needs"
+    },
+    {
+      "claim_id": "l2",
+      "retained_sentences": 0,
+      "redacted_sentences": 2,
+      "redacted_prose": "[REDACTED] [REDACTED]"
+    },
+    {
+      "claim_id": "l3",
+      "retained_sentences": 2,
+      "redacted_sentences": 1,
+      "redacted_prose": "The company's liquidity is dependent on continued access to asset-backed securitization markets for vehicle program financing [REDACTED] In December 2025, Interpace Funding LLC issued [@c535] of alternative funding asset-backed securities with a targeted two-year term, demonstrating market access but also refinancing concentration risk [@s6]"
+    },
+    {
+      "claim_id": "l4",
+      "retained_sentences": 2,
+      "redacted_sentences": 0,
+      "redacted_prose": "The senior revolving credit facility has [@m20] utilization of letters of credit, with [@c463] issued against [@c462] total capacity, leaving only [@c464] available [@s43]. This tight utilization constrains incremental liquidity cushion and may limit flexibility in adverse scenarios."
+    },
+    {
+      "claim_id": "lv1",
+      "retained_sentences": 0,
+      "redacted_sentences": 2,
+      "redacted_prose": "[REDACTED] [REDACTED]"
+    },
+    {
+      "claim_id": "lv2",
+      "retained_sentences": 0,
+      "redacted_sentences": 2,
+      "redacted_prose": "[REDACTED] [REDACTED]"
+    },
+    {
+      "claim_id": "lv3",
+      "retained_sentences": 1,
+      "redacted_sentences": 1,
+      "redacted_prose": "The company reported a net loss of [@c263] for 2025, compared to a net loss of [@c262] in 2024, driven by impairment charges of [@c242] and restructuring costs of [@c245] [REDACTED]"
+    },
+    {
+      "claim_id": "lv4",
+      "retained_sentences": 2,
+      "redacted_sentences": 0,
+      "redacted_prose": "Operating lease obligations represent a significant off-balance-sheet leverage component, with operating lease ROU assets of [@m18] and corresponding liabilities of [@m19], reflecting a weighted average remaining lease term of [@c353] years at a weighted average discount rate of [@c355] [@s78]. These lease commitments total [@c420] in undiscounted future payments, adding material fixed obligations beyond traditional debt."
+    },
+    {
+      "claim_id": "cv1",
+      "retained_sentences": 3,
+      "redacted_sentences": 0,
+      "redacted_prose": "The senior credit facility contains a maximum consolidated first lien leverage ratio requirement [@s45]. As of December 31, 2025, the company was in compliance with all financial covenants governing its indebtedness [@s19]. However, the leverage covenant is a springing trap that could be triggered by deterioration in EBITDA or increases in debt, particularly if vehicle residual values decline or used vehicle market conditions worsen [@s17]."
+    },
+    {
+      "claim_id": "cv2",
+      "retained_sentences": 3,
+      "redacted_sentences": 0,
+      "redacted_prose": "The debt agreements contain restrictive covenants including restrictions on dividends paid to the parent by certain subsidiaries, incurrence of additional indebtedness and liens, acquisitions, mergers, liquidations, and sale-leaseback transactions [@s45]. The vehicle program debt agreements also contain similar restrictions and in some cases require compliance with certain financial requirements [@s74]. As of December 31, 2025, the company was not aware of any instances of non-compliance [@s74]."
+    },
+    {
+      "claim_id": "cv3",
+      "retained_sentences": 3,
+      "redacted_sentences": 0,
+      "redacted_prose": "Avis Budget Rental Car Funding (AESOP) LLC is an unconsolidated bankruptcy remote special purpose entity that issues debt to finance vehicle acquisitions through AESOP Leasing LP, a consolidated subsidiary [@s50]. The vehicles and related assets of AESOP Leasing, totaling approximately [@c27] as of December 31, 2025, collateralize the debt issued by Avis Budget Rental Car Funding. The creditors of AESOP Leasing and Avis Budget Rental Car Funding have no recourse to the parent company's general credit, creating a structural subordination trap for corporate creditors [@s50]."
+    },
+    {
+      "claim_id": "cv4",
+      "retained_sentences": 3,
+      "redacted_sentences": 0,
+      "redacted_prose": "The company has guaranteed residual values on certain vehicle operating leases. As of December 31, 2024, the company had guaranteed up to [@c30] of residual values for vehicles under operating leases [@s79]. As of December 31, 2025, no such guarantees were outstanding, but this represents a contingent liability trap if market conditions deteriorate and residual values fall below guaranteed levels [@s79]."
+    },
+    {
+      "claim_id": "cv5",
+      "retained_sentences": 3,
+      "redacted_sentences": 0,
+      "redacted_prose": "The company's liquidity and debt service capacity are materially dependent on manufacturer repurchase and guaranteed depreciation agreements on approximately [@c27] of vehicles held by AESOP Leasing [@s50]. Deterioration in manufacturer support or inability of manufacturers to honor these obligations would create a significant covenant trap and liquidity crisis. Additionally, the company notes that disruption in the credit markets or negative credit events could impair its ability to refinance vehicle program debt [@s17]."
+    },
+    {
+      "claim_id": "cv6",
+      "retained_sentences": 1,
+      "redacted_sentences": 1,
+      "redacted_prose": "[REDACTED] Contractual basket caps, leverage maintenance thresholds, and other material covenant terms in these exhibits remain unverified and may contain additional springing or financial maintenance covenants not disclosed in the 10-K narrative [@s6]"
+    }
+  ]
+}

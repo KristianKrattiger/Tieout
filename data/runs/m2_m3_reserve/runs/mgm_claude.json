@@ -1,0 +1,1046 @@
+{
+  "status": "ok",
+  "ticker": "MGM",
+  "cik": "0000789570",
+  "issuer_name": "MGM Resorts International",
+  "provider": "claude",
+  "model": "claude-haiku-4-5",
+  "rendered": {
+    "char_count": 49598,
+    "approx_tokens": 12399,
+    "track_a_tables": 3,
+    "track_b_tables": 8,
+    "cell_count": 391,
+    "span_count": 69,
+    "not_read_count": 4
+  },
+  "telemetry": {
+    "turn0_in_tokens": 17693,
+    "turn0_out_tokens": 3926,
+    "turn0_latency_ms": 36572,
+    "turn1_in_tokens": 8105,
+    "turn1_out_tokens": 1361,
+    "turn1_latency_ms": 16229,
+    "total_in_tokens": 25798,
+    "total_out_tokens": 5287,
+    "total_latency_ms": 52801,
+    "est_cost_usd": 0.041786
+  },
+  "metrics_summary": {
+    "turn0_claims_total": 15,
+    "turn0_passed": 4,
+    "turn0_pass_pct": 26.67,
+    "turn0_violations": {
+      "SMUGGLED_NUMBER": 20,
+      "ID_UNKNOWN": 2,
+      "MATH_MISMATCH": 1
+    },
+    "d_only_triggered": 7,
+    "repair_called": true,
+    "turn1_rescued": 4,
+    "turn1_rescue_pct": 57.14,
+    "final_claims_total": 15,
+    "final_admitted": 8,
+    "final_admitted_pct": 53.33,
+    "final_tiers": {
+      "UNVERIFIED_WITHHELD": 7,
+      "DETERMINISTIC_EXACT": 4,
+      "DERIVED_AST": 4
+    },
+    "conflict_flagged_count": 0,
+    "redaction_claim_retention_pct": 26.67,
+    "redaction_sentence_retention_pct": 57.58,
+    "redaction_total_sentences": 33,
+    "redaction_retained_sentences": 19,
+    "redaction_partially_redacted": 9,
+    "redaction_fully_redacted": 2,
+    "parse_warnings": []
+  },
+  "final_claims": [
+    {
+      "claim_id": "MW1",
+      "module": "MATURITY_WALL",
+      "prose_template": "MGM faces a material near-term maturity wall with [@metric:m:10-K_0000789570_000078957026000018:m7] due in 2026, followed by [@metric:m:10-K_0000789570_000078957026000018:m8] due in 2027, representing cumulative principal repayment obligations of [@cell:c:10-K_0000789570_000078957026000018:T059:R08:C03] over the next two years per the debt maturity schedule [@span:s:10-K_0000789570_000078957026000018:NOTE_DEBT:P0016]. The 2026 maturity includes [@cell:c:10-K_0000789570_000078957026000018:T057:R08:C03] of MGM China 5.875% senior notes and [@cell:c:10-K_0000789570_000078957026000018:T057:R09:C03] of 4.625% senior notes, requiring refinancing or cash deployment [@span:s:10-K_0000789570_000078957026000018:NOTE_DEBT:P0001].",
+      "cited_cell_ids": [
+        "c:10-K_0000789570_000078957026000018:T059:R02:C03",
+        "c:10-K_0000789570_000078957026000018:T059:R03:C03",
+        "c:10-K_0000789570_000078957026000018:T059:R08:C03",
+        "c:10-K_0000789570_000078957026000018:T057:R08:C03",
+        "c:10-K_0000789570_000078957026000018:T057:R09:C03"
+      ],
+      "cited_span_ids": [
+        "s:10-K_0000789570_000078957026000018:NOTE_DEBT:P0016",
+        "s:10-K_0000789570_000078957026000018:NOTE_DEBT:P0001"
+      ],
+      "cited_metric_ids": [
+        "m:10-K_0000789570_000078957026000018:m7",
+        "m:10-K_0000789570_000078957026000018:m8"
+      ],
+      "trust_tier": "UNVERIFIED_WITHHELD",
+      "conflicts": [],
+      "repair_traces": [
+        {
+          "trace_id": "rt:MW1:t0:01",
+          "turn_index": 0,
+          "target_claim_id": "MW1",
+          "violation_code": "SMUGGLED_NUMBER",
+          "offending_fragment": "5.875%",
+          "deterministic_hint": null,
+          "candidate_refs": [],
+          "repair_triggered": false,
+          "post_repair_outcome": "WITHHELD"
+        },
+        {
+          "trace_id": "rt:MW1:t0:02",
+          "turn_index": 0,
+          "target_claim_id": "MW1",
+          "violation_code": "SMUGGLED_NUMBER",
+          "offending_fragment": "4.625%",
+          "deterministic_hint": null,
+          "candidate_refs": [],
+          "repair_triggered": false,
+          "post_repair_outcome": "WITHHELD"
+        }
+      ]
+    },
+    {
+      "claim_id": "MW2",
+      "module": "MATURITY_WALL",
+      "prose_template": "In June 2025, MGM China repaid [@cell:c:10-K_0000789570_000078957026000018:T057:R07:C08] of 5.25% notes due 2025 using borrowings under its revolving credit facility [@span:s:10-K_0000789570_000078957026000018:NOTE_DEBT:P0012], demonstrating active refinancing activity. The company's debt maturity profile shows [@cell:c:10-K_0000789570_000078957026000018:T059:R04:C03] due in 2028, [@cell:c:10-K_0000789570_000078957026000018:T059:R05:C03] due in 2029, and [@cell:c:10-K_0000789570_000078957026000018:T059:R06:C03] due in 2030, with [@cell:c:10-K_0000789570_000078957026000018:T059:R07:C03] due thereafter [@span:s:10-K_0000789570_000078957026000018:NOTE_DEBT:P0016].",
+      "cited_cell_ids": [
+        "c:10-K_0000789570_000078957026000018:T057:R07:C08",
+        "c:10-K_0000789570_000078957026000018:T059:R04:C03",
+        "c:10-K_0000789570_000078957026000018:T059:R05:C03",
+        "c:10-K_0000789570_000078957026000018:T059:R06:C03",
+        "c:10-K_0000789570_000078957026000018:T059:R07:C03"
+      ],
+      "cited_span_ids": [
+        "s:10-K_0000789570_000078957026000018:NOTE_DEBT:P0012",
+        "s:10-K_0000789570_000078957026000018:NOTE_DEBT:P0016"
+      ],
+      "cited_metric_ids": [],
+      "trust_tier": "DETERMINISTIC_EXACT",
+      "conflicts": [],
+      "repair_traces": []
+    },
+    {
+      "claim_id": "MW3",
+      "module": "MATURITY_WALL",
+      "prose_template": "Operating lease obligations represent a significant fixed-cost maturity wall, with [@metric:m:10-K_0000789570_000078957026000018:m9] due in 2026 and cumulative future minimum lease payments of [@cell:c:10-K_0000789570_000078957026000018:T070:R09:C03] across all periods, including [@cell:c:10-K_0000789570_000078957026000018:T070:R04:C03] in 2027 and [@cell:c:10-K_0000789570_000078957026000018:T070:R05:C03] in 2028 [@span:s:10-K_0000789570_000078957026000018:NOTE_LEASES:P0002]. These triple net lease obligations are non-cancellable and require annual escalators [@span:s:10-K_0000789570_000078957026000018:NOTE_LEASES:P0002].",
+      "cited_cell_ids": [
+        "c:10-K_0000789570_000078957026000018:T070:R09:C03",
+        "c:10-K_0000789570_000078957026000018:T070:R04:C03",
+        "c:10-K_0000789570_000078957026000018:T070:R05:C03"
+      ],
+      "cited_span_ids": [
+        "s:10-K_0000789570_000078957026000018:NOTE_LEASES:P0002"
+      ],
+      "cited_metric_ids": [
+        "m:10-K_0000789570_000078957026000018:m9"
+      ],
+      "trust_tier": "DERIVED_AST",
+      "conflicts": [],
+      "repair_traces": [
+        {
+          "trace_id": "rt:MW3:t0:01",
+          "turn_index": 0,
+          "target_claim_id": "MW3",
+          "violation_code": "ID_UNKNOWN",
+          "offending_fragment": "s70",
+          "deterministic_hint": "Handle 's70' does not exist in HandleAliasMap. Use a valid 's' handle (count=69, e.g. s1..s69).",
+          "candidate_refs": [],
+          "repair_triggered": true,
+          "post_repair_outcome": "RESOLVED"
+        },
+        {
+          "trace_id": "rt:MW3:t0:02",
+          "turn_index": 0,
+          "target_claim_id": "MW3",
+          "violation_code": "ID_UNKNOWN",
+          "offending_fragment": "s70",
+          "deterministic_hint": "Handle 's70' does not exist in HandleAliasMap. Use a valid 's' handle (count=69, e.g. s1..s69).",
+          "candidate_refs": [],
+          "repair_triggered": true,
+          "post_repair_outcome": "RESOLVED"
+        }
+      ]
+    },
+    {
+      "claim_id": "LR1",
+      "module": "LIQUIDITY_RUNWAY",
+      "prose_template": "As of December 31, 2025, MGM held [@metric:m:10-K_0000789570_000078957026000018:m11] in unrestricted cash and cash equivalents, of which MGM China held [@cell:c:10-K_0000789570_000078957026000018:T057:R05:C03] in its revolving credit facility. The company had no amounts drawn on its $2.3 billion senior secured revolving credit facility and [@cell:c:10-K_0000789570_000078957026000018:T057:R05:C03] outstanding under MGM China's revolving credit facility, providing [@metric:m:10-K_0000789570_000078957026000018:m12] in revolver availability [@span:s:10-K_0000789570_000078957026000018:ITEM7_LIQUIDITY:P0028], [@span:s:10-K_0000789570_000078957026000018:NOTE_DEBT:P0003].",
+      "cited_cell_ids": [
+        "c:10-K_0000789570_000078957026000018:T057:R05:C03"
+      ],
+      "cited_span_ids": [
+        "s:10-K_0000789570_000078957026000018:ITEM7_LIQUIDITY:P0028",
+        "s:10-K_0000789570_000078957026000018:NOTE_DEBT:P0003"
+      ],
+      "cited_metric_ids": [
+        "m:10-K_0000789570_000078957026000018:m11",
+        "m:10-K_0000789570_000078957026000018:m12"
+      ],
+      "trust_tier": "UNVERIFIED_WITHHELD",
+      "conflicts": [],
+      "repair_traces": [
+        {
+          "trace_id": "rt:LR1:t0:01",
+          "turn_index": 0,
+          "target_claim_id": "LR1",
+          "violation_code": "MATH_MISMATCH",
+          "offending_fragment": "$2,512.0M",
+          "deterministic_hint": "Metric [m12] math mismatch: exact computed Decimal value is 0 (USD), which does not match claimed_display '$2,512.0M' within half-ULP rounding. Correct claimed_display or fix the formula/operands.",
+          "candidate_refs": [
+            "m12"
+          ],
+          "repair_triggered": true,
+          "post_repair_outcome": "STILL_FAILED"
+        },
+        {
+          "trace_id": "rt:LR1:t0:02",
+          "turn_index": 0,
+          "target_claim_id": "LR1",
+          "violation_code": "SMUGGLED_NUMBER",
+          "offending_fragment": "$565 million",
+          "deterministic_hint": null,
+          "candidate_refs": [],
+          "repair_triggered": false,
+          "post_repair_outcome": "STILL_FAILED"
+        },
+        {
+          "trace_id": "rt:LR1:t1:01",
+          "turn_index": 1,
+          "target_claim_id": "LR1",
+          "violation_code": "MATH_MISMATCH",
+          "offending_fragment": "$488.2M",
+          "deterministic_hint": "Metric [m12] math mismatch: exact computed Decimal value is 0 (USD), which does not match claimed_display '$488.2M' within half-ULP rounding. Correct claimed_display or fix the formula/operands.",
+          "candidate_refs": [
+            "m12"
+          ],
+          "repair_triggered": false,
+          "post_repair_outcome": "STILL_FAILED"
+        },
+        {
+          "trace_id": "rt:LR1:t1:02",
+          "turn_index": 1,
+          "target_claim_id": "LR1",
+          "violation_code": "UNGROUNDED_ENTITY",
+          "offending_fragment": "cash and cash equivalents",
+          "deterministic_hint": "Entity/label 'cash and cash equivalents' does not match the cited cell/span canonical headers (Entity-number swap detected: prose names 'cash and cash equivalents', but bound cell c:10-K_0000789570_000078957026000018:T057:R05:C03 is labeled 'MGM China revolving credit facility'.). Rebind to a matching canonical handle ([@c1], [@c2]) or substitute the exact canonical term from the cited span/cell.",
+          "candidate_refs": [
+            "c1",
+            "c2"
+          ],
+          "repair_triggered": false,
+          "post_repair_outcome": "STILL_FAILED"
+        }
+      ]
+    },
+    {
+      "claim_id": "LR2",
+      "module": "LIQUIDITY_RUNWAY",
+      "prose_template": "Operating cash flow generation remains solid at [@cell:c:10-K_0000789570_000078957026000018:IX_CF:0063] for 2025 compared to [@cell:c:10-K_0000789570_000078957026000018:IX_CF:0062] in 2024, supporting debt service and capital deployment [@span:s:10-K_0000789570_000078957026000018:ITEM7_LIQUIDITY:P0003]. Free cash flow of [@metric:m:10-K_0000789570_000078957026000018:m4] after capital expenditures of [@cell:c:10-K_0000789570_000078957026000018:IX_CF:0066] provides a liquidity cushion, though the company deployed [@cell:c:10-K_0000789570_000078957026000018:IX_CF:0108] for share repurchases and [@cell:c:10-K_0000789570_000078957026000018:IX_CF:0105] to noncontrolling interests in 2025 [@span:s:10-K_0000789570_000078957026000018:ITEM7_LIQUIDITY:P0009].",
+      "cited_cell_ids": [
+        "c:10-K_0000789570_000078957026000018:IX_CF:0063",
+        "c:10-K_0000789570_000078957026000018:IX_CF:0062",
+        "c:10-K_0000789570_000078957026000018:IX_CF:0066",
+        "c:10-K_0000789570_000078957026000018:IX_CF:0108",
+        "c:10-K_0000789570_000078957026000018:IX_CF:0105"
+      ],
+      "cited_span_ids": [
+        "s:10-K_0000789570_000078957026000018:ITEM7_LIQUIDITY:P0003",
+        "s:10-K_0000789570_000078957026000018:ITEM7_LIQUIDITY:P0009"
+      ],
+      "cited_metric_ids": [
+        "m:10-K_0000789570_000078957026000018:m4"
+      ],
+      "trust_tier": "DERIVED_AST",
+      "conflicts": [],
+      "repair_traces": []
+    },
+    {
+      "claim_id": "LR3",
+      "module": "LIQUIDITY_RUNWAY",
+      "prose_template": "Expected cash interest payments on a consolidated basis are approximately [@cell:c:10-K_0000789570_000078957026000018:T069:R10:C08] for 2026, [@cell:c:10-K_0000789570_000078957026000018:T069:R10:C08] for 2027, and [@cell:c:10-K_0000789570_000078957026000018:IX_IS:0048] for 2028 [@span:s:10-K_0000789570_000078957026000018:ITEM7_LIQUIDITY:P0030]. Annual contractual cash rent payments to landlords are [@cell:c:10-K_0000789570_000078957026000018:T069:R04:C08] over the next twelve months under triple net lease agreements, subject to annual escalators and additional costs for real estate taxes, insurance, and utilities [@span:s:10-K_0000789570_000078957026000018:ITEM7_LIQUIDITY:P0031].",
+      "cited_cell_ids": [
+        "c:10-K_0000789570_000078957026000018:T069:R10:C08",
+        "c:10-K_0000789570_000078957026000018:IX_IS:0048",
+        "c:10-K_0000789570_000078957026000018:T069:R04:C08"
+      ],
+      "cited_span_ids": [
+        "s:10-K_0000789570_000078957026000018:ITEM7_LIQUIDITY:P0030",
+        "s:10-K_0000789570_000078957026000018:ITEM7_LIQUIDITY:P0031"
+      ],
+      "cited_metric_ids": [],
+      "trust_tier": "DETERMINISTIC_EXACT",
+      "conflicts": [],
+      "repair_traces": [
+        {
+          "trace_id": "rt:LR3:t0:01",
+          "turn_index": 0,
+          "target_claim_id": "LR3",
+          "violation_code": "SMUGGLED_NUMBER",
+          "offending_fragment": "$350 million",
+          "deterministic_hint": null,
+          "candidate_refs": [],
+          "repair_triggered": false,
+          "post_repair_outcome": "RESOLVED"
+        },
+        {
+          "trace_id": "rt:LR3:t0:02",
+          "turn_index": 0,
+          "target_claim_id": "LR3",
+          "violation_code": "SMUGGLED_NUMBER",
+          "offending_fragment": "$275 million",
+          "deterministic_hint": "Unbound numeric literal '$275 million' detected in prose. Replace it with a bound ledger handle from candidate_refs: [@c368].",
+          "candidate_refs": [
+            "c368"
+          ],
+          "repair_triggered": true,
+          "post_repair_outcome": "RESOLVED"
+        },
+        {
+          "trace_id": "rt:LR3:t0:03",
+          "turn_index": 0,
+          "target_claim_id": "LR3",
+          "violation_code": "SMUGGLED_NUMBER",
+          "offending_fragment": "$240 million",
+          "deterministic_hint": "Unbound numeric literal '$240 million' detected in prose. Replace it with a bound ledger handle from candidate_refs: [@c244].",
+          "candidate_refs": [
+            "c244"
+          ],
+          "repair_triggered": true,
+          "post_repair_outcome": "RESOLVED"
+        }
+      ]
+    },
+    {
+      "claim_id": "LR4",
+      "module": "LIQUIDITY_RUNWAY",
+      "prose_template": "Planned capital expenditures for 2026 are approximately $950 million to $1.05 billion on a consolidated basis, of which $190 million to $240 million relates to MGM China [@span:s:10-K_0000789570_000078957026000018:ITEM7_LIQUIDITY:P0032]. The company also has significant cash commitments to fund MGM Osaka of approximately JPY356.9 billion (approximately $2.3 billion as of December 31, 2025) on a quarterly basis through 2028, with a portion expected to be funded in 2026 using proceeds from the senior secured yen credit facility [@span:s:10-K_0000789570_000078957026000018:ITEM7_LIQUIDITY:P0033].",
+      "cited_cell_ids": [],
+      "cited_span_ids": [
+        "s:10-K_0000789570_000078957026000018:ITEM7_LIQUIDITY:P0032",
+        "s:10-K_0000789570_000078957026000018:ITEM7_LIQUIDITY:P0033"
+      ],
+      "cited_metric_ids": [],
+      "trust_tier": "UNVERIFIED_WITHHELD",
+      "conflicts": [],
+      "repair_traces": [
+        {
+          "trace_id": "rt:LR4:t0:01",
+          "turn_index": 0,
+          "target_claim_id": "LR4",
+          "violation_code": "SMUGGLED_NUMBER",
+          "offending_fragment": "9 billion",
+          "deterministic_hint": null,
+          "candidate_refs": [],
+          "repair_triggered": false,
+          "post_repair_outcome": "WITHHELD"
+        }
+      ]
+    },
+    {
+      "claim_id": "LC1",
+      "module": "LEVERAGE_COVERAGE",
+      "prose_template": "Total principal debt outstanding was [@cell:c:10-K_0000789570_000078957026000018:T057:R17:C03] as of December 31, 2025, compared to [@cell:c:10-K_0000789570_000078957026000018:T057:R17:C08] in 2024, representing a net reduction of $143 million [@span:s:10-K_0000789570_000078957026000018:NOTE_DEBT:P0001]. Net debt of [@metric:m:10-K_0000789570_000078957026000018:m1] implies a total leverage ratio of [@metric:m:10-K_0000789570_000078957026000018:m2] based on 2025 operating income of [@cell:c:10-K_0000789570_000078957026000018:IX_IS:0030], indicating elevated leverage relative to operating cash generation [@span:s:10-K_0000789570_000078957026000018:NOTE_DEBT:P0001].",
+      "cited_cell_ids": [
+        "c:10-K_0000789570_000078957026000018:T057:R17:C03",
+        "c:10-K_0000789570_000078957026000018:T057:R17:C08",
+        "c:10-K_0000789570_000078957026000018:IX_IS:0030"
+      ],
+      "cited_span_ids": [
+        "s:10-K_0000789570_000078957026000018:NOTE_DEBT:P0001"
+      ],
+      "cited_metric_ids": [
+        "m:10-K_0000789570_000078957026000018:m1",
+        "m:10-K_0000789570_000078957026000018:m2"
+      ],
+      "trust_tier": "UNVERIFIED_WITHHELD",
+      "conflicts": [],
+      "repair_traces": [
+        {
+          "trace_id": "rt:LC1:t0:01",
+          "turn_index": 0,
+          "target_claim_id": "LC1",
+          "violation_code": "SMUGGLED_NUMBER",
+          "offending_fragment": "$143 million",
+          "deterministic_hint": null,
+          "candidate_refs": [],
+          "repair_triggered": false,
+          "post_repair_outcome": "WITHHELD"
+        }
+      ]
+    },
+    {
+      "claim_id": "LC2",
+      "module": "LEVERAGE_COVERAGE",
+      "prose_template": "Interest coverage remains constrained at [@metric:m:10-K_0000789570_000078957026000018:m3], with operating income of [@cell:c:10-K_0000789570_000078957026000018:IX_IS:0030] against total interest incurred of [@cell:c:10-K_0000789570_000078957026000018:T058:R04:C03] ([@cell:c:10-K_0000789570_000078957026000018:T058:R06:C03] net of capitalized interest) [@span:s:10-K_0000789570_000078957026000018:NOTE_DEBT:P0001]. The company's 2025 operating income declined from [@cell:c:10-K_0000789570_000078957026000018:IX_IS:0029] in 2024, reflecting a $489 million decrease year-over-year [@span:s:10-K_0000789570_000078957026000018:NOTE_DEBT:P0001].",
+      "cited_cell_ids": [
+        "c:10-K_0000789570_000078957026000018:IX_IS:0030",
+        "c:10-K_0000789570_000078957026000018:T058:R04:C03",
+        "c:10-K_0000789570_000078957026000018:T058:R06:C03",
+        "c:10-K_0000789570_000078957026000018:IX_IS:0029"
+      ],
+      "cited_span_ids": [
+        "s:10-K_0000789570_000078957026000018:NOTE_DEBT:P0001"
+      ],
+      "cited_metric_ids": [
+        "m:10-K_0000789570_000078957026000018:m3"
+      ],
+      "trust_tier": "UNVERIFIED_WITHHELD",
+      "conflicts": [],
+      "repair_traces": [
+        {
+          "trace_id": "rt:LC2:t0:01",
+          "turn_index": 0,
+          "target_claim_id": "LC2",
+          "violation_code": "SMUGGLED_NUMBER",
+          "offending_fragment": "$489 million",
+          "deterministic_hint": null,
+          "candidate_refs": [],
+          "repair_triggered": false,
+          "post_repair_outcome": "WITHHELD"
+        }
+      ]
+    },
+    {
+      "claim_id": "LC3",
+      "module": "LEVERAGE_COVERAGE",
+      "prose_template": "Debt-to-operating-income ratio stands at [@metric:m:10-K_0000789570_000078957026000018:m5], reflecting the company's elevated leverage profile [@span:s:10-K_0000789570_000078957026000018:NOTE_DEBT:P0001]. The company's long-term debt, net of unamortized discounts and issuance costs, was [@cell:c:10-K_0000789570_000078957026000018:T057:R19:C03] as of December 31, 2025, compared to [@cell:c:10-K_0000789570_000078957026000018:T057:R19:C08] in 2024 [@span:s:10-K_0000789570_000078957026000018:NOTE_DEBT:P0001].",
+      "cited_cell_ids": [
+        "c:10-K_0000789570_000078957026000018:T057:R19:C03",
+        "c:10-K_0000789570_000078957026000018:T057:R19:C08"
+      ],
+      "cited_span_ids": [
+        "s:10-K_0000789570_000078957026000018:NOTE_DEBT:P0001"
+      ],
+      "cited_metric_ids": [
+        "m:10-K_0000789570_000078957026000018:m5"
+      ],
+      "trust_tier": "DERIVED_AST",
+      "conflicts": [],
+      "repair_traces": []
+    },
+    {
+      "claim_id": "LC4",
+      "module": "LEVERAGE_COVERAGE",
+      "prose_template": "Operating lease liabilities of [@metric:m:10-K_0000789570_000078957026000018:m10] represent a material off-balance-sheet leverage component, with weighted average remaining lease terms of [@cell:c:10-K_0000789570_000078957026000018:T068:R17:C03] for operating leases at a [@cell:c:10-K_0000789570_000078957026000018:T068:R21:C03] discount rate [@span:s:10-K_0000789570_000078957026000018:NOTE_LEASES:P0015]. Finance lease liabilities total [@cell:c:10-K_0000789570_000078957026000018:T068:R14:C03], bringing total lease obligations to approximately [@cell:c:10-K_0000789570_000078957026000018:T068:R08:C03] [@span:s:10-K_0000789570_000078957026000018:NOTE_LEASES:P0015].",
+      "cited_cell_ids": [
+        "c:10-K_0000789570_000078957026000018:T068:R17:C03",
+        "c:10-K_0000789570_000078957026000018:T068:R21:C03",
+        "c:10-K_0000789570_000078957026000018:T068:R14:C03",
+        "c:10-K_0000789570_000078957026000018:T068:R08:C03"
+      ],
+      "cited_span_ids": [
+        "s:10-K_0000789570_000078957026000018:NOTE_LEASES:P0015"
+      ],
+      "cited_metric_ids": [
+        "m:10-K_0000789570_000078957026000018:m10"
+      ],
+      "trust_tier": "DERIVED_AST",
+      "conflicts": [],
+      "repair_traces": [
+        {
+          "trace_id": "rt:LC4:t0:01",
+          "turn_index": 0,
+          "target_claim_id": "LC4",
+          "violation_code": "SMUGGLED_NUMBER",
+          "offending_fragment": "23 years",
+          "deterministic_hint": "Unbound numeric literal '23 years' detected in prose. Replace it with a bound ledger handle from candidate_refs: [@c347].",
+          "candidate_refs": [
+            "c347"
+          ],
+          "repair_triggered": true,
+          "post_repair_outcome": "RESOLVED"
+        },
+        {
+          "trace_id": "rt:LC4:t0:02",
+          "turn_index": 0,
+          "target_claim_id": "LC4",
+          "violation_code": "SMUGGLED_NUMBER",
+          "offending_fragment": "7%",
+          "deterministic_hint": "Unbound numeric literal '7%' detected in prose. Replace it with a bound ledger handle from candidate_refs: [@c351], [@c352].",
+          "candidate_refs": [
+            "c351",
+            "c352"
+          ],
+          "repair_triggered": true,
+          "post_repair_outcome": "RESOLVED"
+        },
+        {
+          "trace_id": "rt:LC4:t0:03",
+          "turn_index": 0,
+          "target_claim_id": "LC4",
+          "violation_code": "SMUGGLED_NUMBER",
+          "offending_fragment": "$25.3 billion",
+          "deterministic_hint": null,
+          "candidate_refs": [],
+          "repair_triggered": false,
+          "post_repair_outcome": "RESOLVED"
+        }
+      ]
+    },
+    {
+      "claim_id": "CT1",
+      "module": "COVENANT_TRAPS",
+      "prose_template": "MGM China's revolving credit facility contains financial covenants requiring compliance with a maximum leverage ratio and a minimum interest coverage ratio [@span:s:10-K_0000789570_000078957026000018:NOTE_DEBT:P0008]. MGM China was in compliance with its credit facility covenants at December 31, 2025 [@span:s:10-K_0000789570_000078957026000018:NOTE_DEBT:P0008]. The senior secured credit facility is guaranteed by each of the Company's existing direct and indirect wholly-owned material domestic restricted subsidiaries, subject to certain exclusions [@span:s:10-K_0000789570_000078957026000018:NOTE_DEBT:P0004].",
+      "cited_cell_ids": [],
+      "cited_span_ids": [
+        "s:10-K_0000789570_000078957026000018:NOTE_DEBT:P0008",
+        "s:10-K_0000789570_000078957026000018:NOTE_DEBT:P0004"
+      ],
+      "cited_metric_ids": [],
+      "trust_tier": "DETERMINISTIC_EXACT",
+      "conflicts": [],
+      "repair_traces": []
+    },
+    {
+      "claim_id": "CT2",
+      "module": "COVENANT_TRAPS",
+      "prose_template": "Triple net lease agreements require MGM to comply with certain financial covenants; if not met, the company must maintain either cash security or letters of credit in favor of the landlord in amounts ranging from six months to two years of rent [@span:s:10-K_0000789570_000078957026000018:NOTE_LEASES:P0002]. The Bellagio lease, Mandalay Bay/MGM Grand Las Vegas lease, Aria/Vdara lease, and VICI lease collectively represent the majority of the company's [@cell:c:10-K_0000789570_000078957026000018:T069:R04:C08] annual rent obligation [@span:s:10-K_0000789570_000078957026000018:NOTE_LEASES:P0003], [@span:s:10-K_0000789570_000078957026000018:NOTE_LEASES:P0004], [@span:s:10-K_0000789570_000078957026000018:NOTE_LEASES:P0005], [@span:s:10-K_0000789570_000078957026000018:NOTE_LEASES:P0006].",
+      "cited_cell_ids": [
+        "c:10-K_0000789570_000078957026000018:T069:R04:C08"
+      ],
+      "cited_span_ids": [
+        "s:10-K_0000789570_000078957026000018:NOTE_LEASES:P0002",
+        "s:10-K_0000789570_000078957026000018:NOTE_LEASES:P0003",
+        "s:10-K_0000789570_000078957026000018:NOTE_LEASES:P0004",
+        "s:10-K_0000789570_000078957026000018:NOTE_LEASES:P0005",
+        "s:10-K_0000789570_000078957026000018:NOTE_LEASES:P0006"
+      ],
+      "cited_metric_ids": [],
+      "trust_tier": "DETERMINISTIC_EXACT",
+      "conflicts": [],
+      "repair_traces": [
+        {
+          "trace_id": "rt:CT2:t0:01",
+          "turn_index": 0,
+          "target_claim_id": "CT2",
+          "violation_code": "SMUGGLED_NUMBER",
+          "offending_fragment": "$1.8 billion",
+          "deterministic_hint": "Unbound numeric literal '$1.8 billion' detected in prose. Replace it with a bound ledger handle from candidate_refs: [@c356], [@c357].",
+          "candidate_refs": [
+            "c356",
+            "c357"
+          ],
+          "repair_triggered": true,
+          "post_repair_outcome": "RESOLVED"
+        }
+      ]
+    },
+    {
+      "claim_id": "CT3",
+      "module": "COVENANT_TRAPS",
+      "prose_template": "The senior secured yen credit facility, entered into in October 2025 with JPY54.2 billion (approximately [@cell:c:10-K_0000789570_000078957026000018:T057:R04:C03]) outstanding, contains customary representations, warranties, events of default, and positive and negative covenants [@span:s:10-K_0000789570_000078957026000018:NOTE_DEBT:P0005]. The facility is guaranteed by material domestic restricted subsidiaries and secured by a pledge of equity in certain domestic operating properties, subject to receipt of gaming approvals [@span:s:10-K_0000789570_000078957026000018:NOTE_DEBT:P0006]. Mandatory prepayments are required upon certain asset sale events [@span:s:10-K_0000789570_000078957026000018:NOTE_DEBT:P0006].",
+      "cited_cell_ids": [
+        "c:10-K_0000789570_000078957026000018:T057:R04:C03"
+      ],
+      "cited_span_ids": [
+        "s:10-K_0000789570_000078957026000018:NOTE_DEBT:P0005",
+        "s:10-K_0000789570_000078957026000018:NOTE_DEBT:P0006"
+      ],
+      "cited_metric_ids": [],
+      "trust_tier": "UNVERIFIED_WITHHELD",
+      "conflicts": [],
+      "repair_traces": [
+        {
+          "trace_id": "rt:CT3:t0:01",
+          "turn_index": 0,
+          "target_claim_id": "CT3",
+          "violation_code": "SMUGGLED_NUMBER",
+          "offending_fragment": "2 billion",
+          "deterministic_hint": "Unbound numeric literal '2 billion' detected in prose. Replace it with a bound ledger handle from candidate_refs: [@c1], [@c2], [@c22], [@c59], [@c63].",
+          "candidate_refs": [
+            "c1",
+            "c2",
+            "c22",
+            "c59",
+            "c63"
+          ],
+          "repair_triggered": true,
+          "post_repair_outcome": "STILL_FAILED"
+        },
+        {
+          "trace_id": "rt:CT3:t0:02",
+          "turn_index": 0,
+          "target_claim_id": "CT3",
+          "violation_code": "SMUGGLED_NUMBER",
+          "offending_fragment": "$347 million)",
+          "deterministic_hint": "Unbound numeric literal '$347 million)' detected in prose. Replace it with a bound ledger handle from candidate_refs: [@c275].",
+          "candidate_refs": [
+            "c275"
+          ],
+          "repair_triggered": true,
+          "post_repair_outcome": "STILL_FAILED"
+        },
+        {
+          "trace_id": "rt:CT3:t1:01",
+          "turn_index": 1,
+          "target_claim_id": "CT3",
+          "violation_code": "SMUGGLED_NUMBER",
+          "offending_fragment": "2 billion",
+          "deterministic_hint": "Unbound numeric literal '2 billion' detected in prose. Replace it with a bound ledger handle from candidate_refs: [@c1], [@c2], [@c22], [@c59], [@c63].",
+          "candidate_refs": [
+            "c1",
+            "c2",
+            "c22",
+            "c59",
+            "c63"
+          ],
+          "repair_triggered": false,
+          "post_repair_outcome": "STILL_FAILED"
+        }
+      ]
+    },
+    {
+      "claim_id": "CT4",
+      "module": "COVENANT_TRAPS",
+      "prose_template": "MGM Grand Paradise holds MGM Macau and MGM Cotai land concession contracts with the Macau government, each with an initial 25-year term ending in April 2031 and January 2038, respectively, with renewal rights for further [@cell:c:10-K_0000789570_000078957026000018:T068:R22:C03]-year periods [@span:s:10-K_0000789570_000078957026000018:NOTE_LEASES:P0010], [@span:s:10-K_0000789570_000078957026000018:NOTE_LEASES:P0011]. The company has committed to investment in gaming and non-gaming projects and development of international tourist markets pursuant to its gaming concession [@span:s:10-K_0000789570_000078957026000018:ITEM7_LIQUIDITY:P0032]. Detailed indenture terms, basket caps, and leverage maintenance exceptions are contained in Exhibits 10.14, 10.16, 10.43.5, and 10.43.6, which were excluded from this analysis per NotReadManifest scope limitations [@span:s:10-K_0000789570_000078957026000018:NOTE_DEBT:P0001].",
+      "cited_cell_ids": [
+        "c:10-K_0000789570_000078957026000018:T068:R22:C03"
+      ],
+      "cited_span_ids": [
+        "s:10-K_0000789570_000078957026000018:NOTE_LEASES:P0010",
+        "s:10-K_0000789570_000078957026000018:NOTE_LEASES:P0011",
+        "s:10-K_0000789570_000078957026000018:ITEM7_LIQUIDITY:P0032",
+        "s:10-K_0000789570_000078957026000018:NOTE_DEBT:P0001"
+      ],
+      "cited_metric_ids": [],
+      "trust_tier": "UNVERIFIED_WITHHELD",
+      "conflicts": [],
+      "repair_traces": [
+        {
+          "trace_id": "rt:CT4:t0:01",
+          "turn_index": 0,
+          "target_claim_id": "CT4",
+          "violation_code": "SMUGGLED_NUMBER",
+          "offending_fragment": "10.16",
+          "deterministic_hint": null,
+          "candidate_refs": [],
+          "repair_triggered": false,
+          "post_repair_outcome": "STILL_FAILED"
+        },
+        {
+          "trace_id": "rt:CT4:t0:02",
+          "turn_index": 0,
+          "target_claim_id": "CT4",
+          "violation_code": "SMUGGLED_NUMBER",
+          "offending_fragment": "10.43",
+          "deterministic_hint": null,
+          "candidate_refs": [],
+          "repair_triggered": false,
+          "post_repair_outcome": "STILL_FAILED"
+        },
+        {
+          "trace_id": "rt:CT4:t0:03",
+          "turn_index": 0,
+          "target_claim_id": "CT4",
+          "violation_code": "SMUGGLED_NUMBER",
+          "offending_fragment": "5",
+          "deterministic_hint": null,
+          "candidate_refs": [],
+          "repair_triggered": false,
+          "post_repair_outcome": "STILL_FAILED"
+        },
+        {
+          "trace_id": "rt:CT4:t0:04",
+          "turn_index": 0,
+          "target_claim_id": "CT4",
+          "violation_code": "SMUGGLED_NUMBER",
+          "offending_fragment": "10.43",
+          "deterministic_hint": null,
+          "candidate_refs": [],
+          "repair_triggered": false,
+          "post_repair_outcome": "STILL_FAILED"
+        },
+        {
+          "trace_id": "rt:CT4:t0:05",
+          "turn_index": 0,
+          "target_claim_id": "CT4",
+          "violation_code": "SMUGGLED_NUMBER",
+          "offending_fragment": "6",
+          "deterministic_hint": "Unbound numeric literal '6' detected in prose. Replace it with a bound ledger handle from candidate_refs: [@c353], [@c354].",
+          "candidate_refs": [
+            "c353",
+            "c354"
+          ],
+          "repair_triggered": true,
+          "post_repair_outcome": "STILL_FAILED"
+        },
+        {
+          "trace_id": "rt:CT4:t1:01",
+          "turn_index": 1,
+          "target_claim_id": "CT4",
+          "violation_code": "SMUGGLED_NUMBER",
+          "offending_fragment": "10.16",
+          "deterministic_hint": null,
+          "candidate_refs": [],
+          "repair_triggered": false,
+          "post_repair_outcome": "STILL_FAILED"
+        },
+        {
+          "trace_id": "rt:CT4:t1:02",
+          "turn_index": 1,
+          "target_claim_id": "CT4",
+          "violation_code": "SMUGGLED_NUMBER",
+          "offending_fragment": "10.43",
+          "deterministic_hint": null,
+          "candidate_refs": [],
+          "repair_triggered": false,
+          "post_repair_outcome": "STILL_FAILED"
+        },
+        {
+          "trace_id": "rt:CT4:t1:03",
+          "turn_index": 1,
+          "target_claim_id": "CT4",
+          "violation_code": "SMUGGLED_NUMBER",
+          "offending_fragment": "5",
+          "deterministic_hint": null,
+          "candidate_refs": [],
+          "repair_triggered": false,
+          "post_repair_outcome": "STILL_FAILED"
+        },
+        {
+          "trace_id": "rt:CT4:t1:04",
+          "turn_index": 1,
+          "target_claim_id": "CT4",
+          "violation_code": "SMUGGLED_NUMBER",
+          "offending_fragment": "10.43",
+          "deterministic_hint": null,
+          "candidate_refs": [],
+          "repair_triggered": false,
+          "post_repair_outcome": "STILL_FAILED"
+        },
+        {
+          "trace_id": "rt:CT4:t1:05",
+          "turn_index": 1,
+          "target_claim_id": "CT4",
+          "violation_code": "SMUGGLED_NUMBER",
+          "offending_fragment": "6",
+          "deterministic_hint": "Unbound numeric literal '6' detected in prose. Replace it with a bound ledger handle from candidate_refs: [@c353], [@c354].",
+          "candidate_refs": [
+            "c353",
+            "c354"
+          ],
+          "repair_triggered": false,
+          "post_repair_outcome": "STILL_FAILED"
+        }
+      ]
+    }
+  ],
+  "final_metrics": {
+    "m:10-K_0000789570_000078957026000018:m1": {
+      "metric_id": "m:10-K_0000789570_000078957026000018:m1",
+      "label": "Net Debt",
+      "basis": "GAAP",
+      "formula_expr": "total_debt - cash",
+      "operands": {
+        "total_debt": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0000789570_000078957026000018:T057:R17:C03"
+        },
+        "cash": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0000789570_000078957026000018:IX_BS:0002"
+        }
+      },
+      "result_unit": "USD",
+      "computed_decimal": "4197333000",
+      "claimed_display": "$4,197.3M",
+      "verification_status": "VERIFIED"
+    },
+    "m:10-K_0000789570_000078957026000018:m10": {
+      "metric_id": "m:10-K_0000789570_000078957026000018:m10",
+      "label": "Total Operating Lease Liabilities",
+      "basis": "GAAP",
+      "formula_expr": "op_lease_liab",
+      "operands": {
+        "op_lease_liab": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0000789570_000078957026000018:T068:R08:C03"
+        }
+      },
+      "result_unit": "USD",
+      "computed_decimal": "25068747000",
+      "claimed_display": "$25,068.7M",
+      "verification_status": "VERIFIED"
+    },
+    "m:10-K_0000789570_000078957026000018:m11": {
+      "metric_id": "m:10-K_0000789570_000078957026000018:m11",
+      "label": "Unrestricted Cash",
+      "basis": "GAAP",
+      "formula_expr": "cash",
+      "operands": {
+        "cash": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0000789570_000078957026000018:IX_BS:0002"
+        }
+      },
+      "result_unit": "USD",
+      "computed_decimal": "2062994000",
+      "claimed_display": "$2,063.0M",
+      "verification_status": "VERIFIED"
+    },
+    "m:10-K_0000789570_000078957026000018:m12": {
+      "metric_id": "m:10-K_0000789570_000078957026000018:m12",
+      "label": "Revolver Availability (MGM China)",
+      "basis": "NON_GAAP_MANAGEMENT",
+      "formula_expr": "revolver_capacity - revolver_drawn",
+      "operands": {
+        "revolver_capacity": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0000789570_000078957026000018:T057:R05:C03"
+        },
+        "revolver_drawn": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0000789570_000078957026000018:T057:R05:C03"
+        }
+      },
+      "result_unit": "USD",
+      "computed_decimal": "0",
+      "claimed_display": "$488.2M",
+      "verification_status": "MATH_MISMATCH"
+    },
+    "m:10-K_0000789570_000078957026000018:m2": {
+      "metric_id": "m:10-K_0000789570_000078957026000018:m2",
+      "label": "Total Leverage (Net Debt / Operating Income)",
+      "basis": "ANALYST_BRIDGE",
+      "formula_expr": "net_debt / op_income",
+      "operands": {
+        "net_debt": {
+          "ref_type": "METRIC",
+          "ref_id": "m:10-K_0000789570_000078957026000018:m1"
+        },
+        "op_income": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0000789570_000078957026000018:IX_IS:0030"
+        }
+      },
+      "result_unit": "RATIO",
+      "computed_decimal": "4.189875022460021162331050730",
+      "claimed_display": "4.2x",
+      "verification_status": "VERIFIED"
+    },
+    "m:10-K_0000789570_000078957026000018:m3": {
+      "metric_id": "m:10-K_0000789570_000078957026000018:m3",
+      "label": "Interest Coverage (Operating Income / Interest Expense)",
+      "basis": "GAAP",
+      "formula_expr": "op_income / interest_exp",
+      "operands": {
+        "op_income": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0000789570_000078957026000018:IX_IS:0030"
+        },
+        "interest_exp": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0000789570_000078957026000018:T058:R06:C03"
+        }
+      },
+      "result_unit": "RATIO",
+      "computed_decimal": "2.390643419991313519885834833",
+      "claimed_display": "2.4x",
+      "verification_status": "VERIFIED"
+    },
+    "m:10-K_0000789570_000078957026000018:m4": {
+      "metric_id": "m:10-K_0000789570_000078957026000018:m4",
+      "label": "Free Cash Flow (Operating CF - Capex)",
+      "basis": "GAAP",
+      "formula_expr": "op_cf - capex",
+      "operands": {
+        "op_cf": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0000789570_000078957026000018:IX_CF:0063"
+        },
+        "capex": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0000789570_000078957026000018:IX_CF:0066"
+        }
+      },
+      "result_unit": "USD",
+      "computed_decimal": "1460451000",
+      "claimed_display": "$1,460.5M",
+      "verification_status": "VERIFIED"
+    },
+    "m:10-K_0000789570_000078957026000018:m5": {
+      "metric_id": "m:10-K_0000789570_000078957026000018:m5",
+      "label": "Debt / Operating Income",
+      "basis": "ANALYST_BRIDGE",
+      "formula_expr": "total_debt / op_income",
+      "operands": {
+        "total_debt": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0000789570_000078957026000018:T057:R17:C03"
+        },
+        "op_income": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0000789570_000078957026000018:IX_IS:0030"
+        }
+      },
+      "result_unit": "RATIO",
+      "computed_decimal": "6.249203417916109325400786600",
+      "claimed_display": "6.2x",
+      "verification_status": "VERIFIED"
+    },
+    "m:10-K_0000789570_000078957026000018:m6": {
+      "metric_id": "m:10-K_0000789570_000078957026000018:m6",
+      "label": "Current Ratio",
+      "basis": "GAAP",
+      "formula_expr": "current_assets / current_liab",
+      "operands": {
+        "current_assets": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0000789570_000078957026000018:IX_BS:0014"
+        },
+        "current_liab": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0000789570_000078957026000018:IX_BS:0041"
+        }
+      },
+      "result_unit": "RATIO",
+      "computed_decimal": "1.233568339461183842064037343",
+      "claimed_display": "1.2x",
+      "verification_status": "VERIFIED"
+    },
+    "m:10-K_0000789570_000078957026000018:m7": {
+      "metric_id": "m:10-K_0000789570_000078957026000018:m7",
+      "label": "2026 Debt Maturity",
+      "basis": "GAAP",
+      "formula_expr": "debt_2026",
+      "operands": {
+        "debt_2026": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0000789570_000078957026000018:T059:R02:C03"
+        }
+      },
+      "result_unit": "USD",
+      "computed_decimal": "1150000000",
+      "claimed_display": "$1,150.0M",
+      "verification_status": "VERIFIED"
+    },
+    "m:10-K_0000789570_000078957026000018:m8": {
+      "metric_id": "m:10-K_0000789570_000078957026000018:m8",
+      "label": "2027 Debt Maturity",
+      "basis": "GAAP",
+      "formula_expr": "debt_2027",
+      "operands": {
+        "debt_2027": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0000789570_000078957026000018:T059:R03:C03"
+        }
+      },
+      "result_unit": "USD",
+      "computed_decimal": "1425000000",
+      "claimed_display": "$1,425.0M",
+      "verification_status": "VERIFIED"
+    },
+    "m:10-K_0000789570_000078957026000018:m9": {
+      "metric_id": "m:10-K_0000789570_000078957026000018:m9",
+      "label": "Operating Lease Obligations (2026)",
+      "basis": "GAAP",
+      "formula_expr": "op_lease_2026",
+      "operands": {
+        "op_lease_2026": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0000789570_000078957026000018:T070:R03:C03"
+        }
+      },
+      "result_unit": "USD",
+      "computed_decimal": "1878845000",
+      "claimed_display": "$1,878.8M",
+      "verification_status": "VERIFIED"
+    }
+  },
+  "redaction_records": [
+    {
+      "claim_id": "MW1",
+      "retained_sentences": 1,
+      "redacted_sentences": 1,
+      "redacted_prose": "MGM faces a material near-term maturity wall with [@m7] due in 2026, followed by [@m8] due in 2027, representing cumulative principal repayment obligations of [@c318] over the next two years per the debt maturity schedule [@s53] [REDACTED]"
+    },
+    {
+      "claim_id": "MW2",
+      "retained_sentences": 2,
+      "redacted_sentences": 0,
+      "redacted_prose": "In June 2025, MGM China repaid [@c278] of 5.25% notes due 2025 using borrowings under its revolving credit facility [@s49], demonstrating active refinancing activity. The company's debt maturity profile shows [@c314] due in 2028, [@c315] due in 2029, and [@c316] due in 2030, with [@c317] due thereafter [@s53]."
+    },
+    {
+      "claim_id": "MW3",
+      "retained_sentences": 1,
+      "redacted_sentences": 1,
+      "redacted_prose": "[REDACTED] These triple net lease obligations are non-cancellable and require annual escalators [@s55]"
+    },
+    {
+      "claim_id": "LR1",
+      "retained_sentences": 0,
+      "redacted_sentences": 2,
+      "redacted_prose": "[REDACTED] [REDACTED]"
+    },
+    {
+      "claim_id": "LR2",
+      "retained_sentences": 2,
+      "redacted_sentences": 0,
+      "redacted_prose": "Operating cash flow generation remains solid at [@c133] for 2025 compared to [@c132] in 2024, supporting debt service and capital deployment [@s3]. Free cash flow of [@m4] after capital expenditures of [@c136] provides a liquidity cushion, though the company deployed [@c178] for share repurchases and [@c175] to noncontrolling interests in 2025 [@s9]."
+    },
+    {
+      "claim_id": "LR3",
+      "retained_sentences": 1,
+      "redacted_sentences": 1,
+      "redacted_prose": "[REDACTED] Annual contractual cash rent payments to landlords are $1.8 billion over the next twelve months under triple net lease agreements, subject to annual escalators and additional costs for real estate taxes, insurance, and utilities [@s31]"
+    },
+    {
+      "claim_id": "LR4",
+      "retained_sentences": 1,
+      "redacted_sentences": 1,
+      "redacted_prose": "Planned capital expenditures for 2026 are approximately $950 million to $1.05 billion on a consolidated basis, of which $190 million to $240 million relates to MGM China [@s32] [REDACTED]"
+    },
+    {
+      "claim_id": "LC1",
+      "retained_sentences": 1,
+      "redacted_sentences": 1,
+      "redacted_prose": "[REDACTED] Net debt of [@m1] implies a total leverage ratio of [@m2] based on 2025 operating income of [@c226], indicating elevated leverage relative to operating cash generation [@s38]"
+    },
+    {
+      "claim_id": "LC2",
+      "retained_sentences": 1,
+      "redacted_sentences": 1,
+      "redacted_prose": "Interest coverage remains constrained at [@m3], with operating income of [@c226] against total interest incurred of [@c303] ([@c309] net of capitalized interest) [@s38] [REDACTED]"
+    },
+    {
+      "claim_id": "LC3",
+      "retained_sentences": 2,
+      "redacted_sentences": 0,
+      "redacted_prose": "Debt-to-operating-income ratio stands at [@m5], reflecting the company's elevated leverage profile [@s38]. The company's long-term debt, net of unamortized discounts and issuance costs, was [@c301] as of December 31, 2025, compared to [@c302] in 2024 [@s38]."
+    },
+    {
+      "claim_id": "LC4",
+      "retained_sentences": 0,
+      "redacted_sentences": 2,
+      "redacted_prose": "[REDACTED] [REDACTED]"
+    },
+    {
+      "claim_id": "CT1",
+      "retained_sentences": 3,
+      "redacted_sentences": 0,
+      "redacted_prose": "MGM China's revolving credit facility contains financial covenants requiring compliance with a maximum leverage ratio and a minimum interest coverage ratio [@s45]. MGM China was in compliance with its credit facility covenants at December 31, 2025 [@s45]. The senior secured credit facility is guaranteed by each of the Company's existing direct and indirect wholly-owned material domestic restricted subsidiaries, subject to certain exclusions [@s41]."
+    },
+    {
+      "claim_id": "CT2",
+      "retained_sentences": 1,
+      "redacted_sentences": 1,
+      "redacted_prose": "Triple net lease agreements require MGM to comply with certain financial covenants; if not met, the company must maintain either cash security or letters of credit in favor of the landlord in amounts ranging from six months to two years of rent [@s55] [REDACTED]"
+    },
+    {
+      "claim_id": "CT3",
+      "retained_sentences": 2,
+      "redacted_sentences": 1,
+      "redacted_prose": "[REDACTED] The facility is guaranteed by material domestic restricted subsidiaries and secured by a pledge of equity in certain domestic operating properties, subject to receipt of gaming approvals [@s43] Mandatory prepayments are required upon certain asset sale events [@s43]"
+    },
+    {
+      "claim_id": "CT4",
+      "retained_sentences": 1,
+      "redacted_sentences": 2,
+      "redacted_prose": "[REDACTED] The company has committed to investment in gaming and non-gaming projects and development of international tourist markets pursuant to its gaming concession [@s32] [REDACTED]"
+    }
+  ]
+}

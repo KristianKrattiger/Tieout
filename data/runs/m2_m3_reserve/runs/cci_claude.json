@@ -1,0 +1,915 @@
+{
+  "status": "ok",
+  "ticker": "CCI",
+  "cik": "0001051470",
+  "issuer_name": "CROWN CASTLE INC.",
+  "provider": "claude",
+  "model": "claude-haiku-4-5",
+  "rendered": {
+    "char_count": 71845,
+    "approx_tokens": 17961,
+    "track_a_tables": 3,
+    "track_b_tables": 11,
+    "cell_count": 513,
+    "span_count": 131,
+    "not_read_count": 13
+  },
+  "telemetry": {
+    "turn0_in_tokens": 23506,
+    "turn0_out_tokens": 4013,
+    "turn0_latency_ms": 37409,
+    "turn1_in_tokens": 5465,
+    "turn1_out_tokens": 1146,
+    "turn1_latency_ms": 11259,
+    "total_in_tokens": 28971,
+    "total_out_tokens": 5159,
+    "total_latency_ms": 48668,
+    "est_cost_usd": 0.043813
+  },
+  "metrics_summary": {
+    "turn0_claims_total": 16,
+    "turn0_passed": 10,
+    "turn0_pass_pct": 62.5,
+    "turn0_violations": {
+      "SMUGGLED_NUMBER": 7,
+      "UNGROUNDED_ENTITY": 1
+    },
+    "d_only_triggered": 4,
+    "repair_called": true,
+    "turn1_rescued": 1,
+    "turn1_rescue_pct": 25.0,
+    "final_claims_total": 16,
+    "final_admitted": 11,
+    "final_admitted_pct": 68.75,
+    "final_tiers": {
+      "DERIVED_AST": 4,
+      "DETERMINISTIC_EXACT": 6,
+      "UNVERIFIED_WITHHELD": 5,
+      "CONFLICT_FLAGGED": 1
+    },
+    "conflict_flagged_count": 1,
+    "redaction_claim_retention_pct": 62.5,
+    "redaction_sentence_retention_pct": 79.49,
+    "redaction_total_sentences": 39,
+    "redaction_retained_sentences": 31,
+    "redaction_partially_redacted": 5,
+    "redaction_fully_redacted": 1,
+    "parse_warnings": [
+      "turn1: derived_metrics[3] has empty operands; skipped."
+    ]
+  },
+  "final_claims": [
+    {
+      "claim_id": "c1",
+      "module": "MATURITY_WALL",
+      "prose_template": "As of December 31, 2025, Crown Castle faces a significant near-term maturity wall with [@metric:m:10-K_0001051470_000105147026000016:m8] of debt scheduled to mature in 2026, consisting primarily of [@cell:c:10-K_0001051470_000105147026000016:T047:R10:C15] in Commercial Paper Notes, the 4.450%, 3.700%, and 1.050% senior unsecured notes due February, June, and July 2026, respectively, and principal payments on certain outstanding debt [@span:s:10-K_0001051470_000105147026000016:ITEM7_LIQUIDITY:P0003]. This represents [@metric:m:10-K_0001051470_000105147026000016:m7] of total debt outstanding [@cell:c:10-K_0001051470_000105147026000016:T011:R04:C03], creating substantial refinancing pressure in the near term.",
+      "cited_cell_ids": [
+        "c:10-K_0001051470_000105147026000016:T016:R03:C03",
+        "c:10-K_0001051470_000105147026000016:T047:R10:C15",
+        "c:10-K_0001051470_000105147026000016:T011:R04:C03",
+        "c:10-K_0001051470_000105147026000016:IX_BS:0044"
+      ],
+      "cited_span_ids": [
+        "s:10-K_0001051470_000105147026000016:ITEM7_LIQUIDITY:P0003"
+      ],
+      "cited_metric_ids": [
+        "m:10-K_0001051470_000105147026000016:m8",
+        "m:10-K_0001051470_000105147026000016:m7"
+      ],
+      "trust_tier": "DERIVED_AST",
+      "conflicts": [],
+      "repair_traces": []
+    },
+    {
+      "claim_id": "c2",
+      "module": "MATURITY_WALL",
+      "prose_template": "The Tower Revenue Notes, Series 2018-2 carry an anticipated repayment date of 2028 with a principal amount of [@cell:c:10-K_0001051470_000105147026000016:T047:R05:C15]. If not repaid by the anticipated repayment date, the interest rate increases by approximately 5% per annum and monthly principal payments commence using Excess Cash Flow [@span:s:10-K_0001051470_000105147026000016:ITEM7_LIQUIDITY:P0048]. The full year 2025 Excess Cash Flow of the issuers was approximately [@cell:c:10-K_0001051470_000105147026000016:IX_BS:0043], providing some cushion but creating a material refinancing obligation.",
+      "cited_cell_ids": [
+        "c:10-K_0001051470_000105147026000016:T047:R05:C15",
+        "c:10-K_0001051470_000105147026000016:IX_BS:0043"
+      ],
+      "cited_span_ids": [
+        "s:10-K_0001051470_000105147026000016:ITEM7_LIQUIDITY:P0048"
+      ],
+      "cited_metric_ids": [],
+      "trust_tier": "DETERMINISTIC_EXACT",
+      "conflicts": [],
+      "repair_traces": [
+        {
+          "trace_id": "rt:c2:t0:01",
+          "turn_index": 0,
+          "target_claim_id": "c2",
+          "violation_code": "SMUGGLED_NUMBER",
+          "offending_fragment": "$1.0 billion",
+          "deterministic_hint": "Unbound numeric literal '$1.0 billion' detected in prose. Replace it with a bound ledger handle from candidate_refs: [@c15], [@c16], [@c25], [@c26], [@c43].",
+          "candidate_refs": [
+            "c15",
+            "c16",
+            "c25",
+            "c26",
+            "c43"
+          ],
+          "repair_triggered": true,
+          "post_repair_outcome": "RESOLVED"
+        }
+      ]
+    },
+    {
+      "claim_id": "c3",
+      "module": "MATURITY_WALL",
+      "prose_template": "Beyond 2026, Crown Castle has material debt maturities of [@cell:c:10-K_0001051470_000105147026000016:T016:R03:C08] in 2027, [@cell:c:10-K_0001051470_000105147026000016:T016:R03:C13] in 2028, [@cell:c:10-K_0001051470_000105147026000016:T016:R03:C18] in 2029, and [@cell:c:10-K_0001051470_000105147026000016:T016:R03:C23] in 2030, with [@cell:c:10-K_0001051470_000105147026000016:T016:R03:C28] maturing thereafter [@span:s:10-K_0001051470_000105147026000016:ITEM7_LIQUIDITY:P0046]. The company's debt maturity profile is relatively laddered, but the concentration of [@metric:m:10-K_0001051470_000105147026000016:m8] due in 2026 creates near-term refinancing risk.",
+      "cited_cell_ids": [
+        "c:10-K_0001051470_000105147026000016:T016:R03:C08",
+        "c:10-K_0001051470_000105147026000016:T016:R03:C13",
+        "c:10-K_0001051470_000105147026000016:T016:R03:C18",
+        "c:10-K_0001051470_000105147026000016:T016:R03:C23",
+        "c:10-K_0001051470_000105147026000016:T016:R03:C28"
+      ],
+      "cited_span_ids": [
+        "s:10-K_0001051470_000105147026000016:ITEM7_LIQUIDITY:P0046"
+      ],
+      "cited_metric_ids": [
+        "m:10-K_0001051470_000105147026000016:m8"
+      ],
+      "trust_tier": "DERIVED_AST",
+      "conflicts": [],
+      "repair_traces": []
+    },
+    {
+      "claim_id": "c4",
+      "module": "MATURITY_WALL",
+      "prose_template": "In May 2025, Crown Castle repaid in full the Tower Revenue Notes, Series 2015-2 with a principal amount of [@cell:c:10-K_0001051470_000105147026000016:T047:R04:C20] on the anticipated repayment date [@span:s:10-K_0001051470_000105147026000016:NOTE_DEBT:P0003]. This demonstrates the company's ability to refinance maturing securitized debt, though the 2026 maturity wall remains substantial.",
+      "cited_cell_ids": [
+        "c:10-K_0001051470_000105147026000016:T047:R04:C20"
+      ],
+      "cited_span_ids": [
+        "s:10-K_0001051470_000105147026000016:NOTE_DEBT:P0003"
+      ],
+      "cited_metric_ids": [],
+      "trust_tier": "DETERMINISTIC_EXACT",
+      "conflicts": [],
+      "repair_traces": []
+    },
+    {
+      "claim_id": "l1",
+      "module": "LIQUIDITY_RUNWAY",
+      "prose_template": "As of December 31, 2025, Crown Castle's total liquidity position comprised [@cell:c:10-K_0001051470_000105147026000016:T011:R02:C03] in cash and restricted cash equivalents and [@cell:c:10-K_0001051470_000105147026000016:T011:R03:C03] in undrawn 2016 Revolver availability, providing [@metric:m:10-K_0001051470_000105147026000016:m6] of total liquidity [@span:s:10-K_0001051470_000105147026000016:ITEM7_LIQUIDITY:P0005]. This liquidity must support [@metric:m:10-K_0001051470_000105147026000016:m8] of debt maturities in 2026 and ongoing operating needs.",
+      "cited_cell_ids": [
+        "c:10-K_0001051470_000105147026000016:T011:R02:C03",
+        "c:10-K_0001051470_000105147026000016:T011:R03:C03"
+      ],
+      "cited_span_ids": [
+        "s:10-K_0001051470_000105147026000016:ITEM7_LIQUIDITY:P0005"
+      ],
+      "cited_metric_ids": [
+        "m:10-K_0001051470_000105147026000016:m6",
+        "m:10-K_0001051470_000105147026000016:m8"
+      ],
+      "trust_tier": "DERIVED_AST",
+      "conflicts": [],
+      "repair_traces": []
+    },
+    {
+      "claim_id": "l2",
+      "module": "LIQUIDITY_RUNWAY",
+      "prose_template": "Operating cash flow for 2025 was [@cell:c:10-K_0001051470_000105147026000016:T013:R03:C03], compared to [@cell:c:10-K_0001051470_000105147026000016:T013:R03:C08] in 2024, representing a [@cell:c:10-K_0001051470_000105147026000016:T013:R03:C03] increase of $114 million [@span:s:10-K_0001051470_000105147026000016:ITEM7_LIQUIDITY:P0015]. After capital expenditures of [@cell:c:10-K_0001051470_000105147026000016:T014:R09:C03], the company generated [@metric:m:10-K_0001051470_000105147026000016:m5] of free cash flow, which was substantially deployed to dividends of [@cell:c:10-K_0001051470_000105147026000016:IX_CF:0099] and debt repurchases of [@cell:c:10-K_0001051470_000105147026000016:IX_CF:0081] [@span:s:10-K_0001051470_000105147026000016:ITEM7_LIQUIDITY:P0030], [@span:s:10-K_0001051470_000105147026000016:ITEM7_LIQUIDITY:P0031], [@span:s:10-K_0001051470_000105147026000016:ITEM7_LIQUIDITY:P0032].",
+      "cited_cell_ids": [
+        "c:10-K_0001051470_000105147026000016:T013:R03:C03",
+        "c:10-K_0001051470_000105147026000016:T013:R03:C08",
+        "c:10-K_0001051470_000105147026000016:T014:R09:C03",
+        "c:10-K_0001051470_000105147026000016:IX_CF:0099",
+        "c:10-K_0001051470_000105147026000016:IX_CF:0081"
+      ],
+      "cited_span_ids": [
+        "s:10-K_0001051470_000105147026000016:ITEM7_LIQUIDITY:P0015",
+        "s:10-K_0001051470_000105147026000016:ITEM7_LIQUIDITY:P0030",
+        "s:10-K_0001051470_000105147026000016:ITEM7_LIQUIDITY:P0031",
+        "s:10-K_0001051470_000105147026000016:ITEM7_LIQUIDITY:P0032"
+      ],
+      "cited_metric_ids": [
+        "m:10-K_0001051470_000105147026000016:m5"
+      ],
+      "trust_tier": "UNVERIFIED_WITHHELD",
+      "conflicts": [],
+      "repair_traces": [
+        {
+          "trace_id": "rt:l2:t0:01",
+          "turn_index": 0,
+          "target_claim_id": "l2",
+          "violation_code": "SMUGGLED_NUMBER",
+          "offending_fragment": "$114 million",
+          "deterministic_hint": null,
+          "candidate_refs": [],
+          "repair_triggered": false,
+          "post_repair_outcome": "WITHHELD"
+        }
+      ]
+    },
+    {
+      "claim_id": "l3",
+      "module": "LIQUIDITY_RUNWAY",
+      "prose_template": "The company maintains a Commercial Paper Program with [@cell:c:10-K_0001051470_000105147026000016:T047:R10:C15] outstanding as of December 31, 2025, and intends to maintain available commitments under the 2016 Revolver in an amount at least equal to the amount of Commercial Paper Notes outstanding [@span:s:10-K_0001051470_000105147026000016:NOTE_DEBT:P0024]. As of February 19, 2026, the company had [@cell:c:10-K_0001051470_000105147026000016:T047:R08:C15] outstanding under the 2016 Revolver and $5.2 billion in undrawn availability [@span:s:10-K_0001051470_000105147026000016:ITEM7_LIQUIDITY:P0042].",
+      "cited_cell_ids": [
+        "c:10-K_0001051470_000105147026000016:T047:R10:C15",
+        "c:10-K_0001051470_000105147026000016:T047:R08:C15"
+      ],
+      "cited_span_ids": [
+        "s:10-K_0001051470_000105147026000016:NOTE_DEBT:P0024",
+        "s:10-K_0001051470_000105147026000016:ITEM7_LIQUIDITY:P0042"
+      ],
+      "cited_metric_ids": [],
+      "trust_tier": "DETERMINISTIC_EXACT",
+      "conflicts": [],
+      "repair_traces": []
+    },
+    {
+      "claim_id": "l4",
+      "module": "LIQUIDITY_RUNWAY",
+      "prose_template": "Following the anticipated closure of the Strategic Fiber Transaction in the first half of 2026, Crown Castle expects to use proceeds to repurchase approximately $1 billion of shares and repay approximately $7 billion of debt [@span:s:10-K_0001051470_000105147026000016:ITEM7_LIQUIDITY:P0009]. The company does not expect that the absence of cash flows from the Fiber Business will have an adverse impact on liquidity, as the Fiber Business did not historically provide net liquidity due to significant discretionary capital expenditures [@span:s:10-K_0001051470_000105147026000016:ITEM7_LIQUIDITY:P0010].",
+      "cited_cell_ids": [],
+      "cited_span_ids": [
+        "s:10-K_0001051470_000105147026000016:ITEM7_LIQUIDITY:P0009",
+        "s:10-K_0001051470_000105147026000016:ITEM7_LIQUIDITY:P0010"
+      ],
+      "cited_metric_ids": [],
+      "trust_tier": "DETERMINISTIC_EXACT",
+      "conflicts": [],
+      "repair_traces": []
+    },
+    {
+      "claim_id": "lev1",
+      "module": "LEVERAGE_COVERAGE",
+      "prose_template": "As of December 31, 2025, Crown Castle's total debt and other obligations stood at [@cell:c:10-K_0001051470_000105147026000016:T011:R04:C03], with current maturities of [@cell:c:10-K_0001051470_000105147026000016:IX_BS:0044] and non-current debt of [@cell:c:10-K_0001051470_000105147026000016:IX_BS:0052]. Unrestricted cash of [@cell:c:10-K_0001051470_000105147026000016:IX_BS:0002] results in [@metric:m:10-K_0001051470_000105147026000016:m1] of net debt [@span:s:10-K_0001051470_000105147026000016:ITEM7_LIQUIDITY:P0005]. The company's leverage ratio of [@metric:m:10-K_0001051470_000105147026000016:m3] reflects elevated financial leverage relative to operating income of [@cell:c:10-K_0001051470_000105147026000016:IX_IS:0036].",
+      "cited_cell_ids": [
+        "c:10-K_0001051470_000105147026000016:T011:R04:C03",
+        "c:10-K_0001051470_000105147026000016:IX_BS:0044",
+        "c:10-K_0001051470_000105147026000016:IX_BS:0052",
+        "c:10-K_0001051470_000105147026000016:IX_BS:0002",
+        "c:10-K_0001051470_000105147026000016:IX_IS:0036"
+      ],
+      "cited_span_ids": [
+        "s:10-K_0001051470_000105147026000016:ITEM7_LIQUIDITY:P0005"
+      ],
+      "cited_metric_ids": [
+        "m:10-K_0001051470_000105147026000016:m1",
+        "m:10-K_0001051470_000105147026000016:m3"
+      ],
+      "trust_tier": "CONFLICT_FLAGGED",
+      "conflicts": [
+        {
+          "conflicting_ref_id": "c:10-K_0001051470_000105147026000016:IX_BS:0004",
+          "conflict_type": "TABLE_VS_PROSE_MISMATCH",
+          "summary": "Unrestricted Cash (Cash and cash equivalents) ($99.0M) differs from Total Cash & Restricted Cash (Restricted cash and cash equivalents) ($170.0M) by $71.0M (41.76%)."
+        }
+      ],
+      "repair_traces": []
+    },
+    {
+      "claim_id": "lev2",
+      "module": "LEVERAGE_COVERAGE",
+      "prose_template": "Operating income for 2025 was [@cell:c:10-K_0001051470_000105147026000016:IX_IS:0036], down from [@cell:c:10-K_0001051470_000105147026000016:IX_IS:0035] in 2024, while interest expense and amortization of deferred financing costs totaled [@cell:c:10-K_0001051470_000105147026000016:IX_IS:0039], up from [@cell:c:10-K_0001051470_000105147026000016:IX_IS:0038] in 2024. This results in an interest coverage ratio of [@metric:m:10-K_0001051470_000105147026000016:m4], indicating limited cushion for debt service [@span:s:10-K_0001051470_000105147026000016:ITEM7_LIQUIDITY:P0013].",
+      "cited_cell_ids": [
+        "c:10-K_0001051470_000105147026000016:IX_IS:0036",
+        "c:10-K_0001051470_000105147026000016:IX_IS:0035",
+        "c:10-K_0001051470_000105147026000016:IX_IS:0039",
+        "c:10-K_0001051470_000105147026000016:IX_IS:0038"
+      ],
+      "cited_span_ids": [
+        "s:10-K_0001051470_000105147026000016:ITEM7_LIQUIDITY:P0013"
+      ],
+      "cited_metric_ids": [
+        "m:10-K_0001051470_000105147026000016:m4"
+      ],
+      "trust_tier": "DERIVED_AST",
+      "conflicts": [],
+      "repair_traces": []
+    },
+    {
+      "claim_id": "lev3",
+      "module": "LEVERAGE_COVERAGE",
+      "prose_template": "Site rental revenues declined to [@cell:c:10-K_0001051470_000105147026000016:IX_IS:0003] in 2025 from [@cell:c:10-K_0001051470_000105147026000016:IX_IS:0002] in 2024, reflecting a [@metric:m:10-K_0001051470_000105147026000016:m12] decrease. Total net revenues were [@cell:c:10-K_0001051470_000105147026000016:IX_IS:0009] in 2025 versus [@cell:c:10-K_0001051470_000105147026000016:IX_IS:0008] in 2024. The company's GAAP operating income margin of approximately [@metric:m:10-K_0001051470_000105147026000016:m13] ([@cell:c:10-K_0001051470_000105147026000016:IX_IS:0036] / [@cell:c:10-K_0001051470_000105147026000016:IX_IS:0009]) provides some offset to high leverage, but revenue pressure is evident [@span:s:10-K_0001051470_000105147026000016:ITEM7_LIQUIDITY:P0001].",
+      "cited_cell_ids": [
+        "c:10-K_0001051470_000105147026000016:IX_IS:0003",
+        "c:10-K_0001051470_000105147026000016:IX_IS:0002",
+        "c:10-K_0001051470_000105147026000016:IX_IS:0009",
+        "c:10-K_0001051470_000105147026000016:IX_IS:0008",
+        "c:10-K_0001051470_000105147026000016:IX_IS:0036"
+      ],
+      "cited_span_ids": [
+        "s:10-K_0001051470_000105147026000016:ITEM7_LIQUIDITY:P0001"
+      ],
+      "cited_metric_ids": [
+        "m:10-K_0001051470_000105147026000016:m12",
+        "m:10-K_0001051470_000105147026000016:m13"
+      ],
+      "trust_tier": "UNVERIFIED_WITHHELD",
+      "conflicts": [],
+      "repair_traces": [
+        {
+          "trace_id": "rt:lev3:t0:01",
+          "turn_index": 0,
+          "target_claim_id": "lev3",
+          "violation_code": "UNGROUNDED_ENTITY",
+          "offending_fragment": "in 2025 -> c:10-K_0001051470_000105147026000016:IX_IS:0002",
+          "deterministic_hint": "Ungrounded entity or alias 'in 2025 -> c:10-K_0001051470_000105147026000016:IX_IS:0002': not found in cited CanonicalSpan text, cited TypedCell headers, or issuer aliases. Substitute the exact canonical term from the cited span_id or cite the span_id where the filing defines this alias. Canonical issuer terms: 'CROWN CASTLE INC.', 'CROWN CASTLE INC', 'CCI'.",
+          "candidate_refs": [],
+          "repair_triggered": true,
+          "post_repair_outcome": "STILL_FAILED"
+        },
+        {
+          "trace_id": "rt:lev3:t0:02",
+          "turn_index": 0,
+          "target_claim_id": "lev3",
+          "violation_code": "SMUGGLED_NUMBER",
+          "offending_fragment": "$219 million",
+          "deterministic_hint": null,
+          "candidate_refs": [],
+          "repair_triggered": false,
+          "post_repair_outcome": "STILL_FAILED"
+        },
+        {
+          "trace_id": "rt:lev3:t0:03",
+          "turn_index": 0,
+          "target_claim_id": "lev3",
+          "violation_code": "SMUGGLED_NUMBER",
+          "offending_fragment": "48.6%",
+          "deterministic_hint": null,
+          "candidate_refs": [],
+          "repair_triggered": false,
+          "post_repair_outcome": "STILL_FAILED"
+        },
+        {
+          "trace_id": "rt:lev3:t1:01",
+          "turn_index": 1,
+          "target_claim_id": "lev3",
+          "violation_code": "MATH_MISMATCH",
+          "offending_fragment": "($219M)",
+          "deterministic_hint": "Metric [m12] math mismatch: exact computed Decimal value is 219000000 (USD), which does not match claimed_display '($219M)' within half-ULP rounding. Correct claimed_display or fix the formula/operands.",
+          "candidate_refs": [
+            "m12"
+          ],
+          "repair_triggered": false,
+          "post_repair_outcome": "STILL_FAILED"
+        },
+        {
+          "trace_id": "rt:lev3:t1:02",
+          "turn_index": 1,
+          "target_claim_id": "lev3",
+          "violation_code": "MATH_MISMATCH",
+          "offending_fragment": "48.6%",
+          "deterministic_hint": "Metric [m13] math mismatch: exact computed Decimal value is 48.66322701688555347091932458 (PERCENT), which does not match claimed_display '48.6%' within half-ULP rounding. Correct claimed_display or fix the formula/operands.",
+          "candidate_refs": [
+            "m13"
+          ],
+          "repair_triggered": false,
+          "post_repair_outcome": "STILL_FAILED"
+        },
+        {
+          "trace_id": "rt:lev3:t1:03",
+          "turn_index": 1,
+          "target_claim_id": "lev3",
+          "violation_code": "UNGROUNDED_ENTITY",
+          "offending_fragment": "in 2025 -> c:10-K_0001051470_000105147026000016:IX_IS:0002",
+          "deterministic_hint": "Ungrounded entity or alias 'in 2025 -> c:10-K_0001051470_000105147026000016:IX_IS:0002': not found in cited CanonicalSpan text, cited TypedCell headers, or issuer aliases. Substitute the exact canonical term from the cited span_id or cite the span_id where the filing defines this alias. Canonical issuer terms: 'CROWN CASTLE INC.', 'CROWN CASTLE INC', 'CCI'.",
+          "candidate_refs": [],
+          "repair_triggered": false,
+          "post_repair_outcome": "STILL_FAILED"
+        }
+      ]
+    },
+    {
+      "claim_id": "lev4",
+      "module": "LEVERAGE_COVERAGE",
+      "prose_template": "Crown Castle's stockholders' equity (deficit) was [@metric:m:10-K_0001051470_000105147026000016:m10] as of December 31, 2025, compared to a deficit of [@cell:c:10-K_0001051470_000105147026000016:IX_BS:0070] at December 31, 2024, representing a deterioration of [@metric:m:10-K_0001051470_000105147026000016:m11]. This negative equity position reflects the company's capital allocation strategy prioritizing dividends and share repurchases over balance sheet strengthening [@span:s:10-K_0001051470_000105147026000016:ITEM7_LIQUIDITY:P0001].",
+      "cited_cell_ids": [
+        "c:10-K_0001051470_000105147026000016:IX_BS:0070"
+      ],
+      "cited_span_ids": [
+        "s:10-K_0001051470_000105147026000016:ITEM7_LIQUIDITY:P0001"
+      ],
+      "cited_metric_ids": [
+        "m:10-K_0001051470_000105147026000016:m10",
+        "m:10-K_0001051470_000105147026000016:m11"
+      ],
+      "trust_tier": "UNVERIFIED_WITHHELD",
+      "conflicts": [],
+      "repair_traces": [
+        {
+          "trace_id": "rt:lev4:t0:01",
+          "turn_index": 0,
+          "target_claim_id": "lev4",
+          "violation_code": "SMUGGLED_NUMBER",
+          "offending_fragment": "$1.5 billion",
+          "deterministic_hint": "Unbound numeric literal '$1.5 billion' detected in prose. Replace it with a bound ledger handle from candidate_refs: [@c57], [@c74], [@c143], [@c245], [@c254].",
+          "candidate_refs": [
+            "c57",
+            "c74",
+            "c143",
+            "c245",
+            "c254"
+          ],
+          "repair_triggered": true,
+          "post_repair_outcome": "STILL_FAILED"
+        },
+        {
+          "trace_id": "rt:lev4:t1:01",
+          "turn_index": 1,
+          "target_claim_id": "lev4",
+          "violation_code": "MATH_MISMATCH",
+          "offending_fragment": "($1,502M)",
+          "deterministic_hint": "Metric [m11] math mismatch: exact computed Decimal value is 1502000000 (USD), which does not match claimed_display '($1,502M)' within half-ULP rounding. Correct claimed_display or fix the formula/operands.",
+          "candidate_refs": [
+            "m11"
+          ],
+          "repair_triggered": false,
+          "post_repair_outcome": "STILL_FAILED"
+        }
+      ]
+    },
+    {
+      "claim_id": "cov1",
+      "module": "COVENANT_TRAPS",
+      "prose_template": "The 2016 Credit Agreement contains financial maintenance covenants, and Crown Castle is currently in compliance with these covenants [@span:s:10-K_0001051470_000105147026000016:ITEM7_LIQUIDITY:P0054]. The applicable ratios as of December 31, 2025 are disclosed in Item 7A, though specific threshold values are not detailed in the primary ledger [@span:s:10-K_0001051470_000105147026000016:ITEM7_LIQUIDITY:P0054], [@span:s:10-K_0001051470_000105147026000016:ITEM7_LIQUIDITY:P0055]. The company believes it will continue to comply with financial maintenance covenants based on current expectations [@span:s:10-K_0001051470_000105147026000016:ITEM7_LIQUIDITY:P0054].",
+      "cited_cell_ids": [],
+      "cited_span_ids": [
+        "s:10-K_0001051470_000105147026000016:ITEM7_LIQUIDITY:P0054",
+        "s:10-K_0001051470_000105147026000016:ITEM7_LIQUIDITY:P0055"
+      ],
+      "cited_metric_ids": [],
+      "trust_tier": "DETERMINISTIC_EXACT",
+      "conflicts": [],
+      "repair_traces": []
+    },
+    {
+      "claim_id": "cov2",
+      "module": "COVENANT_TRAPS",
+      "prose_template": "Certain debt agreements contain restrictive covenants that may limit Crown Castle's ability to incur additional debt and liens, purchase securities, make capital expenditures, dispose of assets, undertake transactions with affiliates, make other investments, pay dividends, or distribute excess cash flow [@span:s:10-K_0001051470_000105147026000016:NOTE_DEBT:P0014]. The Securitized Debt has covenants customary for rated securitizations, including provisions prohibiting the issuers from incurring additional indebtedness or further encumbering their assets [@span:s:10-K_0001051470_000105147026000016:NOTE_DEBT:P0034]. The company is currently in compliance with these covenants [@span:s:10-K_0001051470_000105147026000016:NOTE_DEBT:P0034].",
+      "cited_cell_ids": [],
+      "cited_span_ids": [
+        "s:10-K_0001051470_000105147026000016:NOTE_DEBT:P0014",
+        "s:10-K_0001051470_000105147026000016:NOTE_DEBT:P0034"
+      ],
+      "cited_metric_ids": [],
+      "trust_tier": "DETERMINISTIC_EXACT",
+      "conflicts": [],
+      "repair_traces": []
+    },
+    {
+      "claim_id": "cov3",
+      "module": "COVENANT_TRAPS",
+      "prose_template": "The Tower Revenue Notes, Series 2018-2 contain a Debt Service Coverage Ratio (DSCR) maintenance covenant. If the DSCR falls below a certain level, excess cash flow will be deposited into a reserve account instead of being released to the company [@span:s:10-K_0001051470_000105147026000016:NOTE_DEBT:P0033]. If the DSCR falls below a certain level for [@m14] consecutive quarters, all cash in the reserve account and future excess cash flows will be applied to prepay the debt [@span:s:10-K_0001051470_000105147026000016:NOTE_DEBT:P0033]. The company is currently in compliance with these covenants [@span:s:10-K_0001051470_000105147026000016:NOTE_DEBT:P0034].",
+      "cited_cell_ids": [],
+      "cited_span_ids": [
+        "s:10-K_0001051470_000105147026000016:NOTE_DEBT:P0033",
+        "s:10-K_0001051470_000105147026000016:NOTE_DEBT:P0034"
+      ],
+      "cited_metric_ids": [],
+      "trust_tier": "UNVERIFIED_WITHHELD",
+      "conflicts": [],
+      "repair_traces": [
+        {
+          "trace_id": "rt:cov3:t0:01",
+          "turn_index": 0,
+          "target_claim_id": "cov3",
+          "violation_code": "SMUGGLED_NUMBER",
+          "offending_fragment": "2",
+          "deterministic_hint": "Unbound numeric literal '2' detected in prose. Replace it with a bound ledger handle from candidate_refs: [@c262], [@c271], [@c413], [@c416], [@c419].",
+          "candidate_refs": [
+            "c262",
+            "c271",
+            "c413",
+            "c416",
+            "c419"
+          ],
+          "repair_triggered": true,
+          "post_repair_outcome": "STILL_FAILED"
+        },
+        {
+          "trace_id": "rt:cov3:t1:01",
+          "turn_index": 1,
+          "target_claim_id": "cov3",
+          "violation_code": "ID_UNKNOWN",
+          "offending_fragment": "m14",
+          "deterministic_hint": "Handle 'm14' does not exist in HandleAliasMap. Use a valid 'm' handle (count=13, e.g. m1..m13).",
+          "candidate_refs": [],
+          "repair_triggered": false,
+          "post_repair_outcome": "STILL_FAILED"
+        },
+        {
+          "trace_id": "rt:cov3:t1:02",
+          "turn_index": 1,
+          "target_claim_id": "cov3",
+          "violation_code": "ID_UNKNOWN",
+          "offending_fragment": "m14",
+          "deterministic_hint": "Handle 'm14' does not exist in HandleAliasMap. Use a valid 'm' handle (count=13, e.g. m1..m13).",
+          "candidate_refs": [],
+          "repair_triggered": false,
+          "post_repair_outcome": "STILL_FAILED"
+        },
+        {
+          "trace_id": "rt:cov3:t1:03",
+          "turn_index": 1,
+          "target_claim_id": "cov3",
+          "violation_code": "SMUGGLED_NUMBER",
+          "offending_fragment": "2",
+          "deterministic_hint": "Unbound numeric literal '2' detected in prose. Replace it with a bound ledger handle from candidate_refs: [@c262], [@c271], [@c413], [@c416], [@c419].",
+          "candidate_refs": [
+            "c262",
+            "c271",
+            "c413",
+            "c416",
+            "c419"
+          ],
+          "repair_triggered": false,
+          "post_repair_outcome": "STILL_FAILED"
+        }
+      ]
+    },
+    {
+      "claim_id": "cov4",
+      "module": "COVENANT_TRAPS",
+      "prose_template": "On January 12, 2026, Crown Castle delivered a notice of default and termination to DISH relating to the Master Lease Agreement as a result of DISH failing to make required payments and defaulting on its obligations [@span:s:10-K_0001051470_000105147026000016:NOTE_SUBSEQUENT:P0002]. The company asserts that DISH is obligated to pay all remaining payments owed, which total in excess of $3.5 billion [@span:s:10-K_0001051470_000105147026000016:NOTE_SUBSEQUENT:P0002]. As of December 31, 2025, the company had recorded approximately $50 million in receivables and $150 million in deferred site rental receivables related to DISH agreements [@span:s:10-K_0001051470_000105147026000016:NOTE_SUBSEQUENT:P0003]. This represents a material contingent liability and revenue recognition risk [@span:s:10-K_0001051470_000105147026000016:NOTE_SUBSEQUENT:P0003].",
+      "cited_cell_ids": [],
+      "cited_span_ids": [
+        "s:10-K_0001051470_000105147026000016:NOTE_SUBSEQUENT:P0002",
+        "s:10-K_0001051470_000105147026000016:NOTE_SUBSEQUENT:P0003"
+      ],
+      "cited_metric_ids": [],
+      "trust_tier": "UNVERIFIED_WITHHELD",
+      "conflicts": [],
+      "repair_traces": [
+        {
+          "trace_id": "rt:cov4:t0:01",
+          "turn_index": 0,
+          "target_claim_id": "cov4",
+          "violation_code": "SMUGGLED_NUMBER",
+          "offending_fragment": "$3.5 billion",
+          "deterministic_hint": null,
+          "candidate_refs": [],
+          "repair_triggered": false,
+          "post_repair_outcome": "WITHHELD"
+        }
+      ]
+    }
+  ],
+  "final_metrics": {
+    "m:10-K_0001051470_000105147026000016:m1": {
+      "metric_id": "m:10-K_0001051470_000105147026000016:m1",
+      "label": "Net Debt",
+      "basis": "GAAP",
+      "formula_expr": "total_debt - unrestricted_cash",
+      "operands": {
+        "total_debt": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0001051470_000105147026000016:T011:R04:C03"
+        },
+        "unrestricted_cash": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0001051470_000105147026000016:IX_BS:0002"
+        }
+      },
+      "result_unit": "USD",
+      "computed_decimal": "24238000000",
+      "claimed_display": "$24,238M",
+      "verification_status": "VERIFIED"
+    },
+    "m:10-K_0001051470_000105147026000016:m10": {
+      "metric_id": "m:10-K_0001051470_000105147026000016:m10",
+      "label": "Stockholders' Deficit",
+      "basis": "GAAP",
+      "formula_expr": "total_equity",
+      "operands": {
+        "total_equity": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0001051470_000105147026000016:IX_BS:0071"
+        }
+      },
+      "result_unit": "USD",
+      "computed_decimal": "-1635000000",
+      "claimed_display": "($1,635M)",
+      "verification_status": "VERIFIED"
+    },
+    "m:10-K_0001051470_000105147026000016:m11": {
+      "metric_id": "m:10-K_0001051470_000105147026000016:m11",
+      "label": "Equity Deterioration 2024-2025",
+      "basis": "GAAP",
+      "formula_expr": "c70 - c71",
+      "operands": {
+        "equity_2024": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0001051470_000105147026000016:IX_BS:0070"
+        },
+        "equity_2025": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0001051470_000105147026000016:IX_BS:0071"
+        }
+      },
+      "result_unit": "USD",
+      "computed_decimal": "1502000000",
+      "claimed_display": "($1,502M)",
+      "verification_status": "MATH_MISMATCH"
+    },
+    "m:10-K_0001051470_000105147026000016:m12": {
+      "metric_id": "m:10-K_0001051470_000105147026000016:m12",
+      "label": "Site Rental Revenue Decline 2024-2025",
+      "basis": "GAAP",
+      "formula_expr": "c183 - c184",
+      "operands": {
+        "site_rental_2024": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0001051470_000105147026000016:IX_IS:0002"
+        },
+        "site_rental_2025": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0001051470_000105147026000016:IX_IS:0003"
+        }
+      },
+      "result_unit": "USD",
+      "computed_decimal": "219000000",
+      "claimed_display": "($219M)",
+      "verification_status": "MATH_MISMATCH"
+    },
+    "m:10-K_0001051470_000105147026000016:m13": {
+      "metric_id": "m:10-K_0001051470_000105147026000016:m13",
+      "label": "Operating Income Margin 2025",
+      "basis": "GAAP",
+      "formula_expr": "c217 / c190",
+      "operands": {
+        "operating_income": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0001051470_000105147026000016:IX_IS:0036"
+        },
+        "total_revenues": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0001051470_000105147026000016:IX_IS:0009"
+        }
+      },
+      "result_unit": "PERCENT",
+      "computed_decimal": "48.66322701688555347091932458",
+      "claimed_display": "48.6%",
+      "verification_status": "MATH_MISMATCH"
+    },
+    "m:10-K_0001051470_000105147026000016:m2": {
+      "metric_id": "m:10-K_0001051470_000105147026000016:m2",
+      "label": "Total Debt (Current + Non-Current)",
+      "basis": "GAAP",
+      "formula_expr": "current_debt + noncurrent_debt",
+      "operands": {
+        "current_debt": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0001051470_000105147026000016:IX_BS:0044"
+        },
+        "noncurrent_debt": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0001051470_000105147026000016:IX_BS:0052"
+        }
+      },
+      "result_unit": "USD",
+      "computed_decimal": "24337000000",
+      "claimed_display": "$24,337M",
+      "verification_status": "VERIFIED"
+    },
+    "m:10-K_0001051470_000105147026000016:m3": {
+      "metric_id": "m:10-K_0001051470_000105147026000016:m3",
+      "label": "Leverage Ratio (Net Debt / Operating Income)",
+      "basis": "ANALYST_BRIDGE",
+      "formula_expr": "net_debt / operating_income",
+      "operands": {
+        "net_debt": {
+          "ref_type": "METRIC",
+          "ref_id": "m:10-K_0001051470_000105147026000016:m1"
+        },
+        "operating_income": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0001051470_000105147026000016:IX_IS:0036"
+        }
+      },
+      "result_unit": "RATIO",
+      "computed_decimal": "11.68096385542168674698795181",
+      "claimed_display": "11.7x",
+      "verification_status": "VERIFIED"
+    },
+    "m:10-K_0001051470_000105147026000016:m4": {
+      "metric_id": "m:10-K_0001051470_000105147026000016:m4",
+      "label": "Interest Coverage Ratio (Operating Income / Interest Expense)",
+      "basis": "GAAP",
+      "formula_expr": "operating_income / interest_expense",
+      "operands": {
+        "operating_income": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0001051470_000105147026000016:IX_IS:0036"
+        },
+        "interest_expense": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0001051470_000105147026000016:IX_IS:0039"
+        }
+      },
+      "result_unit": "RATIO",
+      "computed_decimal": "2.134773662551440329218106996",
+      "claimed_display": "2.1x",
+      "verification_status": "VERIFIED"
+    },
+    "m:10-K_0001051470_000105147026000016:m5": {
+      "metric_id": "m:10-K_0001051470_000105147026000016:m5",
+      "label": "Operating Cash Flow Less Capex",
+      "basis": "GAAP",
+      "formula_expr": "operating_cash_flow - capex",
+      "operands": {
+        "operating_cash_flow": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0001051470_000105147026000016:IX_CF:0057"
+        },
+        "capex": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0001051470_000105147026000016:T014:R09:C03"
+        },
+        "capex_2024": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0001051470_000105147026000016:T014:R09:C08"
+        }
+      },
+      "result_unit": "USD",
+      "computed_decimal": "2875000000",
+      "claimed_display": "$2,875M",
+      "verification_status": "VERIFIED"
+    },
+    "m:10-K_0001051470_000105147026000016:m6": {
+      "metric_id": "m:10-K_0001051470_000105147026000016:m6",
+      "label": "Liquidity (Cash + Revolver Availability)",
+      "basis": "GAAP",
+      "formula_expr": "cash_and_equivalents + revolver_availability",
+      "operands": {
+        "cash_and_equivalents": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0001051470_000105147026000016:T011:R02:C03"
+        },
+        "revolver_availability": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0001051470_000105147026000016:T011:R03:C03"
+        }
+      },
+      "result_unit": "USD",
+      "computed_decimal": "6289000000",
+      "claimed_display": "$6,289M",
+      "verification_status": "VERIFIED"
+    },
+    "m:10-K_0001051470_000105147026000016:m7": {
+      "metric_id": "m:10-K_0001051470_000105147026000016:m7",
+      "label": "Current Maturities as % of Total Debt",
+      "basis": "ANALYST_BRIDGE",
+      "formula_expr": "current_maturities / total_debt * 100",
+      "operands": {
+        "current_maturities": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0001051470_000105147026000016:IX_BS:0044"
+        },
+        "total_debt": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0001051470_000105147026000016:T011:R04:C03"
+        }
+      },
+      "result_unit": "PERCENT",
+      "computed_decimal": "11.43526317952089411184616017",
+      "claimed_display": "11.4%",
+      "verification_status": "VERIFIED"
+    },
+    "m:10-K_0001051470_000105147026000016:m8": {
+      "metric_id": "m:10-K_0001051470_000105147026000016:m8",
+      "label": "2026 Debt Maturity Schedule",
+      "basis": "GAAP",
+      "formula_expr": "debt_2026",
+      "operands": {
+        "debt_2026": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0001051470_000105147026000016:T016:R03:C03"
+        }
+      },
+      "result_unit": "USD",
+      "computed_decimal": "4714000000",
+      "claimed_display": "$4,714M",
+      "verification_status": "VERIFIED"
+    },
+    "m:10-K_0001051470_000105147026000016:m9": {
+      "metric_id": "m:10-K_0001051470_000105147026000016:m9",
+      "label": "Total Material Cash Requirements (5-Year)",
+      "basis": "GAAP",
+      "formula_expr": "debt_5yr + interest_5yr + lease_5yr",
+      "operands": {
+        "debt_5yr": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0001051470_000105147026000016:T016:R03:C30"
+        },
+        "interest_5yr": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0001051470_000105147026000016:T016:R04:C30"
+        },
+        "lease_5yr": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0001051470_000105147026000016:T016:R05:C30"
+        }
+      },
+      "result_unit": "USD",
+      "computed_decimal": "41304000000",
+      "claimed_display": "$41,304M",
+      "verification_status": "VERIFIED"
+    }
+  },
+  "redaction_records": [
+    {
+      "claim_id": "c1",
+      "retained_sentences": 2,
+      "redacted_sentences": 0,
+      "redacted_prose": "As of December 31, 2025, Crown Castle faces a significant near-term maturity wall with [@m8] of debt scheduled to mature in 2026, consisting primarily of [@c364] in Commercial Paper Notes, the 4.450%, 3.700%, and 1.050% senior unsecured notes due February, June, and July 2026, respectively, and principal payments on certain outstanding debt [@s3]. This represents [@m7] of total debt outstanding [@c286], creating substantial refinancing pressure in the near term."
+    },
+    {
+      "claim_id": "c2",
+      "retained_sentences": 2,
+      "redacted_sentences": 1,
+      "redacted_prose": "The Tower Revenue Notes, Series 2018-2 carry an anticipated repayment date of 2028 with a principal amount of [@c352] If not repaid by the anticipated repayment date, the interest rate increases by approximately 5% per annum and monthly principal payments commence using Excess Cash Flow [@s48] [REDACTED]"
+    },
+    {
+      "claim_id": "c3",
+      "retained_sentences": 2,
+      "redacted_sentences": 0,
+      "redacted_prose": "Beyond 2026, Crown Castle has material debt maturities of [@c318] in 2027, [@c319] in 2028, [@c320] in 2029, and [@c321] in 2030, with [@c322] maturing thereafter [@s46]. The company's debt maturity profile is relatively laddered, but the concentration of [@m8] due in 2026 creates near-term refinancing risk."
+    },
+    {
+      "claim_id": "c4",
+      "retained_sentences": 2,
+      "redacted_sentences": 0,
+      "redacted_prose": "In May 2025, Crown Castle repaid in full the Tower Revenue Notes, Series 2015-2 with a principal amount of [@c350] on the anticipated repayment date [@s61]. This demonstrates the company's ability to refinance maturing securitized debt, though the 2026 maturity wall remains substantial."
+    },
+    {
+      "claim_id": "l1",
+      "retained_sentences": 2,
+      "redacted_sentences": 0,
+      "redacted_prose": "As of December 31, 2025, Crown Castle's total liquidity position comprised [@c284] in cash and restricted cash equivalents and [@c285] in undrawn 2016 Revolver availability, providing [@m6] of total liquidity [@s5]. This liquidity must support [@m8] of debt maturities in 2026 and ongoing operating needs."
+    },
+    {
+      "claim_id": "l2",
+      "retained_sentences": 1,
+      "redacted_sentences": 1,
+      "redacted_prose": "[REDACTED] After capital expenditures of [@c314], the company generated [@m5] of free cash flow, which was substantially deployed to dividends of [@c172] and debt repurchases of [@c154] [@s30], [@s31], [@s32]"
+    },
+    {
+      "claim_id": "l3",
+      "retained_sentences": 2,
+      "redacted_sentences": 0,
+      "redacted_prose": "The company maintains a Commercial Paper Program with [@c364] outstanding as of December 31, 2025, and intends to maintain available commitments under the 2016 Revolver in an amount at least equal to the amount of Commercial Paper Notes outstanding [@s82]. As of February 19, 2026, the company had [@c359] outstanding under the 2016 Revolver and $5.2 billion in undrawn availability [@s42]."
+    },
+    {
+      "claim_id": "l4",
+      "retained_sentences": 2,
+      "redacted_sentences": 0,
+      "redacted_prose": "Following the anticipated closure of the Strategic Fiber Transaction in the first half of 2026, Crown Castle expects to use proceeds to repurchase approximately $1 billion of shares and repay approximately $7 billion of debt [@s9]. The company does not expect that the absence of cash flows from the Fiber Business will have an adverse impact on liquidity, as the Fiber Business did not historically provide net liquidity due to significant discretionary capital expenditures [@s10]."
+    },
+    {
+      "claim_id": "lev1",
+      "retained_sentences": 3,
+      "redacted_sentences": 0,
+      "redacted_prose": "As of December 31, 2025, Crown Castle's total debt and other obligations stood at [@c286], with current maturities of [@c44] and non-current debt of [@c52]. Unrestricted cash of [@c2] results in [@m1] of net debt [@s5]. The company's leverage ratio of [@m3] reflects elevated financial leverage relative to operating income of [@c217]."
+    },
+    {
+      "claim_id": "lev2",
+      "retained_sentences": 1,
+      "redacted_sentences": 0,
+      "redacted_prose": "Operating income for 2025 was [@c217], down from [@c216] in 2024, while interest expense and amortization of deferred financing costs totaled [@c220], up from [@c219] in 2024. This results in an interest coverage ratio of [@m4], indicating limited cushion for debt service [@s13]."
+    },
+    {
+      "claim_id": "lev3",
+      "retained_sentences": 0,
+      "redacted_sentences": 2,
+      "redacted_prose": "[REDACTED] [REDACTED]"
+    },
+    {
+      "claim_id": "lev4",
+      "retained_sentences": 1,
+      "redacted_sentences": 1,
+      "redacted_prose": "[REDACTED] This negative equity position reflects the company's capital allocation strategy prioritizing dividends and share repurchases over balance sheet strengthening [@s1]"
+    },
+    {
+      "claim_id": "cov1",
+      "retained_sentences": 3,
+      "redacted_sentences": 0,
+      "redacted_prose": "The 2016 Credit Agreement contains financial maintenance covenants, and Crown Castle is currently in compliance with these covenants [@s54]. The applicable ratios as of December 31, 2025 are disclosed in Item 7A, though specific threshold values are not detailed in the primary ledger [@s54], [@s55]. The company believes it will continue to comply with financial maintenance covenants based on current expectations [@s54]."
+    },
+    {
+      "claim_id": "cov2",
+      "retained_sentences": 3,
+      "redacted_sentences": 0,
+      "redacted_prose": "Certain debt agreements contain restrictive covenants that may limit Crown Castle's ability to incur additional debt and liens, purchase securities, make capital expenditures, dispose of assets, undertake transactions with affiliates, make other investments, pay dividends, or distribute excess cash flow [@s72]. The Securitized Debt has covenants customary for rated securitizations, including provisions prohibiting the issuers from incurring additional indebtedness or further encumbering their assets [@s92]. The company is currently in compliance with these covenants [@s92]."
+    },
+    {
+      "claim_id": "cov3",
+      "retained_sentences": 2,
+      "redacted_sentences": 2,
+      "redacted_prose": "[REDACTED] If the DSCR falls below a certain level, excess cash flow will be deposited into a reserve account instead of being released to the company [@s91] If the DSCR falls below a certain level for two consecutive quarters, all cash in the reserve account and future excess cash flows will be applied to prepay the debt [@s91] [REDACTED]"
+    },
+    {
+      "claim_id": "cov4",
+      "retained_sentences": 3,
+      "redacted_sentences": 1,
+      "redacted_prose": "On January 12, 2026, Crown Castle delivered a notice of default and termination to DISH relating to the Master Lease Agreement as a result of DISH failing to make required payments and defaulting on its obligations [@s127] [REDACTED] As of December 31, 2025, the company had recorded approximately $50 million in receivables and $150 million in deferred site rental receivables related to DISH agreements [@s128] This represents a material contingent liability and revenue recognition risk [@s128]"
+    }
+  ]
+}

@@ -1,0 +1,510 @@
+{
+  "status": "ok",
+  "ticker": "BYD",
+  "cik": "0000906553",
+  "issuer_name": "BOYD GAMING CORP",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash",
+  "rendered": {
+    "char_count": 81556,
+    "approx_tokens": 20389,
+    "track_a_tables": 3,
+    "track_b_tables": 19,
+    "cell_count": 508,
+    "span_count": 145,
+    "not_read_count": 2
+  },
+  "telemetry": {
+    "turn0_in_tokens": 26789,
+    "turn0_out_tokens": 2689,
+    "turn0_latency_ms": 93695,
+    "turn1_in_tokens": 0,
+    "turn1_out_tokens": 0,
+    "turn1_latency_ms": 0,
+    "total_in_tokens": 26789,
+    "total_out_tokens": 2689,
+    "total_latency_ms": 93695,
+    "est_cost_usd": 0.005632
+  },
+  "metrics_summary": {
+    "turn0_claims_total": 13,
+    "turn0_passed": 11,
+    "turn0_pass_pct": 84.62,
+    "turn0_violations": {
+      "SMUGGLED_NUMBER": 3
+    },
+    "d_only_triggered": 0,
+    "repair_called": false,
+    "turn1_rescued": 0,
+    "turn1_rescue_pct": 0.0,
+    "final_claims_total": 13,
+    "final_admitted": 11,
+    "final_admitted_pct": 84.62,
+    "final_tiers": {
+      "DETERMINISTIC_EXACT": 6,
+      "CONFLICT_FLAGGED": 2,
+      "DERIVED_AST": 3,
+      "UNVERIFIED_WITHHELD": 2
+    },
+    "conflict_flagged_count": 2,
+    "redaction_claim_retention_pct": 84.62,
+    "redaction_sentence_retention_pct": 84.62,
+    "redaction_total_sentences": 13,
+    "redaction_retained_sentences": 11,
+    "redaction_partially_redacted": 0,
+    "redaction_fully_redacted": 2,
+    "parse_warnings": []
+  },
+  "final_claims": [
+    {
+      "claim_id": "claim_1",
+      "module": "MATURITY_WALL",
+      "prose_template": "As of December 31, 2025, Boyd Gaming has zero current maturities of long-term debt per [@cell:c:10-K_0000906553_000143774926004908:IX_BS:0030], with total outstanding debt principal standing at [@cell:c:10-K_0000906553_000143774926004908:T034:R08:C01].",
+      "cited_cell_ids": [
+        "c:10-K_0000906553_000143774926004908:IX_BS:0030",
+        "c:10-K_0000906553_000143774926004908:T034:R08:C01"
+      ],
+      "cited_span_ids": [
+        "s:10-K_0000906553_000143774926004908:ITEM7_LIQUIDITY:P0014",
+        "s:10-K_0000906553_000143774926004908:ITEM7_LIQUIDITY:P0050",
+        "s:10-K_0000906553_000143774926004908:NOTE_DEBT:P0026"
+      ],
+      "cited_metric_ids": [],
+      "trust_tier": "DETERMINISTIC_EXACT",
+      "conflicts": [],
+      "repair_traces": []
+    },
+    {
+      "claim_id": "claim_2",
+      "module": "MATURITY_WALL",
+      "prose_template": "The company faces a major debt maturity wall in 2027, with [@cell:c:10-K_0000906553_000143774926004908:T034:R03:C01] of principal coming due, comprising [@cell:c:10-K_0000906553_000143774926004908:T032:R03:C01] of 4.750% Senior Notes due 2027 and [@cell:c:10-K_0000906553_000143774926004908:T038:R04:C07] under the credit facility per [@span:s:10-K_0000906553_000143774926004908:ITEM7_LIQUIDITY:P0050].",
+      "cited_cell_ids": [
+        "c:10-K_0000906553_000143774926004908:T034:R03:C01",
+        "c:10-K_0000906553_000143774926004908:T032:R03:C01",
+        "c:10-K_0000906553_000143774926004908:T038:R04:C07"
+      ],
+      "cited_span_ids": [
+        "s:10-K_0000906553_000143774926004908:ITEM7_LIQUIDITY:P0040",
+        "s:10-K_0000906553_000143774926004908:ITEM7_LIQUIDITY:P0050"
+      ],
+      "cited_metric_ids": [],
+      "trust_tier": "DETERMINISTIC_EXACT",
+      "conflicts": [],
+      "repair_traces": []
+    },
+    {
+      "claim_id": "claim_3",
+      "module": "MATURITY_WALL",
+      "prose_template": "The remaining principal maturity occurs thereafter in 2031 with [@cell:c:10-K_0000906553_000143774926004908:T038:R06:C19] outstanding for the 4.750% Senior Notes due 2031 per [@span:s:10-K_0000906553_000143774926004908:ITEM7_LIQUIDITY:P0037].",
+      "cited_cell_ids": [
+        "c:10-K_0000906553_000143774926004908:T038:R06:C19"
+      ],
+      "cited_span_ids": [
+        "s:10-K_0000906553_000143774926004908:ITEM7_LIQUIDITY:P0037",
+        "s:10-K_0000906553_000143774926004908:ITEM7_LIQUIDITY:P0050"
+      ],
+      "cited_metric_ids": [],
+      "trust_tier": "DETERMINISTIC_EXACT",
+      "conflicts": [],
+      "repair_traces": []
+    },
+    {
+      "claim_id": "claim_4",
+      "module": "LIQUIDITY_RUNWAY",
+      "prose_template": "As of December 31, 2025, cash and cash equivalents totaled [@cell:c:10-K_0000906553_000143774926004908:IX_BS:0002] alongside restricted cash of [@cell:c:10-K_0000906553_000143774926004908:IX_BS:0004], while remaining credit facility borrowing availability was [@span:s:10-K_0000906553_000143774926004908:ITEM7_LIQUIDITY:P0019].",
+      "cited_cell_ids": [
+        "c:10-K_0000906553_000143774926004908:IX_BS:0002",
+        "c:10-K_0000906553_000143774926004908:IX_BS:0004"
+      ],
+      "cited_span_ids": [
+        "s:10-K_0000906553_000143774926004908:ITEM7_LIQUIDITY:P0001",
+        "s:10-K_0000906553_000143774926004908:ITEM7_LIQUIDITY:P0019"
+      ],
+      "cited_metric_ids": [],
+      "trust_tier": "CONFLICT_FLAGGED",
+      "conflicts": [
+        {
+          "conflicting_ref_id": "c:10-K_0000906553_000143774926004908:T031:R22:C01",
+          "conflict_type": "TABLE_VS_PROSE_MISMATCH",
+          "summary": "Unrestricted Cash (Cash and cash equivalents) ($353.4M) differs from Total Cash & Restricted Cash (Increase in cash, cash equivalents and restricted cash) ($37.4M) by $316.0M (89.42%)."
+        }
+      ],
+      "repair_traces": []
+    },
+    {
+      "claim_id": "claim_5",
+      "module": "LIQUIDITY_RUNWAY",
+      "prose_template": "During 2025, operating activities generated [@cell:c:10-K_0000906553_000143774926004908:IX_CF:0063] of cash flow, which funded capital expenditures of [@cell:c:10-K_0000906553_000143774926004908:IX_CF:0066], producing free cash flow of [@metric:m:10-K_0000906553_000143774926004908:m5].",
+      "cited_cell_ids": [
+        "c:10-K_0000906553_000143774926004908:IX_CF:0063",
+        "c:10-K_0000906553_000143774926004908:IX_CF:0066"
+      ],
+      "cited_span_ids": [
+        "s:10-K_0000906553_000143774926004908:ITEM7_LIQUIDITY:P0005",
+        "s:10-K_0000906553_000143774926004908:ITEM7_LIQUIDITY:P0008"
+      ],
+      "cited_metric_ids": [
+        "m:10-K_0000906553_000143774926004908:m5"
+      ],
+      "trust_tier": "DERIVED_AST",
+      "conflicts": [],
+      "repair_traces": []
+    },
+    {
+      "claim_id": "claim_6",
+      "module": "LIQUIDITY_RUNWAY",
+      "prose_template": "Investing cash flows were significantly boosted by [@cell:c:10-K_0000906553_000143774926004908:IX_CF:0081] of proceeds from the sale of the FanDuel investment per [@span:s:10-K_0000906553_000143774926004908:ITEM7_LIQUIDITY:P0008].",
+      "cited_cell_ids": [
+        "c:10-K_0000906553_000143774926004908:IX_CF:0081"
+      ],
+      "cited_span_ids": [
+        "s:10-K_0000906553_000143774926004908:ITEM7_LIQUIDITY:P0008",
+        "s:10-K_0000906553_000143774926004908:ITEM7_LIQUIDITY:P0018"
+      ],
+      "cited_metric_ids": [],
+      "trust_tier": "DETERMINISTIC_EXACT",
+      "conflicts": [],
+      "repair_traces": []
+    },
+    {
+      "claim_id": "claim_7",
+      "module": "LEVERAGE_COVERAGE",
+      "prose_template": "Total carrying long-term debt was [@metric:m:10-K_0000906553_000143774926004908:m1] at December 31, 2025, yielding net debt of [@metric:m:10-K_0000906553_000143774926004908:m2] after deducting cash of [@cell:c:10-K_0000906553_000143774926004908:IX_BS:0002].",
+      "cited_cell_ids": [
+        "c:10-K_0000906553_000143774926004908:IX_BS:0002"
+      ],
+      "cited_span_ids": [
+        "s:10-K_0000906553_000143774926004908:ITEM7_LIQUIDITY:P0001",
+        "s:10-K_0000906553_000143774926004908:NOTE_DEBT:P0001"
+      ],
+      "cited_metric_ids": [
+        "m:10-K_0000906553_000143774926004908:m1",
+        "m:10-K_0000906553_000143774926004908:m2"
+      ],
+      "trust_tier": "CONFLICT_FLAGGED",
+      "conflicts": [
+        {
+          "conflicting_ref_id": "c:10-K_0000906553_000143774926004908:T031:R22:C01",
+          "conflict_type": "TABLE_VS_PROSE_MISMATCH",
+          "summary": "Unrestricted Cash (Cash and cash equivalents) ($353.4M) differs from Total Cash & Restricted Cash (Increase in cash, cash equivalents and restricted cash) ($37.4M) by $316.0M (89.42%)."
+        }
+      ],
+      "repair_traces": []
+    },
+    {
+      "claim_id": "claim_8",
+      "module": "LEVERAGE_COVERAGE",
+      "prose_template": "Operating income was [@cell:c:10-K_0000906553_000143774926004908:IX_IS:0033] in 2025 against interest expense of [@cell:c:10-K_0000906553_000143774926004908:IX_IS:0039], delivering an operating interest coverage ratio of [@metric:m:10-K_0000906553_000143774926004908:m4].",
+      "cited_cell_ids": [
+        "c:10-K_0000906553_000143774926004908:IX_IS:0033",
+        "c:10-K_0000906553_000143774926004908:IX_IS:0039"
+      ],
+      "cited_span_ids": [],
+      "cited_metric_ids": [
+        "m:10-K_0000906553_000143774926004908:m4"
+      ],
+      "trust_tier": "DERIVED_AST",
+      "conflicts": [],
+      "repair_traces": []
+    },
+    {
+      "claim_id": "claim_9",
+      "module": "LEVERAGE_COVERAGE",
+      "prose_template": "Adding back depreciation and amortization of [@cell:c:10-K_0000906553_000143774926004908:IX_IS:0015] and asset impairments of [@cell:c:10-K_0000906553_000143774926004908:IX_IS:0024] to operating income yields an EBITDA proxy of [@metric:m:10-K_0000906553_000143774926004908:m3].",
+      "cited_cell_ids": [
+        "c:10-K_0000906553_000143774926004908:IX_IS:0015",
+        "c:10-K_0000906553_000143774926004908:IX_IS:0024"
+      ],
+      "cited_span_ids": [],
+      "cited_metric_ids": [
+        "m:10-K_0000906553_000143774926004908:m3"
+      ],
+      "trust_tier": "DERIVED_AST",
+      "conflicts": [],
+      "repair_traces": []
+    },
+    {
+      "claim_id": "claim_10",
+      "module": "COVENANT_TRAPS",
+      "prose_template": "The Credit Agreement financial maintenance covenants require a minimum consolidated interest coverage ratio of 2.50 to 1.00 and a maximum Consolidated Total Net Leverage Ratio of 4.50 to 1.00 per [@span:s:10-K_0000906553_000143774926004908:ITEM7_LIQUIDITY:P0033] and [@span:s:10-K_0000906553_000143774926004908:ITEM7_LIQUIDITY:P0034].",
+      "cited_cell_ids": [],
+      "cited_span_ids": [
+        "s:10-K_0000906553_000143774926004908:ITEM7_LIQUIDITY:P0033",
+        "s:10-K_0000906553_000143774926004908:ITEM7_LIQUIDITY:P0034",
+        "s:10-K_0000906553_000143774926004908:ITEM7_LIQUIDITY:P0048"
+      ],
+      "cited_metric_ids": [],
+      "trust_tier": "UNVERIFIED_WITHHELD",
+      "conflicts": [],
+      "repair_traces": [
+        {
+          "trace_id": "rt:claim_10:t0:01",
+          "turn_index": 0,
+          "target_claim_id": "claim_10",
+          "violation_code": "SMUGGLED_NUMBER",
+          "offending_fragment": "1.00",
+          "deterministic_hint": null,
+          "candidate_refs": [],
+          "repair_triggered": false,
+          "post_repair_outcome": "WITHHELD"
+        },
+        {
+          "trace_id": "rt:claim_10:t0:02",
+          "turn_index": 0,
+          "target_claim_id": "claim_10",
+          "violation_code": "SMUGGLED_NUMBER",
+          "offending_fragment": "1.00",
+          "deterministic_hint": null,
+          "candidate_refs": [],
+          "repair_triggered": false,
+          "post_repair_outcome": "WITHHELD"
+        }
+      ]
+    },
+    {
+      "claim_id": "claim_11",
+      "module": "COVENANT_TRAPS",
+      "prose_template": "The senior notes indentures contain an incurrence covenant requiring a trailing four-quarter pro forma EBITDA to fixed charges coverage ratio of at least 2.0 to 1.0 per [@span:s:10-K_0000906553_000143774926004908:ITEM7_LIQUIDITY:P0047].",
+      "cited_cell_ids": [],
+      "cited_span_ids": [
+        "s:10-K_0000906553_000143774926004908:ITEM7_LIQUIDITY:P0047",
+        "s:10-K_0000906553_000143774926004908:NOTE_DEBT:P0047"
+      ],
+      "cited_metric_ids": [],
+      "trust_tier": "UNVERIFIED_WITHHELD",
+      "conflicts": [],
+      "repair_traces": [
+        {
+          "trace_id": "rt:claim_11:t0:01",
+          "turn_index": 0,
+          "target_claim_id": "claim_11",
+          "violation_code": "SMUGGLED_NUMBER",
+          "offending_fragment": "1.0",
+          "deterministic_hint": null,
+          "candidate_refs": [],
+          "repair_triggered": false,
+          "post_repair_outcome": "WITHHELD"
+        }
+      ]
+    },
+    {
+      "claim_id": "claim_12",
+      "module": "COVENANT_TRAPS",
+      "prose_template": "Total undiscounted operating lease liabilities stand at [@cell:c:10-K_0000906553_000143774926004908:T086:R08:C01] with current lease liabilities of [@cell:c:10-K_0000906553_000143774926004908:T085:R05:C01] included in accrued liabilities per [@span:s:10-K_0000906553_000143774926004908:NOTE_LEASES:P0009].",
+      "cited_cell_ids": [
+        "c:10-K_0000906553_000143774926004908:T086:R08:C01",
+        "c:10-K_0000906553_000143774926004908:T085:R05:C01"
+      ],
+      "cited_span_ids": [
+        "s:10-K_0000906553_000143774926004908:NOTE_LEASES:P0008",
+        "s:10-K_0000906553_000143774926004908:NOTE_LEASES:P0009"
+      ],
+      "cited_metric_ids": [],
+      "trust_tier": "DETERMINISTIC_EXACT",
+      "conflicts": [],
+      "repair_traces": []
+    },
+    {
+      "claim_id": "claim_13",
+      "module": "COVENANT_TRAPS",
+      "prose_template": "Subsequent to year-end on January 21, 2026, the company executed an Amended and Restated Credit Agreement providing for a $1,450.0 million New Revolving Credit Facility and a $1,200.0 million New Term A Loan Facility per [@span:s:10-K_0000906553_000143774926004908:ITEM7_LIQUIDITY:P0020] and [@span:s:10-K_0000906553_000143774926004908:ITEM7_LIQUIDITY:P0021].",
+      "cited_cell_ids": [],
+      "cited_span_ids": [
+        "s:10-K_0000906553_000143774926004908:ITEM7_LIQUIDITY:P0020",
+        "s:10-K_0000906553_000143774926004908:ITEM7_LIQUIDITY:P0021",
+        "s:10-K_0000906553_000143774926004908:NOTE_SUBSEQUENT:P0003",
+        "s:10-K_0000906553_000143774926004908:NOTE_SUBSEQUENT:P0004"
+      ],
+      "cited_metric_ids": [],
+      "trust_tier": "DETERMINISTIC_EXACT",
+      "conflicts": [],
+      "repair_traces": []
+    }
+  ],
+  "final_metrics": {
+    "m:10-K_0000906553_000143774926004908:m1": {
+      "metric_id": "m:10-K_0000906553_000143774926004908:m1",
+      "label": "Total Carrying Debt 2025",
+      "basis": "GAAP",
+      "formula_expr": "lt_debt + curr_debt",
+      "operands": {
+        "lt_debt": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0000906553_000143774926004908:IX_BS:0036"
+        },
+        "curr_debt": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0000906553_000143774926004908:IX_BS:0030"
+        }
+      },
+      "result_unit": "USD",
+      "computed_decimal": "2045569000",
+      "claimed_display": "$2,045,569,000",
+      "verification_status": "VERIFIED"
+    },
+    "m:10-K_0000906553_000143774926004908:m2": {
+      "metric_id": "m:10-K_0000906553_000143774926004908:m2",
+      "label": "Net Debt 2025",
+      "basis": "ANALYST_BRIDGE",
+      "formula_expr": "total_debt - cash",
+      "operands": {
+        "total_debt": {
+          "ref_type": "METRIC",
+          "ref_id": "m:10-K_0000906553_000143774926004908:m1"
+        },
+        "cash": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0000906553_000143774926004908:IX_BS:0002"
+        }
+      },
+      "result_unit": "USD",
+      "computed_decimal": "1692156000",
+      "claimed_display": "$1,692,156,000",
+      "verification_status": "VERIFIED"
+    },
+    "m:10-K_0000906553_000143774926004908:m3": {
+      "metric_id": "m:10-K_0000906553_000143774926004908:m3",
+      "label": "EBITDA Proxy 2025",
+      "basis": "ANALYST_BRIDGE",
+      "formula_expr": "op_inc + dep_amort + impairment",
+      "operands": {
+        "op_inc": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0000906553_000143774926004908:IX_IS:0033"
+        },
+        "dep_amort": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0000906553_000143774926004908:IX_IS:0015"
+        },
+        "impairment": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0000906553_000143774926004908:IX_IS:0024"
+        }
+      },
+      "result_unit": "USD",
+      "computed_decimal": "1179511000",
+      "claimed_display": "$1,179,511,000",
+      "verification_status": "VERIFIED"
+    },
+    "m:10-K_0000906553_000143774926004908:m4": {
+      "metric_id": "m:10-K_0000906553_000143774926004908:m4",
+      "label": "Operating Income Coverage Ratio 2025",
+      "basis": "GAAP",
+      "formula_expr": "op_inc / interest_exp",
+      "operands": {
+        "op_inc": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0000906553_000143774926004908:IX_IS:0033"
+        },
+        "interest_exp": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0000906553_000143774926004908:IX_IS:0039"
+        }
+      },
+      "result_unit": "RATIO",
+      "computed_decimal": "4.747503837809720759696020096",
+      "claimed_display": "4.75x",
+      "verification_status": "VERIFIED"
+    },
+    "m:10-K_0000906553_000143774926004908:m5": {
+      "metric_id": "m:10-K_0000906553_000143774926004908:m5",
+      "label": "Free Cash Flow 2025",
+      "basis": "ANALYST_BRIDGE",
+      "formula_expr": "op_cf - capex",
+      "operands": {
+        "op_cf": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0000906553_000143774926004908:IX_CF:0063"
+        },
+        "capex": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0000906553_000143774926004908:IX_CF:0066"
+        }
+      },
+      "result_unit": "USD",
+      "computed_decimal": "388464000",
+      "claimed_display": "$388,464,000",
+      "verification_status": "VERIFIED"
+    }
+  },
+  "redaction_records": [
+    {
+      "claim_id": "claim_1",
+      "retained_sentences": 1,
+      "redacted_sentences": 0,
+      "redacted_prose": "As of December 31, 2025, Boyd Gaming has zero current maturities of long-term debt per [@c30], with total outstanding debt principal standing at [@c326]."
+    },
+    {
+      "claim_id": "claim_2",
+      "retained_sentences": 1,
+      "redacted_sentences": 0,
+      "redacted_prose": "The company faces a major debt maturity wall in 2027, with [@c324] of principal coming due, comprising [@c305] of 4.750% Senior Notes due 2027 and [@c353] under the credit facility per [@s50]."
+    },
+    {
+      "claim_id": "claim_3",
+      "retained_sentences": 1,
+      "redacted_sentences": 0,
+      "redacted_prose": "The remaining principal maturity occurs thereafter in 2031 with [@c357] outstanding for the 4.750% Senior Notes due 2031 per [@s37]."
+    },
+    {
+      "claim_id": "claim_4",
+      "retained_sentences": 1,
+      "redacted_sentences": 0,
+      "redacted_prose": "As of December 31, 2025, cash and cash equivalents totaled [@c2] alongside restricted cash of [@c4], while remaining credit facility borrowing availability was [@s19]."
+    },
+    {
+      "claim_id": "claim_5",
+      "retained_sentences": 1,
+      "redacted_sentences": 0,
+      "redacted_prose": "During 2025, operating activities generated [@c123] of cash flow, which funded capital expenditures of [@c126], producing free cash flow of [@m5]."
+    },
+    {
+      "claim_id": "claim_6",
+      "retained_sentences": 1,
+      "redacted_sentences": 0,
+      "redacted_prose": "Investing cash flows were significantly boosted by [@c141] of proceeds from the sale of the FanDuel investment per [@s8]."
+    },
+    {
+      "claim_id": "claim_7",
+      "retained_sentences": 1,
+      "redacted_sentences": 0,
+      "redacted_prose": "Total carrying long-term debt was [@m1] at December 31, 2025, yielding net debt of [@m2] after deducting cash of [@c2]."
+    },
+    {
+      "claim_id": "claim_8",
+      "retained_sentences": 1,
+      "redacted_sentences": 0,
+      "redacted_prose": "Operating income was [@c231] in 2025 against interest expense of [@c237], delivering an operating interest coverage ratio of [@m4]."
+    },
+    {
+      "claim_id": "claim_9",
+      "retained_sentences": 1,
+      "redacted_sentences": 0,
+      "redacted_prose": "Adding back depreciation and amortization of [@c213] and asset impairments of [@c222] to operating income yields an EBITDA proxy of [@m3]."
+    },
+    {
+      "claim_id": "claim_10",
+      "retained_sentences": 0,
+      "redacted_sentences": 1,
+      "redacted_prose": "[REDACTED]"
+    },
+    {
+      "claim_id": "claim_11",
+      "retained_sentences": 0,
+      "redacted_sentences": 1,
+      "redacted_prose": "[REDACTED]"
+    },
+    {
+      "claim_id": "claim_12",
+      "retained_sentences": 1,
+      "redacted_sentences": 0,
+      "redacted_prose": "Total undiscounted operating lease liabilities stand at [@c471] with current lease liabilities of [@c455] included in accrued liabilities per [@s135]."
+    },
+    {
+      "claim_id": "claim_13",
+      "retained_sentences": 1,
+      "redacted_sentences": 0,
+      "redacted_prose": "Subsequent to year-end on January 21, 2026, the company executed an Amended and Restated Credit Agreement providing for a $1,450.0 million New Revolving Credit Facility and a $1,200.0 million New Term A Loan Facility per [@s20] and [@s21]."
+    }
+  ]
+}

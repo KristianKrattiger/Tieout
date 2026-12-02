@@ -1,0 +1,1160 @@
+{
+  "status": "ok",
+  "ticker": "RLJ",
+  "cik": "0001511337",
+  "issuer_name": "RLJ Lodging Trust",
+  "provider": "claude",
+  "model": "claude-haiku-4-5",
+  "rendered": {
+    "char_count": 41374,
+    "approx_tokens": 10343,
+    "track_a_tables": 3,
+    "track_b_tables": 9,
+    "cell_count": 396,
+    "span_count": 79,
+    "not_read_count": 3
+  },
+  "telemetry": {
+    "turn0_in_tokens": 15466,
+    "turn0_out_tokens": 4548,
+    "turn0_latency_ms": 42427,
+    "turn1_in_tokens": 9376,
+    "turn1_out_tokens": 1753,
+    "turn1_latency_ms": 17286,
+    "total_in_tokens": 24842,
+    "total_out_tokens": 6301,
+    "total_latency_ms": 59713,
+    "est_cost_usd": 0.045078
+  },
+  "metrics_summary": {
+    "turn0_claims_total": 17,
+    "turn0_passed": 6,
+    "turn0_pass_pct": 35.29,
+    "turn0_violations": {
+      "SMUGGLED_NUMBER": 12,
+      "UNGROUNDED_ENTITY": 5,
+      "ID_UNKNOWN": 2,
+      "MISSING_OPERAND": 3,
+      "MATH_MISMATCH": 2
+    },
+    "d_only_triggered": 7,
+    "repair_called": true,
+    "turn1_rescued": 2,
+    "turn1_rescue_pct": 28.57,
+    "final_claims_total": 17,
+    "final_admitted": 8,
+    "final_admitted_pct": 47.06,
+    "final_tiers": {
+      "UNVERIFIED_WITHHELD": 9,
+      "DETERMINISTIC_EXACT": 7,
+      "CONFLICT_FLAGGED": 1
+    },
+    "conflict_flagged_count": 1,
+    "redaction_claim_retention_pct": 35.29,
+    "redaction_sentence_retention_pct": 59.09,
+    "redaction_total_sentences": 44,
+    "redaction_retained_sentences": 26,
+    "redaction_partially_redacted": 8,
+    "redaction_fully_redacted": 3,
+    "parse_warnings": [
+      "derived_metrics[8] has empty operands; skipped."
+    ]
+  },
+  "final_claims": [
+    {
+      "claim_id": "c1",
+      "module": "MATURITY_WALL",
+      "prose_template": "As of December 31, 2025, RLJ faces a material near-term maturity cliff with [@metric:m:10-K_0001511337_000151133726000007:m6] of debt scheduled to mature within the succeeding 12 months, excluding extension options [@span:s:10-K_0001511337_000151133726000007:ITEM7_LIQUIDITY:P0007]. This comprises the full principal balance of the 2026 Senior Notes at [@cell:c:10-K_0001511337_000151133726000007:T042:R04:C09], the Term Loan Maturing 2026 at [@cell:c:10-K_0001511337_000151133726000007:T044:R06:C09], and a portion of mortgage obligations [@span:s:10-K_0001511337_000151133726000007:ITEM7_LIQUIDITY:P0007]. The 2026 Senior Notes carry a 3.75% coupon [@cell:c:10-K_0001511337_000151133726000007:T042:R04:C03] and are redeemable at par plus accrued interest [@span:s:10-K_0001511337_000151133726000007:NOTE_DEBT:P0005].",
+      "cited_cell_ids": [
+        "c:10-K_0001511337_000151133726000007:T042:R04:C09",
+        "c:10-K_0001511337_000151133726000007:T044:R06:C09",
+        "c:10-K_0001511337_000151133726000007:T042:R04:C03"
+      ],
+      "cited_span_ids": [
+        "s:10-K_0001511337_000151133726000007:ITEM7_LIQUIDITY:P0007",
+        "s:10-K_0001511337_000151133726000007:NOTE_DEBT:P0005"
+      ],
+      "cited_metric_ids": [
+        "m:10-K_0001511337_000151133726000007:m6"
+      ],
+      "trust_tier": "UNVERIFIED_WITHHELD",
+      "conflicts": [],
+      "repair_traces": [
+        {
+          "trace_id": "rt:c1:t0:01",
+          "turn_index": 0,
+          "target_claim_id": "c1",
+          "violation_code": "SMUGGLED_NUMBER",
+          "offending_fragment": "12 months",
+          "deterministic_hint": null,
+          "candidate_refs": [],
+          "repair_triggered": false,
+          "post_repair_outcome": "STILL_FAILED"
+        },
+        {
+          "trace_id": "rt:c1:t0:02",
+          "turn_index": 0,
+          "target_claim_id": "c1",
+          "violation_code": "SMUGGLED_NUMBER",
+          "offending_fragment": "$225 Million",
+          "deterministic_hint": "Unbound numeric literal '$225 Million' detected in prose. Replace it with a bound ledger handle from candidate_refs: [@c276], [@c277].",
+          "candidate_refs": [
+            "c276",
+            "c277"
+          ],
+          "repair_triggered": true,
+          "post_repair_outcome": "STILL_FAILED"
+        },
+        {
+          "trace_id": "rt:c1:t1:01",
+          "turn_index": 1,
+          "target_claim_id": "c1",
+          "violation_code": "SMUGGLED_NUMBER",
+          "offending_fragment": "12 months",
+          "deterministic_hint": null,
+          "candidate_refs": [],
+          "repair_triggered": false,
+          "post_repair_outcome": "STILL_FAILED"
+        }
+      ]
+    },
+    {
+      "claim_id": "c2",
+      "module": "MATURITY_WALL",
+      "prose_template": "Following the 2026 maturity cliff, RLJ has sequential debt maturities in 2027, 2028, and 2029. The $500 Million Term Loan Maturing 2027 matures at [@cell:c:10-K_0001511337_000151133726000007:T048:R02:C03], the $300 Million Term Loan Maturing 2028 matures at [@cell:c:10-K_0001511337_000151133726000007:T048:R03:C03], and the 2029 Senior Notes mature at [@cell:c:10-K_0001511337_000151133726000007:T042:R03:C09] [@span:s:10-K_0001511337_000151133726000007:NOTE_DEBT:P0011][s39]. However, management disclosed in February 2026 that refinancing transactions have extended the next scheduled debt maturity to 2029 [@span:s:10-K_0001511337_000151133726000007:NOTE_SUBSEQUENT:P0001], indicating successful refinancing of the 2026 maturity and extension of the Term Loan to February 2031 [@span:s:10-K_0001511337_000151133726000007:NOTE_SUBSEQUENT:P0004].",
+      "cited_cell_ids": [
+        "c:10-K_0001511337_000151133726000007:T048:R02:C03",
+        "c:10-K_0001511337_000151133726000007:T048:R03:C03",
+        "c:10-K_0001511337_000151133726000007:T042:R03:C09"
+      ],
+      "cited_span_ids": [
+        "s:10-K_0001511337_000151133726000007:NOTE_DEBT:P0011",
+        "s:10-K_0001511337_000151133726000007:NOTE_DEBT:P0012",
+        "s:10-K_0001511337_000151133726000007:NOTE_SUBSEQUENT:P0001",
+        "s:10-K_0001511337_000151133726000007:NOTE_SUBSEQUENT:P0004"
+      ],
+      "cited_metric_ids": [],
+      "trust_tier": "DETERMINISTIC_EXACT",
+      "conflicts": [],
+      "repair_traces": [
+        {
+          "trace_id": "rt:c2:t0:01",
+          "turn_index": 0,
+          "target_claim_id": "c2",
+          "violation_code": "UNGROUNDED_ENTITY",
+          "offending_fragment": "2029 senior notes",
+          "deterministic_hint": "Entity/label '2029 senior notes' does not match the cited cell/span canonical headers (Entity-number swap detected: prose names '2029 senior notes', but bound cell c:10-K_0001511337_000151133726000007:T048:R04:C03 is labeled '2029'.). Rebind to a matching canonical handle ([@c256], [@c257], [@c258]) or substitute the exact canonical term from the cited span/cell.",
+          "candidate_refs": [
+            "c256",
+            "c257",
+            "c258"
+          ],
+          "repair_triggered": true,
+          "post_repair_outcome": "RESOLVED"
+        }
+      ]
+    },
+    {
+      "claim_id": "c3",
+      "module": "MATURITY_WALL",
+      "prose_template": "RLJ's Revolver, a $600.0 million unsecured facility, was scheduled to mature on May 10, 2027 [@span:s:10-K_0001511337_000151133726000007:NOTE_DEBT:P0010], but was amended in February 2026 to extend maturity to February 2030 with further extension options through February 2031 [@span:s:10-K_0001511337_000151133726000007:NOTE_SUBSEQUENT:P0003]. As of December 31, 2025, the Revolver carried zero outstanding balance [@cell:c:10-K_0001511337_000151133726000007:T044:R03:C14], providing full availability for near-term liquidity needs [@span:s:10-K_0001511337_000151133726000007:ITEM7_LIQUIDITY:P0001].",
+      "cited_cell_ids": [
+        "c:10-K_0001511337_000151133726000007:T044:R03:C14"
+      ],
+      "cited_span_ids": [
+        "s:10-K_0001511337_000151133726000007:NOTE_DEBT:P0010",
+        "s:10-K_0001511337_000151133726000007:NOTE_SUBSEQUENT:P0003",
+        "s:10-K_0001511337_000151133726000007:ITEM7_LIQUIDITY:P0001"
+      ],
+      "cited_metric_ids": [],
+      "trust_tier": "DETERMINISTIC_EXACT",
+      "conflicts": [],
+      "repair_traces": []
+    },
+    {
+      "claim_id": "c4",
+      "module": "MATURITY_WALL",
+      "prose_template": "Ground lease obligations represent a long-term fixed commitment with total future minimum lease payments of [@cell:c:10-K_0001511337_000151133726000007:T054:R08:C03], of which [@cell:c:10-K_0001511337_000151133726000007:T054:R02:C03] is due within the succeeding 12 months [@span:s:10-K_0001511337_000151133726000007:ITEM7_LIQUIDITY:P0007]. The largest ground lease exposure is the Courtyard Waikiki Beach with annual expense of [@cell:c:10-K_0001511337_000151133726000007:T053:R19:C06], expiring in 2112 [@span:s:10-K_0001511337_000151133726000007:NOTE_DEBT:P0026]. Most ground leases extend 50+ years, mitigating near-term refinancing risk but creating structural leverage [@span:s:10-K_0001511337_000151133726000007:NOTE_LEASES:P0001].",
+      "cited_cell_ids": [
+        "c:10-K_0001511337_000151133726000007:T054:R08:C03",
+        "c:10-K_0001511337_000151133726000007:T054:R02:C03",
+        "c:10-K_0001511337_000151133726000007:T053:R19:C06"
+      ],
+      "cited_span_ids": [
+        "s:10-K_0001511337_000151133726000007:ITEM7_LIQUIDITY:P0007",
+        "s:10-K_0001511337_000151133726000007:NOTE_DEBT:P0026",
+        "s:10-K_0001511337_000151133726000007:NOTE_LEASES:P0001"
+      ],
+      "cited_metric_ids": [],
+      "trust_tier": "UNVERIFIED_WITHHELD",
+      "conflicts": [],
+      "repair_traces": [
+        {
+          "trace_id": "rt:c4:t0:01",
+          "turn_index": 0,
+          "target_claim_id": "c4",
+          "violation_code": "SMUGGLED_NUMBER",
+          "offending_fragment": "12 months",
+          "deterministic_hint": null,
+          "candidate_refs": [],
+          "repair_triggered": false,
+          "post_repair_outcome": "WITHHELD"
+        },
+        {
+          "trace_id": "rt:c4:t0:02",
+          "turn_index": 0,
+          "target_claim_id": "c4",
+          "violation_code": "SMUGGLED_NUMBER",
+          "offending_fragment": "50",
+          "deterministic_hint": null,
+          "candidate_refs": [],
+          "repair_triggered": false,
+          "post_repair_outcome": "WITHHELD"
+        }
+      ]
+    },
+    {
+      "claim_id": "l1",
+      "module": "LIQUIDITY_RUNWAY",
+      "prose_template": "As of December 31, 2025, RLJ maintained liquidity comprising [@cell:c:10-K_0001511337_000151133726000007:IX_BS:0007] in unrestricted cash and cash equivalents and [@metric:m:10-K_0001511337_000151133726000007:m9] in available Revolver capacity [@span:s:10-K_0001511337_000151133726000007:ITEM7_LIQUIDITY:P0001]. This liquidity position provides approximately coverage of the [@metric:m:10-K_0001511337_000151133726000007:m6] debt maturity due within 12 months, though refinancing execution remains critical [@span:s:10-K_0001511337_000151133726000007:ITEM7_LIQUIDITY:P0007].",
+      "cited_cell_ids": [
+        "c:10-K_0001511337_000151133726000007:IX_BS:0007"
+      ],
+      "cited_span_ids": [
+        "s:10-K_0001511337_000151133726000007:ITEM7_LIQUIDITY:P0001",
+        "s:10-K_0001511337_000151133726000007:ITEM7_LIQUIDITY:P0007"
+      ],
+      "cited_metric_ids": [
+        "m:10-K_0001511337_000151133726000007:m9",
+        "m:10-K_0001511337_000151133726000007:m6"
+      ],
+      "trust_tier": "UNVERIFIED_WITHHELD",
+      "conflicts": [],
+      "repair_traces": [
+        {
+          "trace_id": "rt:l1:t0:01",
+          "turn_index": 0,
+          "target_claim_id": "l1",
+          "violation_code": "ID_UNKNOWN",
+          "offending_fragment": "m9",
+          "deterministic_hint": "Handle 'm9' does not exist in HandleAliasMap. Use a valid 'm' handle (count=11, e.g. m1..m11).",
+          "candidate_refs": [],
+          "repair_triggered": true,
+          "post_repair_outcome": "STILL_FAILED"
+        },
+        {
+          "trace_id": "rt:l1:t0:02",
+          "turn_index": 0,
+          "target_claim_id": "l1",
+          "violation_code": "ID_UNKNOWN",
+          "offending_fragment": "m9",
+          "deterministic_hint": "Handle 'm9' does not exist in HandleAliasMap. Use a valid 'm' handle (count=11, e.g. m1..m11).",
+          "candidate_refs": [],
+          "repair_triggered": true,
+          "post_repair_outcome": "STILL_FAILED"
+        },
+        {
+          "trace_id": "rt:l1:t0:03",
+          "turn_index": 0,
+          "target_claim_id": "l1",
+          "violation_code": "MISSING_OPERAND",
+          "offending_fragment": "m9",
+          "deterministic_hint": "DerivedMetricAST [m8] references missing or unverified operand 'm9'. Replace with a valid handle from the FilingLedger or verified upstream metric.",
+          "candidate_refs": [],
+          "repair_triggered": true,
+          "post_repair_outcome": "STILL_FAILED"
+        },
+        {
+          "trace_id": "rt:l1:t0:04",
+          "turn_index": 0,
+          "target_claim_id": "l1",
+          "violation_code": "SMUGGLED_NUMBER",
+          "offending_fragment": "1.1x",
+          "deterministic_hint": null,
+          "candidate_refs": [],
+          "repair_triggered": false,
+          "post_repair_outcome": "STILL_FAILED"
+        },
+        {
+          "trace_id": "rt:l1:t0:05",
+          "turn_index": 0,
+          "target_claim_id": "l1",
+          "violation_code": "SMUGGLED_NUMBER",
+          "offending_fragment": "12 months",
+          "deterministic_hint": null,
+          "candidate_refs": [],
+          "repair_triggered": false,
+          "post_repair_outcome": "STILL_FAILED"
+        },
+        {
+          "trace_id": "rt:l1:t1:01",
+          "turn_index": 1,
+          "target_claim_id": "l1",
+          "violation_code": "MISSING_OPERAND",
+          "offending_fragment": "c600",
+          "deterministic_hint": "DerivedMetricAST [m9] references missing or unverified operand 'c600'. Replace with a valid handle from the FilingLedger or verified upstream metric.",
+          "candidate_refs": [],
+          "repair_triggered": false,
+          "post_repair_outcome": "STILL_FAILED"
+        },
+        {
+          "trace_id": "rt:l1:t1:02",
+          "turn_index": 1,
+          "target_claim_id": "l1",
+          "violation_code": "SMUGGLED_NUMBER",
+          "offending_fragment": "12 months",
+          "deterministic_hint": null,
+          "candidate_refs": [],
+          "repair_triggered": false,
+          "post_repair_outcome": "STILL_FAILED"
+        }
+      ]
+    },
+    {
+      "claim_id": "l2",
+      "module": "LIQUIDITY_RUNWAY",
+      "prose_template": "Operating cash flow generation declined to [@cell:c:10-K_0001511337_000151133726000007:IX_CF:0045] for the year ended December 31, 2025, compared to [@cell:c:10-K_0001511337_000151133726000007:IX_CF:0044] in 2024, representing a 14.5% year-over-year decrease [@span:s:10-K_0001511337_000151133726000007:ITEM7_LIQUIDITY:P0017]. After deducting capital expenditures of [@cell:c:10-K_0001511337_000151133726000007:IX_CF:0057], free cash flow totaled [@metric:m:10-K_0001511337_000151133726000007:m7], which is insufficient to cover the [@metric:m:10-K_0001511337_000151133726000007:m6] annual debt maturity without asset sales or refinancing [@span:s:10-K_0001511337_000151133726000007:ITEM7_LIQUIDITY:P0019].",
+      "cited_cell_ids": [
+        "c:10-K_0001511337_000151133726000007:IX_CF:0045",
+        "c:10-K_0001511337_000151133726000007:IX_CF:0044",
+        "c:10-K_0001511337_000151133726000007:IX_CF:0057"
+      ],
+      "cited_span_ids": [
+        "s:10-K_0001511337_000151133726000007:ITEM7_LIQUIDITY:P0017",
+        "s:10-K_0001511337_000151133726000007:ITEM7_LIQUIDITY:P0019"
+      ],
+      "cited_metric_ids": [
+        "m:10-K_0001511337_000151133726000007:m7",
+        "m:10-K_0001511337_000151133726000007:m6"
+      ],
+      "trust_tier": "UNVERIFIED_WITHHELD",
+      "conflicts": [],
+      "repair_traces": [
+        {
+          "trace_id": "rt:l2:t0:01",
+          "turn_index": 0,
+          "target_claim_id": "l2",
+          "violation_code": "SMUGGLED_NUMBER",
+          "offending_fragment": "14.5%",
+          "deterministic_hint": null,
+          "candidate_refs": [],
+          "repair_triggered": false,
+          "post_repair_outcome": "WITHHELD"
+        }
+      ]
+    },
+    {
+      "claim_id": "l3",
+      "module": "LIQUIDITY_RUNWAY",
+      "prose_template": "RLJ generated [@cell:c:10-K_0001511337_000151133726000007:IX_CF:0051] in net proceeds from the sale of three hotel properties during 2025, demonstrating asset monetization capability to support liquidity [@span:s:10-K_0001511337_000151133726000007:ITEM7_LIQUIDITY:P0019]. However, this represents a non-recurring source and cannot be relied upon for ongoing debt service. The company's principal recurring liquidity sources are operating cash flow and Revolver availability [@span:s:10-K_0001511337_000151133726000007:ITEM7_LIQUIDITY:P0013].",
+      "cited_cell_ids": [
+        "c:10-K_0001511337_000151133726000007:IX_CF:0051"
+      ],
+      "cited_span_ids": [
+        "s:10-K_0001511337_000151133726000007:ITEM7_LIQUIDITY:P0019",
+        "s:10-K_0001511337_000151133726000007:ITEM7_LIQUIDITY:P0013"
+      ],
+      "cited_metric_ids": [],
+      "trust_tier": "DETERMINISTIC_EXACT",
+      "conflicts": [],
+      "repair_traces": []
+    },
+    {
+      "claim_id": "l4",
+      "module": "LIQUIDITY_RUNWAY",
+      "prose_template": "Restricted cash reserves held for FF&E maintenance and other purposes totaled [@cell:c:10-K_0001511337_000151133726000007:IX_BS:0010] at December 31, 2025, compared to [@cell:c:10-K_0001511337_000151133726000007:IX_BS:0009] at year-end 2024 [@span:s:10-K_0001511337_000151133726000007:ITEM7_LIQUIDITY:P0027]. These reserves are contractually committed to capital improvements and are not available for general debt service, reducing effective liquidity by this amount [@span:s:10-K_0001511337_000151133726000007:ITEM7_LIQUIDITY:P0025][s26].",
+      "cited_cell_ids": [
+        "c:10-K_0001511337_000151133726000007:IX_BS:0010",
+        "c:10-K_0001511337_000151133726000007:IX_BS:0009"
+      ],
+      "cited_span_ids": [
+        "s:10-K_0001511337_000151133726000007:ITEM7_LIQUIDITY:P0027",
+        "s:10-K_0001511337_000151133726000007:ITEM7_LIQUIDITY:P0025",
+        "s:10-K_0001511337_000151133726000007:ITEM7_LIQUIDITY:P0026"
+      ],
+      "cited_metric_ids": [],
+      "trust_tier": "CONFLICT_FLAGGED",
+      "conflicts": [
+        {
+          "conflicting_ref_id": "c:10-K_0001511337_000151133726000007:IX_BS:0007",
+          "conflict_type": "TABLE_VS_PROSE_MISMATCH",
+          "summary": "Total Cash & Restricted Cash (Restricted cash reserves) ($31.9M) differs from Unrestricted Cash (Cash and cash equivalents) ($410.2M) by $378.3M (92.22%)."
+        }
+      ],
+      "repair_traces": []
+    },
+    {
+      "claim_id": "lev1",
+      "module": "LEVERAGE_COVERAGE",
+      "prose_template": "RLJ's total debt outstanding (net of deferred financing costs) stood at [@cell:c:10-K_0001511337_000151133726000007:IX_BS:0020] at December 31, 2025, compared to [@cell:c:10-K_0001511337_000151133726000007:IX_BS:0019] at year-end 2024, representing a reduction [@span:s:10-K_0001511337_000151133726000007:NOTE_DEBT:P0001]. Gross principal debt totaled [@metric:m:10-K_0001511337_000151133726000007:m10], comprising [@cell:c:10-K_0001511337_000151133726000007:T042:R07:C09] in Senior Notes, [@cell:c:10-K_0001511337_000151133726000007:T044:R07:C09] in Term Loans, and [@cell:c:10-K_0001511337_000151133726000007:T046:R11:C18] in Mortgage Loans [@span:s:10-K_0001511337_000151133726000007:NOTE_DEBT:P0001][s29][s57].",
+      "cited_cell_ids": [
+        "c:10-K_0001511337_000151133726000007:IX_BS:0020",
+        "c:10-K_0001511337_000151133726000007:IX_BS:0019",
+        "c:10-K_0001511337_000151133726000007:T042:R07:C09",
+        "c:10-K_0001511337_000151133726000007:T044:R07:C09",
+        "c:10-K_0001511337_000151133726000007:T046:R11:C18"
+      ],
+      "cited_span_ids": [
+        "s:10-K_0001511337_000151133726000007:NOTE_DEBT:P0001",
+        "s:10-K_0001511337_000151133726000007:NOTE_DEBT:P0002",
+        "s:10-K_0001511337_000151133726000007:NOTE_DEBT:P0030"
+      ],
+      "cited_metric_ids": [
+        "m:10-K_0001511337_000151133726000007:m10"
+      ],
+      "trust_tier": "UNVERIFIED_WITHHELD",
+      "conflicts": [],
+      "repair_traces": [
+        {
+          "trace_id": "rt:lev1:t0:01",
+          "turn_index": 0,
+          "target_claim_id": "lev1",
+          "violation_code": "MATH_MISMATCH",
+          "offending_fragment": "$2,204.8M",
+          "deterministic_hint": "Metric [m10] math mismatch: exact computed Decimal value is 2205862000 (USD), which does not match claimed_display '$2,204.8M' within half-ULP rounding. Correct claimed_display or fix the formula/operands.",
+          "candidate_refs": [
+            "m10"
+          ],
+          "repair_triggered": true,
+          "post_repair_outcome": "STILL_FAILED"
+        },
+        {
+          "trace_id": "rt:lev1:t0:02",
+          "turn_index": 0,
+          "target_claim_id": "lev1",
+          "violation_code": "UNGROUNDED_ENTITY",
+          "offending_fragment": "senior notes",
+          "deterministic_hint": "Entity/label 'senior notes' does not match the cited cell/span canonical headers (Entity-number swap detected: prose names 'senior notes', but bound cell c:10-K_0001511337_000151133726000007:T044:R07:C09 is labeled 'Total / subtotal (unlabeled row 7)'.). Rebind to a matching canonical handle ([@c303], [@c304], [@c305]) or substitute the exact canonical term from the cited span/cell.",
+          "candidate_refs": [
+            "c303",
+            "c304",
+            "c305"
+          ],
+          "repair_triggered": true,
+          "post_repair_outcome": "STILL_FAILED"
+        },
+        {
+          "trace_id": "rt:lev1:t0:03",
+          "turn_index": 0,
+          "target_claim_id": "lev1",
+          "violation_code": "SMUGGLED_NUMBER",
+          "offending_fragment": "$22.9 million",
+          "deterministic_hint": null,
+          "candidate_refs": [],
+          "repair_triggered": false,
+          "post_repair_outcome": "STILL_FAILED"
+        },
+        {
+          "trace_id": "rt:lev1:t1:01",
+          "turn_index": 1,
+          "target_claim_id": "lev1",
+          "violation_code": "UNGROUNDED_ENTITY",
+          "offending_fragment": "senior notes",
+          "deterministic_hint": "Entity/label 'senior notes' does not match the cited cell/span canonical headers (Entity-number swap detected: prose names 'senior notes', but bound cell c:10-K_0001511337_000151133726000007:T044:R07:C09 is labeled 'Total / subtotal (unlabeled row 7)'.). Rebind to a matching canonical handle ([@c303], [@c304], [@c305]) or substitute the exact canonical term from the cited span/cell.",
+          "candidate_refs": [
+            "c303",
+            "c304",
+            "c305"
+          ],
+          "repair_triggered": false,
+          "post_repair_outcome": "STILL_FAILED"
+        }
+      ]
+    },
+    {
+      "claim_id": "lev2",
+      "module": "LEVERAGE_COVERAGE",
+      "prose_template": "RLJ's net debt position of [@metric:m:10-K_0001511337_000151133726000007:m1] implies a total leverage ratio of [@metric:m:10-K_0001511337_000151133726000007:m2] based on EBITDA proxy of [@metric:m:10-K_0001511337_000151133726000007:m3] [@span:s:10-K_0001511337_000151133726000007:ITEM7_LIQUIDITY:P0007]. This leverage level reflects elevated financial risk, particularly given the near-term maturity wall and declining operating cash flow. The company's weighted average interest rate on debt was 4.56% as of December 31, 2025 [@span:s:10-K_0001511337_000151133726000007:ITEM7_LIQUIDITY:P0007].",
+      "cited_cell_ids": [],
+      "cited_span_ids": [
+        "s:10-K_0001511337_000151133726000007:ITEM7_LIQUIDITY:P0007"
+      ],
+      "cited_metric_ids": [
+        "m:10-K_0001511337_000151133726000007:m1",
+        "m:10-K_0001511337_000151133726000007:m2",
+        "m:10-K_0001511337_000151133726000007:m3"
+      ],
+      "trust_tier": "UNVERIFIED_WITHHELD",
+      "conflicts": [],
+      "repair_traces": [
+        {
+          "trace_id": "rt:lev2:t0:01",
+          "turn_index": 0,
+          "target_claim_id": "lev2",
+          "violation_code": "MISSING_OPERAND",
+          "offending_fragment": "m:10-K_0001511337_000151133726000007:m3",
+          "deterministic_hint": "DerivedMetricAST [m2] references missing or unverified operand 'm:10-K_0001511337_000151133726000007:m3'. Replace with a valid handle from the FilingLedger or verified upstream metric.",
+          "candidate_refs": [],
+          "repair_triggered": true,
+          "post_repair_outcome": "STILL_FAILED"
+        },
+        {
+          "trace_id": "rt:lev2:t0:02",
+          "turn_index": 0,
+          "target_claim_id": "lev2",
+          "violation_code": "MATH_MISMATCH",
+          "offending_fragment": "$189.6M",
+          "deterministic_hint": "Metric [m3] math mismatch: exact computed Decimal value is 316449000 (USD), which does not match claimed_display '$189.6M' within half-ULP rounding. Correct claimed_display or fix the formula/operands.",
+          "candidate_refs": [
+            "m3"
+          ],
+          "repair_triggered": true,
+          "post_repair_outcome": "STILL_FAILED"
+        },
+        {
+          "trace_id": "rt:lev2:t0:03",
+          "turn_index": 0,
+          "target_claim_id": "lev2",
+          "violation_code": "SMUGGLED_NUMBER",
+          "offending_fragment": "4.56%",
+          "deterministic_hint": null,
+          "candidate_refs": [],
+          "repair_triggered": false,
+          "post_repair_outcome": "STILL_FAILED"
+        },
+        {
+          "trace_id": "rt:lev2:t1:01",
+          "turn_index": 1,
+          "target_claim_id": "lev2",
+          "violation_code": "MATH_MISMATCH",
+          "offending_fragment": "4.8x",
+          "deterministic_hint": "Metric [m2] math mismatch: exact computed Decimal value is 5.647222775233923949830778419 (RATIO), which does not match claimed_display '4.8x' within half-ULP rounding. Correct claimed_display or fix the formula/operands.",
+          "candidate_refs": [
+            "m2"
+          ],
+          "repair_triggered": false,
+          "post_repair_outcome": "STILL_FAILED"
+        },
+        {
+          "trace_id": "rt:lev2:t1:02",
+          "turn_index": 1,
+          "target_claim_id": "lev2",
+          "violation_code": "SMUGGLED_NUMBER",
+          "offending_fragment": "4.56%",
+          "deterministic_hint": null,
+          "candidate_refs": [],
+          "repair_triggered": false,
+          "post_repair_outcome": "STILL_FAILED"
+        }
+      ]
+    },
+    {
+      "claim_id": "lev3",
+      "module": "LEVERAGE_COVERAGE",
+      "prose_template": "Interest coverage, measured as EBITDA proxy to interest expense, stood at [@metric:m:10-K_0001511337_000151133726000007:m5], indicating limited cushion for debt service [@span:s:10-K_0001511337_000151133726000007:NOTE_DEBT:P0037]. Interest expense totaled [@cell:c:10-K_0001511337_000151133726000007:IX_IS:0030] for 2025, comprising [@cell:c:10-K_0001511337_000151133726000007:T047:R03:C03] on Senior Notes, [@cell:c:10-K_0001511337_000151133726000007:T047:R04:C03] on Revolver and Term Loans, and [@cell:c:10-K_0001511337_000151133726000007:T047:R05:C03] on Mortgage Loans, plus [@cell:c:10-K_0001511337_000151133726000007:T047:R07:C03] in amortization of deferred financing costs [@span:s:10-K_0001511337_000151133726000007:NOTE_DEBT:P0037].",
+      "cited_cell_ids": [
+        "c:10-K_0001511337_000151133726000007:IX_IS:0030",
+        "c:10-K_0001511337_000151133726000007:T047:R03:C03",
+        "c:10-K_0001511337_000151133726000007:T047:R04:C03",
+        "c:10-K_0001511337_000151133726000007:T047:R05:C03",
+        "c:10-K_0001511337_000151133726000007:T047:R07:C03"
+      ],
+      "cited_span_ids": [
+        "s:10-K_0001511337_000151133726000007:NOTE_DEBT:P0037"
+      ],
+      "cited_metric_ids": [
+        "m:10-K_0001511337_000151133726000007:m5"
+      ],
+      "trust_tier": "UNVERIFIED_WITHHELD",
+      "conflicts": [],
+      "repair_traces": [
+        {
+          "trace_id": "rt:lev3:t0:01",
+          "turn_index": 0,
+          "target_claim_id": "lev3",
+          "violation_code": "MISSING_OPERAND",
+          "offending_fragment": "m:10-K_0001511337_000151133726000007:m3",
+          "deterministic_hint": "DerivedMetricAST [m5] references missing or unverified operand 'm:10-K_0001511337_000151133726000007:m3'. Replace with a valid handle from the FilingLedger or verified upstream metric.",
+          "candidate_refs": [],
+          "repair_triggered": true,
+          "post_repair_outcome": "STILL_FAILED"
+        },
+        {
+          "trace_id": "rt:lev3:t0:02",
+          "turn_index": 0,
+          "target_claim_id": "lev3",
+          "violation_code": "UNGROUNDED_ENTITY",
+          "offending_fragment": "senior notes",
+          "deterministic_hint": "Entity/label 'senior notes' does not match the cited cell/span canonical headers (Entity-number swap detected: prose names 'senior notes', but bound cell c:10-K_0001511337_000151133726000007:T047:R04:C03 is labeled 'Revolver and Term Loans'.). Rebind to a matching canonical handle ([@c303], [@c304], [@c305]) or substitute the exact canonical term from the cited span/cell.",
+          "candidate_refs": [
+            "c303",
+            "c304",
+            "c305"
+          ],
+          "repair_triggered": true,
+          "post_repair_outcome": "STILL_FAILED"
+        },
+        {
+          "trace_id": "rt:lev3:t0:03",
+          "turn_index": 0,
+          "target_claim_id": "lev3",
+          "violation_code": "UNGROUNDED_ENTITY",
+          "offending_fragment": "revolver",
+          "deterministic_hint": "Entity/label 'revolver' does not match the cited cell/span canonical headers (Entity-number swap detected: prose names 'revolver', but bound cell c:10-K_0001511337_000151133726000007:T047:R05:C03 is labeled 'Mortgage loans'.). Rebind to a matching canonical handle ([@c268]) or substitute the exact canonical term from the cited span/cell.",
+          "candidate_refs": [
+            "c268"
+          ],
+          "repair_triggered": true,
+          "post_repair_outcome": "STILL_FAILED"
+        },
+        {
+          "trace_id": "rt:lev3:t0:04",
+          "turn_index": 0,
+          "target_claim_id": "lev3",
+          "violation_code": "UNGROUNDED_ENTITY",
+          "offending_fragment": "mortgage loan",
+          "deterministic_hint": "Entity/label 'mortgage loan' does not match the cited cell/span canonical headers (Entity-number swap detected: prose names 'mortgage loan', but bound cell c:10-K_0001511337_000151133726000007:T047:R07:C03 is labeled 'Amortization of deferred financing costs'.). Rebind to a matching canonical handle ([@c284], [@c285], [@c286], [@c287], [@c288]) or substitute the exact canonical term from the cited span/cell.",
+          "candidate_refs": [
+            "c284",
+            "c285",
+            "c286",
+            "c287",
+            "c288"
+          ],
+          "repair_triggered": true,
+          "post_repair_outcome": "STILL_FAILED"
+        },
+        {
+          "trace_id": "rt:lev3:t1:01",
+          "turn_index": 1,
+          "target_claim_id": "lev3",
+          "violation_code": "MATH_MISMATCH",
+          "offending_fragment": "1.7x",
+          "deterministic_hint": "Metric [m5] math mismatch: exact computed Decimal value is 2.817939767404584231241874299 (RATIO), which does not match claimed_display '1.7x' within half-ULP rounding. Correct claimed_display or fix the formula/operands.",
+          "candidate_refs": [
+            "m5"
+          ],
+          "repair_triggered": false,
+          "post_repair_outcome": "STILL_FAILED"
+        },
+        {
+          "trace_id": "rt:lev3:t1:02",
+          "turn_index": 1,
+          "target_claim_id": "lev3",
+          "violation_code": "UNGROUNDED_ENTITY",
+          "offending_fragment": "senior notes",
+          "deterministic_hint": "Entity/label 'senior notes' does not match the cited cell/span canonical headers (Entity-number swap detected: prose names 'senior notes', but bound cell c:10-K_0001511337_000151133726000007:T047:R04:C03 is labeled 'Revolver and Term Loans'.). Rebind to a matching canonical handle ([@c303], [@c304], [@c305]) or substitute the exact canonical term from the cited span/cell.",
+          "candidate_refs": [
+            "c303",
+            "c304",
+            "c305"
+          ],
+          "repair_triggered": false,
+          "post_repair_outcome": "STILL_FAILED"
+        },
+        {
+          "trace_id": "rt:lev3:t1:03",
+          "turn_index": 1,
+          "target_claim_id": "lev3",
+          "violation_code": "UNGROUNDED_ENTITY",
+          "offending_fragment": "revolver",
+          "deterministic_hint": "Entity/label 'revolver' does not match the cited cell/span canonical headers (Entity-number swap detected: prose names 'revolver', but bound cell c:10-K_0001511337_000151133726000007:T047:R05:C03 is labeled 'Mortgage loans'.). Rebind to a matching canonical handle ([@c268]) or substitute the exact canonical term from the cited span/cell.",
+          "candidate_refs": [
+            "c268"
+          ],
+          "repair_triggered": false,
+          "post_repair_outcome": "STILL_FAILED"
+        },
+        {
+          "trace_id": "rt:lev3:t1:04",
+          "turn_index": 1,
+          "target_claim_id": "lev3",
+          "violation_code": "UNGROUNDED_ENTITY",
+          "offending_fragment": "mortgage loan",
+          "deterministic_hint": "Entity/label 'mortgage loan' does not match the cited cell/span canonical headers (Entity-number swap detected: prose names 'mortgage loan', but bound cell c:10-K_0001511337_000151133726000007:T047:R07:C03 is labeled 'Amortization of deferred financing costs'.). Rebind to a matching canonical handle ([@c284], [@c285], [@c286], [@c287], [@c288]) or substitute the exact canonical term from the cited span/cell.",
+          "candidate_refs": [
+            "c284",
+            "c285",
+            "c286",
+            "c287",
+            "c288"
+          ],
+          "repair_triggered": false,
+          "post_repair_outcome": "STILL_FAILED"
+        }
+      ]
+    },
+    {
+      "claim_id": "lev4",
+      "module": "LEVERAGE_COVERAGE",
+      "prose_template": "RLJ's total assets of [@cell:c:10-K_0001511337_000151133726000007:IX_BS:0018] at December 31, 2025 declined from [@cell:c:10-K_0001511337_000151133726000007:IX_BS:0017] at year-end 2024, driven primarily by depreciation of hotel properties ([@cell:c:10-K_0001511337_000151133726000007:IX_BS:0002] vs. [@cell:c:10-K_0001511337_000151133726000007:IX_BS:0001]) and asset sales [@span:s:10-K_0001511337_000151133726000007:ITEM7_LIQUIDITY:P0019]. The company's equity base of [@cell:c:10-K_0001511337_000151133726000007:IX_BS:0045] (common shareholders) plus [@cell:c:10-K_0001511337_000151133726000007:IX_BS:0051] (noncontrolling interests) totaled [@cell:c:10-K_0001511337_000151133726000007:IX_BS:0055], representing a decline from prior year [@cell:c:10-K_0001511337_000151133726000007:IX_BS:0054].",
+      "cited_cell_ids": [
+        "c:10-K_0001511337_000151133726000007:IX_BS:0018",
+        "c:10-K_0001511337_000151133726000007:IX_BS:0017",
+        "c:10-K_0001511337_000151133726000007:IX_BS:0002",
+        "c:10-K_0001511337_000151133726000007:IX_BS:0001",
+        "c:10-K_0001511337_000151133726000007:IX_BS:0045",
+        "c:10-K_0001511337_000151133726000007:IX_BS:0051",
+        "c:10-K_0001511337_000151133726000007:IX_BS:0055",
+        "c:10-K_0001511337_000151133726000007:IX_BS:0054"
+      ],
+      "cited_span_ids": [
+        "s:10-K_0001511337_000151133726000007:ITEM7_LIQUIDITY:P0019"
+      ],
+      "cited_metric_ids": [],
+      "trust_tier": "DETERMINISTIC_EXACT",
+      "conflicts": [],
+      "repair_traces": [
+        {
+          "trace_id": "rt:lev4:t0:01",
+          "turn_index": 0,
+          "target_claim_id": "lev4",
+          "violation_code": "SMUGGLED_NUMBER",
+          "offending_fragment": "5.0%",
+          "deterministic_hint": "Unbound numeric literal '5.0%' detected in prose. Replace it with a bound ledger handle from candidate_refs: [@c269], [@c275], [@c285], [@c289], [@c293].",
+          "candidate_refs": [
+            "c269",
+            "c275",
+            "c285",
+            "c289",
+            "c293"
+          ],
+          "repair_triggered": true,
+          "post_repair_outcome": "RESOLVED"
+        }
+      ]
+    },
+    {
+      "claim_id": "cov1",
+      "module": "COVENANT_TRAPS",
+      "prose_template": "RLJ's Senior Notes indentures contain customary restrictive covenants limiting the Operating Partnership's ability to incur additional debt, create liens, make distributions, and issue guarantees [@span:s:10-K_0001511337_000151133726000007:NOTE_DEBT:P0006]. The indentures are subject to exceptions and qualifications, but specific basket caps and LME terms are contained in Exhibit 101 (debt indenture exhibit101512312025.htm), which was excluded from this analysis [@span:s:10-K_0001511337_000151133726000007:NOTE_DEBT:P0006]. The Senior Notes are fully and unconditionally guaranteed by the Company and certain Operating Partnership subsidiaries [@span:s:10-K_0001511337_000151133726000007:NOTE_DEBT:P0006].",
+      "cited_cell_ids": [],
+      "cited_span_ids": [
+        "s:10-K_0001511337_000151133726000007:NOTE_DEBT:P0006"
+      ],
+      "cited_metric_ids": [],
+      "trust_tier": "DETERMINISTIC_EXACT",
+      "conflicts": [],
+      "repair_traces": []
+    },
+    {
+      "claim_id": "cov2",
+      "module": "COVENANT_TRAPS",
+      "prose_template": "The Revolver and Term Loans are subject to financial covenants including maximum leverage ratio, minimum fixed charge coverage ratio, maximum secured indebtedness ratio, maximum unencumbered leverage ratio, and minimum unencumbered debt service coverage ratio [@span:s:10-K_0001511337_000151133726000007:NOTE_DEBT:P0015]. If an event of default exists, the Company is prohibited from making distributions to shareholders except those required to maintain REIT status [@span:s:10-K_0001511337_000151133726000007:NOTE_DEBT:P0015]. Specific covenant thresholds and calculation methodologies are detailed in the credit agreements, which were not fully ingested [@span:s:10-K_0001511337_000151133726000007:NOTE_DEBT:P0015].",
+      "cited_cell_ids": [],
+      "cited_span_ids": [
+        "s:10-K_0001511337_000151133726000007:NOTE_DEBT:P0015"
+      ],
+      "cited_metric_ids": [],
+      "trust_tier": "DETERMINISTIC_EXACT",
+      "conflicts": [],
+      "repair_traces": []
+    },
+    {
+      "claim_id": "cov3",
+      "module": "COVENANT_TRAPS",
+      "prose_template": "Certain mortgage agreements are subject to maintenance covenants requiring minimum debt yield or debt service coverage ratio (DSCR) [@span:s:10-K_0001511337_000151133726000007:NOTE_DEBT:P0036]. Failure to meet these thresholds does not trigger an event of default but instead triggers a cash trap event, restricting cash distributions [@span:s:10-K_0001511337_000151133726000007:NOTE_DEBT:P0036]. At December 31, 2025, all mortgage loans exceeded the minimum debt yield or DSCR thresholds, indicating no covenant violations [@span:s:10-K_0001511337_000151133726000007:NOTE_DEBT:P0036].",
+      "cited_cell_ids": [],
+      "cited_span_ids": [
+        "s:10-K_0001511337_000151133726000007:NOTE_DEBT:P0036"
+      ],
+      "cited_metric_ids": [],
+      "trust_tier": "DETERMINISTIC_EXACT",
+      "conflicts": [],
+      "repair_traces": []
+    },
+    {
+      "claim_id": "cov4",
+      "module": "COVENANT_TRAPS",
+      "prose_template": "RLJ maintains ground lease obligations on 12 hotel properties with total future minimum lease payments of [@cell:c:10-K_0001511337_000151133726000007:T054:R08:C03], of which [@cell:c:10-K_0001511337_000151133726000007:T054:R02:C03] is due in 2026 [@span:s:10-K_0001511337_000151133726000007:NOTE_LEASES:P0006]. The largest exposure is the Courtyard Waikiki Beach with a lease expiring in 2112 [@span:s:10-K_0001511337_000151133726000007:NOTE_DEBT:P0026]. Ground leases represent fixed obligations that rank senior to equity distributions and could constrain liquidity if property performance deteriorates [@span:s:10-K_0001511337_000151133726000007:NOTE_LEASES:P0001][s73].",
+      "cited_cell_ids": [
+        "c:10-K_0001511337_000151133726000007:T054:R08:C03",
+        "c:10-K_0001511337_000151133726000007:T054:R02:C03"
+      ],
+      "cited_span_ids": [
+        "s:10-K_0001511337_000151133726000007:NOTE_LEASES:P0006",
+        "s:10-K_0001511337_000151133726000007:NOTE_DEBT:P0026",
+        "s:10-K_0001511337_000151133726000007:NOTE_LEASES:P0001"
+      ],
+      "cited_metric_ids": [],
+      "trust_tier": "UNVERIFIED_WITHHELD",
+      "conflicts": [],
+      "repair_traces": [
+        {
+          "trace_id": "rt:cov4:t0:01",
+          "turn_index": 0,
+          "target_claim_id": "cov4",
+          "violation_code": "SMUGGLED_NUMBER",
+          "offending_fragment": "12",
+          "deterministic_hint": null,
+          "candidate_refs": [],
+          "repair_triggered": false,
+          "post_repair_outcome": "WITHHELD"
+        }
+      ]
+    },
+    {
+      "claim_id": "cov5",
+      "module": "COVENANT_TRAPS",
+      "prose_template": "In February 2026, RLJ completed a series of refinancing transactions addressing debt maturities previously scheduled through 2028 [@span:s:10-K_0001511337_000151133726000007:NOTE_SUBSEQUENT:P0001]. The refinancings included extension of the Revolver to February 2030, upsize and recast of a term loan to $569.0 million (with $344.0 million remaining available), entry into a new $150.0 million seven-year term loan maturing February 2033, and refinancing of mortgage debt [@span:s:10-K_0001511337_000151133726000007:NOTE_SUBSEQUENT:P0001][s77][s78]. These transactions materially extend the maturity profile and reduce near-term refinancing risk [@span:s:10-K_0001511337_000151133726000007:NOTE_SUBSEQUENT:P0001].",
+      "cited_cell_ids": [],
+      "cited_span_ids": [
+        "s:10-K_0001511337_000151133726000007:NOTE_SUBSEQUENT:P0001",
+        "s:10-K_0001511337_000151133726000007:NOTE_SUBSEQUENT:P0004",
+        "s:10-K_0001511337_000151133726000007:NOTE_SUBSEQUENT:P0005"
+      ],
+      "cited_metric_ids": [],
+      "trust_tier": "UNVERIFIED_WITHHELD",
+      "conflicts": [],
+      "repair_traces": [
+        {
+          "trace_id": "rt:cov5:t0:01",
+          "turn_index": 0,
+          "target_claim_id": "cov5",
+          "violation_code": "SMUGGLED_NUMBER",
+          "offending_fragment": "$569.0 million",
+          "deterministic_hint": null,
+          "candidate_refs": [],
+          "repair_triggered": false,
+          "post_repair_outcome": "WITHHELD"
+        }
+      ]
+    }
+  ],
+  "final_metrics": {
+    "m:10-K_0001511337_000151133726000007:m1": {
+      "metric_id": "m:10-K_0001511337_000151133726000007:m1",
+      "label": "Net Debt",
+      "basis": "GAAP",
+      "formula_expr": "total_debt - unrestricted_cash",
+      "operands": {
+        "total_debt": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0001511337_000151133726000007:IX_BS:0020"
+        },
+        "unrestricted_cash": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0001511337_000151133726000007:IX_BS:0007"
+        }
+      },
+      "result_unit": "USD",
+      "computed_decimal": "1787058000",
+      "claimed_display": "$1,787.1M",
+      "verification_status": "VERIFIED"
+    },
+    "m:10-K_0001511337_000151133726000007:m10": {
+      "metric_id": "m:10-K_0001511337_000151133726000007:m10",
+      "label": "Debt Principal Outstanding (Gross)",
+      "basis": "GAAP",
+      "formula_expr": "senior_notes_principal + term_loans_principal + mortgage_principal",
+      "operands": {
+        "senior_notes_principal": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0001511337_000151133726000007:T042:R07:C09"
+        },
+        "term_loans_principal": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0001511337_000151133726000007:T044:R07:C09"
+        },
+        "mortgage_principal": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0001511337_000151133726000007:T046:R11:C18"
+        }
+      },
+      "result_unit": "USD",
+      "computed_decimal": "2205862000",
+      "claimed_display": "$2,205.9M",
+      "verification_status": "VERIFIED"
+    },
+    "m:10-K_0001511337_000151133726000007:m11": {
+      "metric_id": "m:10-K_0001511337_000151133726000007:m11",
+      "label": "Lease Liabilities (Operating Leases)",
+      "basis": "GAAP",
+      "formula_expr": "lease_liability_balance",
+      "operands": {
+        "lease_liability_balance": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0001511337_000151133726000007:IX_BS:0026"
+        }
+      },
+      "result_unit": "USD",
+      "computed_decimal": "118189000",
+      "claimed_display": "$118.2M",
+      "verification_status": "VERIFIED"
+    },
+    "m:10-K_0001511337_000151133726000007:m12": {
+      "metric_id": "m:10-K_0001511337_000151133726000007:m12",
+      "label": "Total Debt Plus Lease Liabilities",
+      "basis": "GAAP",
+      "formula_expr": "total_debt_net + lease_liabilities",
+      "operands": {
+        "total_debt_net": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0001511337_000151133726000007:IX_BS:0020"
+        },
+        "lease_liabilities": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0001511337_000151133726000007:IX_BS:0026"
+        }
+      },
+      "result_unit": "USD",
+      "computed_decimal": "2315407000",
+      "claimed_display": "$2,315.4M",
+      "verification_status": "VERIFIED"
+    },
+    "m:10-K_0001511337_000151133726000007:m4": {
+      "metric_id": "m:10-K_0001511337_000151133726000007:m4",
+      "label": "Operating Income (GAAP)",
+      "basis": "GAAP",
+      "formula_expr": "total_revenues - total_operating_expenses + other_income",
+      "operands": {
+        "total_revenues": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0001511337_000151133726000007:IX_IS:0003"
+        },
+        "total_operating_expenses": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0001511337_000151133726000007:IX_IS:0021"
+        },
+        "other_income": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0001511337_000151133726000007:IX_IS:0024"
+        }
+      },
+      "result_unit": "USD",
+      "computed_decimal": "130093000",
+      "claimed_display": "$130.1M",
+      "verification_status": "VERIFIED"
+    },
+    "m:10-K_0001511337_000151133726000007:m3": {
+      "metric_id": "m:10-K_0001511337_000151133726000007:m3",
+      "label": "EBITDA Proxy (Operating Income + D&A)",
+      "basis": "NON_GAAP_MANAGEMENT",
+      "formula_expr": "operating_income + depreciation_amortization",
+      "operands": {
+        "operating_income": {
+          "ref_type": "METRIC",
+          "ref_id": "m:10-K_0001511337_000151133726000007:m4"
+        },
+        "depreciation_amortization": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0001511337_000151133726000007:IX_IS:0009"
+        }
+      },
+      "result_unit": "USD",
+      "computed_decimal": "316449000",
+      "claimed_display": "$316.4M",
+      "verification_status": "VERIFIED"
+    },
+    "m:10-K_0001511337_000151133726000007:m2": {
+      "metric_id": "m:10-K_0001511337_000151133726000007:m2",
+      "label": "Total Leverage Ratio",
+      "basis": "NON_GAAP_MANAGEMENT",
+      "formula_expr": "net_debt / ebitda_proxy",
+      "operands": {
+        "net_debt": {
+          "ref_type": "METRIC",
+          "ref_id": "m:10-K_0001511337_000151133726000007:m1"
+        },
+        "ebitda_proxy": {
+          "ref_type": "METRIC",
+          "ref_id": "m:10-K_0001511337_000151133726000007:m3"
+        }
+      },
+      "result_unit": "RATIO",
+      "computed_decimal": "5.647222775233923949830778419",
+      "claimed_display": "4.8x",
+      "verification_status": "MATH_MISMATCH"
+    },
+    "m:10-K_0001511337_000151133726000007:m5": {
+      "metric_id": "m:10-K_0001511337_000151133726000007:m5",
+      "label": "Interest Coverage Ratio (EBITDA / Interest Expense)",
+      "basis": "NON_GAAP_MANAGEMENT",
+      "formula_expr": "ebitda_proxy / interest_expense",
+      "operands": {
+        "ebitda_proxy": {
+          "ref_type": "METRIC",
+          "ref_id": "m:10-K_0001511337_000151133726000007:m3"
+        },
+        "interest_expense": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0001511337_000151133726000007:IX_IS:0030"
+        }
+      },
+      "result_unit": "RATIO",
+      "computed_decimal": "2.817939767404584231241874299",
+      "claimed_display": "1.7x",
+      "verification_status": "MATH_MISMATCH"
+    },
+    "m:10-K_0001511337_000151133726000007:m6": {
+      "metric_id": "m:10-K_0001511337_000151133726000007:m6",
+      "label": "Debt Due Within 12 Months",
+      "basis": "GAAP",
+      "formula_expr": "debt_2026_maturity",
+      "operands": {
+        "debt_2026_maturity": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0001511337_000151133726000007:T048:R01:C03"
+        }
+      },
+      "result_unit": "USD",
+      "computed_decimal": "879750000",
+      "claimed_display": "$879.8M",
+      "verification_status": "VERIFIED"
+    },
+    "m:10-K_0001511337_000151133726000007:m7": {
+      "metric_id": "m:10-K_0001511337_000151133726000007:m7",
+      "label": "Operating Cash Flow Less Capex",
+      "basis": "GAAP",
+      "formula_expr": "operating_cash_flow - capex",
+      "operands": {
+        "operating_cash_flow": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0001511337_000151133726000007:IX_CF:0045"
+        },
+        "capex": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0001511337_000151133726000007:IX_CF:0057"
+        }
+      },
+      "result_unit": "USD",
+      "computed_decimal": "117395000",
+      "claimed_display": "$117.4M",
+      "verification_status": "VERIFIED"
+    },
+    "m:10-K_0001511337_000151133726000007:m9": {
+      "metric_id": "m:10-K_0001511337_000151133726000007:m9",
+      "label": "Revolver Available Capacity",
+      "basis": "NON_GAAP_MANAGEMENT",
+      "formula_expr": "revolver_total_capacity - revolver_drawn",
+      "operands": {
+        "revolver_total_capacity": {
+          "ref_type": "CELL",
+          "ref_id": "c600"
+        },
+        "revolver_drawn": {
+          "ref_type": "CELL",
+          "ref_id": "c601"
+        }
+      },
+      "result_unit": "USD",
+      "computed_decimal": null,
+      "claimed_display": "$600.0M",
+      "verification_status": "MISSING_OPERAND"
+    },
+    "m:10-K_0001511337_000151133726000007:m8": {
+      "metric_id": "m:10-K_0001511337_000151133726000007:m8",
+      "label": "Liquidity (Cash + Revolver Availability)",
+      "basis": "GAAP",
+      "formula_expr": "unrestricted_cash + revolver_available",
+      "operands": {
+        "unrestricted_cash": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0001511337_000151133726000007:IX_BS:0007"
+        },
+        "revolver_available": {
+          "ref_type": "METRIC",
+          "ref_id": "m:10-K_0001511337_000151133726000007:m9"
+        }
+      },
+      "result_unit": "USD",
+      "computed_decimal": null,
+      "claimed_display": "$1,010.2M",
+      "verification_status": "MISSING_OPERAND"
+    }
+  },
+  "redaction_records": [
+    {
+      "claim_id": "c1",
+      "retained_sentences": 1,
+      "redacted_sentences": 2,
+      "redacted_prose": "[REDACTED] [REDACTED] The 2026 Senior Notes carry a 3.75% coupon [@c259] and are redeemable at par plus accrued interest [@s32]"
+    },
+    {
+      "claim_id": "c2",
+      "retained_sentences": 1,
+      "redacted_sentences": 1,
+      "redacted_prose": "[REDACTED] However, management disclosed in February 2026 that refinancing transactions have extended the next scheduled debt maturity to 2029 [@s74], indicating successful refinancing of the 2026 maturity and extension of the $225 Million Term Loan to February 2031 [@s77]"
+    },
+    {
+      "claim_id": "c3",
+      "retained_sentences": 2,
+      "redacted_sentences": 0,
+      "redacted_prose": "RLJ's Revolver, a $600.0 million unsecured facility, was scheduled to mature on May 10, 2027 [@s37], but was amended in February 2026 to extend maturity to February 2030 with further extension options through February 2031 [@s76]. As of December 31, 2025, the Revolver carried zero outstanding balance [@c268], providing full availability for near-term liquidity needs [@s1]."
+    },
+    {
+      "claim_id": "c4",
+      "retained_sentences": 1,
+      "redacted_sentences": 2,
+      "redacted_prose": "[REDACTED] The largest ground lease exposure is the Courtyard Waikiki Beach with annual expense of [@c378], expiring in 2112 [@s53] [REDACTED]"
+    },
+    {
+      "claim_id": "l1",
+      "retained_sentences": 0,
+      "redacted_sentences": 2,
+      "redacted_prose": "[REDACTED] [REDACTED]"
+    },
+    {
+      "claim_id": "l2",
+      "retained_sentences": 1,
+      "redacted_sentences": 1,
+      "redacted_prose": "[REDACTED] After deducting capital expenditures of [@c114], free cash flow totaled [@m7], which is insufficient to cover the [@m6] annual debt maturity without asset sales or refinancing [@s19]"
+    },
+    {
+      "claim_id": "l3",
+      "retained_sentences": 3,
+      "redacted_sentences": 0,
+      "redacted_prose": "RLJ generated [@c108] in net proceeds from the sale of three hotel properties during 2025, demonstrating asset monetization capability to support liquidity [@s19]. However, this represents a non-recurring source and cannot be relied upon for ongoing debt service. The company's principal recurring liquidity sources are operating cash flow and Revolver availability [@s13]."
+    },
+    {
+      "claim_id": "l4",
+      "retained_sentences": 2,
+      "redacted_sentences": 0,
+      "redacted_prose": "Restricted cash reserves held for FF&E maintenance and other purposes totaled [@c10] at December 31, 2025, compared to [@c9] at year-end 2024 [@s27]. These reserves are contractually committed to capital improvements and are not available for general debt service, reducing effective liquidity by this amount [@s25][s26]."
+    },
+    {
+      "claim_id": "lev1",
+      "retained_sentences": 0,
+      "redacted_sentences": 2,
+      "redacted_prose": "[REDACTED] [REDACTED]"
+    },
+    {
+      "claim_id": "lev2",
+      "retained_sentences": 1,
+      "redacted_sentences": 2,
+      "redacted_prose": "[REDACTED] This leverage level reflects elevated financial risk, particularly given the near-term maturity wall and declining operating cash flow [REDACTED]"
+    },
+    {
+      "claim_id": "lev3",
+      "retained_sentences": 0,
+      "redacted_sentences": 2,
+      "redacted_prose": "[REDACTED] [REDACTED]"
+    },
+    {
+      "claim_id": "lev4",
+      "retained_sentences": 2,
+      "redacted_sentences": 1,
+      "redacted_prose": "RLJ's total assets of [@c18] at December 31, 2025 declined from [@c17] at year-end 2024, driven primarily by depreciation of hotel properties ([@c2] vs [@c1]) and asset sales [@s19] [REDACTED]"
+    },
+    {
+      "claim_id": "cov1",
+      "retained_sentences": 3,
+      "redacted_sentences": 0,
+      "redacted_prose": "RLJ's Senior Notes indentures contain customary restrictive covenants limiting the Operating Partnership's ability to incur additional debt, create liens, make distributions, and issue guarantees [@s33]. The indentures are subject to exceptions and qualifications, but specific basket caps and LME terms are contained in Exhibit 101 (debt indenture exhibit101512312025.htm), which was excluded from this analysis [@s33]. The Senior Notes are fully and unconditionally guaranteed by the Company and certain Operating Partnership subsidiaries [@s33]."
+    },
+    {
+      "claim_id": "cov2",
+      "retained_sentences": 3,
+      "redacted_sentences": 0,
+      "redacted_prose": "The Revolver and Term Loans are subject to financial covenants including maximum leverage ratio, minimum fixed charge coverage ratio, maximum secured indebtedness ratio, maximum unencumbered leverage ratio, and minimum unencumbered debt service coverage ratio [@s42]. If an event of default exists, the Company is prohibited from making distributions to shareholders except those required to maintain REIT status [@s42]. Specific covenant thresholds and calculation methodologies are detailed in the credit agreements, which were not fully ingested [@s42]."
+    },
+    {
+      "claim_id": "cov3",
+      "retained_sentences": 3,
+      "redacted_sentences": 0,
+      "redacted_prose": "Certain mortgage agreements are subject to maintenance covenants requiring minimum debt yield or debt service coverage ratio (DSCR) [@s63]. Failure to meet these thresholds does not trigger an event of default but instead triggers a cash trap event, restricting cash distributions [@s63]. At December 31, 2025, all mortgage loans exceeded the minimum debt yield or DSCR thresholds, indicating no covenant violations [@s63]."
+    },
+    {
+      "claim_id": "cov4",
+      "retained_sentences": 1,
+      "redacted_sentences": 2,
+      "redacted_prose": "[REDACTED] [REDACTED] Ground leases represent fixed obligations that rank senior to equity distributions and could constrain liquidity if property performance deteriorates [@s68][s73]"
+    },
+    {
+      "claim_id": "cov5",
+      "retained_sentences": 2,
+      "redacted_sentences": 1,
+      "redacted_prose": "In February 2026, RLJ completed a series of refinancing transactions addressing debt maturities previously scheduled through 2028 [@s74] [REDACTED] These transactions materially extend the maturity profile and reduce near-term refinancing risk [@s74]"
+    }
+  ]
+}

@@ -1,0 +1,717 @@
+{
+  "status": "ok",
+  "ticker": "EQT",
+  "cik": "0000033213",
+  "issuer_name": "EQT Corp",
+  "provider": "claude",
+  "model": "claude-haiku-4-5",
+  "rendered": {
+    "char_count": 42317,
+    "approx_tokens": 10579,
+    "track_a_tables": 3,
+    "track_b_tables": 6,
+    "cell_count": 494,
+    "span_count": 39,
+    "not_read_count": 1
+  },
+  "telemetry": {
+    "turn0_in_tokens": 17109,
+    "turn0_out_tokens": 3625,
+    "turn0_latency_ms": 32734,
+    "turn1_in_tokens": 2927,
+    "turn1_out_tokens": 325,
+    "turn1_latency_ms": 4910,
+    "total_in_tokens": 20036,
+    "total_out_tokens": 3950,
+    "total_latency_ms": 37644,
+    "est_cost_usd": 0.031829
+  },
+  "metrics_summary": {
+    "turn0_claims_total": 14,
+    "turn0_passed": 8,
+    "turn0_pass_pct": 57.14,
+    "turn0_violations": {
+      "SMUGGLED_NUMBER": 5,
+      "UNGROUNDED_ENTITY": 1,
+      "ID_UNKNOWN": 1
+    },
+    "d_only_triggered": 2,
+    "repair_called": true,
+    "turn1_rescued": 0,
+    "turn1_rescue_pct": 0.0,
+    "final_claims_total": 14,
+    "final_admitted": 8,
+    "final_admitted_pct": 57.14,
+    "final_tiers": {
+      "UNVERIFIED_WITHHELD": 6,
+      "DETERMINISTIC_EXACT": 4,
+      "DERIVED_AST": 4
+    },
+    "conflict_flagged_count": 0,
+    "redaction_claim_retention_pct": 57.14,
+    "redaction_sentence_retention_pct": 74.19,
+    "redaction_total_sentences": 31,
+    "redaction_retained_sentences": 23,
+    "redaction_partially_redacted": 5,
+    "redaction_fully_redacted": 1,
+    "parse_warnings": [
+      "derived_metrics[12] has empty operands; skipped."
+    ]
+  },
+  "final_claims": [
+    {
+      "claim_id": "c1",
+      "module": "MATURITY_WALL",
+      "prose_template": "As of December 31, 2025, EQT faces a near-term maturity wall with [@metric:m:10-K_0000033213_000003321326000018:m8] due in 2026, consisting of EQT's 3.125% senior notes and 7.75% debentures per [@span:s:10-K_0000033213_000003321326000018:NOTE_DEBT:P0005]. The 2027 maturity schedule totals approximately [@cell:c:10-K_0000033213_000003321326000018:T070:R12:C03] (6.500% notes due July 1, 2027) plus [@cell:c:10-K_0000033213_000003321326000018:T070:R13:C03] (3.900% notes due October 1, 2027), aggregating [@c0] in principal obligations per [@span:s:10-K_0000033213_000003321326000018:NOTE_DEBT:P0027].",
+      "cited_cell_ids": [
+        "c:10-K_0000033213_000003321326000018:IX_BS:0030",
+        "c:10-K_0000033213_000003321326000018:T070:R12:C03",
+        "c:10-K_0000033213_000003321326000018:T070:R13:C03"
+      ],
+      "cited_span_ids": [
+        "s:10-K_0000033213_000003321326000018:NOTE_DEBT:P0005",
+        "s:10-K_0000033213_000003321326000018:NOTE_DEBT:P0027"
+      ],
+      "cited_metric_ids": [
+        "m:10-K_0000033213_000003321326000018:m8"
+      ],
+      "trust_tier": "UNVERIFIED_WITHHELD",
+      "conflicts": [],
+      "repair_traces": [
+        {
+          "trace_id": "rt:c1:t0:01",
+          "turn_index": 0,
+          "target_claim_id": "c1",
+          "violation_code": "SMUGGLED_NUMBER",
+          "offending_fragment": "6.500%",
+          "deterministic_hint": null,
+          "candidate_refs": [],
+          "repair_triggered": false,
+          "post_repair_outcome": "WITHHELD"
+        },
+        {
+          "trace_id": "rt:c1:t0:02",
+          "turn_index": 0,
+          "target_claim_id": "c1",
+          "violation_code": "SMUGGLED_NUMBER",
+          "offending_fragment": "3.900%",
+          "deterministic_hint": null,
+          "candidate_refs": [],
+          "repair_triggered": false,
+          "post_repair_outcome": "WITHHELD"
+        }
+      ]
+    },
+    {
+      "claim_id": "c2",
+      "module": "MATURITY_WALL",
+      "prose_template": "EQT's debt maturity schedule extends through 2034, with [@cell:c:10-K_0000033213_000003321326000018:T070:R14:C03] due in 2028, [@c0] due in 2029, [@c0] due in 2030, and [@cell:c:10-K_0000033213_000003321326000018:T070:R28:C03] due in 2034 per [@span:s:10-K_0000033213_000003321326000018:NOTE_DEBT:P0027]. The company has successfully refinanced EQM's senior notes through exchange offers completed on April 2, 2025, converting approximately $3,868.9 million of EQM notes into new EQT notes per [@span:s:10-K_0000033213_000003321326000018:NOTE_DEBT:P0024].",
+      "cited_cell_ids": [
+        "c:10-K_0000033213_000003321326000018:T070:R14:C03",
+        "c:10-K_0000033213_000003321326000018:T070:R28:C03"
+      ],
+      "cited_span_ids": [
+        "s:10-K_0000033213_000003321326000018:NOTE_DEBT:P0027",
+        "s:10-K_0000033213_000003321326000018:NOTE_DEBT:P0024"
+      ],
+      "cited_metric_ids": [],
+      "trust_tier": "DETERMINISTIC_EXACT",
+      "conflicts": [],
+      "repair_traces": []
+    },
+    {
+      "claim_id": "c3",
+      "module": "MATURITY_WALL",
+      "prose_template": "EQT's $3.5 billion revolving credit facility was extended on June 30, 2025, with the Stated Maturity Date extended from July 23, 2029 to July 23, 2030 per [@span:s:10-K_0000033213_000003321326000018:NOTE_DEBT:P0011]. The facility permits two additional one-year extensions subject to lender consent, with the first extension already executed per [@span:s:10-K_0000033213_000003321326000018:NOTE_DEBT:P0011]. Eureka's $400 million revolving credit facility maturity was extended from November 13, 2025 to November 13, 2027 on June 30, 2025 per [@span:s:10-K_0000033213_000003321326000018:NOTE_DEBT:P0018].",
+      "cited_cell_ids": [],
+      "cited_span_ids": [
+        "s:10-K_0000033213_000003321326000018:NOTE_DEBT:P0011",
+        "s:10-K_0000033213_000003321326000018:NOTE_DEBT:P0018"
+      ],
+      "cited_metric_ids": [],
+      "trust_tier": "DETERMINISTIC_EXACT",
+      "conflicts": [],
+      "repair_traces": []
+    },
+    {
+      "claim_id": "c4",
+      "module": "LIQUIDITY_RUNWAY",
+      "prose_template": "As of December 31, 2025, EQT maintained unrestricted cash and cash equivalents of [@metric:m:10-K_0000033213_000003321326000018:m10], with EQT's revolving credit facility drawn at [@cell:c:10-K_0000033213_000003321326000018:T070:R05:C08] against a $3.5 billion commitment, providing available liquidity of approximately $3,425 million per [@span:s:10-K_0000033213_000003321326000018:NOTE_DEBT:P0011]. Eureka's revolving credit facility had [@cell:c:10-K_0000033213_000003321326000018:T070:R06:C03] drawn against a $400 million commitment per [@span:s:10-K_0000033213_000003321326000018:NOTE_DEBT:P0018].",
+      "cited_cell_ids": [
+        "c:10-K_0000033213_000003321326000018:T070:R05:C08",
+        "c:10-K_0000033213_000003321326000018:T070:R06:C03"
+      ],
+      "cited_span_ids": [
+        "s:10-K_0000033213_000003321326000018:NOTE_DEBT:P0011",
+        "s:10-K_0000033213_000003321326000018:NOTE_DEBT:P0018"
+      ],
+      "cited_metric_ids": [
+        "m:10-K_0000033213_000003321326000018:m10"
+      ],
+      "trust_tier": "UNVERIFIED_WITHHELD",
+      "conflicts": [],
+      "repair_traces": [
+        {
+          "trace_id": "rt:c4:t0:01",
+          "turn_index": 0,
+          "target_claim_id": "c4",
+          "violation_code": "SMUGGLED_NUMBER",
+          "offending_fragment": "$3,425 million",
+          "deterministic_hint": null,
+          "candidate_refs": [],
+          "repair_triggered": false,
+          "post_repair_outcome": "WITHHELD"
+        }
+      ]
+    },
+    {
+      "claim_id": "c5",
+      "module": "LIQUIDITY_RUNWAY",
+      "prose_template": "For the year ended December 31, 2025, EQT generated operating cash flow of [@metric:m:10-K_0000033213_000003321326000018:m5], with capital expenditures of [@cell:c:10-K_0000033213_000003321326000018:IX_CF:0060], resulting in free cash flow of [@metric:m:10-K_0000033213_000003321326000018:m6] per the Consolidated Statement of Cash Flows. This represents a significant improvement from 2024 operating cash flow of [@cell:c:10-K_0000033213_000003321326000018:IX_CF:0056], demonstrating strong cash generation capacity to service debt and fund operations.",
+      "cited_cell_ids": [
+        "c:10-K_0000033213_000003321326000018:IX_CF:0060",
+        "c:10-K_0000033213_000003321326000018:IX_CF:0056"
+      ],
+      "cited_span_ids": [],
+      "cited_metric_ids": [
+        "m:10-K_0000033213_000003321326000018:m5",
+        "m:10-K_0000033213_000003321326000018:m6"
+      ],
+      "trust_tier": "DERIVED_AST",
+      "conflicts": [],
+      "repair_traces": []
+    },
+    {
+      "claim_id": "c6",
+      "module": "LIQUIDITY_RUNWAY",
+      "prose_template": "EQT's liquidity position is supported by [@metric:m:10-K_0000033213_000003321326000018:m5] in 2025 operating cash flow and available revolver capacity. The company repaid [@cell:c:10-K_0000033213_000003321326000018:IX_CF:0093] of debt during 2025 and paid dividends of [@cell:c:10-K_0000033213_000003321326000018:IX_CF:0099], demonstrating active capital allocation while maintaining adequate liquidity buffers per the Consolidated Statement of Cash Flows.",
+      "cited_cell_ids": [
+        "c:10-K_0000033213_000003321326000018:IX_CF:0093",
+        "c:10-K_0000033213_000003321326000018:IX_CF:0099"
+      ],
+      "cited_span_ids": [],
+      "cited_metric_ids": [
+        "m:10-K_0000033213_000003321326000018:m5"
+      ],
+      "trust_tier": "DERIVED_AST",
+      "conflicts": [],
+      "repair_traces": []
+    },
+    {
+      "claim_id": "c7",
+      "module": "LEVERAGE_COVERAGE",
+      "prose_template": "As of December 31, 2025, EQT's total debt stood at [@cell:c:10-K_0000033213_000003321326000018:T070:R31:C03] (principal value) with carrying value of [@cell:c:10-K_0000033213_000003321326000018:T070:R31:C08], against unrestricted cash of [@metric:m:10-K_0000033213_000003321326000018:m10], implying net debt of [@metric:m:10-K_0000033213_000003321326000018:m1] per the Consolidated Balance Sheet and debt footnote [@span:s:10-K_0000033213_000003321326000018:NOTE_DEBT:P0001]. This results in a leverage ratio of [@metric:m:10-K_0000033213_000003321326000018:m7] based on 2025 operating income of [@metric:m:10-K_0000033213_000003321326000018:m3].",
+      "cited_cell_ids": [
+        "c:10-K_0000033213_000003321326000018:T070:R31:C03",
+        "c:10-K_0000033213_000003321326000018:T070:R31:C08"
+      ],
+      "cited_span_ids": [
+        "s:10-K_0000033213_000003321326000018:NOTE_DEBT:P0001"
+      ],
+      "cited_metric_ids": [
+        "m:10-K_0000033213_000003321326000018:m10",
+        "m:10-K_0000033213_000003321326000018:m1",
+        "m:10-K_0000033213_000003321326000018:m7",
+        "m:10-K_0000033213_000003321326000018:m3"
+      ],
+      "trust_tier": "DERIVED_AST",
+      "conflicts": [],
+      "repair_traces": []
+    },
+    {
+      "claim_id": "c8",
+      "module": "LEVERAGE_COVERAGE",
+      "prose_template": "EQT's total debt-to-total capitalization ratio was [@metric:m:10-K_0000033213_000003321326000018:m2] as of December 31, 2025, calculated as [@cell:c:10-K_0000033213_000003321326000018:T070:R31:C03] total debt divided by [@c0] total capitalization (total debt plus [@cell:c:10-K_0000033213_000003321326000018:IX_BS:0062] total equity). This ratio remains well below the 65% covenant threshold per [@span:s:10-K_0000033213_000003321326000018:NOTE_DEBT:P0015].",
+      "cited_cell_ids": [
+        "c:10-K_0000033213_000003321326000018:T070:R31:C03",
+        "c:10-K_0000033213_000003321326000018:IX_BS:0062"
+      ],
+      "cited_span_ids": [
+        "s:10-K_0000033213_000003321326000018:NOTE_DEBT:P0015"
+      ],
+      "cited_metric_ids": [
+        "m:10-K_0000033213_000003321326000018:m2"
+      ],
+      "trust_tier": "UNVERIFIED_WITHHELD",
+      "conflicts": [],
+      "repair_traces": [
+        {
+          "trace_id": "rt:c8:t0:01",
+          "turn_index": 0,
+          "target_claim_id": "c8",
+          "violation_code": "SMUGGLED_NUMBER",
+          "offending_fragment": "65%",
+          "deterministic_hint": null,
+          "candidate_refs": [],
+          "repair_triggered": false,
+          "post_repair_outcome": "WITHHELD"
+        }
+      ]
+    },
+    {
+      "claim_id": "c9",
+      "module": "LEVERAGE_COVERAGE",
+      "prose_template": "EQT's interest coverage ratio for 2025 was [@metric:m:10-K_0000033213_000003321326000018:m4], calculated as operating income of [@metric:m:10-K_0000033213_000003321326000018:m3] divided by interest expense of [@cell:c:10-K_0000033213_000003321326000018:IX_IS:0051]. This demonstrates adequate debt service capacity, with operating income substantially exceeding annual interest obligations per the Consolidated Statement of Operations.",
+      "cited_cell_ids": [
+        "c:10-K_0000033213_000003321326000018:IX_IS:0051"
+      ],
+      "cited_span_ids": [],
+      "cited_metric_ids": [
+        "m:10-K_0000033213_000003321326000018:m4",
+        "m:10-K_0000033213_000003321326000018:m3"
+      ],
+      "trust_tier": "DERIVED_AST",
+      "conflicts": [],
+      "repair_traces": []
+    },
+    {
+      "claim_id": "c10",
+      "module": "COVENANT_TRAPS",
+      "prose_template": "EQT's revolving credit facility contains a financial covenant requiring a total debt-to-total capitalization ratio of no greater than 65% per [@span:s:10-K_0000033213_000003321326000018:NOTE_DEBT:P0015]. As of December 31, 2025, EQT was in compliance with all provisions and covenants of the EQT Credit Agreement, with the ratio at [@metric:m:10-K_0000033213_000003321326000018:m2] per [@span:s:10-K_0000033213_000003321326000018:NOTE_DEBT:P0015].",
+      "cited_cell_ids": [],
+      "cited_span_ids": [
+        "s:10-K_0000033213_000003321326000018:NOTE_DEBT:P0015"
+      ],
+      "cited_metric_ids": [
+        "m:10-K_0000033213_000003321326000018:m2"
+      ],
+      "trust_tier": "UNVERIFIED_WITHHELD",
+      "conflicts": [],
+      "repair_traces": [
+        {
+          "trace_id": "rt:c10:t0:01",
+          "turn_index": 0,
+          "target_claim_id": "c10",
+          "violation_code": "SMUGGLED_NUMBER",
+          "offending_fragment": "65%",
+          "deterministic_hint": null,
+          "candidate_refs": [],
+          "repair_triggered": false,
+          "post_repair_outcome": "WITHHELD"
+        }
+      ]
+    },
+    {
+      "claim_id": "c11",
+      "module": "COVENANT_TRAPS",
+      "prose_template": "EQT's senior notes indentures contain restrictive financial and operating covenants limiting incurrence of indebtedness, liens, sale-leaseback transactions, acquisitions, mergers and asset sales per [@span:s:10-K_0000033213_000003321326000018:NOTE_DEBT:P0026]. Certain senior notes include change-of-control repurchase provisions per [@span:s:10-K_0000033213_000003321326000018:NOTE_DEBT:P0026]. On April 2, 2025, the company obtained consents to eliminate substantially all restrictive covenants in EQM's indentures per [@span:s:10-K_0000033213_000003321326000018:NOTE_DEBT:P0025].",
+      "cited_cell_ids": [],
+      "cited_span_ids": [
+        "s:10-K_0000033213_000003321326000018:NOTE_DEBT:P0026",
+        "s:10-K_0000033213_000003321326000018:NOTE_DEBT:P0025"
+      ],
+      "cited_metric_ids": [],
+      "trust_tier": "DETERMINISTIC_EXACT",
+      "conflicts": [],
+      "repair_traces": []
+    },
+    {
+      "claim_id": "c12",
+      "module": "COVENANT_TRAPS",
+      "prose_template": "Eureka's revolving credit facility contains negative covenants limiting restricted payments, debt incurrence, dispositions, mergers and affiliate transactions, with specified events of default including insolvency, nonpayment, loss of material contracts, change of control and cross-default provisions per [@span:s:10-K_0000033213_000003321326000018:NOTE_DEBT:P0020]. As of December 31, 2025, Eureka was in compliance with all provisions and covenants per [@span:s:10-K_0000033213_000003321326000018:NOTE_DEBT:P0020].",
+      "cited_cell_ids": [],
+      "cited_span_ids": [
+        "s:10-K_0000033213_000003321326000018:NOTE_DEBT:P0020"
+      ],
+      "cited_metric_ids": [],
+      "trust_tier": "DETERMINISTIC_EXACT",
+      "conflicts": [],
+      "repair_traces": []
+    },
+    {
+      "claim_id": "c13",
+      "module": "COVENANT_TRAPS",
+      "prose_template": "EQT's lease obligations total [@metric:m:10-K_0000033213_000003321326000018:m12] in present value as of December 31, 2025, with [@cell:c:10-K_0000033213_000003321326000018:T087:R10:C03] in undiscounted operating lease payments and [@cell:c:10-K_0000033213_000003321326000018:T087:R10:C08] in undiscounted finance lease payments over the lease term per [@span:s:10-K_0000033213_000003321326000018:NOTE_LEASES:P0010]. Operating lease costs were [@cell:c:10-K_0000033213_000003321326000018:T084:R05:C03] and finance lease costs were [@cell:c:10-K_0000033213_000003321326000018:T084:R06:C03] for 2025 per [@span:s:10-K_0000033213_000003321326000018:NOTE_LEASES:P0005]. The company has elected practical expedients to exclude short-term leases and account for lease and nonlease components together per [@span:s:10-K_0000033213_000003321326000018:NOTE_LEASES:P0003].",
+      "cited_cell_ids": [
+        "c:10-K_0000033213_000003321326000018:T087:R10:C03",
+        "c:10-K_0000033213_000003321326000018:T087:R10:C08",
+        "c:10-K_0000033213_000003321326000018:T084:R05:C03",
+        "c:10-K_0000033213_000003321326000018:T084:R06:C03"
+      ],
+      "cited_span_ids": [
+        "s:10-K_0000033213_000003321326000018:NOTE_LEASES:P0010",
+        "s:10-K_0000033213_000003321326000018:NOTE_LEASES:P0005",
+        "s:10-K_0000033213_000003321326000018:NOTE_LEASES:P0003"
+      ],
+      "cited_metric_ids": [
+        "m:10-K_0000033213_000003321326000018:m12"
+      ],
+      "trust_tier": "UNVERIFIED_WITHHELD",
+      "conflicts": [],
+      "repair_traces": [
+        {
+          "trace_id": "rt:c13:t0:01",
+          "turn_index": 0,
+          "target_claim_id": "c13",
+          "violation_code": "UNGROUNDED_ENTITY",
+          "offending_fragment": "operating",
+          "deterministic_hint": "Entity/label 'operating' does not match the cited cell/span canonical headers (Entity-number swap detected: prose names 'operating', but bound cell c:10-K_0000033213_000003321326000018:T087:R10:C08 is labeled 'Total lease payment obligations'.). Rebind to a matching canonical handle ([@c448], [@c449], [@c454], [@c455], [@c460]) or substitute the exact canonical term from the cited span/cell.",
+          "candidate_refs": [
+            "c448",
+            "c449",
+            "c454",
+            "c455",
+            "c460"
+          ],
+          "repair_triggered": true,
+          "post_repair_outcome": "STILL_FAILED"
+        },
+        {
+          "trace_id": "rt:c13:t1:01",
+          "turn_index": 1,
+          "target_claim_id": "c13",
+          "violation_code": "UNGROUNDED_ENTITY",
+          "offending_fragment": "operating",
+          "deterministic_hint": "Entity/label 'operating' does not match the cited cell/span canonical headers (Entity-number swap detected: prose names 'operating', but bound cell c:10-K_0000033213_000003321326000018:T087:R10:C08 is labeled 'Total lease payment obligations'.). Rebind to a matching canonical handle ([@c448], [@c449], [@c454], [@c455], [@c460]) or substitute the exact canonical term from the cited span/cell.",
+          "candidate_refs": [
+            "c448",
+            "c449",
+            "c454",
+            "c455",
+            "c460"
+          ],
+          "repair_triggered": false,
+          "post_repair_outcome": "STILL_FAILED"
+        }
+      ]
+    },
+    {
+      "claim_id": "c14",
+      "module": "COVENANT_TRAPS",
+      "prose_template": "Exhibit 1003b (Pipe Box LLC credit agreement) containing detailed contractual basket caps and LME terms was excluded from this analysis per NotReadManifest limitations. Readers should consult the full indenture exhibits filed with the SEC for complete covenant and default provision details not summarized herein.",
+      "cited_cell_ids": [],
+      "cited_span_ids": [],
+      "cited_metric_ids": [],
+      "trust_tier": "UNVERIFIED_WITHHELD",
+      "conflicts": [],
+      "repair_traces": [
+        {
+          "trace_id": "rt:c14:t0:01",
+          "turn_index": 0,
+          "target_claim_id": "c14",
+          "violation_code": "ID_UNKNOWN",
+          "offending_fragment": "c14",
+          "deterministic_hint": "Handle 'c14' does not exist in HandleAliasMap. Use a valid 'c' handle (count=494, e.g. c1..c494).",
+          "candidate_refs": [],
+          "repair_triggered": true,
+          "post_repair_outcome": "STILL_FAILED"
+        },
+        {
+          "trace_id": "rt:c14:t1:01",
+          "turn_index": 1,
+          "target_claim_id": "c14",
+          "violation_code": "ID_UNKNOWN",
+          "offending_fragment": "c14",
+          "deterministic_hint": "Handle 'c14' does not exist in HandleAliasMap. Use a valid 'c' handle (count=494, e.g. c1..c494).",
+          "candidate_refs": [],
+          "repair_triggered": false,
+          "post_repair_outcome": "STILL_FAILED"
+        }
+      ]
+    }
+  ],
+  "final_metrics": {
+    "m:10-K_0000033213_000003321326000018:m1": {
+      "metric_id": "m:10-K_0000033213_000003321326000018:m1",
+      "label": "Net Debt",
+      "basis": "GAAP",
+      "formula_expr": "total_debt - cash",
+      "operands": {
+        "total_debt": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0000033213_000003321326000018:T070:R31:C03"
+        },
+        "cash": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0000033213_000003321326000018:IX_BS:0002"
+        }
+      },
+      "result_unit": "USD",
+      "computed_decimal": "7744691000",
+      "claimed_display": "$7,744.7M",
+      "verification_status": "VERIFIED"
+    },
+    "m:10-K_0000033213_000003321326000018:m10": {
+      "metric_id": "m:10-K_0000033213_000003321326000018:m10",
+      "label": "Unrestricted Cash and Equivalents",
+      "basis": "GAAP",
+      "formula_expr": "cash",
+      "operands": {
+        "cash": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0000033213_000003321326000018:IX_BS:0002"
+        }
+      },
+      "result_unit": "USD",
+      "computed_decimal": "110795000",
+      "claimed_display": "$110.8M",
+      "verification_status": "VERIFIED"
+    },
+    "m:10-K_0000033213_000003321326000018:m11": {
+      "metric_id": "m:10-K_0000033213_000003321326000018:m11",
+      "label": "Revolver Availability (EQT Facility)",
+      "basis": "GAAP",
+      "formula_expr": "revolver_commitment - revolver_drawn",
+      "operands": {
+        "revolver_commitment": {
+          "ref_type": "CELL",
+          "ref_id": "c0"
+        },
+        "revolver_drawn": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0000033213_000003321326000018:T070:R05:C08"
+        }
+      },
+      "result_unit": "USD",
+      "computed_decimal": null,
+      "claimed_display": "$3,425.0M",
+      "verification_status": "MISSING_OPERAND"
+    },
+    "m:10-K_0000033213_000003321326000018:m12": {
+      "metric_id": "m:10-K_0000033213_000003321326000018:m12",
+      "label": "Total Lease Obligations (Present Value)",
+      "basis": "GAAP",
+      "formula_expr": "lease_liabilities",
+      "operands": {
+        "lease_liabilities": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0000033213_000003321326000018:T087:R12:C13"
+        }
+      },
+      "result_unit": "USD",
+      "computed_decimal": "115466000",
+      "claimed_display": "$115.5M",
+      "verification_status": "VERIFIED"
+    },
+    "m:10-K_0000033213_000003321326000018:m2": {
+      "metric_id": "m:10-K_0000033213_000003321326000018:m2",
+      "label": "Total Debt to Total Capitalization",
+      "basis": "GAAP",
+      "formula_expr": "(total_debt / (total_debt + total_equity)) * 100",
+      "operands": {
+        "total_debt": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0000033213_000003321326000018:T070:R31:C03"
+        },
+        "total_equity": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0000033213_000003321326000018:IX_BS:0062"
+        }
+      },
+      "result_unit": "PERCENT",
+      "computed_decimal": "22.30681407013714420135102495",
+      "claimed_display": "22.3%",
+      "verification_status": "VERIFIED"
+    },
+    "m:10-K_0000033213_000003321326000018:m3": {
+      "metric_id": "m:10-K_0000033213_000003321326000018:m3",
+      "label": "Operating Income",
+      "basis": "GAAP",
+      "formula_expr": "operating_income",
+      "operands": {
+        "operating_income": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0000033213_000003321326000018:IX_IS:0039"
+        }
+      },
+      "result_unit": "USD",
+      "computed_decimal": "3249619000",
+      "claimed_display": "$3,249.6M",
+      "verification_status": "VERIFIED"
+    },
+    "m:10-K_0000033213_000003321326000018:m4": {
+      "metric_id": "m:10-K_0000033213_000003321326000018:m4",
+      "label": "Interest Coverage (Operating Income / Interest Expense)",
+      "basis": "GAAP",
+      "formula_expr": "operating_income / interest_expense",
+      "operands": {
+        "operating_income": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0000033213_000003321326000018:IX_IS:0039"
+        },
+        "interest_expense": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0000033213_000003321326000018:IX_IS:0051"
+        }
+      },
+      "result_unit": "RATIO",
+      "computed_decimal": "7.407467602776416416872770376",
+      "claimed_display": "7.4x",
+      "verification_status": "VERIFIED"
+    },
+    "m:10-K_0000033213_000003321326000018:m5": {
+      "metric_id": "m:10-K_0000033213_000003321326000018:m5",
+      "label": "Operating Cash Flow",
+      "basis": "GAAP",
+      "formula_expr": "ocf",
+      "operands": {
+        "ocf": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0000033213_000003321326000018:IX_CF:0057"
+        }
+      },
+      "result_unit": "USD",
+      "computed_decimal": "5125952000",
+      "claimed_display": "$5,126.0M",
+      "verification_status": "VERIFIED"
+    },
+    "m:10-K_0000033213_000003321326000018:m6": {
+      "metric_id": "m:10-K_0000033213_000003321326000018:m6",
+      "label": "Free Cash Flow (OCF less CapEx)",
+      "basis": "GAAP",
+      "formula_expr": "ocf - capex",
+      "operands": {
+        "ocf": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0000033213_000003321326000018:IX_CF:0057"
+        },
+        "capex": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0000033213_000003321326000018:IX_CF:0060"
+        }
+      },
+      "result_unit": "USD",
+      "computed_decimal": "2837527000",
+      "claimed_display": "$2,837.5M",
+      "verification_status": "VERIFIED"
+    },
+    "m:10-K_0000033213_000003321326000018:m7": {
+      "metric_id": "m:10-K_0000033213_000003321326000018:m7",
+      "label": "Leverage Ratio (Net Debt / Operating Income)",
+      "basis": "GAAP",
+      "formula_expr": "net_debt / operating_income",
+      "operands": {
+        "net_debt": {
+          "ref_type": "METRIC",
+          "ref_id": "m:10-K_0000033213_000003321326000018:m1"
+        },
+        "operating_income": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0000033213_000003321326000018:IX_IS:0039"
+        }
+      },
+      "result_unit": "RATIO",
+      "computed_decimal": "2.383261237702019836787020263",
+      "claimed_display": "2.4x",
+      "verification_status": "VERIFIED"
+    },
+    "m:10-K_0000033213_000003321326000018:m8": {
+      "metric_id": "m:10-K_0000033213_000003321326000018:m8",
+      "label": "Current Portion of Debt (2026 Maturity)",
+      "basis": "GAAP",
+      "formula_expr": "current_debt",
+      "operands": {
+        "current_debt": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0000033213_000003321326000018:IX_BS:0030"
+        }
+      },
+      "result_unit": "USD",
+      "computed_decimal": "507119000",
+      "claimed_display": "$507.1M",
+      "verification_status": "VERIFIED"
+    },
+    "m:10-K_0000033213_000003321326000018:m9": {
+      "metric_id": "m:10-K_0000033213_000003321326000018:m9",
+      "label": "2027 Debt Maturity",
+      "basis": "GAAP",
+      "formula_expr": "debt_2027",
+      "operands": {
+        "debt_2027": {
+          "ref_type": "CELL",
+          "ref_id": "c0"
+        }
+      },
+      "result_unit": "USD",
+      "computed_decimal": null,
+      "claimed_display": "$1,281.0M",
+      "verification_status": "MISSING_OPERAND"
+    }
+  },
+  "redaction_records": [
+    {
+      "claim_id": "c1",
+      "retained_sentences": 1,
+      "redacted_sentences": 1,
+      "redacted_prose": "As of December 31, 2025, EQT faces a near-term maturity wall with [@m8] due in 2026, consisting of EQT's 3.125% senior notes and 7.75% debentures per [@s5] [REDACTED]"
+    },
+    {
+      "claim_id": "c2",
+      "retained_sentences": 2,
+      "redacted_sentences": 0,
+      "redacted_prose": "EQT's debt maturity schedule extends through 2034, with [@c302] due in 2028, [@c0] due in 2029, [@c0] due in 2030, and [@c356] due in 2034 per [@s27]. The company has successfully refinanced EQM's senior notes through exchange offers completed on April 2, 2025, converting approximately $3,868.9 million of EQM notes into new EQT notes per [@s24]."
+    },
+    {
+      "claim_id": "c3",
+      "retained_sentences": 3,
+      "redacted_sentences": 0,
+      "redacted_prose": "EQT's $3.5 billion revolving credit facility was extended on June 30, 2025, with the Stated Maturity Date extended from July 23, 2029 to July 23, 2030 per [@s11]. The facility permits two additional one-year extensions subject to lender consent, with the first extension already executed per [@s11]. Eureka's $400 million revolving credit facility maturity was extended from November 13, 2025 to November 13, 2027 on June 30, 2025 per [@s18]."
+    },
+    {
+      "claim_id": "c4",
+      "retained_sentences": 1,
+      "redacted_sentences": 1,
+      "redacted_prose": "[REDACTED] Eureka's revolving credit facility had [@c269] drawn against a $400 million commitment per [@s18]"
+    },
+    {
+      "claim_id": "c5",
+      "retained_sentences": 2,
+      "redacted_sentences": 0,
+      "redacted_prose": "For the year ended December 31, 2025, EQT generated operating cash flow of [@m5], with capital expenditures of [@c124], resulting in free cash flow of [@m6] per the Consolidated Statement of Cash Flows. This represents a significant improvement from 2024 operating cash flow of [@c120], demonstrating strong cash generation capacity to service debt and fund operations."
+    },
+    {
+      "claim_id": "c6",
+      "retained_sentences": 2,
+      "redacted_sentences": 0,
+      "redacted_prose": "EQT's liquidity position is supported by [@m5] in 2025 operating cash flow and available revolver capacity. The company repaid [@c157] of debt during 2025 and paid dividends of [@c163], demonstrating active capital allocation while maintaining adequate liquidity buffers per the Consolidated Statement of Cash Flows."
+    },
+    {
+      "claim_id": "c7",
+      "retained_sentences": 2,
+      "redacted_sentences": 0,
+      "redacted_prose": "As of December 31, 2025, EQT's total debt stood at [@c368] (principal value) with carrying value of [@c369], against unrestricted cash of [@m10], implying net debt of [@m1] per the Consolidated Balance Sheet and debt footnote [@s1]. This results in a leverage ratio of [@m7] based on 2025 operating income of [@m3]."
+    },
+    {
+      "claim_id": "c8",
+      "retained_sentences": 1,
+      "redacted_sentences": 1,
+      "redacted_prose": "EQT's total debt-to-total capitalization ratio was [@m2] as of December 31, 2025, calculated as [@c368] total debt divided by [@c0] total capitalization (total debt plus [@c62] total equity) [REDACTED]"
+    },
+    {
+      "claim_id": "c9",
+      "retained_sentences": 2,
+      "redacted_sentences": 0,
+      "redacted_prose": "EQT's interest coverage ratio for 2025 was [@m4], calculated as operating income of [@m3] divided by interest expense of [@c235]. This demonstrates adequate debt service capacity, with operating income substantially exceeding annual interest obligations per the Consolidated Statement of Operations."
+    },
+    {
+      "claim_id": "c10",
+      "retained_sentences": 1,
+      "redacted_sentences": 1,
+      "redacted_prose": "[REDACTED] As of December 31, 2025, EQT was in compliance with all provisions and covenants of the EQT Credit Agreement, with the ratio at [@m2] per [@s15]"
+    },
+    {
+      "claim_id": "c11",
+      "retained_sentences": 3,
+      "redacted_sentences": 0,
+      "redacted_prose": "EQT's senior notes indentures contain restrictive financial and operating covenants limiting incurrence of indebtedness, liens, sale-leaseback transactions, acquisitions, mergers and asset sales per [@s26]. Certain senior notes include change-of-control repurchase provisions per [@s26]. On April 2, 2025, the company obtained consents to eliminate substantially all restrictive covenants in EQM's indentures per [@s25]."
+    },
+    {
+      "claim_id": "c12",
+      "retained_sentences": 2,
+      "redacted_sentences": 0,
+      "redacted_prose": "Eureka's revolving credit facility contains negative covenants limiting restricted payments, debt incurrence, dispositions, mergers and affiliate transactions, with specified events of default including insolvency, nonpayment, loss of material contracts, change of control and cross-default provisions per [@s20]. As of December 31, 2025, Eureka was in compliance with all provisions and covenants per [@s20]."
+    },
+    {
+      "claim_id": "c13",
+      "retained_sentences": 1,
+      "redacted_sentences": 2,
+      "redacted_prose": "[REDACTED] [REDACTED] The company has elected practical expedients to exclude short-term leases and account for lease and nonlease components together per [@s32]"
+    },
+    {
+      "claim_id": "c14",
+      "retained_sentences": 0,
+      "redacted_sentences": 2,
+      "redacted_prose": "[REDACTED] [REDACTED]"
+    }
+  ]
+}

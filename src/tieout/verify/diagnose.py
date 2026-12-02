@@ -12,6 +12,8 @@ Pure, zero-LLM, zero-I/O, zero-ground-truth diagnostic engine:
 
 from __future__ import annotations
 
+import re
+import unicodedata
 from collections.abc import Sequence
 from dataclasses import dataclass
 from decimal import Decimal
@@ -22,10 +24,157 @@ from tieout.schemas import (
     HandleAliasMap,
     RepairOutcome,
     RepairTrace,
+    TypedCell,
     ViolationCode,
 )
 from tieout.verify.anti_smuggling import SmuggledNumberFinding
 from tieout.verify.ast_eval import ASTViolation
+
+_MAX_RELATIVE_ROUNDING_ERR = Decimal("0.005")  # 0.5% cap prevents $2.0B matching $1,959M (2.05%)
+
+# Explicit cross-category blockers preventing Candidate-Cell Stuffing (e.g., EPS/receivables/tax/
+# ROU assets/capex suggested for debt/revolver/interest/runway clauses).
+_CROSS_CATEGORY_GATES: dict[str, tuple[str, ...]] = {
+    "eps": (
+        "earnings per share",
+        "loss per share",
+        "per share",
+        "basic -",
+        "diluted",
+        "discontinued operations",
+    ),
+    "receivables": ("receivable", "receivables", "accounts receivable", "allowance"),
+    "tax": (
+        "income tax",
+        "income taxes",
+        "provision for income tax",
+        "benefit for income tax",
+        "benefit (provision) for income tax",
+        "deferred tax",
+    ),
+    "rou": ("rou asset", "rou assets", "right-of-use", "right of use"),
+    "capex": (
+        "capital expenditure",
+        "capital expenditures",
+        "capex",
+        "additions to property",
+        "additions to oil and gas",
+        "purchases of property",
+    ),
+    "inventory": ("inventory", "inventories"),
+    "goodwill": ("goodwill", "intangible"),
+    "dividends": ("dividend", "dividends", "distribution", "distributions", "repurchase"),
+}
+
+# Canonical financial domain concepts for semantic clause <-> TypedCell alignment.
+_DOMAIN_CONCEPTS: dict[str, tuple[str, ...]] = {
+    "revolver": (
+        "revolver",
+        "revolving",
+        "credit facility",
+        "credit agreement",
+        "availability",
+        "available",
+        "undrawn",
+        "borrowing capacity",
+        "borrowing base",
+        "letter of credit",
+        "letters of credit",
+        "delayed-draw",
+        "delayed draw",
+    ),
+    "debt": (
+        "debt",
+        "note",
+        "notes",
+        "bond",
+        "bonds",
+        "borrowing",
+        "borrowings",
+        "principal",
+        "maturit",
+        "maturing",
+        "tranche",
+        "debenture",
+        "term loan",
+        "senior",
+        "unsecured",
+        "secured",
+        "indenture",
+        "schedule",
+    ),
+    "cash": ("cash", "liquidity", "equivalents", "marketable", "restricted"),
+    "interest": ("interest", "coupon", "yield", "sofr", "libor", "spread", "rate"),
+    "lease": ("lease", "leases", "rent", "rental"),
+    "operating": (
+        "ebitda",
+        "operating income",
+        "operating cash",
+        "cash flow",
+        "revenue",
+        "revenues",
+        "margin",
+        "leverage",
+        "coverage",
+    ),
+    "capex": (
+        "capex",
+        "capital expenditure",
+        "capital expenditures",
+        "additions to property",
+        "additions to oil",
+    ),
+    "tax": ("tax", "taxes"),
+    "receivables": ("receivable", "receivables"),
+    "dividends": ("dividend", "dividends", "distribution", "distributions"),
+}
+
+_DIAG_STOPWORDS: frozenset[str] = frozenset(
+    {
+        "the",
+        "and",
+        "for",
+        "with",
+        "from",
+        "that",
+        "this",
+        "were",
+        "was",
+        "are",
+        "has",
+        "have",
+        "had",
+        "its",
+        "our",
+        "their",
+        "per",
+        "due",
+        "net",
+        "less",
+        "total",
+        "totaled",
+        "stood",
+        "approximately",
+        "million",
+        "millions",
+        "thousand",
+        "thousands",
+        "billion",
+        "billions",
+        "dollars",
+        "usd",
+        "item",
+        "note",
+        "footnote",
+        "statement",
+        "statements",
+        "consolidated",
+        "balance",
+        "sheet",
+        "reported",
+        "company",
+    }
+)
 
 
 @dataclass(frozen=True)
@@ -40,6 +189,58 @@ class ViolationEvent:
     cited_span_ids: tuple[str, ...] = ()
     cited_cell_ids: tuple[str, ...] = ()
     candidate_refs: tuple[str, ...] = ()
+    clause_context: str = ""
+
+
+def _norm_diag(text: str) -> str:
+    return re.sub(r"\s+", " ", unicodedata.normalize("NFKC", text)).strip().lower()
+
+
+def _diag_tokens(text: str) -> set[str]:
+    return {
+        t
+        for t in re.findall(r"[a-z0-9]+", _norm_diag(text))
+        if len(t) >= 3 and t not in _DIAG_STOPWORDS
+    }
+
+
+def _extract_concepts(norm_text: str) -> set[str]:
+    found: set[str] = set()
+    for concept, keywords in _DOMAIN_CONCEPTS.items():
+        if any(kw in norm_text for kw in keywords):
+            found.add(concept)
+    return found
+
+
+def _cell_semantically_aligned(cell: TypedCell, clause_context: str) -> bool:
+    """Block cross-category cell stuffing and require positive domain/token alignment."""
+    if not clause_context.strip():
+        return True
+
+    clause_norm = _norm_diag(clause_context)
+    row_norm = _norm_diag(" ".join(cell.row_header_path))
+    hdr_norm = _norm_diag(" ".join((*cell.row_header_path, *cell.col_header_path)))
+
+    # 1. Explicit cross-category blocker (blocks EPS/receivables/tax/ROU/capex/inventory/goodwill/
+    #    dividends unless the surrounding prose clause itself explicitly discusses that category).
+    for keywords in _CROSS_CATEGORY_GATES.values():
+        cell_in_cat = any(kw in row_norm for kw in keywords)
+        if cell_in_cat:
+            clause_in_cat = any(kw in clause_norm for kw in keywords)
+            if not clause_in_cat:
+                return False
+
+    # 2. Require positive financial domain or meaningful content-token overlap.
+    clause_concepts = _extract_concepts(clause_norm)
+    cell_concepts = _extract_concepts(hdr_norm)
+    if clause_concepts & cell_concepts:
+        return True
+
+    clause_toks = _diag_tokens(clause_norm)
+    cell_toks = _diag_tokens(hdr_norm)
+    if cell.period_end:
+        cell_toks |= _diag_tokens(cell.period_end)
+    return bool(clause_toks & cell_toks)
 
 
 def _format_ref(canonical_id: str, alias_map: HandleAliasMap | None) -> str:
@@ -53,10 +254,16 @@ def _find_candidate_cells_for_smuggled(
     ledger: FilingLedger,
     alias_map: HandleAliasMap | None,
     *,
+    clause_context: str = "",
     max_candidates: int = 5,
 ) -> tuple[str, ...]:
-    """Search ``FilingLedger.cells`` for exact value/scale matches to a smuggled prose number."""
+    """Search ``FilingLedger.cells`` for unit- and semantically-aligned matches to a smuggled number."""
     if finding.parsed_decimal is None:
+        return ()
+
+    # Candidate-Cell Stuffing Guard: NEVER suggest monetary/percent/EPS cells for unitless bare
+    # scalars like "1", "12", or "1.0" (e.g., Year 1, 12-month, 2.0 to 1.0).
+    if finding.inferred_unit is None:
         return ()
 
     target_val = finding.parsed_decimal
@@ -70,7 +277,9 @@ def _find_candidate_cells_for_smuggled(
 
     scored: list[tuple[int, str, str]] = []
     for cell in ledger.cells.values():
-        if finding.inferred_unit is not None and cell.unit != finding.inferred_unit:
+        if cell.unit != finding.inferred_unit:
+            continue
+        if not _cell_semantically_aligned(cell, clause_context):
             continue
 
         # Tier 0: Exact scaled value match (same sign).
@@ -83,18 +292,24 @@ def _find_candidate_cells_for_smuggled(
             scored.append((1, cell.cell_id, _format_ref(cell.cell_id, alias_map)))
             continue
 
-        # Tier 2: Half-ULP display-rounded match at the smuggled scale.
+        # Tier 2: Half-ULP display-rounded match bounded by strict <=0.5% relative error
+        # (prevents "$2.0 billion" matching "$1,959M" which is 2.05% off).
         cell_at_target_scale = cell.scaled_value / (Decimal(10) ** target_scale)
-        if abs(cell_at_target_scale - target_val) <= half_ulp or abs(
-            abs(cell_at_target_scale) - abs(target_val)
-        ) <= half_ulp:
-            scored.append((2, cell.cell_id, _format_ref(cell.cell_id, alias_map)))
-            continue
+        within_half_ulp = (
+            abs(cell_at_target_scale - target_val) <= half_ulp
+            or abs(abs(cell_at_target_scale) - abs(target_val)) <= half_ulp
+        )
+        if within_half_ulp and target_scaled != 0:
+            rel_err = abs(abs(cell.scaled_value) - abs(target_scaled)) / abs(target_scaled)
+            if rel_err <= _MAX_RELATIVE_ROUNDING_ERR:
+                scored.append((2, cell.cell_id, _format_ref(cell.cell_id, alias_map)))
+                continue
 
-        # Tier 3: Raw unscaled decimal match when smuggled fragment omitted scale suffix
-        # (e.g., prose wrote "1,482" from an "(in millions)" table).
-        if target_scale == 0 and (
-            cell.decimal_value == target_val or abs(cell.decimal_value) == abs(target_val)
+        # Tier 3: Exact raw unscaled decimal match when smuggled currency omitted scale suffix.
+        if (
+            target_scale == 0
+            and finding.inferred_unit in ("USD", "EUR", "GBP")
+            and (cell.decimal_value == target_val or abs(cell.decimal_value) == abs(target_val))
         ):
             scored.append((3, cell.cell_id, _format_ref(cell.cell_id, alias_map)))
 
@@ -121,9 +336,15 @@ def _build_hint_and_candidates(
     if code == "SMUGGLED_NUMBER":
         if event.smuggled is None:
             return None, ()
-        candidates = _find_candidate_cells_for_smuggled(event.smuggled, ledger, alias_map)
+        candidates = _find_candidate_cells_for_smuggled(
+            event.smuggled,
+            ledger,
+            alias_map,
+            clause_context=event.clause_context,
+        )
         if not candidates:
-            # Backstop D_only: zero candidate cells match in FilingLedger -> no blind retry.
+            # Backstop D_only: zero unit- and semantically-aligned cells match -> withhold cleanly
+            # rather than baiting candidate-cell stuffing with unrelated handles.
             return None, ()
         handle_list = ", ".join(f"[@{ref}]" for ref in candidates)
         hint = (

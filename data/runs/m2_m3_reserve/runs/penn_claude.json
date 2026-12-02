@@ -1,0 +1,1233 @@
+{
+  "status": "ok",
+  "ticker": "PENN",
+  "cik": "0000921738",
+  "issuer_name": "PENN Entertainment, Inc.",
+  "provider": "claude",
+  "model": "claude-haiku-4-5",
+  "rendered": {
+    "char_count": 85871,
+    "approx_tokens": 21467,
+    "track_a_tables": 3,
+    "track_b_tables": 20,
+    "cell_count": 558,
+    "span_count": 123,
+    "not_read_count": 0
+  },
+  "telemetry": {
+    "turn0_in_tokens": 28022,
+    "turn0_out_tokens": 5344,
+    "turn0_latency_ms": 50623,
+    "turn1_in_tokens": 10987,
+    "turn1_out_tokens": 2287,
+    "turn1_latency_ms": 22892,
+    "total_in_tokens": 39009,
+    "total_out_tokens": 7631,
+    "total_latency_ms": 73515,
+    "est_cost_usd": 0.061731
+  },
+  "metrics_summary": {
+    "turn0_claims_total": 14,
+    "turn0_passed": 3,
+    "turn0_pass_pct": 21.43,
+    "turn0_violations": {
+      "SMUGGLED_NUMBER": 22,
+      "UNGROUNDED_ENTITY": 3,
+      "MATH_MISMATCH": 2,
+      "MISSING_OPERAND": 2
+    },
+    "d_only_triggered": 6,
+    "repair_called": true,
+    "turn1_rescued": 0,
+    "turn1_rescue_pct": 0.0,
+    "final_claims_total": 14,
+    "final_admitted": 3,
+    "final_admitted_pct": 21.43,
+    "final_tiers": {
+      "UNVERIFIED_WITHHELD": 11,
+      "DETERMINISTIC_EXACT": 2,
+      "DERIVED_AST": 1
+    },
+    "conflict_flagged_count": 0,
+    "redaction_claim_retention_pct": 21.43,
+    "redaction_sentence_retention_pct": 69.64,
+    "redaction_total_sentences": 56,
+    "redaction_retained_sentences": 39,
+    "redaction_partially_redacted": 11,
+    "redaction_fully_redacted": 0,
+    "parse_warnings": []
+  },
+  "final_claims": [
+    {
+      "claim_id": "claim_1",
+      "module": "MATURITY_WALL",
+      "prose_template": "As of December 31, 2025, PENN faces a near-term maturity wall with [@metric:m:10-K_0000921738_000092173826000008:m9] of Convertible Notes due in 2026, though management intends to refinance on a long-term basis per [@span:s:10-K_0000921738_000092173826000008:NOTE_DEBT:P0017]. The 2027 maturity cliff is material at [@metric:m:10-K_0000921738_000092173826000008:m10], comprising the [@cell:c:10-K_0000921738_000092173826000008:T057:R07:C03] 5.625% Notes, approximately [@cell:c:10-K_0000921738_000092173826000008:T057:R05:C03] Term Loan A, and the $1.0 billion Amended Revolving Credit Facility, all maturing January 15, 2027 and May 3, 2027 respectively [@span:s:10-K_0000921738_000092173826000008:NOTE_DEBT:P0005][@span:s:10-K_0000921738_000092173826000008:NOTE_DEBT:P0010]. Beyond 2027, the [@cell:c:10-K_0000921738_000092173826000008:T057:R06:C03] Term Loan B Facility matures in 2029 [@cell:c:10-K_0000921738_000092173826000008:T057:R06:C03], and the [@cell:c:10-K_0000921738_000092173826000008:T057:R08:C03] 4.125% Notes mature July 1, 2029 [@cell:c:10-K_0000921738_000092173826000008:T057:R08:C03].",
+      "cited_cell_ids": [
+        "c:10-K_0000921738_000092173826000008:T057:R07:C03",
+        "c:10-K_0000921738_000092173826000008:T057:R05:C03",
+        "c:10-K_0000921738_000092173826000008:T057:R06:C03",
+        "c:10-K_0000921738_000092173826000008:T057:R08:C03"
+      ],
+      "cited_span_ids": [
+        "s:10-K_0000921738_000092173826000008:NOTE_DEBT:P0017",
+        "s:10-K_0000921738_000092173826000008:NOTE_DEBT:P0005",
+        "s:10-K_0000921738_000092173826000008:NOTE_DEBT:P0010"
+      ],
+      "cited_metric_ids": [
+        "m:10-K_0000921738_000092173826000008:m9",
+        "m:10-K_0000921738_000092173826000008:m10"
+      ],
+      "trust_tier": "UNVERIFIED_WITHHELD",
+      "conflicts": [],
+      "repair_traces": [
+        {
+          "trace_id": "rt:claim_1:t0:01",
+          "turn_index": 0,
+          "target_claim_id": "claim_1",
+          "violation_code": "SMUGGLED_NUMBER",
+          "offending_fragment": "$400.0 million",
+          "deterministic_hint": "Unbound numeric literal '$400.0 million' detected in prose. Replace it with a bound ledger handle from candidate_refs: [@c375], [@c376], [@c377], [@c378].",
+          "candidate_refs": [
+            "c375",
+            "c376",
+            "c377",
+            "c378"
+          ],
+          "repair_triggered": true,
+          "post_repair_outcome": "STILL_FAILED"
+        },
+        {
+          "trace_id": "rt:claim_1:t0:02",
+          "turn_index": 0,
+          "target_claim_id": "claim_1",
+          "violation_code": "SMUGGLED_NUMBER",
+          "offending_fragment": "$453.8 million",
+          "deterministic_hint": "Unbound numeric literal '$453.8 million' detected in prose. Replace it with a bound ledger handle from candidate_refs: [@c371].",
+          "candidate_refs": [
+            "c371"
+          ],
+          "repair_triggered": true,
+          "post_repair_outcome": "STILL_FAILED"
+        },
+        {
+          "trace_id": "rt:claim_1:t0:03",
+          "turn_index": 0,
+          "target_claim_id": "claim_1",
+          "violation_code": "SMUGGLED_NUMBER",
+          "offending_fragment": "$965.0 million",
+          "deterministic_hint": "Unbound numeric literal '$965.0 million' detected in prose. Replace it with a bound ledger handle from candidate_refs: [@c373].",
+          "candidate_refs": [
+            "c373"
+          ],
+          "repair_triggered": true,
+          "post_repair_outcome": "STILL_FAILED"
+        },
+        {
+          "trace_id": "rt:claim_1:t0:04",
+          "turn_index": 0,
+          "target_claim_id": "claim_1",
+          "violation_code": "SMUGGLED_NUMBER",
+          "offending_fragment": "4.125%",
+          "deterministic_hint": null,
+          "candidate_refs": [],
+          "repair_triggered": false,
+          "post_repair_outcome": "STILL_FAILED"
+        },
+        {
+          "trace_id": "rt:claim_1:t0:05",
+          "turn_index": 0,
+          "target_claim_id": "claim_1",
+          "violation_code": "SMUGGLED_NUMBER",
+          "offending_fragment": "$400.0 million",
+          "deterministic_hint": "Unbound numeric literal '$400.0 million' detected in prose. Replace it with a bound ledger handle from candidate_refs: [@c375], [@c376], [@c377], [@c378].",
+          "candidate_refs": [
+            "c375",
+            "c376",
+            "c377",
+            "c378"
+          ],
+          "repair_triggered": true,
+          "post_repair_outcome": "STILL_FAILED"
+        },
+        {
+          "trace_id": "rt:claim_1:t1:01",
+          "turn_index": 1,
+          "target_claim_id": "claim_1",
+          "violation_code": "SMUGGLED_NUMBER",
+          "offending_fragment": "4.125%",
+          "deterministic_hint": null,
+          "candidate_refs": [],
+          "repair_triggered": false,
+          "post_repair_outcome": "STILL_FAILED"
+        }
+      ]
+    },
+    {
+      "claim_id": "claim_2",
+      "module": "MATURITY_WALL",
+      "prose_template": "PENN's Triple Net Lease obligations represent a substantial fixed-rent maturity schedule. Annual minimum rent payments total [@metric:m:10-K_0000921738_000092173826000008:m12], with the AR PENN Master Lease at [@cell:c:10-K_0000921738_000092173826000008:T026:R03:C03], 2023 Master Lease at [@cell:c:10-K_0000921738_000092173826000008:T026:R04:C03], and Pinnacle Master Lease at [@cell:c:10-K_0000921738_000092173826000008:T026:R06:C03] as the three largest components [@span:s:10-K_0000921738_000092173826000008:ITEM7_LIQUIDITY:P0020]. These leases are cross-defaulted and coterminous, expiring October 31, 2033 [@span:s:10-K_0000921738_000092173826000008:NOTE_LEASES:P0003][@span:s:10-K_0000921738_000092173826000008:NOTE_LEASES:P0010]. The VICI Master Lease, effective December 4, 2025, consolidates the Margaritaville and Greektown leases at initial annual rent of $80.7 million through May 23, 2034 [@span:s:10-K_0000921738_000092173826000008:ITEM7_LIQUIDITY:P0021].",
+      "cited_cell_ids": [
+        "c:10-K_0000921738_000092173826000008:T026:R13:C03",
+        "c:10-K_0000921738_000092173826000008:T026:R03:C03",
+        "c:10-K_0000921738_000092173826000008:T026:R04:C03",
+        "c:10-K_0000921738_000092173826000008:T026:R06:C03"
+      ],
+      "cited_span_ids": [
+        "s:10-K_0000921738_000092173826000008:ITEM7_LIQUIDITY:P0020",
+        "s:10-K_0000921738_000092173826000008:NOTE_LEASES:P0003",
+        "s:10-K_0000921738_000092173826000008:NOTE_LEASES:P0010",
+        "s:10-K_0000921738_000092173826000008:ITEM7_LIQUIDITY:P0021"
+      ],
+      "cited_metric_ids": [
+        "m:10-K_0000921738_000092173826000008:m12"
+      ],
+      "trust_tier": "UNVERIFIED_WITHHELD",
+      "conflicts": [],
+      "repair_traces": [
+        {
+          "trace_id": "rt:claim_2:t0:01",
+          "turn_index": 0,
+          "target_claim_id": "claim_2",
+          "violation_code": "SMUGGLED_NUMBER",
+          "offending_fragment": "$80.7 million",
+          "deterministic_hint": null,
+          "candidate_refs": [],
+          "repair_triggered": false,
+          "post_repair_outcome": "WITHHELD"
+        }
+      ]
+    },
+    {
+      "claim_id": "claim_3",
+      "module": "MATURITY_WALL",
+      "prose_template": "Finance lease and financing obligation maturities extend through 2030 and beyond. Finance lease current and long-term liabilities total [@metric:m:10-K_0000921738_000092173826000008:m14], with annual payments of [@cell:c:10-K_0000921738_000092173826000008:T073:R03:C05] in 2026 declining to [@cell:c:10-K_0000921738_000092173826000008:T073:R07:C05] in 2030 [@cell:c:10-K_0000921738_000092173826000008:T073:R03:C05][@cell:c:10-K_0000921738_000092173826000008:T073:R07:C05]. Financing obligations total [@cell:c:10-K_0000921738_000092173826000008:T073:R11:C07] in present value, with annual payments of [@cell:c:10-K_0000921738_000092173826000008:T073:R03:C07] through 2030 and [@cell:c:10-K_0000921738_000092173826000008:T073:R08:C07] thereafter [@cell:c:10-K_0000921738_000092173826000008:T073:R11:C07][@cell:c:10-K_0000921738_000092173826000008:T073:R08:C07]. These obligations are embedded within the Pinnacle Master Lease (finance lease and financing obligation components) and the Morgantown Lease (financing obligation) [@span:s:10-K_0000921738_000092173826000008:NOTE_LEASES:P0028][@span:s:10-K_0000921738_000092173826000008:NOTE_LEASES:P0046].",
+      "cited_cell_ids": [
+        "c:10-K_0000921738_000092173826000008:T073:R03:C05",
+        "c:10-K_0000921738_000092173826000008:T073:R07:C05",
+        "c:10-K_0000921738_000092173826000008:T073:R11:C07",
+        "c:10-K_0000921738_000092173826000008:T073:R03:C07",
+        "c:10-K_0000921738_000092173826000008:T073:R08:C07"
+      ],
+      "cited_span_ids": [
+        "s:10-K_0000921738_000092173826000008:NOTE_LEASES:P0028",
+        "s:10-K_0000921738_000092173826000008:NOTE_LEASES:P0046"
+      ],
+      "cited_metric_ids": [
+        "m:10-K_0000921738_000092173826000008:m14"
+      ],
+      "trust_tier": "UNVERIFIED_WITHHELD",
+      "conflicts": [],
+      "repair_traces": [
+        {
+          "trace_id": "rt:claim_3:t0:01",
+          "turn_index": 0,
+          "target_claim_id": "claim_3",
+          "violation_code": "UNGROUNDED_ENTITY",
+          "offending_fragment": "by 2030 -> c:10-K_0000921738_000092173826000008:T073:R03:C05",
+          "deterministic_hint": "Ungrounded entity or alias 'by 2030 -> c:10-K_0000921738_000092173826000008:T073:R03:C05': not found in cited CanonicalSpan text, cited TypedCell headers, or issuer aliases. Substitute the exact canonical term from the cited span_id or cite the span_id where the filing defines this alias. Canonical issuer terms: 'PENN Entertainment, Inc.', 'PENN'.",
+          "candidate_refs": [],
+          "repair_triggered": true,
+          "post_repair_outcome": "STILL_FAILED"
+        },
+        {
+          "trace_id": "rt:claim_3:t0:02",
+          "turn_index": 0,
+          "target_claim_id": "claim_3",
+          "violation_code": "UNGROUNDED_ENTITY",
+          "offending_fragment": "thereafter",
+          "deterministic_hint": "Entity/label 'thereafter' does not match the cited cell/span canonical headers (Entity-number swap detected: prose names 'thereafter', but bound cell c:10-K_0000921738_000092173826000008:T073:R11:C07 is labeled 'Present value of future lease payments'.). Rebind to a matching canonical handle ([@c396], [@c541], [@c542], [@c543]) or substitute the exact canonical term from the cited span/cell.",
+          "candidate_refs": [
+            "c396",
+            "c541",
+            "c542",
+            "c543"
+          ],
+          "repair_triggered": true,
+          "post_repair_outcome": "STILL_FAILED"
+        },
+        {
+          "trace_id": "rt:claim_3:t0:03",
+          "turn_index": 0,
+          "target_claim_id": "claim_3",
+          "violation_code": "SMUGGLED_NUMBER",
+          "offending_fragment": "$152.5 million",
+          "deterministic_hint": "Unbound numeric literal '$152.5 million' detected in prose. Replace it with a bound ledger handle from candidate_refs: [@c527].",
+          "candidate_refs": [
+            "c527"
+          ],
+          "repair_triggered": true,
+          "post_repair_outcome": "STILL_FAILED"
+        },
+        {
+          "trace_id": "rt:claim_3:t0:04",
+          "turn_index": 0,
+          "target_claim_id": "claim_3",
+          "violation_code": "SMUGGLED_NUMBER",
+          "offending_fragment": "$146.9 million",
+          "deterministic_hint": "Unbound numeric literal '$146.9 million' detected in prose. Replace it with a bound ledger handle from candidate_refs: [@c539].",
+          "candidate_refs": [
+            "c539"
+          ],
+          "repair_triggered": true,
+          "post_repair_outcome": "STILL_FAILED"
+        },
+        {
+          "trace_id": "rt:claim_3:t0:05",
+          "turn_index": 0,
+          "target_claim_id": "claim_3",
+          "violation_code": "SMUGGLED_NUMBER",
+          "offending_fragment": "$2,343.6 million",
+          "deterministic_hint": "Unbound numeric literal '$2,343.6 million' detected in prose. Replace it with a bound ledger handle from candidate_refs: [@c552].",
+          "candidate_refs": [
+            "c552"
+          ],
+          "repair_triggered": true,
+          "post_repair_outcome": "STILL_FAILED"
+        },
+        {
+          "trace_id": "rt:claim_3:t0:06",
+          "turn_index": 0,
+          "target_claim_id": "claim_3",
+          "violation_code": "SMUGGLED_NUMBER",
+          "offending_fragment": "$166.6 million",
+          "deterministic_hint": "Unbound numeric literal '$166.6 million' detected in prose. Replace it with a bound ledger handle from candidate_refs: [@c528], [@c531], [@c534].",
+          "candidate_refs": [
+            "c528",
+            "c531",
+            "c534"
+          ],
+          "repair_triggered": true,
+          "post_repair_outcome": "STILL_FAILED"
+        },
+        {
+          "trace_id": "rt:claim_3:t0:07",
+          "turn_index": 0,
+          "target_claim_id": "claim_3",
+          "violation_code": "SMUGGLED_NUMBER",
+          "offending_fragment": "$3,496.6 million",
+          "deterministic_hint": "Unbound numeric literal '$3,496.6 million' detected in prose. Replace it with a bound ledger handle from candidate_refs: [@c543].",
+          "candidate_refs": [
+            "c543"
+          ],
+          "repair_triggered": true,
+          "post_repair_outcome": "STILL_FAILED"
+        },
+        {
+          "trace_id": "rt:claim_3:t1:01",
+          "turn_index": 1,
+          "target_claim_id": "claim_3",
+          "violation_code": "UNGROUNDED_ENTITY",
+          "offending_fragment": "in 2026 -> c:10-K_0000921738_000092173826000008:T073:R07:C05",
+          "deterministic_hint": "Ungrounded entity or alias 'in 2026 -> c:10-K_0000921738_000092173826000008:T073:R07:C05': not found in cited CanonicalSpan text, cited TypedCell headers, or issuer aliases. Substitute the exact canonical term from the cited span_id or cite the span_id where the filing defines this alias. Canonical issuer terms: 'PENN Entertainment, Inc.', 'PENN'.",
+          "candidate_refs": [],
+          "repair_triggered": false,
+          "post_repair_outcome": "STILL_FAILED"
+        },
+        {
+          "trace_id": "rt:claim_3:t1:02",
+          "turn_index": 1,
+          "target_claim_id": "claim_3",
+          "violation_code": "UNGROUNDED_ENTITY",
+          "offending_fragment": "in 2030 -> c:10-K_0000921738_000092173826000008:T073:R03:C05",
+          "deterministic_hint": "Ungrounded entity or alias 'in 2030 -> c:10-K_0000921738_000092173826000008:T073:R03:C05': not found in cited CanonicalSpan text, cited TypedCell headers, or issuer aliases. Substitute the exact canonical term from the cited span_id or cite the span_id where the filing defines this alias. Canonical issuer terms: 'PENN Entertainment, Inc.', 'PENN'.",
+          "candidate_refs": [],
+          "repair_triggered": false,
+          "post_repair_outcome": "STILL_FAILED"
+        },
+        {
+          "trace_id": "rt:claim_3:t1:03",
+          "turn_index": 1,
+          "target_claim_id": "claim_3",
+          "violation_code": "UNGROUNDED_ENTITY",
+          "offending_fragment": "thereafter",
+          "deterministic_hint": "Entity/label 'thereafter' does not match the cited cell/span canonical headers (Entity-number swap detected: prose names 'thereafter', but bound cell c:10-K_0000921738_000092173826000008:T073:R11:C07 is labeled 'Present value of future lease payments'.). Rebind to a matching canonical handle ([@c396], [@c541], [@c542], [@c543]) or substitute the exact canonical term from the cited span/cell.",
+          "candidate_refs": [
+            "c396",
+            "c541",
+            "c542",
+            "c543"
+          ],
+          "repair_triggered": false,
+          "post_repair_outcome": "STILL_FAILED"
+        }
+      ]
+    },
+    {
+      "claim_id": "claim_4",
+      "module": "LIQUIDITY_RUNWAY",
+      "prose_template": "PENN's unrestricted cash position stood at [@metric:m:10-K_0000921738_000092173826000008:m4] as of December 31, 2025, down from [@cell:c:10-K_0000921738_000092173826000008:IX_BS:0002] at year-end 2024, reflecting a $20.0 million decline [@cell:c:10-K_0000921738_000092173826000008:IX_BS:0003][@cell:c:10-K_0000921738_000092173826000008:IX_BS:0002]. Operating cash flow for 2025 improved to [@metric:m:10-K_0000921738_000092173826000008:m6], up $148.9 million from [@cell:c:10-K_0000921738_000092173826000008:T025:R03:C08] in 2024, driven primarily by increased Adjusted EBITDAR from the Interactive segment [@span:s:10-K_0000921738_000092173826000008:ITEM7_LIQUIDITY:P0002]. However, free cash flow (OCF less capex) was negative at [@metric:m:10-K_0000921738_000092173826000008:m7], as capital expenditures of [@cell:c:10-K_0000921738_000092173826000008:IX_CF:0084] exceeded operating cash generation [@span:s:10-K_0000921738_000092173826000008:ITEM7_LIQUIDITY:P0003].",
+      "cited_cell_ids": [
+        "c:10-K_0000921738_000092173826000008:IX_BS:0003",
+        "c:10-K_0000921738_000092173826000008:IX_BS:0002",
+        "c:10-K_0000921738_000092173826000008:T025:R03:C03",
+        "c:10-K_0000921738_000092173826000008:T025:R03:C08",
+        "c:10-K_0000921738_000092173826000008:IX_CF:0084"
+      ],
+      "cited_span_ids": [
+        "s:10-K_0000921738_000092173826000008:ITEM7_LIQUIDITY:P0002",
+        "s:10-K_0000921738_000092173826000008:ITEM7_LIQUIDITY:P0003"
+      ],
+      "cited_metric_ids": [
+        "m:10-K_0000921738_000092173826000008:m4",
+        "m:10-K_0000921738_000092173826000008:m6",
+        "m:10-K_0000921738_000092173826000008:m7"
+      ],
+      "trust_tier": "UNVERIFIED_WITHHELD",
+      "conflicts": [],
+      "repair_traces": [
+        {
+          "trace_id": "rt:claim_4:t0:01",
+          "turn_index": 0,
+          "target_claim_id": "claim_4",
+          "violation_code": "SMUGGLED_NUMBER",
+          "offending_fragment": "$20.0 million",
+          "deterministic_hint": null,
+          "candidate_refs": [],
+          "repair_triggered": false,
+          "post_repair_outcome": "WITHHELD"
+        }
+      ]
+    },
+    {
+      "claim_id": "claim_5",
+      "module": "LIQUIDITY_RUNWAY",
+      "prose_template": "PENN's Amended Revolving Credit Facility provides [@metric:m:10-K_0000921738_000092173826000008:m5] of available borrowing capacity as of December 31, 2025, after drawing [@cell:c:10-K_0000921738_000092173826000008:T057:R04:C03] and reserving for letters of credit [@span:s:10-K_0000921738_000092173826000008:NOTE_DEBT:P0009]. As of February 25, 2026, the Company had $565.0 million drawn on the revolver, leaving $411.1 million available [@span:s:10-K_0000921738_000092173826000008:ITEM7_LIQUIDITY:P0010]. The $1.0 billion Amended Revolving Credit Facility matures May 3, 2027 [@span:s:10-K_0000921738_000092173826000008:NOTE_DEBT:P0005]. Combined with unrestricted cash of [@metric:m:10-K_0000921738_000092173826000008:m4], total liquidity available is approximately [@cell:c:10-K_0000921738_000092173826000008:IX_BS:0060], sufficient to cover near-term obligations but constrained by the 2027 maturity cliff [@span:s:10-K_0000921738_000092173826000008:ITEM7_LIQUIDITY:P0001].",
+      "cited_cell_ids": [
+        "c:10-K_0000921738_000092173826000008:T057:R04:C03",
+        "c:10-K_0000921738_000092173826000008:IX_BS:0060"
+      ],
+      "cited_span_ids": [
+        "s:10-K_0000921738_000092173826000008:NOTE_DEBT:P0009",
+        "s:10-K_0000921738_000092173826000008:ITEM7_LIQUIDITY:P0010",
+        "s:10-K_0000921738_000092173826000008:NOTE_DEBT:P0005",
+        "s:10-K_0000921738_000092173826000008:ITEM7_LIQUIDITY:P0001"
+      ],
+      "cited_metric_ids": [
+        "m:10-K_0000921738_000092173826000008:m5",
+        "m:10-K_0000921738_000092173826000008:m4"
+      ],
+      "trust_tier": "UNVERIFIED_WITHHELD",
+      "conflicts": [],
+      "repair_traces": [
+        {
+          "trace_id": "rt:claim_5:t0:01",
+          "turn_index": 0,
+          "target_claim_id": "claim_5",
+          "violation_code": "MATH_MISMATCH",
+          "offending_fragment": "$406.1M",
+          "deterministic_hint": "Metric [m5] math mismatch: exact computed Decimal value is -570000000.0 (USD), which does not match claimed_display '$406.1M' within half-ULP rounding. Correct claimed_display or fix the formula/operands.",
+          "candidate_refs": [
+            "m5"
+          ],
+          "repair_triggered": true,
+          "post_repair_outcome": "STILL_FAILED"
+        },
+        {
+          "trace_id": "rt:claim_5:t0:02",
+          "turn_index": 0,
+          "target_claim_id": "claim_5",
+          "violation_code": "SMUGGLED_NUMBER",
+          "offending_fragment": "$1.1 billion",
+          "deterministic_hint": "Unbound numeric literal '$1.1 billion' detected in prose. Replace it with a bound ledger handle from candidate_refs: [@c1], [@c60].",
+          "candidate_refs": [
+            "c1",
+            "c60"
+          ],
+          "repair_triggered": true,
+          "post_repair_outcome": "STILL_FAILED"
+        },
+        {
+          "trace_id": "rt:claim_5:t1:01",
+          "turn_index": 1,
+          "target_claim_id": "claim_5",
+          "violation_code": "MATH_MISMATCH",
+          "offending_fragment": "$406.1M",
+          "deterministic_hint": "Metric [m5] math mismatch: exact computed Decimal value is -635400000.0 (USD), which does not match claimed_display '$406.1M' within half-ULP rounding. Correct claimed_display or fix the formula/operands.",
+          "candidate_refs": [
+            "m5"
+          ],
+          "repair_triggered": false,
+          "post_repair_outcome": "STILL_FAILED"
+        }
+      ]
+    },
+    {
+      "claim_id": "claim_6",
+      "module": "LIQUIDITY_RUNWAY",
+      "prose_template": "Capital expenditure requirements remain elevated. For 2025, capex totaled [@cell:c:10-K_0000921738_000092173826000008:IX_CF:0084], comprising [@cell:c:10-K_0000921738_000092173826000008:IX_CF:0084] of maintenance capital and $408.4 million of project capital [@span:s:10-K_0000921738_000092173826000008:ITEM7_LIQUIDITY:P0006]. For 2026, management anticipates approximately $220.0 million in maintenance capex (including Triple Net Lease-mandated spending) and $225.0 million in project capex, primarily for PENN Development Projects under the Master Development Agreement with GLPI [@span:s:10-K_0000921738_000092173826000008:ITEM7_LIQUIDITY:P0006]. GLPI has committed up to $225.0 million for the Aurora Project and up to $350.0 million in aggregate for other development projects, with $130.0 million and $150.0 million received in 2025 for Joliet and M Resort respectively [@span:s:10-K_0000921738_000092173826000008:ITEM7_LIQUIDITY:P0006].",
+      "cited_cell_ids": [
+        "c:10-K_0000921738_000092173826000008:IX_CF:0084"
+      ],
+      "cited_span_ids": [
+        "s:10-K_0000921738_000092173826000008:ITEM7_LIQUIDITY:P0006"
+      ],
+      "cited_metric_ids": [],
+      "trust_tier": "UNVERIFIED_WITHHELD",
+      "conflicts": [],
+      "repair_traces": [
+        {
+          "trace_id": "rt:claim_6:t0:01",
+          "turn_index": 0,
+          "target_claim_id": "claim_6",
+          "violation_code": "SMUGGLED_NUMBER",
+          "offending_fragment": "$220.0 million",
+          "deterministic_hint": null,
+          "candidate_refs": [],
+          "repair_triggered": false,
+          "post_repair_outcome": "WITHHELD"
+        }
+      ]
+    },
+    {
+      "claim_id": "claim_7",
+      "module": "LEVERAGE_COVERAGE",
+      "prose_template": "PENN's total debt principal as of December 31, 2025 was [@metric:m:10-K_0000921738_000092173826000008:m1], comprising Term Loan A of [@cell:c:10-K_0000921738_000092173826000008:T057:R05:C03], Term Loan B of [@cell:c:10-K_0000921738_000092173826000008:T057:R06:C03], 5.625% Notes of [@cell:c:10-K_0000921738_000092173826000008:T057:R07:C03], 4.125% Notes of [@cell:c:10-K_0000921738_000092173826000008:T057:R08:C03], Convertible Notes of [@cell:c:10-K_0000921738_000092173826000008:T057:R09:C03], and other long-term obligations of [@cell:c:10-K_0000921738_000092173826000008:T057:R10:C03] [@span:s:10-K_0000921738_000092173826000008:NOTE_DEBT:P0002]. Net debt, including the [@cell:c:10-K_0000921738_000092173826000008:T057:R04:C03] drawn on the Amended Revolving Credit Facility, totaled [@metric:m:10-K_0000921738_000092173826000008:m2], implying a total leverage ratio of [@metric:m:10-K_0000921738_000092173826000008:m3] based on 2025 operating cash flow [@span:s:10-K_0000921738_000092173826000008:ITEM7_LIQUIDITY:P0010]. This elevated leverage reflects impairment charges of [@cell:c:10-K_0000921738_000092173826000008:IX_IS:0012] in 2025 and ongoing operating losses [@cell:c:10-K_0000921738_000092173826000008:IX_IS:0021].",
+      "cited_cell_ids": [
+        "c:10-K_0000921738_000092173826000008:T057:R05:C03",
+        "c:10-K_0000921738_000092173826000008:T057:R06:C03",
+        "c:10-K_0000921738_000092173826000008:T057:R07:C03",
+        "c:10-K_0000921738_000092173826000008:T057:R08:C03",
+        "c:10-K_0000921738_000092173826000008:T057:R09:C03",
+        "c:10-K_0000921738_000092173826000008:T057:R10:C03",
+        "c:10-K_0000921738_000092173826000008:T057:R04:C03",
+        "c:10-K_0000921738_000092173826000008:IX_IS:0012",
+        "c:10-K_0000921738_000092173826000008:IX_IS:0021"
+      ],
+      "cited_span_ids": [
+        "s:10-K_0000921738_000092173826000008:NOTE_DEBT:P0002",
+        "s:10-K_0000921738_000092173826000008:ITEM7_LIQUIDITY:P0010"
+      ],
+      "cited_metric_ids": [
+        "m:10-K_0000921738_000092173826000008:m1",
+        "m:10-K_0000921738_000092173826000008:m2",
+        "m:10-K_0000921738_000092173826000008:m3"
+      ],
+      "trust_tier": "UNVERIFIED_WITHHELD",
+      "conflicts": [],
+      "repair_traces": [
+        {
+          "trace_id": "rt:claim_7:t0:01",
+          "turn_index": 0,
+          "target_claim_id": "claim_7",
+          "violation_code": "MATH_MISMATCH",
+          "offending_fragment": "$2,904.1M",
+          "deterministic_hint": "Metric [m1] math mismatch: exact computed Decimal value is 2334100000.0 (USD), which does not match claimed_display '$2,904.1M' within half-ULP rounding. Correct claimed_display or fix the formula/operands.",
+          "candidate_refs": [
+            "m1"
+          ],
+          "repair_triggered": true,
+          "post_repair_outcome": "STILL_FAILED"
+        },
+        {
+          "trace_id": "rt:claim_7:t0:02",
+          "turn_index": 0,
+          "target_claim_id": "claim_7",
+          "violation_code": "MISSING_OPERAND",
+          "offending_fragment": "m:10-K_0000921738_000092173826000008:m1",
+          "deterministic_hint": "DerivedMetricAST [m2] references missing or unverified operand 'm:10-K_0000921738_000092173826000008:m1'. Replace with a valid handle from the FilingLedger or verified upstream metric.",
+          "candidate_refs": [],
+          "repair_triggered": true,
+          "post_repair_outcome": "STILL_FAILED"
+        },
+        {
+          "trace_id": "rt:claim_7:t0:03",
+          "turn_index": 0,
+          "target_claim_id": "claim_7",
+          "violation_code": "MISSING_OPERAND",
+          "offending_fragment": "m:10-K_0000921738_000092173826000008:m2",
+          "deterministic_hint": "DerivedMetricAST [m3] references missing or unverified operand 'm:10-K_0000921738_000092173826000008:m2'. Replace with a valid handle from the FilingLedger or verified upstream metric.",
+          "candidate_refs": [],
+          "repair_triggered": true,
+          "post_repair_outcome": "STILL_FAILED"
+        },
+        {
+          "trace_id": "rt:claim_7:t1:01",
+          "turn_index": 1,
+          "target_claim_id": "claim_7",
+          "violation_code": "MATH_MISMATCH",
+          "offending_fragment": "$2,787.5M",
+          "deterministic_hint": "Metric [m2] math mismatch: exact computed Decimal value is 2217500000.0 (USD), which does not match claimed_display '$2,787.5M' within half-ULP rounding. Correct claimed_display or fix the formula/operands.",
+          "candidate_refs": [
+            "m2"
+          ],
+          "repair_triggered": false,
+          "post_repair_outcome": "STILL_FAILED"
+        },
+        {
+          "trace_id": "rt:claim_7:t1:02",
+          "turn_index": 1,
+          "target_claim_id": "claim_7",
+          "violation_code": "MISSING_OPERAND",
+          "offending_fragment": "m:10-K_0000921738_000092173826000008:m2",
+          "deterministic_hint": "DerivedMetricAST [m3] references missing or unverified operand 'm:10-K_0000921738_000092173826000008:m2'. Replace with a valid handle from the FilingLedger or verified upstream metric.",
+          "candidate_refs": [],
+          "repair_triggered": false,
+          "post_repair_outcome": "STILL_FAILED"
+        }
+      ]
+    },
+    {
+      "claim_id": "claim_8",
+      "module": "LEVERAGE_COVERAGE",
+      "prose_template": "Operating performance deteriorated in 2025. PENN reported an operating loss of [@cell:c:10-K_0000921738_000092173826000008:IX_IS:0021] for the year ended December 31, 2025, compared to operating income of [@cell:c:10-K_0000921738_000092173826000008:IX_IS:0020] in 2024, driven by impairment losses of [@cell:c:10-K_0000921738_000092173826000008:IX_IS:0012] (versus [@cell:c:10-K_0000921738_000092173826000008:IX_IS:0011] in 2024) and total operating expenses of [@cell:c:10-K_0000921738_000092173826000008:IX_IS:0018] [@cell:c:10-K_0000921738_000092173826000008:IX_IS:0003]. Net loss attributable to PENN was [@cell:c:10-K_0000921738_000092173826000008:IX_IS:0063], or [@cell:c:10-K_0000921738_000092173826000008:IX_IS:0066] per diluted share, compared to a net loss of [@cell:c:10-K_0000921738_000092173826000008:IX_IS:0062] ([@cell:c:10-K_0000921738_000092173826000008:IX_IS:0068] per share) in 2024 [@cell:c:10-K_0000921738_000092173826000008:IX_IS:0003][@cell:c:10-K_0000921738_000092173826000008:IX_IS:0018]. Interest expense, net, was [@metric:m:10-K_0000921738_000092173826000008:m11], down from [@cell:c:10-K_0000921738_000092173826000008:T060:R05:C08] in 2024, reflecting lower debt balances and the [@cell:c:10-K_0000921738_000092173826000008:IX_IS:0039] gain on financing arrangement related to the resolved insurance claims [@cell:c:10-K_0000921738_000092173826000008:IX_IS:0039][@cell:c:10-K_0000921738_000092173826000008:T060:R05:C03].",
+      "cited_cell_ids": [
+        "c:10-K_0000921738_000092173826000008:IX_IS:0021",
+        "c:10-K_0000921738_000092173826000008:IX_IS:0020",
+        "c:10-K_0000921738_000092173826000008:IX_IS:0012",
+        "c:10-K_0000921738_000092173826000008:IX_IS:0011",
+        "c:10-K_0000921738_000092173826000008:IX_IS:0018",
+        "c:10-K_0000921738_000092173826000008:IX_IS:0003",
+        "c:10-K_0000921738_000092173826000008:IX_IS:0063",
+        "c:10-K_0000921738_000092173826000008:IX_IS:0066",
+        "c:10-K_0000921738_000092173826000008:IX_IS:0062",
+        "c:10-K_0000921738_000092173826000008:IX_IS:0068",
+        "c:10-K_0000921738_000092173826000008:IX_IS:0039",
+        "c:10-K_0000921738_000092173826000008:T060:R05:C03",
+        "c:10-K_0000921738_000092173826000008:T060:R05:C08"
+      ],
+      "cited_span_ids": [],
+      "cited_metric_ids": [
+        "m:10-K_0000921738_000092173826000008:m11"
+      ],
+      "trust_tier": "UNVERIFIED_WITHHELD",
+      "conflicts": [],
+      "repair_traces": [
+        {
+          "trace_id": "rt:claim_8:t0:01",
+          "turn_index": 0,
+          "target_claim_id": "claim_8",
+          "violation_code": "UNGROUNDED_ENTITY",
+          "offending_fragment": "in 2024 -> c:10-K_0000921738_000092173826000008:IX_IS:0003",
+          "deterministic_hint": "Ungrounded entity or alias 'in 2024 -> c:10-K_0000921738_000092173826000008:IX_IS:0003': not found in cited CanonicalSpan text, cited TypedCell headers, or issuer aliases. Substitute the exact canonical term from the cited span_id or cite the span_id where the filing defines this alias. Canonical issuer terms: 'PENN Entertainment, Inc.', 'PENN'.",
+          "candidate_refs": [],
+          "repair_triggered": true,
+          "post_repair_outcome": "STILL_FAILED"
+        },
+        {
+          "trace_id": "rt:claim_8:t0:02",
+          "turn_index": 0,
+          "target_claim_id": "claim_8",
+          "violation_code": "SMUGGLED_NUMBER",
+          "offending_fragment": "$215.1 million",
+          "deterministic_hint": "Unbound numeric literal '$215.1 million' detected in prose. Replace it with a bound ledger handle from candidate_refs: [@c125], [@c269].",
+          "candidate_refs": [
+            "c125",
+            "c269"
+          ],
+          "repair_triggered": true,
+          "post_repair_outcome": "STILL_FAILED"
+        },
+        {
+          "trace_id": "rt:claim_8:t1:01",
+          "turn_index": 1,
+          "target_claim_id": "claim_8",
+          "violation_code": "ID_UNKNOWN",
+          "offending_fragment": "c233",
+          "deterministic_hint": "Handle 'c233' does not exist in HandleAliasMap. Use a valid 'c' handle (count=558, e.g. c1..c558).",
+          "candidate_refs": [],
+          "repair_triggered": false,
+          "post_repair_outcome": "STILL_FAILED"
+        },
+        {
+          "trace_id": "rt:claim_8:t1:02",
+          "turn_index": 1,
+          "target_claim_id": "claim_8",
+          "violation_code": "ID_UNKNOWN",
+          "offending_fragment": "c248",
+          "deterministic_hint": "Handle 'c248' does not exist in HandleAliasMap. Use a valid 'c' handle (count=558, e.g. c1..c558).",
+          "candidate_refs": [],
+          "repair_triggered": false,
+          "post_repair_outcome": "STILL_FAILED"
+        },
+        {
+          "trace_id": "rt:claim_8:t1:03",
+          "turn_index": 1,
+          "target_claim_id": "claim_8",
+          "violation_code": "UNGROUNDED_ENTITY",
+          "offending_fragment": "in 2024 -> c:10-K_0000921738_000092173826000008:IX_IS:0003",
+          "deterministic_hint": "Ungrounded entity or alias 'in 2024 -> c:10-K_0000921738_000092173826000008:IX_IS:0003': not found in cited CanonicalSpan text, cited TypedCell headers, or issuer aliases. Substitute the exact canonical term from the cited span_id or cite the span_id where the filing defines this alias. Canonical issuer terms: 'PENN Entertainment, Inc.', 'PENN'.",
+          "candidate_refs": [],
+          "repair_triggered": false,
+          "post_repair_outcome": "STILL_FAILED"
+        }
+      ]
+    },
+    {
+      "claim_id": "claim_9",
+      "module": "LEVERAGE_COVERAGE",
+      "prose_template": "PENN's interest coverage remains strained. Cash interest paid in 2025 was [@cell:c:10-K_0000921738_000092173826000008:IX_CF:0150], while interest expense, net, was [@metric:m:10-K_0000921738_000092173826000008:m11] [@cell:c:10-K_0000921738_000092173826000008:T060:R05:C03]. With operating cash flow of [@metric:m:10-K_0000921738_000092173826000008:m6], the interest coverage ratio (OCF / cash interest paid) is approximately 1.3x, indicating limited cushion for debt service [@cell:c:10-K_0000921738_000092173826000008:T025:R03:C03][@cell:c:10-K_0000921738_000092173826000008:IX_CF:0150]. The Company's debt agreements require a minimum interest coverage ratio of 2.00x to 1.00 under the Amended Credit Facilities [@span:s:10-K_0000921738_000092173826000008:NOTE_DEBT:P0007]. Management believes the Company will remain in compliance with all required financial covenants for at least the next 12 months [@span:s:10-K_0000921738_000092173826000008:NOTE_DEBT:P0028].",
+      "cited_cell_ids": [
+        "c:10-K_0000921738_000092173826000008:IX_CF:0150",
+        "c:10-K_0000921738_000092173826000008:T060:R05:C03",
+        "c:10-K_0000921738_000092173826000008:T025:R03:C03"
+      ],
+      "cited_span_ids": [
+        "s:10-K_0000921738_000092173826000008:NOTE_DEBT:P0007",
+        "s:10-K_0000921738_000092173826000008:NOTE_DEBT:P0028"
+      ],
+      "cited_metric_ids": [
+        "m:10-K_0000921738_000092173826000008:m11",
+        "m:10-K_0000921738_000092173826000008:m6"
+      ],
+      "trust_tier": "UNVERIFIED_WITHHELD",
+      "conflicts": [],
+      "repair_traces": [
+        {
+          "trace_id": "rt:claim_9:t0:01",
+          "turn_index": 0,
+          "target_claim_id": "claim_9",
+          "violation_code": "SMUGGLED_NUMBER",
+          "offending_fragment": "$383.0 million",
+          "deterministic_hint": "Unbound numeric literal '$383.0 million' detected in prose. Replace it with a bound ledger handle from candidate_refs: [@c227].",
+          "candidate_refs": [
+            "c227"
+          ],
+          "repair_triggered": true,
+          "post_repair_outcome": "STILL_FAILED"
+        },
+        {
+          "trace_id": "rt:claim_9:t0:02",
+          "turn_index": 0,
+          "target_claim_id": "claim_9",
+          "violation_code": "SMUGGLED_NUMBER",
+          "offending_fragment": "1.3x",
+          "deterministic_hint": null,
+          "candidate_refs": [],
+          "repair_triggered": false,
+          "post_repair_outcome": "STILL_FAILED"
+        },
+        {
+          "trace_id": "rt:claim_9:t0:03",
+          "turn_index": 0,
+          "target_claim_id": "claim_9",
+          "violation_code": "SMUGGLED_NUMBER",
+          "offending_fragment": "2.00x",
+          "deterministic_hint": null,
+          "candidate_refs": [],
+          "repair_triggered": false,
+          "post_repair_outcome": "STILL_FAILED"
+        },
+        {
+          "trace_id": "rt:claim_9:t1:01",
+          "turn_index": 1,
+          "target_claim_id": "claim_9",
+          "violation_code": "SMUGGLED_NUMBER",
+          "offending_fragment": "1.3x",
+          "deterministic_hint": null,
+          "candidate_refs": [],
+          "repair_triggered": false,
+          "post_repair_outcome": "STILL_FAILED"
+        },
+        {
+          "trace_id": "rt:claim_9:t1:02",
+          "turn_index": 1,
+          "target_claim_id": "claim_9",
+          "violation_code": "SMUGGLED_NUMBER",
+          "offending_fragment": "2.00x",
+          "deterministic_hint": null,
+          "candidate_refs": [],
+          "repair_triggered": false,
+          "post_repair_outcome": "STILL_FAILED"
+        }
+      ]
+    },
+    {
+      "claim_id": "claim_10",
+      "module": "COVENANT_TRAPS",
+      "prose_template": "PENN's Amended Credit Facilities, 5.625% Notes, and 4.125% Notes contain financial maintenance covenants including a maximum total net leverage ratio of 4.50x to 1.00 (subject to a step-up to 5.00x for certain acquisitions) and a minimum interest coverage ratio of 2.00x to 1.00 [@span:s:10-K_0000921738_000092173826000008:NOTE_DEBT:P0007]. The debt agreements restrict the Company's ability to incur additional indebtedness, pay dividends, create liens, make investments, and engage in mergers or consolidations [@span:s:10-K_0000921738_000092173826000008:ITEM7_LIQUIDITY:P0011]. Cross-default provisions require compliance with the Master Leases with GLPI [@span:s:10-K_0000921738_000092173826000008:NOTE_DEBT:P0027]. As of December 31, 2025, the Company was in compliance with all required financial covenants [@span:s:10-K_0000921738_000092173826000008:NOTE_DEBT:P0028].",
+      "cited_cell_ids": [],
+      "cited_span_ids": [
+        "s:10-K_0000921738_000092173826000008:NOTE_DEBT:P0007",
+        "s:10-K_0000921738_000092173826000008:ITEM7_LIQUIDITY:P0011",
+        "s:10-K_0000921738_000092173826000008:NOTE_DEBT:P0027",
+        "s:10-K_0000921738_000092173826000008:NOTE_DEBT:P0028"
+      ],
+      "cited_metric_ids": [],
+      "trust_tier": "UNVERIFIED_WITHHELD",
+      "conflicts": [],
+      "repair_traces": [
+        {
+          "trace_id": "rt:claim_10:t0:01",
+          "turn_index": 0,
+          "target_claim_id": "claim_10",
+          "violation_code": "SMUGGLED_NUMBER",
+          "offending_fragment": "4.50x",
+          "deterministic_hint": null,
+          "candidate_refs": [],
+          "repair_triggered": false,
+          "post_repair_outcome": "WITHHELD"
+        },
+        {
+          "trace_id": "rt:claim_10:t0:02",
+          "turn_index": 0,
+          "target_claim_id": "claim_10",
+          "violation_code": "SMUGGLED_NUMBER",
+          "offending_fragment": "5.00x",
+          "deterministic_hint": null,
+          "candidate_refs": [],
+          "repair_triggered": false,
+          "post_repair_outcome": "WITHHELD"
+        },
+        {
+          "trace_id": "rt:claim_10:t0:03",
+          "turn_index": 0,
+          "target_claim_id": "claim_10",
+          "violation_code": "SMUGGLED_NUMBER",
+          "offending_fragment": "2.00x",
+          "deterministic_hint": null,
+          "candidate_refs": [],
+          "repair_triggered": false,
+          "post_repair_outcome": "WITHHELD"
+        }
+      ]
+    },
+    {
+      "claim_id": "claim_11",
+      "module": "COVENANT_TRAPS",
+      "prose_template": "PENN's Triple Net Leases with GLPI and VICI contain cross-default, cross-collateralization, and parent guarantee provisions [@span:s:10-K_0000921738_000092173826000008:NOTE_LEASES:P0003][@span:s:10-K_0000921738_000092173826000008:NOTE_LEASES:P0010]. The AR PENN Master Lease and 2023 Master Lease are coterminous and subject to a parent guarantee, with events of default including failure to maintain specified financial ratios and certain defaults under the Master Leases triggering acceleration of payment terms [@span:s:10-K_0000921738_000092173826000008:NOTE_DEBT:P0027]. The VICI Master Lease, effective December 4, 2025, includes a minimum coverage floor ratio of Net Revenue to Rent, with annual escalators dependent on performance [@span:s:10-K_0000921738_000092173826000008:ITEM7_LIQUIDITY:P0021]. Failure to meet lease obligations or financial tests could trigger cross-defaults across all debt instruments [@span:s:10-K_0000921738_000092173826000008:ITEM7_LIQUIDITY:P0011].",
+      "cited_cell_ids": [],
+      "cited_span_ids": [
+        "s:10-K_0000921738_000092173826000008:NOTE_LEASES:P0003",
+        "s:10-K_0000921738_000092173826000008:NOTE_LEASES:P0010",
+        "s:10-K_0000921738_000092173826000008:NOTE_DEBT:P0027",
+        "s:10-K_0000921738_000092173826000008:ITEM7_LIQUIDITY:P0021",
+        "s:10-K_0000921738_000092173826000008:ITEM7_LIQUIDITY:P0011"
+      ],
+      "cited_metric_ids": [],
+      "trust_tier": "DETERMINISTIC_EXACT",
+      "conflicts": [],
+      "repair_traces": []
+    },
+    {
+      "claim_id": "claim_12",
+      "module": "COVENANT_TRAPS",
+      "prose_template": "PENN's lease obligations include substantial fixed and variable components. Under the Triple Net Leases, the Company must pay facility maintenance, insurance, property taxes, tenant capital improvements, and utilities in addition to base rent of [@metric:m:10-K_0000921738_000092173826000008:m12] annually [@span:s:10-K_0000921738_000092173826000008:ITEM7_LIQUIDITY:P0022]. The AR PENN Master Lease includes a performance-based rent component (AR PENN Percentage Rent) reset every five years based on average revenue changes [@span:s:10-K_0000921738_000092173826000008:NOTE_LEASES:P0004]. The Pinnacle Master Lease includes a performance-based component (Pinnacle Percentage Rent) reset every two years [@span:s:10-K_0000921738_000092173826000008:NOTE_LEASES:P0024]. The VICI Master Lease includes an annual escalator of up to 1.0% dependent on a minimum Net Revenue to Rent coverage floor [@span:s:10-K_0000921738_000092173826000008:ITEM7_LIQUIDITY:P0021]. These variable rent provisions create contingent liquidity risks if property performance deteriorates [@span:s:10-K_0000921738_000092173826000008:ITEM7_LIQUIDITY:P0022].",
+      "cited_cell_ids": [],
+      "cited_span_ids": [
+        "s:10-K_0000921738_000092173826000008:ITEM7_LIQUIDITY:P0022",
+        "s:10-K_0000921738_000092173826000008:NOTE_LEASES:P0004",
+        "s:10-K_0000921738_000092173826000008:NOTE_LEASES:P0024",
+        "s:10-K_0000921738_000092173826000008:ITEM7_LIQUIDITY:P0021"
+      ],
+      "cited_metric_ids": [
+        "m:10-K_0000921738_000092173826000008:m12"
+      ],
+      "trust_tier": "DERIVED_AST",
+      "conflicts": [],
+      "repair_traces": []
+    },
+    {
+      "claim_id": "claim_13",
+      "module": "COVENANT_TRAPS",
+      "prose_template": "PENN terminated its exclusive ESPN BET sportsbook agreement on December 1, 2025, after paying $155.6 million during 2025 [@span:s:10-K_0000921738_000092173826000008:ITEM7_LIQUIDITY:P0019]. As of December 31, 2025, all outstanding payment obligations to ESPN have been settled [@span:s:10-K_0000921738_000092173826000008:ITEM7_LIQUIDITY:P0019]. The Company rebranded its U.S. online sportsbook product to theScore Bet, representing a strategic shift in its iCasino forward strategy [@span:s:10-K_0000921738_000092173826000008:ITEM7_LIQUIDITY:P0029]. Additionally, GLPI's funding commitment for the Columbus Project expired on December 31, 2025, and the Company has neither requested nor received funding for the Aurora Project [@span:s:10-K_0000921738_000092173826000008:NOTE_LEASES:P0021]. These developments may impact future capital availability and project execution [@span:s:10-K_0000921738_000092173826000008:ITEM7_LIQUIDITY:P0029].",
+      "cited_cell_ids": [],
+      "cited_span_ids": [
+        "s:10-K_0000921738_000092173826000008:ITEM7_LIQUIDITY:P0019",
+        "s:10-K_0000921738_000092173826000008:ITEM7_LIQUIDITY:P0029",
+        "s:10-K_0000921738_000092173826000008:NOTE_LEASES:P0021"
+      ],
+      "cited_metric_ids": [],
+      "trust_tier": "DETERMINISTIC_EXACT",
+      "conflicts": [],
+      "repair_traces": []
+    },
+    {
+      "claim_id": "claim_14",
+      "module": "COVENANT_TRAPS",
+      "prose_template": "PENN's stockholders' equity declined significantly to [@cell:c:10-K_0000921738_000092173826000008:IX_BS:0068] as of December 31, 2025, from [@cell:c:10-K_0000921738_000092173826000008:IX_BS:0067] at year-end 2024, reflecting accumulated losses and share repurchases of $354.4 million during 2025 [@cell:c:10-K_0000921738_000092173826000008:IX_BS:0064][@cell:c:10-K_0000921738_000092173826000008:IX_BS:0063][@cell:c:10-K_0000921738_000092173826000008:IX_CF:0126]. The accumulated deficit widened to [@cell:c:10-K_0000921738_000092173826000008:IX_BS:0064] from [@cell:c:10-K_0000921738_000092173826000008:IX_BS:0063], indicating cumulative losses exceed retained earnings [@cell:c:10-K_0000921738_000092173826000008:IX_BS:0068][@cell:c:10-K_0000921738_000092173826000008:IX_BS:0067]. The Company's debt-to-equity ratio has deteriorated, with total liabilities of [@cell:c:10-K_0000921738_000092173826000008:IX_BS:0058] against stockholders' equity of [@cell:c:10-K_0000921738_000092173826000008:IX_BS:0073], implying a leverage ratio of 6.8x [@cell:c:10-K_0000921738_000092173826000008:IX_BS:0058][@cell:c:10-K_0000921738_000092173826000008:IX_BS:0073]. Management authorized a new $750.0 million share repurchase program effective January 1, 2026, which may further constrain financial flexibility during the 2027 maturity refinancing window [@span:s:10-K_0000921738_000092173826000008:ITEM7_LIQUIDITY:P0015][@span:s:10-K_0000921738_000092173826000008:ITEM7_LIQUIDITY:P0016].",
+      "cited_cell_ids": [
+        "c:10-K_0000921738_000092173826000008:IX_BS:0068",
+        "c:10-K_0000921738_000092173826000008:IX_BS:0067",
+        "c:10-K_0000921738_000092173826000008:IX_BS:0064",
+        "c:10-K_0000921738_000092173826000008:IX_BS:0063",
+        "c:10-K_0000921738_000092173826000008:IX_CF:0126",
+        "c:10-K_0000921738_000092173826000008:IX_BS:0058",
+        "c:10-K_0000921738_000092173826000008:IX_BS:0073"
+      ],
+      "cited_span_ids": [
+        "s:10-K_0000921738_000092173826000008:ITEM7_LIQUIDITY:P0015",
+        "s:10-K_0000921738_000092173826000008:ITEM7_LIQUIDITY:P0016"
+      ],
+      "cited_metric_ids": [],
+      "trust_tier": "UNVERIFIED_WITHHELD",
+      "conflicts": [],
+      "repair_traces": [
+        {
+          "trace_id": "rt:claim_14:t0:01",
+          "turn_index": 0,
+          "target_claim_id": "claim_14",
+          "violation_code": "SMUGGLED_NUMBER",
+          "offending_fragment": "6.8x",
+          "deterministic_hint": null,
+          "candidate_refs": [],
+          "repair_triggered": false,
+          "post_repair_outcome": "WITHHELD"
+        }
+      ]
+    }
+  ],
+  "final_metrics": {
+    "m:10-K_0000921738_000092173826000008:m1": {
+      "metric_id": "m:10-K_0000921738_000092173826000008:m1",
+      "label": "Total Debt Principal",
+      "basis": "GAAP",
+      "formula_expr": "term_loan_a + term_loan_b + notes_5625 + notes_4125 + convertible_notes + other_lt_obligations",
+      "operands": {
+        "term_loan_a": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0000921738_000092173826000008:T057:R05:C03"
+        },
+        "term_loan_b": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0000921738_000092173826000008:T057:R06:C03"
+        },
+        "notes_5625": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0000921738_000092173826000008:T057:R07:C03"
+        },
+        "notes_4125": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0000921738_000092173826000008:T057:R08:C03"
+        },
+        "convertible_notes": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0000921738_000092173826000008:T057:R09:C03"
+        },
+        "other_lt_obligations": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0000921738_000092173826000008:T057:R10:C03"
+        }
+      },
+      "result_unit": "USD",
+      "computed_decimal": "2334100000.0",
+      "claimed_display": "$2,334.1M",
+      "verification_status": "VERIFIED"
+    },
+    "m:10-K_0000921738_000092173826000008:m10": {
+      "metric_id": "m:10-K_0000921738_000092173826000008:m10",
+      "label": "2027 Debt Maturity (5.625% Notes + Term Loan A + Revolver)",
+      "basis": "GAAP",
+      "formula_expr": "debt_2027",
+      "operands": {
+        "debt_2027": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0000921738_000092173826000008:T058:R04:C03"
+        }
+      },
+      "result_unit": "USD",
+      "computed_decimal": "1407000000.0",
+      "claimed_display": "$1,407.0M",
+      "verification_status": "VERIFIED"
+    },
+    "m:10-K_0000921738_000092173826000008:m11": {
+      "metric_id": "m:10-K_0000921738_000092173826000008:m11",
+      "label": "Interest Expense, Net",
+      "basis": "GAAP",
+      "formula_expr": "interest_expense_net",
+      "operands": {
+        "interest_expense_net": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0000921738_000092173826000008:T060:R05:C03"
+        }
+      },
+      "result_unit": "USD",
+      "computed_decimal": "405800000.0",
+      "claimed_display": "$405.8M",
+      "verification_status": "VERIFIED"
+    },
+    "m:10-K_0000921738_000092173826000008:m12": {
+      "metric_id": "m:10-K_0000921738_000092173826000008:m12",
+      "label": "Total Triple Net Lease Obligations (Annual Rent)",
+      "basis": "GAAP",
+      "formula_expr": "triple_net_total",
+      "operands": {
+        "triple_net_total": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0000921738_000092173826000008:T026:R13:C03"
+        }
+      },
+      "result_unit": "USD",
+      "computed_decimal": "967800000.0",
+      "claimed_display": "$967.8M",
+      "verification_status": "VERIFIED"
+    },
+    "m:10-K_0000921738_000092173826000008:m13": {
+      "metric_id": "m:10-K_0000921738_000092173826000008:m13",
+      "label": "Operating Lease ROU Liability (Current + Long-term)",
+      "basis": "GAAP",
+      "formula_expr": "op_lease_current + op_lease_lt",
+      "operands": {
+        "op_lease_current": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0000921738_000092173826000008:IX_BS:0038"
+        },
+        "op_lease_lt": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0000921738_000092173826000008:IX_BS:0050"
+        }
+      },
+      "result_unit": "USD",
+      "computed_decimal": "3978400000.0",
+      "claimed_display": "$3,978.4M",
+      "verification_status": "VERIFIED"
+    },
+    "m:10-K_0000921738_000092173826000008:m14": {
+      "metric_id": "m:10-K_0000921738_000092173826000008:m14",
+      "label": "Finance Lease ROU Liability (Current + Long-term)",
+      "basis": "GAAP",
+      "formula_expr": "fin_lease_current + fin_lease_lt",
+      "operands": {
+        "fin_lease_current": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0000921738_000092173826000008:IX_BS:0040"
+        },
+        "fin_lease_lt": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0000921738_000092173826000008:IX_BS:0052"
+        }
+      },
+      "result_unit": "USD",
+      "computed_decimal": "2063100000.0",
+      "claimed_display": "$2,063.1M",
+      "verification_status": "VERIFIED"
+    },
+    "m:10-K_0000921738_000092173826000008:m2": {
+      "metric_id": "m:10-K_0000921738_000092173826000008:m2",
+      "label": "Net Debt",
+      "basis": "NON_GAAP_MANAGEMENT",
+      "formula_expr": "total_debt + revolver_drawn - cash",
+      "operands": {
+        "total_debt": {
+          "ref_type": "METRIC",
+          "ref_id": "m:10-K_0000921738_000092173826000008:m1"
+        },
+        "revolver_drawn": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0000921738_000092173826000008:T057:R04:C03"
+        },
+        "cash": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0000921738_000092173826000008:IX_BS:0003"
+        }
+      },
+      "result_unit": "USD",
+      "computed_decimal": "2217500000.0",
+      "claimed_display": "$2,787.5M",
+      "verification_status": "MATH_MISMATCH"
+    },
+    "m:10-K_0000921738_000092173826000008:m3": {
+      "metric_id": "m:10-K_0000921738_000092173826000008:m3",
+      "label": "Total Leverage (Net Debt / Operating Cash Flow)",
+      "basis": "NON_GAAP_MANAGEMENT",
+      "formula_expr": "net_debt / ocf",
+      "operands": {
+        "net_debt": {
+          "ref_type": "METRIC",
+          "ref_id": "m:10-K_0000921738_000092173826000008:m2"
+        },
+        "ocf": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0000921738_000092173826000008:T025:R03:C03"
+        }
+      },
+      "result_unit": "RATIO",
+      "computed_decimal": null,
+      "claimed_display": "5.5x",
+      "verification_status": "MISSING_OPERAND"
+    },
+    "m:10-K_0000921738_000092173826000008:m4": {
+      "metric_id": "m:10-K_0000921738_000092173826000008:m4",
+      "label": "Unrestricted Cash & Equivalents",
+      "basis": "GAAP",
+      "formula_expr": "cash_balance",
+      "operands": {
+        "cash_balance": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0000921738_000092173826000008:IX_BS:0003"
+        }
+      },
+      "result_unit": "USD",
+      "computed_decimal": "686600000.0",
+      "claimed_display": "$686.6M",
+      "verification_status": "VERIFIED"
+    },
+    "m:10-K_0000921738_000092173826000008:m5": {
+      "metric_id": "m:10-K_0000921738_000092173826000008:m5",
+      "label": "Revolver Availability (Gross)",
+      "basis": "NON_GAAP_MANAGEMENT",
+      "formula_expr": "revolver_commitment - revolver_drawn - letters_of_credit",
+      "operands": {
+        "revolver_commitment": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0000921738_000092173826000008:IX_BS:0001"
+        },
+        "revolver_drawn": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0000921738_000092173826000008:T057:R04:C03"
+        },
+        "letters_of_credit": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0000921738_000092173826000008:IX_BS:0060"
+        }
+      },
+      "result_unit": "USD",
+      "computed_decimal": "-635400000.0",
+      "claimed_display": "$406.1M",
+      "verification_status": "MATH_MISMATCH"
+    },
+    "m:10-K_0000921738_000092173826000008:m6": {
+      "metric_id": "m:10-K_0000921738_000092173826000008:m6",
+      "label": "Operating Cash Flow",
+      "basis": "GAAP",
+      "formula_expr": "ocf_2025",
+      "operands": {
+        "ocf_2025": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0000921738_000092173826000008:T025:R03:C03"
+        }
+      },
+      "result_unit": "USD",
+      "computed_decimal": "508200000.0",
+      "claimed_display": "$508.2M",
+      "verification_status": "VERIFIED"
+    },
+    "m:10-K_0000921738_000092173826000008:m7": {
+      "metric_id": "m:10-K_0000921738_000092173826000008:m7",
+      "label": "Free Cash Flow (OCF less Capex)",
+      "basis": "ANALYST_BRIDGE",
+      "formula_expr": "ocf - capex",
+      "operands": {
+        "ocf": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0000921738_000092173826000008:T025:R03:C03"
+        },
+        "capex": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0000921738_000092173826000008:IX_CF:0084"
+        }
+      },
+      "result_unit": "USD",
+      "computed_decimal": "-139500000.0",
+      "claimed_display": "($139.5M)",
+      "verification_status": "VERIFIED"
+    },
+    "m:10-K_0000921738_000092173826000008:m8": {
+      "metric_id": "m:10-K_0000921738_000092173826000008:m8",
+      "label": "Current Maturities of Long-Term Debt",
+      "basis": "GAAP",
+      "formula_expr": "current_lt_debt",
+      "operands": {
+        "current_lt_debt": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0000921738_000092173826000008:IX_BS:0034"
+        }
+      },
+      "result_unit": "USD",
+      "computed_decimal": "38200000.0",
+      "claimed_display": "$38.2M",
+      "verification_status": "VERIFIED"
+    },
+    "m:10-K_0000921738_000092173826000008:m9": {
+      "metric_id": "m:10-K_0000921738_000092173826000008:m9",
+      "label": "2026 Debt Maturity (Convertible Notes)",
+      "basis": "GAAP",
+      "formula_expr": "convertible_maturity_2026",
+      "operands": {
+        "convertible_maturity_2026": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0000921738_000092173826000008:T058:R03:C03"
+        }
+      },
+      "result_unit": "USD",
+      "computed_decimal": "145000000.0",
+      "claimed_display": "$145.0M",
+      "verification_status": "VERIFIED"
+    }
+  },
+  "redaction_records": [
+    {
+      "claim_id": "claim_1",
+      "retained_sentences": 1,
+      "redacted_sentences": 2,
+      "redacted_prose": "As of December 31, 2025, PENN faces a near-term maturity wall with [@m9] of Convertible Notes due in 2026, though management intends to refinance on a long-term basis per [@s49] [REDACTED] [REDACTED]"
+    },
+    {
+      "claim_id": "claim_2",
+      "retained_sentences": 3,
+      "redacted_sentences": 1,
+      "redacted_prose": "PENN's Triple Net Lease obligations represent a substantial fixed-rent maturity schedule Annual minimum rent payments total [@m12], with the AR PENN Master Lease at [@c327], 2023 Master Lease at [@c330], and Pinnacle Master Lease at [@c333] as the three largest components [@s20] These leases are cross-defaulted and coterminous, expiring October 31, 2033 [@s66][@s73] [REDACTED]"
+    },
+    {
+      "claim_id": "claim_3",
+      "retained_sentences": 2,
+      "redacted_sentences": 2,
+      "redacted_prose": "Finance lease and financing obligation maturities extend through 2030 and beyond [REDACTED] [REDACTED] These obligations are embedded within the Pinnacle Master Lease (finance lease and financing obligation components) and the Morgantown Lease (financing obligation) [@s91][@s109]"
+    },
+    {
+      "claim_id": "claim_4",
+      "retained_sentences": 2,
+      "redacted_sentences": 1,
+      "redacted_prose": "[REDACTED] Operating cash flow for 2025 improved to [@m6], up $148.9 million from [@c307] in 2024, driven primarily by increased Adjusted EBITDAR from the Interactive segment [@s2] However, free cash flow (OCF less capex) was negative at [@m7], as capital expenditures of [@c161] exceeded operating cash generation [@s3]"
+    },
+    {
+      "claim_id": "claim_5",
+      "retained_sentences": 2,
+      "redacted_sentences": 2,
+      "redacted_prose": "[REDACTED] As of February 25, 2026, the Company had $565.0 million drawn on the revolver, leaving $411.1 million available [@s10] The $1.0 billion Amended Revolving Credit Facility matures May 3, 2027 [@s37] [REDACTED]"
+    },
+    {
+      "claim_id": "claim_6",
+      "retained_sentences": 3,
+      "redacted_sentences": 1,
+      "redacted_prose": "Capital expenditure requirements remain elevated For 2025, capex totaled [@c161], comprising [@c161] of maintenance capital and $408.4 million of project capital [@s6] [REDACTED] GLPI has committed up to $225.0 million for the Aurora Project and up to $350.0 million in aggregate for other development projects, with $130.0 million and $150.0 million received in 2025 for Joliet and M Resort respectively [@s6]"
+    },
+    {
+      "claim_id": "claim_7",
+      "retained_sentences": 1,
+      "redacted_sentences": 2,
+      "redacted_prose": "[REDACTED] [REDACTED] This elevated leverage reflects impairment charges of [@c242] in 2025 and ongoing operating losses [@c251]"
+    },
+    {
+      "claim_id": "claim_8",
+      "retained_sentences": 2,
+      "redacted_sentences": 1,
+      "redacted_prose": "Operating performance deteriorated in 2025. PENN reported an operating loss of [@c251] for the year ended December 31, 2025, compared to operating income of [@c250] in 2024, driven by impairment losses of [@c242] (versus [@c241] in 2024) and total operating expenses of [@c248] [@c233] Net loss attributable to PENN was [@c293], or [@c296] per diluted share, compared to a net loss of [@c292] ([@c298] per share) in 2024 [@c233][@c248] [REDACTED]"
+    },
+    {
+      "claim_id": "claim_9",
+      "retained_sentences": 2,
+      "redacted_sentences": 3,
+      "redacted_prose": "PENN's interest coverage remains strained [REDACTED] [REDACTED] [REDACTED] Management believes the Company will remain in compliance with all required financial covenants for at least the next 12 months [@s60]"
+    },
+    {
+      "claim_id": "claim_10",
+      "retained_sentences": 3,
+      "redacted_sentences": 1,
+      "redacted_prose": "[REDACTED] The debt agreements restrict the Company's ability to incur additional indebtedness, pay dividends, create liens, make investments, and engage in mergers or consolidations [@s11] Cross-default provisions require compliance with the Master Leases with GLPI [@s59] As of December 31, 2025, the Company was in compliance with all required financial covenants [@s60]"
+    },
+    {
+      "claim_id": "claim_11",
+      "retained_sentences": 4,
+      "redacted_sentences": 0,
+      "redacted_prose": "PENN's Triple Net Leases with GLPI and VICI contain cross-default, cross-collateralization, and parent guarantee provisions [@s66][@s73]. The AR PENN Master Lease and 2023 Master Lease are coterminous and subject to a parent guarantee, with events of default including failure to maintain specified financial ratios and certain defaults under the Master Leases triggering acceleration of payment terms [@s59]. The VICI Master Lease, effective December 4, 2025, includes a minimum coverage floor ratio of Net Revenue to Rent, with annual escalators dependent on performance [@s21]. Failure to meet lease obligations or financial tests could trigger cross-defaults across all debt instruments [@s11]."
+    },
+    {
+      "claim_id": "claim_12",
+      "retained_sentences": 6,
+      "redacted_sentences": 0,
+      "redacted_prose": "PENN's lease obligations include substantial fixed and variable components. Under the Triple Net Leases, the Company must pay facility maintenance, insurance, property taxes, tenant capital improvements, and utilities in addition to base rent of [@m12] annually [@s22]. The AR PENN Master Lease includes a performance-based rent component (AR PENN Percentage Rent) reset every five years based on average revenue changes [@s67]. The Pinnacle Master Lease includes a performance-based component (Pinnacle Percentage Rent) reset every two years [@s87]. The VICI Master Lease includes an annual escalator of up to 1.0% dependent on a minimum Net Revenue to Rent coverage floor [@s21]. These variable rent provisions create contingent liquidity risks if property performance deteriorates [@s22]."
+    },
+    {
+      "claim_id": "claim_13",
+      "retained_sentences": 5,
+      "redacted_sentences": 0,
+      "redacted_prose": "PENN terminated its exclusive ESPN BET sportsbook agreement on December 1, 2025, after paying $155.6 million during 2025 [@s19]. As of December 31, 2025, all outstanding payment obligations to ESPN have been settled [@s19]. The Company rebranded its U.S. online sportsbook product to theScore Bet, representing a strategic shift in its iCasino forward strategy [@s29]. Additionally, GLPI's funding commitment for the Columbus Project expired on December 31, 2025, and the Company has neither requested nor received funding for the Aurora Project [@s84]. These developments may impact future capital availability and project execution [@s29]."
+    },
+    {
+      "claim_id": "claim_14",
+      "retained_sentences": 3,
+      "redacted_sentences": 1,
+      "redacted_prose": "PENN's stockholders' equity declined significantly to [@c68] as of December 31, 2025, from [@c67] at year-end 2024, reflecting accumulated losses and share repurchases of $354.4 million during 2025 [@c64][@c63][@c203] The accumulated deficit widened to [@c64] from [@c63], indicating cumulative losses exceed retained earnings [@c68][@c67] [REDACTED] Management authorized a new $750.0 million share repurchase program effective January 1, 2026, which may further constrain financial flexibility during the 2027 maturity refinancing window [@s15][@s16]"
+    }
+  ]
+}

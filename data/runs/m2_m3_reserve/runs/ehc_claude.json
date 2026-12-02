@@ -1,0 +1,1310 @@
+{
+  "status": "ok",
+  "ticker": "EHC",
+  "cik": "0000785161",
+  "issuer_name": "Encompass Health Corp",
+  "provider": "claude",
+  "model": "claude-haiku-4-5",
+  "rendered": {
+    "char_count": 56833,
+    "approx_tokens": 14208,
+    "track_a_tables": 3,
+    "track_b_tables": 17,
+    "cell_count": 550,
+    "span_count": 69,
+    "not_read_count": 4
+  },
+  "telemetry": {
+    "turn0_in_tokens": 20587,
+    "turn0_out_tokens": 6763,
+    "turn0_latency_ms": 60765,
+    "turn1_in_tokens": 9753,
+    "turn1_out_tokens": 1825,
+    "turn1_latency_ms": 19047,
+    "total_in_tokens": 30340,
+    "total_out_tokens": 8588,
+    "total_latency_ms": 79812,
+    "est_cost_usd": 0.058624
+  },
+  "metrics_summary": {
+    "turn0_claims_total": 14,
+    "turn0_passed": 7,
+    "turn0_pass_pct": 50.0,
+    "turn0_violations": {
+      "SMUGGLED_NUMBER": 11,
+      "MATH_MISMATCH": 2,
+      "MISSING_OPERAND": 1,
+      "ID_UNKNOWN": 10,
+      "UNGROUNDED_ENTITY": 2
+    },
+    "d_only_triggered": 6,
+    "repair_called": true,
+    "turn1_rescued": 3,
+    "turn1_rescue_pct": 50.0,
+    "final_claims_total": 14,
+    "final_admitted": 10,
+    "final_admitted_pct": 71.43,
+    "final_tiers": {
+      "UNVERIFIED_WITHHELD": 4,
+      "DERIVED_AST": 5,
+      "DETERMINISTIC_EXACT": 4,
+      "CONFLICT_FLAGGED": 1
+    },
+    "conflict_flagged_count": 1,
+    "redaction_claim_retention_pct": 50.0,
+    "redaction_sentence_retention_pct": 77.42,
+    "redaction_total_sentences": 62,
+    "redaction_retained_sentences": 48,
+    "redaction_partially_redacted": 7,
+    "redaction_fully_redacted": 0,
+    "parse_warnings": [
+      "derived_metrics[26] has empty operands; skipped.",
+      "derived_metrics[27] has empty operands; skipped.",
+      "derived_metrics[28] has empty operands; skipped."
+    ]
+  },
+  "final_claims": [
+    {
+      "claim_id": "c1",
+      "module": "MATURITY_WALL",
+      "prose_template": "As of December 31, 2025, Encompass Health faces a manageable near-term maturity profile with no significant debt maturities until 2028. The current portion of long-term debt stands at [@cell:c:10-K_0000785161_000078516126000081:IX_BS:0026], with [@metric:m:10-K_0000785161_000078516126000081:m20] due in 2026 and [@metric:m:10-K_0000785161_000078516126000081:m21] due in 2027, representing minimal refinancing pressure. The company redeemed the final [@cell:c:10-K_0000785161_000078516126000081:T089:R07:C08] of its 5.75% Senior Notes due 2025 in September 2025 using cash on hand and revolver capacity [@span:s:10-K_0000785161_000078516126000081:ITEM7_LIQUIDITY:P0003]. The first material maturity cliff occurs in 2028 when [@metric:m:10-K_0000785161_000078516126000081:m22] of 4.50% Senior Notes mature [@span:s:10-K_0000785161_000078516126000081:NOTE_DEBT:P0015], followed by [@metric:m:10-K_0000785161_000078516126000081:m23] of 4.75% Senior Notes due 2030 [@span:s:10-K_0000785161_000078516126000081:NOTE_DEBT:P0016] and [@metric:m:10-K_0000785161_000078516126000081:m24] of 4.625% Senior Notes due 2031 [@span:s:10-K_0000785161_000078516126000081:NOTE_DEBT:P0018]. Management explicitly states \"we do not face near-term refinancing risk, as the amounts outstanding under our credit agreement do not mature until 2027, and our bonds all mature in 2028 and beyond\" [@span:s:10-K_0000785161_000078516126000081:ITEM7_LIQUIDITY:P0007].",
+      "cited_cell_ids": [
+        "c:10-K_0000785161_000078516126000081:IX_BS:0026",
+        "c:10-K_0000785161_000078516126000081:T089:R07:C08",
+        "c:10-K_0000785161_000078516126000081:T089:R08:C03",
+        "c:10-K_0000785161_000078516126000081:T089:R09:C03",
+        "c:10-K_0000785161_000078516126000081:T089:R10:C03",
+        "c:10-K_0000785161_000078516126000081:T090:R02:C03",
+        "c:10-K_0000785161_000078516126000081:T090:R03:C03",
+        "c:10-K_0000785161_000078516126000081:T090:R04:C03",
+        "c:10-K_0000785161_000078516126000081:T090:R06:C03",
+        "c:10-K_0000785161_000078516126000081:T090:R07:C03"
+      ],
+      "cited_span_ids": [
+        "s:10-K_0000785161_000078516126000081:ITEM7_LIQUIDITY:P0003",
+        "s:10-K_0000785161_000078516126000081:ITEM7_LIQUIDITY:P0007",
+        "s:10-K_0000785161_000078516126000081:NOTE_DEBT:P0015",
+        "s:10-K_0000785161_000078516126000081:NOTE_DEBT:P0016",
+        "s:10-K_0000785161_000078516126000081:NOTE_DEBT:P0018"
+      ],
+      "cited_metric_ids": [
+        "m:10-K_0000785161_000078516126000081:m20",
+        "m:10-K_0000785161_000078516126000081:m21",
+        "m:10-K_0000785161_000078516126000081:m22",
+        "m:10-K_0000785161_000078516126000081:m23",
+        "m:10-K_0000785161_000078516126000081:m24"
+      ],
+      "trust_tier": "UNVERIFIED_WITHHELD",
+      "conflicts": [],
+      "repair_traces": [
+        {
+          "trace_id": "rt:c1:t0:01",
+          "turn_index": 0,
+          "target_claim_id": "c1",
+          "violation_code": "SMUGGLED_NUMBER",
+          "offending_fragment": "4.50%",
+          "deterministic_hint": null,
+          "candidate_refs": [],
+          "repair_triggered": false,
+          "post_repair_outcome": "WITHHELD"
+        },
+        {
+          "trace_id": "rt:c1:t0:02",
+          "turn_index": 0,
+          "target_claim_id": "c1",
+          "violation_code": "SMUGGLED_NUMBER",
+          "offending_fragment": "4.75%",
+          "deterministic_hint": null,
+          "candidate_refs": [],
+          "repair_triggered": false,
+          "post_repair_outcome": "WITHHELD"
+        },
+        {
+          "trace_id": "rt:c1:t0:03",
+          "turn_index": 0,
+          "target_claim_id": "c1",
+          "violation_code": "SMUGGLED_NUMBER",
+          "offending_fragment": "4.625%",
+          "deterministic_hint": null,
+          "candidate_refs": [],
+          "repair_triggered": false,
+          "post_repair_outcome": "WITHHELD"
+        }
+      ]
+    },
+    {
+      "claim_id": "c2",
+      "module": "MATURITY_WALL",
+      "prose_template": "Finance lease obligations represent a material but manageable component of Encompass Health's debt service schedule. Total undiscounted finance lease payments are [@metric:m:10-K_0000785161_000078516126000081:m17], with [@cell:c:10-K_0000785161_000078516126000081:T081:R02:C05] due in 2026 and [@cell:c:10-K_0000785161_000078516126000081:T081:R03:C05] due in 2027, declining to [@cell:c:10-K_0000785161_000078516126000081:T081:R04:C05] in 2028 and [@cell:c:10-K_0000785161_000078516126000081:T081:R05:C05] in 2029 [@span:s:10-K_0000785161_000078516126000081:NOTE_LEASES:P0005]. Operating lease obligations total [@metric:m:10-K_0000785161_000078516126000081:m16] undiscounted, with [@cell:c:10-K_0000785161_000078516126000081:T081:R02:C03] due in 2026 and [@cell:c:10-K_0000785161_000078516126000081:T081:R03:C03] due in 2027 [@span:s:10-K_0000785161_000078516126000081:NOTE_LEASES:P0005]. Combined lease obligations (operating and finance) represent [@metric:m:10-K_0000785161_000078516126000081:m18] in total undiscounted commitments through 2031 and beyond [@span:s:10-K_0000785161_000078516126000081:NOTE_LEASES:P0001].",
+      "cited_cell_ids": [
+        "c:10-K_0000785161_000078516126000081:T081:R02:C03",
+        "c:10-K_0000785161_000078516126000081:T081:R02:C05",
+        "c:10-K_0000785161_000078516126000081:T081:R03:C03",
+        "c:10-K_0000785161_000078516126000081:T081:R03:C05",
+        "c:10-K_0000785161_000078516126000081:T081:R04:C03",
+        "c:10-K_0000785161_000078516126000081:T081:R04:C05",
+        "c:10-K_0000785161_000078516126000081:T081:R05:C03",
+        "c:10-K_0000785161_000078516126000081:T081:R05:C05",
+        "c:10-K_0000785161_000078516126000081:T081:R06:C03",
+        "c:10-K_0000785161_000078516126000081:T081:R06:C05",
+        "c:10-K_0000785161_000078516126000081:T081:R07:C03",
+        "c:10-K_0000785161_000078516126000081:T081:R07:C05",
+        "c:10-K_0000785161_000078516126000081:T081:R08:C03",
+        "c:10-K_0000785161_000078516126000081:T081:R08:C05"
+      ],
+      "cited_span_ids": [
+        "s:10-K_0000785161_000078516126000081:NOTE_LEASES:P0001",
+        "s:10-K_0000785161_000078516126000081:NOTE_LEASES:P0005"
+      ],
+      "cited_metric_ids": [
+        "m:10-K_0000785161_000078516126000081:m16",
+        "m:10-K_0000785161_000078516126000081:m17",
+        "m:10-K_0000785161_000078516126000081:m18"
+      ],
+      "trust_tier": "DERIVED_AST",
+      "conflicts": [],
+      "repair_traces": []
+    },
+    {
+      "claim_id": "c3",
+      "module": "MATURITY_WALL",
+      "prose_template": "Encompass Health has embedded call protection and redemption premiums on its Senior Notes that provide refinancing flexibility. The 2028 Notes may be redeemed at par on or after February 1, 2025 [@span:s:10-K_0000785161_000078516126000081:NOTE_DEBT:P0015]. The 2030 Notes are redeemable at [@cell:c:10-K_0000785161_000078516126000081:T094:R02:C03] in 2026, [@cell:c:10-K_0000785161_000078516126000081:T094:R03:C03] in 2027, [@cell:c:10-K_0000785161_000078516126000081:T094:R04:C03] in 2028, and par thereafter [@span:s:10-K_0000785161_000078516126000081:NOTE_DEBT:P0016]. The 2031 Notes are redeemable at [@cell:c:10-K_0000785161_000078516126000081:T093:R03:C03] in 2026, [@cell:c:10-K_0000785161_000078516126000081:T093:R04:C03] in 2027, and par on or after April 1, 2026 [@span:s:10-K_0000785161_000078516126000081:NOTE_DEBT:P0018]. These declining redemption premiums reduce refinancing costs as the company approaches maturity dates.",
+      "cited_cell_ids": [
+        "c:10-K_0000785161_000078516126000081:T093:R03:C03",
+        "c:10-K_0000785161_000078516126000081:T093:R04:C03",
+        "c:10-K_0000785161_000078516126000081:T094:R02:C03",
+        "c:10-K_0000785161_000078516126000081:T094:R03:C03",
+        "c:10-K_0000785161_000078516126000081:T094:R04:C03"
+      ],
+      "cited_span_ids": [
+        "s:10-K_0000785161_000078516126000081:NOTE_DEBT:P0015",
+        "s:10-K_0000785161_000078516126000081:NOTE_DEBT:P0016",
+        "s:10-K_0000785161_000078516126000081:NOTE_DEBT:P0018"
+      ],
+      "cited_metric_ids": [],
+      "trust_tier": "DETERMINISTIC_EXACT",
+      "conflicts": [],
+      "repair_traces": []
+    },
+    {
+      "claim_id": "c4",
+      "module": "LIQUIDITY_RUNWAY",
+      "prose_template": "Encompass Health maintains robust liquidity with [@metric:m:10-K_0000785161_000078516126000081:m1] in unrestricted cash and equivalents as of December 31, 2025, supplemented by [@metric:m:10-K_0000785161_000078516126000081:m11] available under its [@cell:c:10-K_0000785161_000078516126000081:T020:R04:C03] revolving credit facility [@span:s:10-K_0000785161_000078516126000081:ITEM7_LIQUIDITY:P0006]. Total liquidity stands at [@metric:m:10-K_0000785161_000078516126000081:m12], providing substantial cushion for operations and debt service. The company generated [@metric:m:10-K_0000785161_000078516126000081:m8] in operating cash flow during 2025, up from [@cell:c:10-K_0000785161_000078516126000081:IX_CF:0050] in 2024, demonstrating strong cash generation capability [@span:s:10-K_0000785161_000078516126000081:ITEM7_LIQUIDITY:P0014]. Management states \"we have significant availability under our revolving credit facility\" and \"continue to generate strong cash flows from operations\" [@span:s:10-K_0000785161_000078516126000081:ITEM7_LIQUIDITY:P0004].",
+      "cited_cell_ids": [
+        "c:10-K_0000785161_000078516126000081:T020:R04:C03",
+        "c:10-K_0000785161_000078516126000081:IX_CF:0050"
+      ],
+      "cited_span_ids": [
+        "s:10-K_0000785161_000078516126000081:ITEM7_LIQUIDITY:P0006",
+        "s:10-K_0000785161_000078516126000081:ITEM7_LIQUIDITY:P0014",
+        "s:10-K_0000785161_000078516126000081:ITEM7_LIQUIDITY:P0004"
+      ],
+      "cited_metric_ids": [
+        "m:10-K_0000785161_000078516126000081:m1",
+        "m:10-K_0000785161_000078516126000081:m11",
+        "m:10-K_0000785161_000078516126000081:m12",
+        "m:10-K_0000785161_000078516126000081:m8"
+      ],
+      "trust_tier": "CONFLICT_FLAGGED",
+      "conflicts": [
+        {
+          "conflicting_ref_id": "c:10-K_0000785161_000078516126000081:IX_CF:0107",
+          "conflict_type": "TABLE_VS_PROSE_MISMATCH",
+          "summary": "Unrestricted Cash (Cash and cash equivalents) ($72.2M) differs from Total Cash & Restricted Cash (Cash, cash equivalents, and restricted cash at beginning of year) ($102.9M) by $30.7M (29.83%)."
+        }
+      ],
+      "repair_traces": [
+        {
+          "trace_id": "rt:c4:t0:01",
+          "turn_index": 0,
+          "target_claim_id": "c4",
+          "violation_code": "MATH_MISMATCH",
+          "offending_fragment": "$823.7M",
+          "deterministic_hint": "Metric [m11] math mismatch: exact computed Decimal value is -46300000.0 (USD), which does not match claimed_display '$823.7M' within half-ULP rounding. Correct claimed_display or fix the formula/operands.",
+          "candidate_refs": [
+            "m11"
+          ],
+          "repair_triggered": true,
+          "post_repair_outcome": "RESOLVED"
+        },
+        {
+          "trace_id": "rt:c4:t0:02",
+          "turn_index": 0,
+          "target_claim_id": "c4",
+          "violation_code": "MISSING_OPERAND",
+          "offending_fragment": "m:10-K_0000785161_000078516126000081:m11",
+          "deterministic_hint": "DerivedMetricAST [m12] references missing or unverified operand 'm:10-K_0000785161_000078516126000081:m11'. Replace with a valid handle from the FilingLedger or verified upstream metric.",
+          "candidate_refs": [],
+          "repair_triggered": true,
+          "post_repair_outcome": "RESOLVED"
+        },
+        {
+          "trace_id": "rt:c4:t0:03",
+          "turn_index": 0,
+          "target_claim_id": "c4",
+          "violation_code": "SMUGGLED_NUMBER",
+          "offending_fragment": "$1 billion",
+          "deterministic_hint": "Unbound numeric literal '$1 billion' detected in prose. Replace it with a bound ledger handle from candidate_refs: [@c5], [@c6], [@c11], [@c12], [@c17].",
+          "candidate_refs": [
+            "c5",
+            "c6",
+            "c11",
+            "c12",
+            "c17"
+          ],
+          "repair_triggered": true,
+          "post_repair_outcome": "RESOLVED"
+        }
+      ]
+    },
+    {
+      "claim_id": "c5",
+      "module": "LIQUIDITY_RUNWAY",
+      "prose_template": "Free cash flow generation supports capital expenditure programs and shareholder returns. Encompass Health generated [@metric:m:10-K_0000785161_000078516126000081:m10] in free cash flow during 2025 (operating cash flow of [@metric:m:10-K_0000785161_000078516126000081:m8] less capital expenditures of [@metric:m:10-K_0000785161_000078516126000081:m9]). The company budgeted $920 million to $995 million in capital expenditures for 2026, with approximately $225 million to $240 million classified as nondiscretionary maintenance expenditures [@span:s:10-K_0000785161_000078516126000081:ITEM7_LIQUIDITY:P0024]. Management expects to fund capital expenditures and shareholder distributions \"using cash on hand and borrowings under our revolving credit facility\" [@span:s:10-K_0000785161_000078516126000081:ITEM7_LIQUIDITY:P0024]. During 2025, the company repurchased [@cell:c:10-K_0000785161_000078516126000081:IX_CF:0084] of common stock and paid [@cell:c:10-K_0000785161_000078516126000081:IX_CF:0087] in dividends [@span:s:10-K_0000785161_000078516126000081:ITEM7_LIQUIDITY:P0028].",
+      "cited_cell_ids": [
+        "c:10-K_0000785161_000078516126000081:IX_CF:0051",
+        "c:10-K_0000785161_000078516126000081:IX_CF:0054",
+        "c:10-K_0000785161_000078516126000081:IX_CF:0084",
+        "c:10-K_0000785161_000078516126000081:IX_CF:0087"
+      ],
+      "cited_span_ids": [
+        "s:10-K_0000785161_000078516126000081:ITEM7_LIQUIDITY:P0024",
+        "s:10-K_0000785161_000078516126000081:ITEM7_LIQUIDITY:P0028"
+      ],
+      "cited_metric_ids": [
+        "m:10-K_0000785161_000078516126000081:m8",
+        "m:10-K_0000785161_000078516126000081:m9",
+        "m:10-K_0000785161_000078516126000081:m10"
+      ],
+      "trust_tier": "DERIVED_AST",
+      "conflicts": [],
+      "repair_traces": []
+    },
+    {
+      "claim_id": "c6",
+      "module": "LIQUIDITY_RUNWAY",
+      "prose_template": "Encompass Health's restricted cash and marketable securities are segregated for specific obligations and do not contribute to unrestricted liquidity. Restricted cash totals [@metric:m:10-K_0000785161_000078516126000081:m25], and restricted marketable securities total [@metric:m:10-K_0000785161_000078516126000081:m26], pertaining primarily to captive insurance company obligations and joint venture partner agreements [@span:s:10-K_0000785161_000078516126000081:ITEM7_LIQUIDITY:P0005]. These restricted assets are excluded from the company's primary liquidity calculation and represent [@cell:c:10-K_0000785161_000078516126000081:IX_BS:0010] in other current assets and [@cell:c:10-K_0000785161_000078516126000081:IX_BS:0022] in other long-term assets on the consolidated balance sheet [@span:s:10-K_0000785161_000078516126000081:ITEM7_LIQUIDITY:P0005].",
+      "cited_cell_ids": [
+        "c:10-K_0000785161_000078516126000081:IX_BS:0010",
+        "c:10-K_0000785161_000078516126000081:IX_BS:0022"
+      ],
+      "cited_span_ids": [
+        "s:10-K_0000785161_000078516126000081:ITEM7_LIQUIDITY:P0005"
+      ],
+      "cited_metric_ids": [
+        "m:10-K_0000785161_000078516126000081:m25",
+        "m:10-K_0000785161_000078516126000081:m26"
+      ],
+      "trust_tier": "DERIVED_AST",
+      "conflicts": [],
+      "repair_traces": [
+        {
+          "trace_id": "rt:c6:t0:01",
+          "turn_index": 0,
+          "target_claim_id": "c6",
+          "violation_code": "MATH_MISMATCH",
+          "offending_fragment": "$145.8M",
+          "deterministic_hint": "Metric [m26] math mismatch: exact computed Decimal value is 129900000.0 (USD), which does not match claimed_display '$145.8M' within half-ULP rounding. Correct claimed_display or fix the formula/operands.",
+          "candidate_refs": [
+            "m26"
+          ],
+          "repair_triggered": true,
+          "post_repair_outcome": "RESOLVED"
+        }
+      ]
+    },
+    {
+      "claim_id": "c7",
+      "module": "LEVERAGE_COVERAGE",
+      "prose_template": "Encompass Health's leverage profile remains conservative relative to covenant thresholds. Total debt (principal face value) stands at [@metric:m:10-K_0000785161_000078516126000081:m2], with net debt of [@metric:m:10-K_0000785161_000078516126000081:m3] after deducting unrestricted cash of [@metric:m:10-K_0000785161_000078516126000081:m1]. Adjusted EBITDA for 2025 was [@metric:m:10-K_0000785161_000078516126000081:m4], resulting in a total leverage ratio of [@metric:m:10-K_0000785161_000078516126000081:m5], well below the maximum covenant threshold of 4.50x [@span:s:10-K_0000785161_000078516126000081:ITEM7_LIQUIDITY:P0006]. The company's interest coverage ratio is [@metric:m:10-K_0000785161_000078516126000081:m7], substantially exceeding the minimum covenant requirement of 3.0x [@span:s:10-K_0000785161_000078516126000081:ITEM7_LIQUIDITY:P0006]. Management confirms \"as of December 31, 2025, the maximum leverage ratio requirement per our credit agreement was 4.50x and the minimum interest coverage ratio requirement was 3.0x, and we were in compliance with these covenants\" [@span:s:10-K_0000785161_000078516126000081:ITEM7_LIQUIDITY:P0006].",
+      "cited_cell_ids": [],
+      "cited_span_ids": [
+        "s:10-K_0000785161_000078516126000081:ITEM7_LIQUIDITY:P0006"
+      ],
+      "cited_metric_ids": [
+        "m:10-K_0000785161_000078516126000081:m2",
+        "m:10-K_0000785161_000078516126000081:m3",
+        "m:10-K_0000785161_000078516126000081:m1",
+        "m:10-K_0000785161_000078516126000081:m4",
+        "m:10-K_0000785161_000078516126000081:m5",
+        "m:10-K_0000785161_000078516126000081:m7"
+      ],
+      "trust_tier": "UNVERIFIED_WITHHELD",
+      "conflicts": [],
+      "repair_traces": [
+        {
+          "trace_id": "rt:c7:t0:01",
+          "turn_index": 0,
+          "target_claim_id": "c7",
+          "violation_code": "ID_UNKNOWN",
+          "offending_fragment": "m28",
+          "deterministic_hint": "Handle 'm28' does not exist in HandleAliasMap. Use a valid 'm' handle (count=26, e.g. m1..m26).",
+          "candidate_refs": [],
+          "repair_triggered": true,
+          "post_repair_outcome": "STILL_FAILED"
+        },
+        {
+          "trace_id": "rt:c7:t0:02",
+          "turn_index": 0,
+          "target_claim_id": "c7",
+          "violation_code": "ID_UNKNOWN",
+          "offending_fragment": "m29",
+          "deterministic_hint": "Handle 'm29' does not exist in HandleAliasMap. Use a valid 'm' handle (count=26, e.g. m1..m26).",
+          "candidate_refs": [],
+          "repair_triggered": true,
+          "post_repair_outcome": "STILL_FAILED"
+        },
+        {
+          "trace_id": "rt:c7:t0:03",
+          "turn_index": 0,
+          "target_claim_id": "c7",
+          "violation_code": "ID_UNKNOWN",
+          "offending_fragment": "m28",
+          "deterministic_hint": "Handle 'm28' does not exist in HandleAliasMap. Use a valid 'm' handle (count=26, e.g. m1..m26).",
+          "candidate_refs": [],
+          "repair_triggered": true,
+          "post_repair_outcome": "STILL_FAILED"
+        },
+        {
+          "trace_id": "rt:c7:t0:04",
+          "turn_index": 0,
+          "target_claim_id": "c7",
+          "violation_code": "ID_UNKNOWN",
+          "offending_fragment": "m29",
+          "deterministic_hint": "Handle 'm29' does not exist in HandleAliasMap. Use a valid 'm' handle (count=26, e.g. m1..m26).",
+          "candidate_refs": [],
+          "repair_triggered": true,
+          "post_repair_outcome": "STILL_FAILED"
+        },
+        {
+          "trace_id": "rt:c7:t0:05",
+          "turn_index": 0,
+          "target_claim_id": "c7",
+          "violation_code": "SMUGGLED_NUMBER",
+          "offending_fragment": "3.0x",
+          "deterministic_hint": null,
+          "candidate_refs": [],
+          "repair_triggered": false,
+          "post_repair_outcome": "STILL_FAILED"
+        },
+        {
+          "trace_id": "rt:c7:t1:01",
+          "turn_index": 1,
+          "target_claim_id": "c7",
+          "violation_code": "SMUGGLED_NUMBER",
+          "offending_fragment": "3.0x",
+          "deterministic_hint": null,
+          "candidate_refs": [],
+          "repair_triggered": false,
+          "post_repair_outcome": "STILL_FAILED"
+        },
+        {
+          "trace_id": "rt:c7:t1:02",
+          "turn_index": 1,
+          "target_claim_id": "c7",
+          "violation_code": "SMUGGLED_NUMBER",
+          "offending_fragment": "3.0x",
+          "deterministic_hint": null,
+          "candidate_refs": [],
+          "repair_triggered": false,
+          "post_repair_outcome": "STILL_FAILED"
+        }
+      ]
+    },
+    {
+      "claim_id": "c8",
+      "module": "LEVERAGE_COVERAGE",
+      "prose_template": "Encompass Health's Adjusted EBITDA grew substantially year-over-year, supporting improved leverage metrics. Adjusted EBITDA increased to [@metric:m:10-K_0000785161_000078516126000081:m4] in 2025 from [@cell:c:10-K_0000785161_000078516126000081:T023:R20:C08] in 2024, representing growth of approximately [@c365_c366_growth] [@span:s:10-K_0000785161_000078516126000081:ITEM7_LIQUIDITY:P0038]. This growth was driven by increased net operating revenues of [@cell:c:10-K_0000785161_000078516126000081:IX_IS:0003] in 2025 compared to [@cell:c:10-K_0000785161_000078516126000081:IX_IS:0002] in 2024, partially offset by higher operating expenses [@span:s:10-K_0000785161_000078516126000081:ITEM7_LIQUIDITY:P0014]. The company's interest expense declined to [@metric:m:10-K_0000785161_000078516126000081:m6] in 2025 from [@cell:c:10-K_0000785161_000078516126000081:IX_IS:0029] in 2024, reflecting the redemption of higher-coupon 2025 Notes and lower average debt balances [@span:s:10-K_0000785161_000078516126000081:NOTE_DEBT:P0012].",
+      "cited_cell_ids": [
+        "c:10-K_0000785161_000078516126000081:T023:R20:C08",
+        "c:10-K_0000785161_000078516126000081:IX_IS:0003",
+        "c:10-K_0000785161_000078516126000081:IX_IS:0002",
+        "c:10-K_0000785161_000078516126000081:IX_IS:0029"
+      ],
+      "cited_span_ids": [
+        "s:10-K_0000785161_000078516126000081:ITEM7_LIQUIDITY:P0038",
+        "s:10-K_0000785161_000078516126000081:ITEM7_LIQUIDITY:P0014",
+        "s:10-K_0000785161_000078516126000081:NOTE_DEBT:P0012"
+      ],
+      "cited_metric_ids": [
+        "m:10-K_0000785161_000078516126000081:m4",
+        "m:10-K_0000785161_000078516126000081:m6"
+      ],
+      "trust_tier": "UNVERIFIED_WITHHELD",
+      "conflicts": [],
+      "repair_traces": [
+        {
+          "trace_id": "rt:c8:t0:01",
+          "turn_index": 0,
+          "target_claim_id": "c8",
+          "violation_code": "UNGROUNDED_ENTITY",
+          "offending_fragment": "in 2025 -> c:10-K_0000785161_000078516126000081:T023:R20:C08",
+          "deterministic_hint": "Ungrounded entity or alias 'in 2025 -> c:10-K_0000785161_000078516126000081:T023:R20:C08': not found in cited CanonicalSpan text, cited TypedCell headers, or issuer aliases. Substitute the exact canonical term from the cited span_id or cite the span_id where the filing defines this alias. Canonical issuer terms: 'Encompass Health Corp', 'Encompass Health Corporation', 'EHC'.",
+          "candidate_refs": [],
+          "repair_triggered": true,
+          "post_repair_outcome": "STILL_FAILED"
+        },
+        {
+          "trace_id": "rt:c8:t0:02",
+          "turn_index": 0,
+          "target_claim_id": "c8",
+          "violation_code": "UNGROUNDED_ENTITY",
+          "offending_fragment": "in 2025 -> c:10-K_0000785161_000078516126000081:IX_IS:0029",
+          "deterministic_hint": "Ungrounded entity or alias 'in 2025 -> c:10-K_0000785161_000078516126000081:IX_IS:0029': not found in cited CanonicalSpan text, cited TypedCell headers, or issuer aliases. Substitute the exact canonical term from the cited span_id or cite the span_id where the filing defines this alias. Canonical issuer terms: 'Encompass Health Corp', 'Encompass Health Corporation', 'EHC'.",
+          "candidate_refs": [],
+          "repair_triggered": true,
+          "post_repair_outcome": "STILL_FAILED"
+        },
+        {
+          "trace_id": "rt:c8:t0:03",
+          "turn_index": 0,
+          "target_claim_id": "c8",
+          "violation_code": "SMUGGLED_NUMBER",
+          "offending_fragment": "15%",
+          "deterministic_hint": null,
+          "candidate_refs": [],
+          "repair_triggered": false,
+          "post_repair_outcome": "STILL_FAILED"
+        },
+        {
+          "trace_id": "rt:c8:t1:01",
+          "turn_index": 1,
+          "target_claim_id": "c8",
+          "violation_code": "UNGROUNDED_ENTITY",
+          "offending_fragment": "in 2025 -> c:10-K_0000785161_000078516126000081:T023:R20:C08",
+          "deterministic_hint": "Ungrounded entity or alias 'in 2025 -> c:10-K_0000785161_000078516126000081:T023:R20:C08': not found in cited CanonicalSpan text, cited TypedCell headers, or issuer aliases. Substitute the exact canonical term from the cited span_id or cite the span_id where the filing defines this alias. Canonical issuer terms: 'Encompass Health Corp', 'Encompass Health Corporation', 'EHC'.",
+          "candidate_refs": [],
+          "repair_triggered": false,
+          "post_repair_outcome": "STILL_FAILED"
+        },
+        {
+          "trace_id": "rt:c8:t1:02",
+          "turn_index": 1,
+          "target_claim_id": "c8",
+          "violation_code": "UNGROUNDED_ENTITY",
+          "offending_fragment": "in 2025 -> c:10-K_0000785161_000078516126000081:IX_IS:0029",
+          "deterministic_hint": "Ungrounded entity or alias 'in 2025 -> c:10-K_0000785161_000078516126000081:IX_IS:0029': not found in cited CanonicalSpan text, cited TypedCell headers, or issuer aliases. Substitute the exact canonical term from the cited span_id or cite the span_id where the filing defines this alias. Canonical issuer terms: 'Encompass Health Corp', 'Encompass Health Corporation', 'EHC'.",
+          "candidate_refs": [],
+          "repair_triggered": false,
+          "post_repair_outcome": "STILL_FAILED"
+        }
+      ]
+    },
+    {
+      "claim_id": "c9",
+      "module": "LEVERAGE_COVERAGE",
+      "prose_template": "Encompass Health's debt structure is predominantly unsecured senior notes with favorable terms. The company's outstanding bonds consist of [@metric:m:10-K_0000785161_000078516126000081:m13] of 4.50% Senior Notes due 2028, [@metric:m:10-K_0000785161_000078516126000081:m14] of 4.75% Senior Notes due 2030, and [@metric:m:10-K_0000785161_000078516126000081:m15] of 4.625% Senior Notes due 2031, all issued pursuant to an indenture dated December 1, 2009 [@span:s:10-K_0000785161_000078516126000081:NOTE_DEBT:P0009]. These Senior Notes are guaranteed on a senior, unsecured basis by all subsidiary guarantors and rank equally with other senior indebtedness, senior to subordinated debt, and effectively junior to secured indebtedness [@span:s:10-K_0000785161_000078516126000081:NOTE_DEBT:P0009]. The company also maintains [@cell:c:10-K_0000785161_000078516126000081:T020:R04:C03] drawn under its $1 billion revolving credit facility, which matures in October 2027 [@span:s:10-K_0000785161_000078516126000081:NOTE_DEBT:P0004].",
+      "cited_cell_ids": [
+        "c:10-K_0000785161_000078516126000081:T020:R04:C03",
+        "c:10-K_0000785161_000078516126000081:T089:R08:C03",
+        "c:10-K_0000785161_000078516126000081:T089:R09:C03",
+        "c:10-K_0000785161_000078516126000081:T089:R10:C03"
+      ],
+      "cited_span_ids": [
+        "s:10-K_0000785161_000078516126000081:NOTE_DEBT:P0004",
+        "s:10-K_0000785161_000078516126000081:NOTE_DEBT:P0009"
+      ],
+      "cited_metric_ids": [
+        "m:10-K_0000785161_000078516126000081:m13",
+        "m:10-K_0000785161_000078516126000081:m14",
+        "m:10-K_0000785161_000078516126000081:m15"
+      ],
+      "trust_tier": "DERIVED_AST",
+      "conflicts": [],
+      "repair_traces": []
+    },
+    {
+      "claim_id": "c10",
+      "module": "COVENANT_TRAPS",
+      "prose_template": "Encompass Health's credit agreement contains material financial maintenance covenants that restrict operational and financial flexibility. The maximum leverage ratio covenant is 4.50x as of December 31, 2025, and the minimum interest coverage ratio covenant is 3.0x [@span:s:10-K_0000785161_000078516126000081:ITEM7_LIQUIDITY:P0006]. Under the credit agreement's negative covenants, the company is restricted from paying common stock dividends, prepaying certain senior notes, making certain investments, and repurchasing equity unless (1) not in default and (2) the senior secured leverage ratio does not exceed 2x [@span:s:10-K_0000785161_000078516126000081:NOTE_DEBT:P0006]. If the senior secured leverage ratio exceeds 2x, these restricted payments are limited to [@c200m_plus_available] plus the Available Amount as defined in the credit agreement [@span:s:10-K_0000785161_000078516126000081:NOTE_DEBT:P0006]. Noncompliance with these covenants could result in lenders requiring immediate repayment of all borrowed amounts [@span:s:10-K_0000785161_000078516126000081:ITEM7_LIQUIDITY:P0034].",
+      "cited_cell_ids": [],
+      "cited_span_ids": [
+        "s:10-K_0000785161_000078516126000081:ITEM7_LIQUIDITY:P0006",
+        "s:10-K_0000785161_000078516126000081:NOTE_DEBT:P0006",
+        "s:10-K_0000785161_000078516126000081:ITEM7_LIQUIDITY:P0034"
+      ],
+      "cited_metric_ids": [],
+      "trust_tier": "UNVERIFIED_WITHHELD",
+      "conflicts": [],
+      "repair_traces": [
+        {
+          "trace_id": "rt:c10:t0:01",
+          "turn_index": 0,
+          "target_claim_id": "c10",
+          "violation_code": "ID_UNKNOWN",
+          "offending_fragment": "m28",
+          "deterministic_hint": "Handle 'm28' does not exist in HandleAliasMap. Use a valid 'm' handle (count=26, e.g. m1..m26).",
+          "candidate_refs": [],
+          "repair_triggered": true,
+          "post_repair_outcome": "STILL_FAILED"
+        },
+        {
+          "trace_id": "rt:c10:t0:02",
+          "turn_index": 0,
+          "target_claim_id": "c10",
+          "violation_code": "ID_UNKNOWN",
+          "offending_fragment": "m29",
+          "deterministic_hint": "Handle 'm29' does not exist in HandleAliasMap. Use a valid 'm' handle (count=26, e.g. m1..m26).",
+          "candidate_refs": [],
+          "repair_triggered": true,
+          "post_repair_outcome": "STILL_FAILED"
+        },
+        {
+          "trace_id": "rt:c10:t0:03",
+          "turn_index": 0,
+          "target_claim_id": "c10",
+          "violation_code": "ID_UNKNOWN",
+          "offending_fragment": "m27",
+          "deterministic_hint": "Handle 'm27' does not exist in HandleAliasMap. Use a valid 'm' handle (count=26, e.g. m1..m26).",
+          "candidate_refs": [],
+          "repair_triggered": true,
+          "post_repair_outcome": "STILL_FAILED"
+        },
+        {
+          "trace_id": "rt:c10:t0:04",
+          "turn_index": 0,
+          "target_claim_id": "c10",
+          "violation_code": "ID_UNKNOWN",
+          "offending_fragment": "m27",
+          "deterministic_hint": "Handle 'm27' does not exist in HandleAliasMap. Use a valid 'm' handle (count=26, e.g. m1..m26).",
+          "candidate_refs": [],
+          "repair_triggered": true,
+          "post_repair_outcome": "STILL_FAILED"
+        },
+        {
+          "trace_id": "rt:c10:t0:05",
+          "turn_index": 0,
+          "target_claim_id": "c10",
+          "violation_code": "ID_UNKNOWN",
+          "offending_fragment": "m28",
+          "deterministic_hint": "Handle 'm28' does not exist in HandleAliasMap. Use a valid 'm' handle (count=26, e.g. m1..m26).",
+          "candidate_refs": [],
+          "repair_triggered": true,
+          "post_repair_outcome": "STILL_FAILED"
+        },
+        {
+          "trace_id": "rt:c10:t0:06",
+          "turn_index": 0,
+          "target_claim_id": "c10",
+          "violation_code": "ID_UNKNOWN",
+          "offending_fragment": "m29",
+          "deterministic_hint": "Handle 'm29' does not exist in HandleAliasMap. Use a valid 'm' handle (count=26, e.g. m1..m26).",
+          "candidate_refs": [],
+          "repair_triggered": true,
+          "post_repair_outcome": "STILL_FAILED"
+        },
+        {
+          "trace_id": "rt:c10:t0:07",
+          "turn_index": 0,
+          "target_claim_id": "c10",
+          "violation_code": "SMUGGLED_NUMBER",
+          "offending_fragment": "2x",
+          "deterministic_hint": null,
+          "candidate_refs": [],
+          "repair_triggered": false,
+          "post_repair_outcome": "STILL_FAILED"
+        },
+        {
+          "trace_id": "rt:c10:t1:01",
+          "turn_index": 1,
+          "target_claim_id": "c10",
+          "violation_code": "SMUGGLED_NUMBER",
+          "offending_fragment": "3.0x",
+          "deterministic_hint": null,
+          "candidate_refs": [],
+          "repair_triggered": false,
+          "post_repair_outcome": "STILL_FAILED"
+        },
+        {
+          "trace_id": "rt:c10:t1:02",
+          "turn_index": 1,
+          "target_claim_id": "c10",
+          "violation_code": "SMUGGLED_NUMBER",
+          "offending_fragment": "2x",
+          "deterministic_hint": null,
+          "candidate_refs": [],
+          "repair_triggered": false,
+          "post_repair_outcome": "STILL_FAILED"
+        },
+        {
+          "trace_id": "rt:c10:t1:03",
+          "turn_index": 1,
+          "target_claim_id": "c10",
+          "violation_code": "SMUGGLED_NUMBER",
+          "offending_fragment": "2x",
+          "deterministic_hint": null,
+          "candidate_refs": [],
+          "repair_triggered": false,
+          "post_repair_outcome": "STILL_FAILED"
+        }
+      ]
+    },
+    {
+      "claim_id": "c11",
+      "module": "COVENANT_TRAPS",
+      "prose_template": "Encompass Health's Senior Notes indenture contains restrictive covenants limiting debt incurrence, asset sales, and restricted payments. The Senior Notes contain covenants that limit the company's and certain subsidiaries' ability to (1) incur additional debt, (2) make certain restricted payments, (3) consummate specified asset sales, (4) incur liens, and (5) merge or consolidate with another person [@span:s:10-K_0000785161_000078516126000081:NOTE_DEBT:P0011]. The company may declare and pay cash dividends on common stock under the indenture so long as (1) not in default, (2) the consolidated coverage ratio exceeds 2x or the company is otherwise allowed to incur debt, and (3) the company has capacity under the indenture's restricted payments covenant [@span:s:10-K_0000785161_000078516126000081:ITEM7_LIQUIDITY:P0027]. Upon a change in control, each Senior Notes holder may require the company to repurchase notes at 101% of principal plus accrued interest [@span:s:10-K_0000785161_000078516126000081:NOTE_DEBT:P0010].",
+      "cited_cell_ids": [],
+      "cited_span_ids": [
+        "s:10-K_0000785161_000078516126000081:ITEM7_LIQUIDITY:P0027",
+        "s:10-K_0000785161_000078516126000081:NOTE_DEBT:P0010",
+        "s:10-K_0000785161_000078516126000081:NOTE_DEBT:P0011"
+      ],
+      "cited_metric_ids": [],
+      "trust_tier": "DETERMINISTIC_EXACT",
+      "conflicts": [],
+      "repair_traces": []
+    },
+    {
+      "claim_id": "c12",
+      "module": "COVENANT_TRAPS",
+      "prose_template": "Encompass Health's lease obligations represent significant fixed commitments with limited flexibility. The company leases approximately 9% of its hospitals and other property under operating leases, with total undiscounted operating lease payments of [@metric:m:10-K_0000785161_000078516126000081:m16] through 2031 and beyond [@span:s:10-K_0000785161_000078516126000081:ITEM7_LIQUIDITY:P0022]. Finance lease obligations total [@metric:m:10-K_0000785161_000078516126000081:m17] undiscounted [@span:s:10-K_0000785161_000078516126000081:ITEM7_LIQUIDITY:P0021]. These lease commitments are non-cancelable with terms generally expiring through 2039, and certain leases include renewal options at the company's discretion [@span:s:10-K_0000785161_000078516126000081:NOTE_LEASES:P0001]. The weighted average remaining lease term for operating leases is [@cell:c:10-K_0000785161_000078516126000081:T079:R04:C03] and for finance leases is [@cell:c:10-K_0000785161_000078516126000081:T079:R05:C03], respectively. Lease obligations are measured using weighted average discount rates of [@cell:c:10-K_0000785161_000078516126000081:T079:R07:C03] for operating leases and [@cell:c:10-K_0000785161_000078516126000081:T079:R08:C03] for finance leases [@cell:c:10-K_0000785161_000078516126000081:T079:R07:C03] and [@cell:c:10-K_0000785161_000078516126000081:T079:R08:C03].",
+      "cited_cell_ids": [
+        "c:10-K_0000785161_000078516126000081:T079:R04:C03",
+        "c:10-K_0000785161_000078516126000081:T079:R05:C03",
+        "c:10-K_0000785161_000078516126000081:T079:R07:C03",
+        "c:10-K_0000785161_000078516126000081:T079:R08:C03"
+      ],
+      "cited_span_ids": [
+        "s:10-K_0000785161_000078516126000081:ITEM7_LIQUIDITY:P0022",
+        "s:10-K_0000785161_000078516126000081:ITEM7_LIQUIDITY:P0021",
+        "s:10-K_0000785161_000078516126000081:NOTE_LEASES:P0001"
+      ],
+      "cited_metric_ids": [
+        "m:10-K_0000785161_000078516126000081:m16",
+        "m:10-K_0000785161_000078516126000081:m17"
+      ],
+      "trust_tier": "DERIVED_AST",
+      "conflicts": [],
+      "repair_traces": [
+        {
+          "trace_id": "rt:c12:t0:01",
+          "turn_index": 0,
+          "target_claim_id": "c12",
+          "violation_code": "SMUGGLED_NUMBER",
+          "offending_fragment": "9.7 years",
+          "deterministic_hint": "Unbound numeric literal '9.7 years' detected in prose. Replace it with a bound ledger handle from candidate_refs: [@c438], [@c439].",
+          "candidate_refs": [
+            "c438",
+            "c439"
+          ],
+          "repair_triggered": true,
+          "post_repair_outcome": "RESOLVED"
+        },
+        {
+          "trace_id": "rt:c12:t0:02",
+          "turn_index": 0,
+          "target_claim_id": "c12",
+          "violation_code": "SMUGGLED_NUMBER",
+          "offending_fragment": "8.9 years",
+          "deterministic_hint": "Unbound numeric literal '8.9 years' detected in prose. Replace it with a bound ledger handle from candidate_refs: [@c440].",
+          "candidate_refs": [
+            "c440"
+          ],
+          "repair_triggered": true,
+          "post_repair_outcome": "RESOLVED"
+        },
+        {
+          "trace_id": "rt:c12:t0:03",
+          "turn_index": 0,
+          "target_claim_id": "c12",
+          "violation_code": "SMUGGLED_NUMBER",
+          "offending_fragment": "6.3%",
+          "deterministic_hint": "Unbound numeric literal '6.3%' detected in prose. Replace it with a bound ledger handle from candidate_refs: [@c442].",
+          "candidate_refs": [
+            "c442"
+          ],
+          "repair_triggered": true,
+          "post_repair_outcome": "RESOLVED"
+        },
+        {
+          "trace_id": "rt:c12:t0:04",
+          "turn_index": 0,
+          "target_claim_id": "c12",
+          "violation_code": "SMUGGLED_NUMBER",
+          "offending_fragment": "7.7%",
+          "deterministic_hint": "Unbound numeric literal '7.7%' detected in prose. Replace it with a bound ledger handle from candidate_refs: [@c444], [@c445].",
+          "candidate_refs": [
+            "c444",
+            "c445"
+          ],
+          "repair_triggered": true,
+          "post_repair_outcome": "RESOLVED"
+        }
+      ]
+    },
+    {
+      "claim_id": "c13",
+      "module": "COVENANT_TRAPS",
+      "prose_template": "Encompass Health's guarantor structure creates subsidiary-level debt obligations and cross-default risks. The company's indebtedness under its credit agreement and Senior Notes are guaranteed by certain consolidated subsidiaries on a full, unconditional, and joint and several basis, subject to customary release conditions [@span:s:10-K_0000785161_000078516126000081:ITEM7_LIQUIDITY:P0031]. The Senior Notes are guaranteed on a senior, unsecured basis by all existing and future subsidiaries that guarantee borrowings under the credit agreement and other capital markets debt [@span:s:10-K_0000785161_000078516126000081:ITEM7_LIQUIDITY:P0031]. Non-guarantor subsidiaries do not guarantee the Senior Notes, creating a structural subordination dynamic [@span:s:10-K_0000785161_000078516126000081:ITEM7_LIQUIDITY:P0031]. Summarized financial information for guarantor subsidiaries on a combined basis (after elimination of intercompany transactions) shows total current assets of [@cell:c:10-K_0000785161_000078516126000081:T022:R03:C03], total noncurrent assets of [@cell:c:10-K_0000785161_000078516126000081:T022:R10:C03], total current liabilities of [@cell:c:10-K_0000785161_000078516126000081:T022:R12:C03], and long-term debt of [@cell:c:10-K_0000785161_000078516126000081:T022:R14:C03] as of December 31, 2025 [@span:s:10-K_0000785161_000078516126000081:ITEM7_LIQUIDITY:P0032].",
+      "cited_cell_ids": [
+        "c:10-K_0000785161_000078516126000081:T022:R03:C03",
+        "c:10-K_0000785161_000078516126000081:T022:R10:C03",
+        "c:10-K_0000785161_000078516126000081:T022:R12:C03",
+        "c:10-K_0000785161_000078516126000081:T022:R14:C03"
+      ],
+      "cited_span_ids": [
+        "s:10-K_0000785161_000078516126000081:ITEM7_LIQUIDITY:P0031",
+        "s:10-K_0000785161_000078516126000081:ITEM7_LIQUIDITY:P0032"
+      ],
+      "cited_metric_ids": [],
+      "trust_tier": "DETERMINISTIC_EXACT",
+      "conflicts": [],
+      "repair_traces": []
+    },
+    {
+      "claim_id": "c14",
+      "module": "COVENANT_TRAPS",
+      "prose_template": "Encompass Health's credit agreement permits pro forma Adjusted EBITDA adjustments subject to limitations, creating potential covenant calculation flexibility but also complexity. The credit agreement definition of Adjusted EBITDA allows add-backs for unusual or nonrecurring items (limited to $10 million in annual cash expenditures), discontinued operations, non-ordinary course litigation costs, share-based compensation, fair value changes in marketable securities, debt issuance/prepayment costs, and restructuring charges and pro forma synergies (not exceeding 25% of Adjusted Consolidated EBITDA) [@span:s:10-K_0000785161_000078516126000081:ITEM7_LIQUIDITY:P0035]. The calculation does not require deduction of noncontrolling interests' net income or gains on fair value adjustments of hedging instruments, disposal of assets, and development activities [@span:s:10-K_0000785161_000078516126000081:ITEM7_LIQUIDITY:P0036]. These adjustments introduce calculation complexity and potential disputes with lenders regarding covenant compliance [@span:s:10-K_0000785161_000078516126000081:ITEM7_LIQUIDITY:P0034].",
+      "cited_cell_ids": [],
+      "cited_span_ids": [
+        "s:10-K_0000785161_000078516126000081:ITEM7_LIQUIDITY:P0034",
+        "s:10-K_0000785161_000078516126000081:ITEM7_LIQUIDITY:P0035",
+        "s:10-K_0000785161_000078516126000081:ITEM7_LIQUIDITY:P0036"
+      ],
+      "cited_metric_ids": [],
+      "trust_tier": "DETERMINISTIC_EXACT",
+      "conflicts": [],
+      "repair_traces": []
+    }
+  ],
+  "final_metrics": {
+    "m:10-K_0000785161_000078516126000081:m1": {
+      "metric_id": "m:10-K_0000785161_000078516126000081:m1",
+      "label": "Unrestricted Cash and Equivalents",
+      "basis": "GAAP",
+      "formula_expr": "cash",
+      "operands": {
+        "cash": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0000785161_000078516126000081:IX_BS:0002"
+        }
+      },
+      "result_unit": "USD",
+      "computed_decimal": "72200000.0",
+      "claimed_display": "$72.2M",
+      "verification_status": "VERIFIED"
+    },
+    "m:10-K_0000785161_000078516126000081:m11": {
+      "metric_id": "m:10-K_0000785161_000078516126000081:m11",
+      "label": "Revolver Availability (Total Capacity Less Drawn and Letters of Credit)",
+      "basis": "NON_GAAP_MANAGEMENT",
+      "formula_expr": "revolver_capacity - drawn - loc",
+      "operands": {
+        "revolver_capacity": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0000785161_000078516126000081:T020:R04:C03"
+        },
+        "drawn": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0000785161_000078516126000081:T089:R04:C03"
+        },
+        "loc": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0000785161_000078516126000081:T103:R12:C08"
+        }
+      },
+      "result_unit": "USD",
+      "computed_decimal": "-46300000.0",
+      "claimed_display": "-$46.3M",
+      "verification_status": "VERIFIED"
+    },
+    "m:10-K_0000785161_000078516126000081:m12": {
+      "metric_id": "m:10-K_0000785161_000078516126000081:m12",
+      "label": "Total Liquidity (Unrestricted Cash + Revolver Availability)",
+      "basis": "NON_GAAP_MANAGEMENT",
+      "formula_expr": "cash + revolver_avail",
+      "operands": {
+        "cash": {
+          "ref_type": "METRIC",
+          "ref_id": "m:10-K_0000785161_000078516126000081:m1"
+        },
+        "revolver_avail": {
+          "ref_type": "METRIC",
+          "ref_id": "m:10-K_0000785161_000078516126000081:m11"
+        }
+      },
+      "result_unit": "USD",
+      "computed_decimal": "25900000.0",
+      "claimed_display": "$25.9M",
+      "verification_status": "VERIFIED"
+    },
+    "m:10-K_0000785161_000078516126000081:m13": {
+      "metric_id": "m:10-K_0000785161_000078516126000081:m13",
+      "label": "2028 Notes Maturity (Principal)",
+      "basis": "GAAP",
+      "formula_expr": "notes_2028",
+      "operands": {
+        "notes_2028": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0000785161_000078516126000081:T089:R08:C03"
+        }
+      },
+      "result_unit": "USD",
+      "computed_decimal": "792000000.0",
+      "claimed_display": "$792.0M",
+      "verification_status": "VERIFIED"
+    },
+    "m:10-K_0000785161_000078516126000081:m14": {
+      "metric_id": "m:10-K_0000785161_000078516126000081:m14",
+      "label": "2030 Notes Maturity (Principal)",
+      "basis": "GAAP",
+      "formula_expr": "notes_2030",
+      "operands": {
+        "notes_2030": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0000785161_000078516126000081:T089:R09:C03"
+        }
+      },
+      "result_unit": "USD",
+      "computed_decimal": "787000000.0",
+      "claimed_display": "$787.0M",
+      "verification_status": "VERIFIED"
+    },
+    "m:10-K_0000785161_000078516126000081:m15": {
+      "metric_id": "m:10-K_0000785161_000078516126000081:m15",
+      "label": "2031 Notes Maturity (Principal)",
+      "basis": "GAAP",
+      "formula_expr": "notes_2031",
+      "operands": {
+        "notes_2031": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0000785161_000078516126000081:T089:R10:C03"
+        }
+      },
+      "result_unit": "USD",
+      "computed_decimal": "393600000.0",
+      "claimed_display": "$393.6M",
+      "verification_status": "VERIFIED"
+    },
+    "m:10-K_0000785161_000078516126000081:m16": {
+      "metric_id": "m:10-K_0000785161_000078516126000081:m16",
+      "label": "Operating Lease Obligations (Total Undiscounted)",
+      "basis": "GAAP",
+      "formula_expr": "op_lease_total",
+      "operands": {
+        "op_lease_total": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0000785161_000078516126000081:T081:R08:C03"
+        }
+      },
+      "result_unit": "USD",
+      "computed_decimal": "305200000.0",
+      "claimed_display": "$305.2M",
+      "verification_status": "VERIFIED"
+    },
+    "m:10-K_0000785161_000078516126000081:m17": {
+      "metric_id": "m:10-K_0000785161_000078516126000081:m17",
+      "label": "Finance Lease Obligations (Total Undiscounted)",
+      "basis": "GAAP",
+      "formula_expr": "fin_lease_total",
+      "operands": {
+        "fin_lease_total": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0000785161_000078516126000081:T081:R08:C05"
+        }
+      },
+      "result_unit": "USD",
+      "computed_decimal": "411400000.0",
+      "claimed_display": "$411.4M",
+      "verification_status": "VERIFIED"
+    },
+    "m:10-K_0000785161_000078516126000081:m18": {
+      "metric_id": "m:10-K_0000785161_000078516126000081:m18",
+      "label": "Total Lease Obligations (Undiscounted)",
+      "basis": "GAAP",
+      "formula_expr": "op_lease + fin_lease",
+      "operands": {
+        "op_lease": {
+          "ref_type": "METRIC",
+          "ref_id": "m:10-K_0000785161_000078516126000081:m16"
+        },
+        "fin_lease": {
+          "ref_type": "METRIC",
+          "ref_id": "m:10-K_0000785161_000078516126000081:m17"
+        }
+      },
+      "result_unit": "USD",
+      "computed_decimal": "716600000.0",
+      "claimed_display": "$716.6M",
+      "verification_status": "VERIFIED"
+    },
+    "m:10-K_0000785161_000078516126000081:m19": {
+      "metric_id": "m:10-K_0000785161_000078516126000081:m19",
+      "label": "Current Portion of Long-Term Debt (2025)",
+      "basis": "GAAP",
+      "formula_expr": "current_lt_debt",
+      "operands": {
+        "current_lt_debt": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0000785161_000078516126000081:IX_BS:0026"
+        }
+      },
+      "result_unit": "USD",
+      "computed_decimal": "43600000.0",
+      "claimed_display": "$43.6M",
+      "verification_status": "VERIFIED"
+    },
+    "m:10-K_0000785161_000078516126000081:m2": {
+      "metric_id": "m:10-K_0000785161_000078516126000081:m2",
+      "label": "Total Debt (Principal Face Value)",
+      "basis": "GAAP",
+      "formula_expr": "current_debt + longterm_debt",
+      "operands": {
+        "current_debt": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0000785161_000078516126000081:IX_BS:0026"
+        },
+        "longterm_debt": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0000785161_000078516126000081:IX_BS:0040"
+        }
+      },
+      "result_unit": "USD",
+      "computed_decimal": "2490800000.0",
+      "claimed_display": "$2,490.8M",
+      "verification_status": "VERIFIED"
+    },
+    "m:10-K_0000785161_000078516126000081:m20": {
+      "metric_id": "m:10-K_0000785161_000078516126000081:m20",
+      "label": "Debt Maturing 2026 (Face Amount)",
+      "basis": "GAAP",
+      "formula_expr": "debt_2026",
+      "operands": {
+        "debt_2026": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0000785161_000078516126000081:T090:R02:C03"
+        }
+      },
+      "result_unit": "USD",
+      "computed_decimal": "43600000.0",
+      "claimed_display": "$43.6M",
+      "verification_status": "VERIFIED"
+    },
+    "m:10-K_0000785161_000078516126000081:m21": {
+      "metric_id": "m:10-K_0000785161_000078516126000081:m21",
+      "label": "Debt Maturing 2027 (Face Amount)",
+      "basis": "GAAP",
+      "formula_expr": "debt_2027",
+      "operands": {
+        "debt_2027": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0000785161_000078516126000081:T090:R03:C03"
+        }
+      },
+      "result_unit": "USD",
+      "computed_decimal": "177200000.0",
+      "claimed_display": "$177.2M",
+      "verification_status": "VERIFIED"
+    },
+    "m:10-K_0000785161_000078516126000081:m22": {
+      "metric_id": "m:10-K_0000785161_000078516126000081:m22",
+      "label": "Debt Maturing 2028 (Face Amount)",
+      "basis": "GAAP",
+      "formula_expr": "debt_2028",
+      "operands": {
+        "debt_2028": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0000785161_000078516126000081:T090:R04:C03"
+        }
+      },
+      "result_unit": "USD",
+      "computed_decimal": "835900000.0",
+      "claimed_display": "$835.9M",
+      "verification_status": "VERIFIED"
+    },
+    "m:10-K_0000785161_000078516126000081:m23": {
+      "metric_id": "m:10-K_0000785161_000078516126000081:m23",
+      "label": "Debt Maturing 2030 (Face Amount)",
+      "basis": "GAAP",
+      "formula_expr": "debt_2030",
+      "operands": {
+        "debt_2030": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0000785161_000078516126000081:T090:R06:C03"
+        }
+      },
+      "result_unit": "USD",
+      "computed_decimal": "850200000.0",
+      "claimed_display": "$850.2M",
+      "verification_status": "VERIFIED"
+    },
+    "m:10-K_0000785161_000078516126000081:m24": {
+      "metric_id": "m:10-K_0000785161_000078516126000081:m24",
+      "label": "Debt Maturing Thereafter (Face Amount)",
+      "basis": "GAAP",
+      "formula_expr": "debt_thereafter",
+      "operands": {
+        "debt_thereafter": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0000785161_000078516126000081:T090:R07:C03"
+        }
+      },
+      "result_unit": "USD",
+      "computed_decimal": "566900000.0",
+      "claimed_display": "$566.9M",
+      "verification_status": "VERIFIED"
+    },
+    "m:10-K_0000785161_000078516126000081:m25": {
+      "metric_id": "m:10-K_0000785161_000078516126000081:m25",
+      "label": "Restricted Cash and Equivalents",
+      "basis": "GAAP",
+      "formula_expr": "restricted_cash",
+      "operands": {
+        "restricted_cash": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0000785161_000078516126000081:IX_BS:0004"
+        }
+      },
+      "result_unit": "USD",
+      "computed_decimal": "30700000.0",
+      "claimed_display": "$30.7M",
+      "verification_status": "VERIFIED"
+    },
+    "m:10-K_0000785161_000078516126000081:m26": {
+      "metric_id": "m:10-K_0000785161_000078516126000081:m26",
+      "label": "Restricted Marketable Securities",
+      "basis": "GAAP",
+      "formula_expr": "restricted_securities",
+      "operands": {
+        "restricted_securities": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0000785161_000078516126000081:IX_BS:0010"
+        }
+      },
+      "result_unit": "USD",
+      "computed_decimal": "129900000.0",
+      "claimed_display": "$129.9M",
+      "verification_status": "VERIFIED"
+    },
+    "m:10-K_0000785161_000078516126000081:m3": {
+      "metric_id": "m:10-K_0000785161_000078516126000081:m3",
+      "label": "Net Debt",
+      "basis": "GAAP",
+      "formula_expr": "total_debt - unrestricted_cash",
+      "operands": {
+        "total_debt": {
+          "ref_type": "METRIC",
+          "ref_id": "m:10-K_0000785161_000078516126000081:m2"
+        },
+        "unrestricted_cash": {
+          "ref_type": "METRIC",
+          "ref_id": "m:10-K_0000785161_000078516126000081:m1"
+        }
+      },
+      "result_unit": "USD",
+      "computed_decimal": "2418600000.0",
+      "claimed_display": "$2,418.6M",
+      "verification_status": "VERIFIED"
+    },
+    "m:10-K_0000785161_000078516126000081:m4": {
+      "metric_id": "m:10-K_0000785161_000078516126000081:m4",
+      "label": "Adjusted EBITDA (2025)",
+      "basis": "NON_GAAP_MANAGEMENT",
+      "formula_expr": "adj_ebitda_2025",
+      "operands": {
+        "adj_ebitda_2025": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0000785161_000078516126000081:T023:R20:C03"
+        }
+      },
+      "result_unit": "USD",
+      "computed_decimal": "1267900000.0",
+      "claimed_display": "$1,267.9M",
+      "verification_status": "VERIFIED"
+    },
+    "m:10-K_0000785161_000078516126000081:m5": {
+      "metric_id": "m:10-K_0000785161_000078516126000081:m5",
+      "label": "Total Leverage Ratio (Net Debt / Adjusted EBITDA)",
+      "basis": "NON_GAAP_MANAGEMENT",
+      "formula_expr": "net_debt / adj_ebitda",
+      "operands": {
+        "net_debt": {
+          "ref_type": "METRIC",
+          "ref_id": "m:10-K_0000785161_000078516126000081:m3"
+        },
+        "adj_ebitda": {
+          "ref_type": "METRIC",
+          "ref_id": "m:10-K_0000785161_000078516126000081:m4"
+        }
+      },
+      "result_unit": "RATIO",
+      "computed_decimal": "1.907563687988011672844861582",
+      "claimed_display": "1.91x",
+      "verification_status": "VERIFIED"
+    },
+    "m:10-K_0000785161_000078516126000081:m6": {
+      "metric_id": "m:10-K_0000785161_000078516126000081:m6",
+      "label": "Interest Expense (2025)",
+      "basis": "GAAP",
+      "formula_expr": "interest_exp",
+      "operands": {
+        "interest_exp": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0000785161_000078516126000081:IX_IS:0030"
+        }
+      },
+      "result_unit": "USD",
+      "computed_decimal": "123200000.0",
+      "claimed_display": "$123.2M",
+      "verification_status": "VERIFIED"
+    },
+    "m:10-K_0000785161_000078516126000081:m7": {
+      "metric_id": "m:10-K_0000785161_000078516126000081:m7",
+      "label": "Interest Coverage Ratio (Adjusted EBITDA / Interest Expense)",
+      "basis": "NON_GAAP_MANAGEMENT",
+      "formula_expr": "adj_ebitda / interest_exp",
+      "operands": {
+        "adj_ebitda": {
+          "ref_type": "METRIC",
+          "ref_id": "m:10-K_0000785161_000078516126000081:m4"
+        },
+        "interest_exp": {
+          "ref_type": "METRIC",
+          "ref_id": "m:10-K_0000785161_000078516126000081:m6"
+        }
+      },
+      "result_unit": "RATIO",
+      "computed_decimal": "10.29139610389610389610389610",
+      "claimed_display": "10.3x",
+      "verification_status": "VERIFIED"
+    },
+    "m:10-K_0000785161_000078516126000081:m8": {
+      "metric_id": "m:10-K_0000785161_000078516126000081:m8",
+      "label": "Operating Cash Flow (2025)",
+      "basis": "GAAP",
+      "formula_expr": "ocf_2025",
+      "operands": {
+        "ocf_2025": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0000785161_000078516126000081:IX_CF:0051"
+        }
+      },
+      "result_unit": "USD",
+      "computed_decimal": "1175600000.0",
+      "claimed_display": "$1,175.6M",
+      "verification_status": "VERIFIED"
+    },
+    "m:10-K_0000785161_000078516126000081:m9": {
+      "metric_id": "m:10-K_0000785161_000078516126000081:m9",
+      "label": "Capital Expenditures (2025)",
+      "basis": "GAAP",
+      "formula_expr": "capex_2025",
+      "operands": {
+        "capex_2025": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0000785161_000078516126000081:IX_CF:0054"
+        }
+      },
+      "result_unit": "USD",
+      "computed_decimal": "736400000.0",
+      "claimed_display": "$736.4M",
+      "verification_status": "VERIFIED"
+    },
+    "m:10-K_0000785161_000078516126000081:m10": {
+      "metric_id": "m:10-K_0000785161_000078516126000081:m10",
+      "label": "Free Cash Flow (2025)",
+      "basis": "GAAP",
+      "formula_expr": "ocf - capex",
+      "operands": {
+        "ocf": {
+          "ref_type": "METRIC",
+          "ref_id": "m:10-K_0000785161_000078516126000081:m8"
+        },
+        "capex": {
+          "ref_type": "METRIC",
+          "ref_id": "m:10-K_0000785161_000078516126000081:m9"
+        }
+      },
+      "result_unit": "USD",
+      "computed_decimal": "439200000.0",
+      "claimed_display": "$439.2M",
+      "verification_status": "VERIFIED"
+    }
+  },
+  "redaction_records": [
+    {
+      "claim_id": "c1",
+      "retained_sentences": 3,
+      "redacted_sentences": 1,
+      "redacted_prose": "As of December 31, 2025, Encompass Health faces a manageable near-term maturity profile with no significant debt maturities until 2028. The current portion of long-term debt stands at [@c26], with [@m20] due in 2026 and [@m21] due in 2027, representing minimal refinancing pressure The company redeemed the final [@c480] of its 5.75% Senior Notes due 2025 in September 2025 using cash on hand and revolver capacity [@s3] [REDACTED] Management explicitly states \"we do not face near-term refinancing risk, as the amounts outstanding under our credit agreement do not mature until 2027, and our bonds all mature in 2028 and beyond\" [@s7]"
+    },
+    {
+      "claim_id": "c2",
+      "retained_sentences": 4,
+      "redacted_sentences": 0,
+      "redacted_prose": "Finance lease obligations represent a material but manageable component of Encompass Health's debt service schedule. Total undiscounted finance lease payments are [@m17], with [@c447] due in 2026 and [@c449] due in 2027, declining to [@c451] in 2028 and [@c453] in 2029 [@s68]. Operating lease obligations total [@m16] undiscounted, with [@c446] due in 2026 and [@c448] due in 2027 [@s68]. Combined lease obligations (operating and finance) represent [@m18] in total undiscounted commitments through 2031 and beyond [@s64]."
+    },
+    {
+      "claim_id": "c3",
+      "retained_sentences": 5,
+      "redacted_sentences": 0,
+      "redacted_prose": "Encompass Health has embedded call protection and redemption premiums on its Senior Notes that provide refinancing flexibility. The 2028 Notes may be redeemed at par on or after February 1, 2025 [@s56]. The 2030 Notes are redeemable at [@c515] in 2026, [@c516] in 2027, [@c517] in 2028, and par thereafter [@s57]. The 2031 Notes are redeemable at [@c512] in 2026, [@c513] in 2027, and par on or after April 1, 2026 [@s59]. These declining redemption premiums reduce refinancing costs as the company approaches maturity dates."
+    },
+    {
+      "claim_id": "c4",
+      "retained_sentences": 1,
+      "redacted_sentences": 3,
+      "redacted_prose": "[REDACTED] [REDACTED] [REDACTED] Management states \"we have significant availability under our revolving credit facility\" and \"continue to generate strong cash flows from operations\" [@s4]"
+    },
+    {
+      "claim_id": "c5",
+      "retained_sentences": 5,
+      "redacted_sentences": 0,
+      "redacted_prose": "Free cash flow generation supports capital expenditure programs and shareholder returns. Encompass Health generated [@m10] in free cash flow during 2025 (operating cash flow of [@m8] less capital expenditures of [@m9]). The company budgeted $920 million to $995 million in capital expenditures for 2026, with approximately $225 million to $240 million classified as nondiscretionary maintenance expenditures [@s24]. Management expects to fund capital expenditures and shareholder distributions \"using cash on hand and borrowings under our revolving credit facility\" [@s24]. During 2025, the company repurchased [@c154] of common stock and paid [@c157] in dividends [@s28]."
+    },
+    {
+      "claim_id": "c6",
+      "retained_sentences": 2,
+      "redacted_sentences": 1,
+      "redacted_prose": "Encompass Health's restricted cash and marketable securities are segregated for specific obligations and do not contribute to unrestricted liquidity [REDACTED] These restricted assets are excluded from the company's primary liquidity calculation and represent [@c10] in other current assets and [@c22] in other long-term assets on the consolidated balance sheet [@s5]"
+    },
+    {
+      "claim_id": "c7",
+      "retained_sentences": 2,
+      "redacted_sentences": 3,
+      "redacted_prose": "Encompass Health's leverage profile remains conservative relative to covenant thresholds Total debt (principal face value) stands at [@m2], with net debt of [@m3] after deducting unrestricted cash of [@m1] [REDACTED] [REDACTED] [REDACTED]"
+    },
+    {
+      "claim_id": "c8",
+      "retained_sentences": 3,
+      "redacted_sentences": 1,
+      "redacted_prose": "Encompass Health's Adjusted EBITDA grew substantially year-over-year, supporting improved leverage metrics [REDACTED] This growth was driven by increased net operating revenues of [@c193] in 2025 compared to [@c192] in 2024, partially offset by higher operating expenses [@s14] The company's interest expense declined to [@m6] in 2025 from [@c219] in 2024, reflecting the redemption of higher-coupon 2025 Notes and lower average debt balances [@s53]"
+    },
+    {
+      "claim_id": "c9",
+      "retained_sentences": 4,
+      "redacted_sentences": 0,
+      "redacted_prose": "Encompass Health's debt structure is predominantly unsecured senior notes with favorable terms. The company's outstanding bonds consist of [@m13] of 4.50% Senior Notes due 2028, [@m14] of 4.75% Senior Notes due 2030, and [@m15] of 4.625% Senior Notes due 2031, all issued pursuant to an indenture dated December 1, 2009 [@s50]. These Senior Notes are guaranteed on a senior, unsecured basis by all subsidiary guarantors and rank equally with other senior indebtedness, senior to subordinated debt, and effectively junior to secured indebtedness [@s50]. The company also maintains [@c293] drawn under its $1 billion revolving credit facility, which matures in October 2027 [@s45]."
+    },
+    {
+      "claim_id": "c10",
+      "retained_sentences": 2,
+      "redacted_sentences": 3,
+      "redacted_prose": "Encompass Health's credit agreement contains material financial maintenance covenants that restrict operational and financial flexibility [REDACTED] [REDACTED] [REDACTED] Noncompliance with these covenants could result in lenders requiring immediate repayment of all borrowed amounts [@s34]"
+    },
+    {
+      "claim_id": "c11",
+      "retained_sentences": 4,
+      "redacted_sentences": 0,
+      "redacted_prose": "Encompass Health's Senior Notes indenture contains restrictive covenants limiting debt incurrence, asset sales, and restricted payments. The Senior Notes contain covenants that limit the company's and certain subsidiaries' ability to (1) incur additional debt, (2) make certain restricted payments, (3) consummate specified asset sales, (4) incur liens, and (5) merge or consolidate with another person [@s52]. The company may declare and pay cash dividends on common stock under the indenture so long as (1) not in default, (2) the consolidated coverage ratio exceeds 2x or the company is otherwise allowed to incur debt, and (3) the company has capacity under the indenture's restricted payments covenant [@s27]. Upon a change in control, each Senior Notes holder may require the company to repurchase notes at 101% of principal plus accrued interest [@s51]."
+    },
+    {
+      "claim_id": "c12",
+      "retained_sentences": 4,
+      "redacted_sentences": 2,
+      "redacted_prose": "Encompass Health's lease obligations represent significant fixed commitments with limited flexibility The company leases approximately 9% of its hospitals and other property under operating leases, with total undiscounted operating lease payments of [@m16] through 2031 and beyond [@s22] Finance lease obligations total [@m17] undiscounted [@s21] These lease commitments are non-cancelable with terms generally expiring through 2039, and certain leases include renewal options at the company's discretion [@s64] [REDACTED] [REDACTED]"
+    },
+    {
+      "claim_id": "c13",
+      "retained_sentences": 5,
+      "redacted_sentences": 0,
+      "redacted_prose": "Encompass Health's guarantor structure creates subsidiary-level debt obligations and cross-default risks. The company's indebtedness under its credit agreement and Senior Notes are guaranteed by certain consolidated subsidiaries on a full, unconditional, and joint and several basis, subject to customary release conditions [@s31]. The Senior Notes are guaranteed on a senior, unsecured basis by all existing and future subsidiaries that guarantee borrowings under the credit agreement and other capital markets debt [@s31]. Non-guarantor subsidiaries do not guarantee the Senior Notes, creating a structural subordination dynamic [@s31]. Summarized financial information for guarantor subsidiaries on a combined basis (after elimination of intercompany transactions) shows total current assets of [@c319], total noncurrent assets of [@c324], total current liabilities of [@c325], and long-term debt of [@c326] as of December 31, 2025 [@s32]."
+    },
+    {
+      "claim_id": "c14",
+      "retained_sentences": 4,
+      "redacted_sentences": 0,
+      "redacted_prose": "Encompass Health's credit agreement permits pro forma Adjusted EBITDA adjustments subject to limitations, creating potential covenant calculation flexibility but also complexity. The credit agreement definition of Adjusted EBITDA allows add-backs for unusual or nonrecurring items (limited to $10 million in annual cash expenditures), discontinued operations, non-ordinary course litigation costs, share-based compensation, fair value changes in marketable securities, debt issuance/prepayment costs, and restructuring charges and pro forma synergies (not exceeding 25% of Adjusted Consolidated EBITDA) [@s35]. The calculation does not require deduction of noncontrolling interests' net income or gains on fair value adjustments of hedging instruments, disposal of assets, and development activities [@s36]. These adjustments introduce calculation complexity and potential disputes with lenders regarding covenant compliance [@s34]."
+    }
+  ]
+}

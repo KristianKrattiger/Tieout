@@ -57,6 +57,11 @@ _STRUCTURAL_PATTERNS: tuple[re.Pattern[str], ...] = (
     ),
     # Lien priority & ordinal structural terms
     re.compile(r"\b(?:1st|2nd|3rd)[-\s](?:lien|priority|tier|tranche)\b", re.IGNORECASE),
+    # Covenant ratio denominators ("2.0 to 1.0", "4.50 to 1.00") — masks only "to 1.0(0)", never the numerator
+    re.compile(r"\bto\s+1(?:\.0{1,2})?\b", re.IGNORECASE),
+    # Structural maturity-bucket / liquidity-horizon period labels ("Year 1", "Years 2-3", "Years 4-5", "12-month", "12 months")
+    re.compile(r"\bYears?\s+\d+(?:\s*(?:-|–|—|to|&|and)\s*\d+)?\b", re.IGNORECASE),
+    re.compile(r"\b(?:next\s+|trailing\s+)?12[-\s]months?\b", re.IGNORECASE),
 )
 
 # Full calendar dates: "December 31, 2025", "2025-12-31", "12/31/2025".
@@ -137,7 +142,9 @@ class SmuggledNumberFinding:
 
 
 def _norm_ws(text: str) -> str:
-    return re.sub(r"\s+", " ", unicodedata.normalize("NFKC", text)).strip().lower()
+    collapsed = re.sub(r"\s+", " ", unicodedata.normalize("NFKC", text)).strip().lower()
+    # Normalize Track B space-before-percent ("4.50 % Senior Notes" -> "4.50% senior notes").
+    return re.sub(r"(?<=\d)\s+%", "%", collapsed)
 
 
 def _mask_span(chars: list[str], start: int, end: int) -> None:
@@ -258,7 +265,12 @@ def _fragment_grounded_in_cited_spans(
                 variants.append(expanded_sp)
 
     for variant in variants:
-        pat = re.compile(rf"(?<![a-z0-9.,]){re.escape(variant)}(?![a-z0-9.,%])", re.IGNORECASE)
+        # Boundary-checked verbatim match: forbid adjacent alphanumeric/decimal digits while
+        # permitting sentence-ending periods or commas (e.g., "$5.9 billion." at end of span).
+        pat = re.compile(
+            rf"(?<![a-z0-9])(?<!\d[.,]){re.escape(variant)}(?![a-z0-9%])(?![.,]\d)",
+            re.IGNORECASE,
+        )
         if any(pat.search(span_txt) for span_txt in cited_span_texts):
             return True
     return False
@@ -362,7 +374,8 @@ def scan_prose_for_smuggled_numbers(
         if m.group(1) in allowed_years:
             _mask_span(masked, m.start(), m.end())
 
-    # 5. Any remaining numeric literal is a SMUGGLED_NUMBER unless verbatim in a cited CanonicalSpan.
+    # 5. Any remaining numeric literal is a SMUGGLED_NUMBER unless verbatim in a cited CanonicalSpan
+    #    (or a verbatim coupon percentage in a cited TypedCell's row header, e.g. "4.50 % Senior Notes").
     residual = "".join(masked)
     findings: list[SmuggledNumberFinding] = []
     for m in _UNBOUND_NUMERIC_RE.finditer(residual):
@@ -370,6 +383,8 @@ def scan_prose_for_smuggled_numbers(
         if not frag:
             continue
         if _fragment_grounded_in_cited_spans(frag, cited_span_texts):
+            continue
+        if "%" in frag and _fragment_grounded_in_cited_spans(frag, cited_corpus):
             continue
         dec, scale_exp, unit = _parse_smuggled_fragment(frag)
         findings.append(

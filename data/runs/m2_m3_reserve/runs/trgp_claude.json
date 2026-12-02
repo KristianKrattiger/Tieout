@@ -1,0 +1,849 @@
+{
+  "status": "ok",
+  "ticker": "TRGP",
+  "cik": "0001389170",
+  "issuer_name": "Targa Resources Corp.",
+  "provider": "claude",
+  "model": "claude-haiku-4-5",
+  "rendered": {
+    "char_count": 72293,
+    "approx_tokens": 18073,
+    "track_a_tables": 3,
+    "track_b_tables": 15,
+    "cell_count": 462,
+    "span_count": 110,
+    "not_read_count": 2
+  },
+  "telemetry": {
+    "turn0_in_tokens": 24444,
+    "turn0_out_tokens": 3997,
+    "turn0_latency_ms": 35997,
+    "turn1_in_tokens": 7299,
+    "turn1_out_tokens": 1169,
+    "turn1_latency_ms": 12354,
+    "total_in_tokens": 31743,
+    "total_out_tokens": 5166,
+    "total_latency_ms": 48351,
+    "est_cost_usd": 0.046058
+  },
+  "metrics_summary": {
+    "turn0_claims_total": 14,
+    "turn0_passed": 9,
+    "turn0_pass_pct": 64.29,
+    "turn0_violations": {
+      "UNGROUNDED_ENTITY": 4,
+      "SMUGGLED_NUMBER": 4,
+      "MATH_MISMATCH": 1
+    },
+    "d_only_triggered": 5,
+    "repair_called": true,
+    "turn1_rescued": 2,
+    "turn1_rescue_pct": 40.0,
+    "final_claims_total": 14,
+    "final_admitted": 11,
+    "final_admitted_pct": 78.57,
+    "final_tiers": {
+      "DERIVED_AST": 6,
+      "DETERMINISTIC_EXACT": 5,
+      "UNVERIFIED_WITHHELD": 3
+    },
+    "conflict_flagged_count": 0,
+    "redaction_claim_retention_pct": 64.29,
+    "redaction_sentence_retention_pct": 80.65,
+    "redaction_total_sentences": 31,
+    "redaction_retained_sentences": 25,
+    "redaction_partially_redacted": 3,
+    "redaction_fully_redacted": 2,
+    "parse_warnings": []
+  },
+  "final_claims": [
+    {
+      "claim_id": "c1",
+      "module": "MATURITY_WALL",
+      "prose_template": "As of December 31, 2025, Targa faces a near-term maturity wall with [@metric:m:10-K_0001389170_000119312526059296:m7] due within [@cell:c:10-K_0001389170_000119312526059296:IX_CF:0092], including [@cell:c:10-K_0001389170_000119312526059296:IX_BS:0036] in current debt obligations and [@cell:c:10-K_0001389170_000119312526059296:T056:R07:C04] in scheduled 2026 maturities per [@span:s:10-K_0001389170_000119312526059296:NOTE_DEBT:P0049]. The 6.875% Notes due 2029 ([@cell:c:10-K_0001389170_000119312526059296:T054:R05:C01]) were reclassified to [@cell:c:10-K_0001389170_000119312526059296:T025:R11:C02] in November 2025 and subsequently redeemed on January 15, 2026 using [@cell:c:10-K_0001389170_000119312526059296:T021:R09:C01] from the Commercial Paper Program and available cash [@span:s:10-K_0001389170_000119312526059296:NOTE_DEBT:P0043], [@span:s:10-K_0001389170_000119312526059296:NOTE_DEBT:P0048].",
+      "cited_cell_ids": [
+        "c:10-K_0001389170_000119312526059296:IX_BS:0036",
+        "c:10-K_0001389170_000119312526059296:IX_CF:0092",
+        "c:10-K_0001389170_000119312526059296:T054:R05:C01",
+        "c:10-K_0001389170_000119312526059296:T025:R11:C02",
+        "c:10-K_0001389170_000119312526059296:T021:R09:C01",
+        "c:10-K_0001389170_000119312526059296:T056:R07:C04"
+      ],
+      "cited_span_ids": [
+        "s:10-K_0001389170_000119312526059296:NOTE_DEBT:P0043",
+        "s:10-K_0001389170_000119312526059296:NOTE_DEBT:P0048",
+        "s:10-K_0001389170_000119312526059296:NOTE_DEBT:P0049"
+      ],
+      "cited_metric_ids": [
+        "m:10-K_0001389170_000119312526059296:m7"
+      ],
+      "trust_tier": "DERIVED_AST",
+      "conflicts": [],
+      "repair_traces": [
+        {
+          "trace_id": "rt:c1:t0:01",
+          "turn_index": 0,
+          "target_claim_id": "c1",
+          "violation_code": "UNGROUNDED_ENTITY",
+          "offending_fragment": "current liabilities",
+          "deterministic_hint": "Entity/label 'current liabilities' does not match the cited cell/span canonical headers (Entity-number swap detected: prose names 'current liabilities', but bound cell c:10-K_0001389170_000119312526059296:T021:R09:C01 is labeled 'Outstanding borrowings under the TRGP Revolver and Commercial Paper Program'.). Rebind to a matching canonical handle ([@c272], [@c273], [@c408], [@c409], [@c414]) or substitute the exact canonical term from the cited span/cell.",
+          "candidate_refs": [
+            "c272",
+            "c273",
+            "c408",
+            "c409",
+            "c414"
+          ],
+          "repair_triggered": true,
+          "post_repair_outcome": "RESOLVED"
+        },
+        {
+          "trace_id": "rt:c1:t0:02",
+          "turn_index": 0,
+          "target_claim_id": "c1",
+          "violation_code": "SMUGGLED_NUMBER",
+          "offending_fragment": "12 months",
+          "deterministic_hint": "Unbound numeric literal '12 months' detected in prose. Replace it with a bound ledger handle from candidate_refs: [@c157].",
+          "candidate_refs": [
+            "c157"
+          ],
+          "repair_triggered": true,
+          "post_repair_outcome": "RESOLVED"
+        }
+      ]
+    },
+    {
+      "claim_id": "c2",
+      "module": "MATURITY_WALL",
+      "prose_template": "Beyond the [@cell:c:10-K_0001389170_000119312526059296:IX_CF:0092]-month window, Targa has [@metric:m:10-K_0001389170_000119312526059296:m8] maturing in 2027\u20132029, with [@cell:c:10-K_0001389170_000119312526059296:T056:R07:C07] due in 2027, [@cell:c:10-K_0001389170_000119312526059296:T056:R07:C10] in 2028, and [@cell:c:10-K_0001389170_000119312526059296:T056:R07:C13] in 2029 per the debt schedule [@span:s:10-K_0001389170_000119312526059296:NOTE_DEBT:P0049]. This mid-term maturity profile requires active refinancing management, particularly given the elevated leverage environment.",
+      "cited_cell_ids": [
+        "c:10-K_0001389170_000119312526059296:IX_CF:0092",
+        "c:10-K_0001389170_000119312526059296:T056:R07:C07",
+        "c:10-K_0001389170_000119312526059296:T056:R07:C10",
+        "c:10-K_0001389170_000119312526059296:T056:R07:C13"
+      ],
+      "cited_span_ids": [
+        "s:10-K_0001389170_000119312526059296:NOTE_DEBT:P0049"
+      ],
+      "cited_metric_ids": [
+        "m:10-K_0001389170_000119312526059296:m8"
+      ],
+      "trust_tier": "DERIVED_AST",
+      "conflicts": [],
+      "repair_traces": [
+        {
+          "trace_id": "rt:c2:t0:01",
+          "turn_index": 0,
+          "target_claim_id": "c2",
+          "violation_code": "SMUGGLED_NUMBER",
+          "offending_fragment": "12",
+          "deterministic_hint": "Unbound numeric literal '12' detected in prose. Replace it with a bound ledger handle from candidate_refs: [@c157].",
+          "candidate_refs": [
+            "c157"
+          ],
+          "repair_triggered": true,
+          "post_repair_outcome": "RESOLVED"
+        }
+      ]
+    },
+    {
+      "claim_id": "c3",
+      "module": "MATURITY_WALL",
+      "prose_template": "The TRGP Revolver, which provides [@cell:c:10-K_0001389170_000119312526059296:T021:R05:C01] in aggregate commitment, matures on February 18, 2030 [@span:s:10-K_0001389170_000119312526059296:NOTE_DEBT:P0014], with an option to extend by one year up to two times subject to lender consent. As of December 31, 2025, the Revolver had no borrowings outstanding [@span:s:10-K_0001389170_000119312526059296:NOTE_DEBT:P0005], providing a backstop for near-term liquidity needs.",
+      "cited_cell_ids": [
+        "c:10-K_0001389170_000119312526059296:T021:R05:C01"
+      ],
+      "cited_span_ids": [
+        "s:10-K_0001389170_000119312526059296:NOTE_DEBT:P0014",
+        "s:10-K_0001389170_000119312526059296:NOTE_DEBT:P0005"
+      ],
+      "cited_metric_ids": [],
+      "trust_tier": "DETERMINISTIC_EXACT",
+      "conflicts": [],
+      "repair_traces": []
+    },
+    {
+      "claim_id": "c4",
+      "module": "MATURITY_WALL",
+      "prose_template": "The Securitization Facility, which provides [@cell:c:10-K_0001389170_000119312526059296:T021:R04:C01] in borrowing capacity, was amended in July 2025 to extend its termination date to August 31, 2026 [@span:s:10-K_0001389170_000119312526059296:ITEM7_LIQUIDITY:P0008], [@span:s:10-K_0001389170_000119312526059296:NOTE_DEBT:P0002]. As of December 31, 2025, the facility had no outstanding borrowings [@span:s:10-K_0001389170_000119312526059296:NOTE_DEBT:P0002], but on January 6, 2026, Targa drew [@cell:c:10-K_0001389170_000119312526059296:T021:R08:C01] to fund the Stakeholder Acquisition [@span:s:10-K_0001389170_000119312526059296:ITEM7_LIQUIDITY:P0009], [@span:s:10-K_0001389170_000119312526059296:NOTE_DEBT:P0050].",
+      "cited_cell_ids": [
+        "c:10-K_0001389170_000119312526059296:T021:R04:C01",
+        "c:10-K_0001389170_000119312526059296:T021:R08:C01"
+      ],
+      "cited_span_ids": [
+        "s:10-K_0001389170_000119312526059296:ITEM7_LIQUIDITY:P0008",
+        "s:10-K_0001389170_000119312526059296:NOTE_DEBT:P0002",
+        "s:10-K_0001389170_000119312526059296:ITEM7_LIQUIDITY:P0009",
+        "s:10-K_0001389170_000119312526059296:NOTE_DEBT:P0050"
+      ],
+      "cited_metric_ids": [],
+      "trust_tier": "DETERMINISTIC_EXACT",
+      "conflicts": [],
+      "repair_traces": []
+    },
+    {
+      "claim_id": "c5",
+      "module": "LIQUIDITY_RUNWAY",
+      "prose_template": "As of December 31, 2025, Targa's total liquidity stood at [@metric:m:10-K_0001389170_000119312526059296:m6], comprising [@cell:c:10-K_0001389170_000119312526059296:T021:R03:C01] in cash on hand, [@cell:c:10-K_0001389170_000119312526059296:T021:R05:C01] available under the TRGP Revolver, and [@cell:c:10-K_0001389170_000119312526059296:T021:R04:C01] available under the Securitization Facility, less [@cell:c:10-K_0001389170_000119312526059296:T021:R09:C01] in Revolver borrowings and [@cell:c:10-K_0001389170_000119312526059296:T021:R10:C01] in letters of credit [@span:s:10-K_0001389170_000119312526059296:ITEM7_LIQUIDITY:P0005], [@span:s:10-K_0001389170_000119312526059296:ITEM7_LIQUIDITY:P0006].",
+      "cited_cell_ids": [
+        "c:10-K_0001389170_000119312526059296:T021:R03:C01",
+        "c:10-K_0001389170_000119312526059296:T021:R05:C01",
+        "c:10-K_0001389170_000119312526059296:T021:R04:C01",
+        "c:10-K_0001389170_000119312526059296:T021:R09:C01",
+        "c:10-K_0001389170_000119312526059296:T021:R10:C01"
+      ],
+      "cited_span_ids": [
+        "s:10-K_0001389170_000119312526059296:ITEM7_LIQUIDITY:P0005",
+        "s:10-K_0001389170_000119312526059296:ITEM7_LIQUIDITY:P0006"
+      ],
+      "cited_metric_ids": [
+        "m:10-K_0001389170_000119312526059296:m6"
+      ],
+      "trust_tier": "UNVERIFIED_WITHHELD",
+      "conflicts": [],
+      "repair_traces": [
+        {
+          "trace_id": "rt:c5:t0:01",
+          "turn_index": 0,
+          "target_claim_id": "c5",
+          "violation_code": "MATH_MISMATCH",
+          "offending_fragment": "$1,922.2M",
+          "deterministic_hint": "Metric [m6] math mismatch: exact computed Decimal value is 6684200000.0 (USD), which does not match claimed_display '$1,922.2M' within half-ULP rounding. Correct claimed_display or fix the formula/operands.",
+          "candidate_refs": [
+            "m6"
+          ],
+          "repair_triggered": true,
+          "post_repair_outcome": "STILL_FAILED"
+        },
+        {
+          "trace_id": "rt:c5:t0:02",
+          "turn_index": 0,
+          "target_claim_id": "c5",
+          "violation_code": "UNGROUNDED_ENTITY",
+          "offending_fragment": "cash on hand",
+          "deterministic_hint": "Entity/label 'cash on hand' does not match the cited cell/span canonical headers (Entity-number swap detected: prose names 'cash on hand', but bound cell c:10-K_0001389170_000119312526059296:T021:R05:C01 is labeled 'Total availability under the TRGP Revolver and Commercial Paper Program'.). Rebind to a matching canonical handle ([@c238]) or substitute the exact canonical term from the cited span/cell.",
+          "candidate_refs": [
+            "c238"
+          ],
+          "repair_triggered": true,
+          "post_repair_outcome": "STILL_FAILED"
+        },
+        {
+          "trace_id": "rt:c5:t0:03",
+          "turn_index": 0,
+          "target_claim_id": "c5",
+          "violation_code": "UNGROUNDED_ENTITY",
+          "offending_fragment": "securitization facility",
+          "deterministic_hint": "Entity/label 'securitization facility' does not match the cited cell/span canonical headers (Entity-number swap detected: prose names 'securitization facility', but bound cell c:10-K_0001389170_000119312526059296:T021:R09:C01 is labeled 'Outstanding borrowings under the TRGP Revolver and Commercial Paper Program'.). Rebind to a matching canonical handle ([@c386]) or substitute the exact canonical term from the cited span/cell.",
+          "candidate_refs": [
+            "c386"
+          ],
+          "repair_triggered": true,
+          "post_repair_outcome": "STILL_FAILED"
+        },
+        {
+          "trace_id": "rt:c5:t1:01",
+          "turn_index": 1,
+          "target_claim_id": "c5",
+          "violation_code": "UNGROUNDED_ENTITY",
+          "offending_fragment": "cash on hand",
+          "deterministic_hint": "Entity/label 'cash on hand' does not match the cited cell/span canonical headers (Entity-number swap detected: prose names 'cash on hand', but bound cell c:10-K_0001389170_000119312526059296:T021:R05:C01 is labeled 'Total availability under the TRGP Revolver and Commercial Paper Program'.). Rebind to a matching canonical handle ([@c238]) or substitute the exact canonical term from the cited span/cell.",
+          "candidate_refs": [
+            "c238"
+          ],
+          "repair_triggered": false,
+          "post_repair_outcome": "STILL_FAILED"
+        },
+        {
+          "trace_id": "rt:c5:t1:02",
+          "turn_index": 1,
+          "target_claim_id": "c5",
+          "violation_code": "UNGROUNDED_ENTITY",
+          "offending_fragment": "securitization facility",
+          "deterministic_hint": "Entity/label 'securitization facility' does not match the cited cell/span canonical headers (Entity-number swap detected: prose names 'securitization facility', but bound cell c:10-K_0001389170_000119312526059296:T021:R09:C01 is labeled 'Outstanding borrowings under the TRGP Revolver and Commercial Paper Program'.). Rebind to a matching canonical handle ([@c386]) or substitute the exact canonical term from the cited span/cell.",
+          "candidate_refs": [
+            "c386"
+          ],
+          "repair_triggered": false,
+          "post_repair_outcome": "STILL_FAILED"
+        }
+      ]
+    },
+    {
+      "claim_id": "c6",
+      "module": "LIQUIDITY_RUNWAY",
+      "prose_template": "Operating cash flow for 2025 was [@cell:c:10-K_0001389170_000119312526059296:IX_CF:0042], an increase of [@cell:c:10-K_0001389170_000119312526059296:T022:R04:C07] compared to 2024 [@cell:c:10-K_0001389170_000119312526059296:T022:R04:C04], driven by higher customer collections from increased revenues [@span:s:10-K_0001389170_000119312526059296:ITEM7_LIQUIDITY:P0025]. Capital expenditures totaled [@cell:c:10-K_0001389170_000119312526059296:IX_CF:0045], resulting in free cash flow of [@metric:m:10-K_0001389170_000119312526059296:m5], which provides a cushion for debt service and dividends [@span:s:10-K_0001389170_000119312526059296:ITEM7_LIQUIDITY:P0038], [@span:s:10-K_0001389170_000119312526059296:ITEM7_LIQUIDITY:P0039].",
+      "cited_cell_ids": [
+        "c:10-K_0001389170_000119312526059296:IX_CF:0042",
+        "c:10-K_0001389170_000119312526059296:T022:R04:C07",
+        "c:10-K_0001389170_000119312526059296:T022:R04:C04",
+        "c:10-K_0001389170_000119312526059296:IX_CF:0045"
+      ],
+      "cited_span_ids": [
+        "s:10-K_0001389170_000119312526059296:ITEM7_LIQUIDITY:P0025",
+        "s:10-K_0001389170_000119312526059296:ITEM7_LIQUIDITY:P0038",
+        "s:10-K_0001389170_000119312526059296:ITEM7_LIQUIDITY:P0039"
+      ],
+      "cited_metric_ids": [
+        "m:10-K_0001389170_000119312526059296:m5"
+      ],
+      "trust_tier": "DERIVED_AST",
+      "conflicts": [],
+      "repair_traces": []
+    },
+    {
+      "claim_id": "c7",
+      "module": "LIQUIDITY_RUNWAY",
+      "prose_template": "Targa's working capital decreased by [@cell:c:10-K_0001389170_000119312526059296:T023:R04:C05] in 2025 compared to 2024, primarily due to higher current debt obligations from the reclassification of the 6.875% Notes due 2029, higher payables related to growth capital projects, and lower trade receivables from lower NGL prices [@span:s:10-K_0001389170_000119312526059296:ITEM7_LIQUIDITY:P0012]. Despite this, management believes liquidity is sufficient for at least the next twelve months [@span:s:10-K_0001389170_000119312526059296:ITEM7_LIQUIDITY:P0002].",
+      "cited_cell_ids": [
+        "c:10-K_0001389170_000119312526059296:T023:R04:C05"
+      ],
+      "cited_span_ids": [
+        "s:10-K_0001389170_000119312526059296:ITEM7_LIQUIDITY:P0012",
+        "s:10-K_0001389170_000119312526059296:ITEM7_LIQUIDITY:P0002"
+      ],
+      "cited_metric_ids": [],
+      "trust_tier": "DETERMINISTIC_EXACT",
+      "conflicts": [],
+      "repair_traces": []
+    },
+    {
+      "claim_id": "c8",
+      "module": "LIQUIDITY_RUNWAY",
+      "prose_template": "Targa maintains access to capital markets, having completed three underwritten debt offerings in 2025: [@span:s:10-K_0001389170_000119312526059296:ITEM7_LIQUIDITY:P0015] (February, [@cell:c:10-K_0001389170_000119312526059296:IX_CF:0077] net proceeds), [@span:s:10-K_0001389170_000119312526059296:ITEM7_LIQUIDITY:P0016] (June, [@cell:c:10-K_0001389170_000119312526059296:IX_CF:0076] net proceeds), and [@span:s:10-K_0001389170_000119312526059296:ITEM7_LIQUIDITY:P0017] (November, [@cell:c:10-K_0001389170_000119312526059296:IX_CF:0077] net proceeds). These issuances funded acquisitions, debt redemptions, and repayment of commercial paper borrowings, demonstrating continued market access [@span:s:10-K_0001389170_000119312526059296:NOTE_DEBT:P0041], [@span:s:10-K_0001389170_000119312526059296:NOTE_DEBT:P0042], [@span:s:10-K_0001389170_000119312526059296:NOTE_DEBT:P0043].",
+      "cited_cell_ids": [
+        "c:10-K_0001389170_000119312526059296:IX_CF:0077",
+        "c:10-K_0001389170_000119312526059296:IX_CF:0076"
+      ],
+      "cited_span_ids": [
+        "s:10-K_0001389170_000119312526059296:ITEM7_LIQUIDITY:P0015",
+        "s:10-K_0001389170_000119312526059296:ITEM7_LIQUIDITY:P0016",
+        "s:10-K_0001389170_000119312526059296:ITEM7_LIQUIDITY:P0017",
+        "s:10-K_0001389170_000119312526059296:NOTE_DEBT:P0041",
+        "s:10-K_0001389170_000119312526059296:NOTE_DEBT:P0042",
+        "s:10-K_0001389170_000119312526059296:NOTE_DEBT:P0043"
+      ],
+      "cited_metric_ids": [],
+      "trust_tier": "DETERMINISTIC_EXACT",
+      "conflicts": [],
+      "repair_traces": []
+    },
+    {
+      "claim_id": "c9",
+      "module": "LEVERAGE_COVERAGE",
+      "prose_template": "As of December 31, 2025, total debt obligations were [@metric:m:10-K_0001389170_000119312526059296:m1], comprising [@cell:c:10-K_0001389170_000119312526059296:IX_BS:0036] in current debt and [@cell:c:10-K_0001389170_000119312526059296:IX_BS:0040] in long-term debt. Net debt stood at [@metric:m:10-K_0001389170_000119312526059296:m2] after deducting [@cell:c:10-K_0001389170_000119312526059296:IX_BS:0002] in cash and cash equivalents [@span:s:10-K_0001389170_000119312526059296:NOTE_DEBT:P0001].",
+      "cited_cell_ids": [
+        "c:10-K_0001389170_000119312526059296:IX_BS:0036",
+        "c:10-K_0001389170_000119312526059296:IX_BS:0040",
+        "c:10-K_0001389170_000119312526059296:IX_BS:0002"
+      ],
+      "cited_span_ids": [
+        "s:10-K_0001389170_000119312526059296:NOTE_DEBT:P0001"
+      ],
+      "cited_metric_ids": [
+        "m:10-K_0001389170_000119312526059296:m1",
+        "m:10-K_0001389170_000119312526059296:m2"
+      ],
+      "trust_tier": "DERIVED_AST",
+      "conflicts": [],
+      "repair_traces": []
+    },
+    {
+      "claim_id": "c10",
+      "module": "LEVERAGE_COVERAGE",
+      "prose_template": "Operating income for 2025 was [@cell:c:10-K_0001389170_000119312526059296:IX_IS:0021], yielding a leverage ratio of [@metric:m:10-K_0001389170_000119312526059296:m3] on a net debt basis. Interest coverage stood at [@metric:m:10-K_0001389170_000119312526059296:m4], reflecting [@cell:c:10-K_0001389170_000119312526059296:T060:R09:C01] in interest expense against operating income [@cell:c:10-K_0001389170_000119312526059296:IX_IS:0021]. These metrics indicate elevated leverage relative to operating cash generation [@span:s:10-K_0001389170_000119312526059296:ITEM7_LIQUIDITY:P0025].",
+      "cited_cell_ids": [
+        "c:10-K_0001389170_000119312526059296:IX_IS:0021",
+        "c:10-K_0001389170_000119312526059296:T060:R09:C01"
+      ],
+      "cited_span_ids": [
+        "s:10-K_0001389170_000119312526059296:ITEM7_LIQUIDITY:P0025"
+      ],
+      "cited_metric_ids": [
+        "m:10-K_0001389170_000119312526059296:m3",
+        "m:10-K_0001389170_000119312526059296:m4"
+      ],
+      "trust_tier": "UNVERIFIED_WITHHELD",
+      "conflicts": [],
+      "repair_traces": [
+        {
+          "trace_id": "rt:c10:t0:01",
+          "turn_index": 0,
+          "target_claim_id": "c10",
+          "violation_code": "UNGROUNDED_ENTITY",
+          "offending_fragment": "interest expense",
+          "deterministic_hint": "Entity/label 'interest expense' does not match the cited cell/span canonical headers (Entity-number swap detected: prose names 'interest expense', but bound cell c:10-K_0001389170_000119312526059296:IX_IS:0021 is labeled 'Income (loss) from operations'.). Rebind to a matching canonical handle ([@c430], [@c431], [@c432]) or substitute the exact canonical term from the cited span/cell.",
+          "candidate_refs": [
+            "c430",
+            "c431",
+            "c432"
+          ],
+          "repair_triggered": true,
+          "post_repair_outcome": "STILL_FAILED"
+        },
+        {
+          "trace_id": "rt:c10:t1:01",
+          "turn_index": 1,
+          "target_claim_id": "c10",
+          "violation_code": "UNGROUNDED_ENTITY",
+          "offending_fragment": "interest expense",
+          "deterministic_hint": "Entity/label 'interest expense' does not match the cited cell/span canonical headers (Entity-number swap detected: prose names 'interest expense', but bound cell c:10-K_0001389170_000119312526059296:IX_IS:0021 is labeled 'Income (loss) from operations'.). Rebind to a matching canonical handle ([@c430], [@c431], [@c432]) or substitute the exact canonical term from the cited span/cell.",
+          "candidate_refs": [
+            "c430",
+            "c431",
+            "c432"
+          ],
+          "repair_triggered": false,
+          "post_repair_outcome": "STILL_FAILED"
+        }
+      ]
+    },
+    {
+      "claim_id": "c11",
+      "module": "LEVERAGE_COVERAGE",
+      "prose_template": "The composition of Targa's debt is predominantly fixed-rate senior unsecured notes issued by both TRGP and the Partnership. TRGP's notes total [@cell:c:10-K_0001389170_000119312526059296:T056:R05:C01], while the Partnership's notes total [@cell:c:10-K_0001389170_000119312526059296:T056:R06:C01], with weighted average rates on variable-rate borrowings (Revolver and Commercial Paper) of [@metric:m:10-K_0001389170_000119312526059296:m11] and [@metric:m:10-K_0001389170_000119312526059296:m12] on the Securitization Facility [@span:s:10-K_0001389170_000119312526059296:NOTE_DEBT:P0008], [@span:s:10-K_0001389170_000119312526059296:NOTE_DEBT:P0025].",
+      "cited_cell_ids": [
+        "c:10-K_0001389170_000119312526059296:T056:R05:C01",
+        "c:10-K_0001389170_000119312526059296:T056:R06:C01"
+      ],
+      "cited_span_ids": [
+        "s:10-K_0001389170_000119312526059296:NOTE_DEBT:P0008",
+        "s:10-K_0001389170_000119312526059296:NOTE_DEBT:P0025"
+      ],
+      "cited_metric_ids": [
+        "m:10-K_0001389170_000119312526059296:m11",
+        "m:10-K_0001389170_000119312526059296:m12"
+      ],
+      "trust_tier": "DERIVED_AST",
+      "conflicts": [],
+      "repair_traces": []
+    },
+    {
+      "claim_id": "c12",
+      "module": "COVENANT_TRAPS",
+      "prose_template": "The TRGP Revolver requires maintenance of a Consolidated Leverage Ratio of no more than 5.50x to [@cell:c:10-K_0001389170_000119312526059296:T026:R03:C13], determined quarterly for the trailing four-fiscal-quarter period [@span:s:10-K_0001389170_000119312526059296:NOTE_DEBT:P0018]. As of December 31, 2025, Targa was in compliance with all covenants in its debt agreements [@span:s:10-K_0001389170_000119312526059296:ITEM7_LIQUIDITY:P0022], [@span:s:10-K_0001389170_000119312526059296:NOTE_DEBT:P0010]. The Revolver also restricts dividend payments if an event of default exists or would result from such distribution [@span:s:10-K_0001389170_000119312526059296:NOTE_DEBT:P0019].",
+      "cited_cell_ids": [
+        "c:10-K_0001389170_000119312526059296:T026:R03:C13"
+      ],
+      "cited_span_ids": [
+        "s:10-K_0001389170_000119312526059296:ITEM7_LIQUIDITY:P0022",
+        "s:10-K_0001389170_000119312526059296:NOTE_DEBT:P0010",
+        "s:10-K_0001389170_000119312526059296:NOTE_DEBT:P0018",
+        "s:10-K_0001389170_000119312526059296:NOTE_DEBT:P0019"
+      ],
+      "cited_metric_ids": [],
+      "trust_tier": "UNVERIFIED_WITHHELD",
+      "conflicts": [],
+      "repair_traces": [
+        {
+          "trace_id": "rt:c12:t0:01",
+          "turn_index": 0,
+          "target_claim_id": "c12",
+          "violation_code": "SMUGGLED_NUMBER",
+          "offending_fragment": "5.50x",
+          "deterministic_hint": null,
+          "candidate_refs": [],
+          "repair_triggered": false,
+          "post_repair_outcome": "STILL_FAILED"
+        },
+        {
+          "trace_id": "rt:c12:t0:02",
+          "turn_index": 0,
+          "target_claim_id": "c12",
+          "violation_code": "SMUGGLED_NUMBER",
+          "offending_fragment": "1.00",
+          "deterministic_hint": "Unbound numeric literal '1.00' detected in prose. Replace it with a bound ledger handle from candidate_refs: [@c289], [@c293], [@c297], [@c301].",
+          "candidate_refs": [
+            "c289",
+            "c293",
+            "c297",
+            "c301"
+          ],
+          "repair_triggered": true,
+          "post_repair_outcome": "STILL_FAILED"
+        },
+        {
+          "trace_id": "rt:c12:t1:01",
+          "turn_index": 1,
+          "target_claim_id": "c12",
+          "violation_code": "SMUGGLED_NUMBER",
+          "offending_fragment": "5.50x",
+          "deterministic_hint": null,
+          "candidate_refs": [],
+          "repair_triggered": false,
+          "post_repair_outcome": "STILL_FAILED"
+        }
+      ]
+    },
+    {
+      "claim_id": "c13",
+      "module": "COVENANT_TRAPS",
+      "prose_template": "Targa's senior unsecured notes (both TRGP and Partnership) contain restrictive covenants limiting the incurrence of liens and mergers/consolidations, subject to important exceptions and qualifications [@span:s:10-K_0001389170_000119312526059296:NOTE_DEBT:P0028], [@span:s:10-K_0001389170_000119312526059296:NOTE_DEBT:P0033]. The Partnership's notes are effectively subordinated to the Securitization Facility to the extent of collateral value [@span:s:10-K_0001389170_000119312526059296:NOTE_DEBT:P0032]. All TRGP Notes are unconditionally guaranteed by subsidiaries that guarantee the TRGP Revolver [@span:s:10-K_0001389170_000119312526059296:NOTE_DEBT:P0027].",
+      "cited_cell_ids": [],
+      "cited_span_ids": [
+        "s:10-K_0001389170_000119312526059296:NOTE_DEBT:P0028",
+        "s:10-K_0001389170_000119312526059296:NOTE_DEBT:P0033",
+        "s:10-K_0001389170_000119312526059296:NOTE_DEBT:P0032",
+        "s:10-K_0001389170_000119312526059296:NOTE_DEBT:P0027"
+      ],
+      "cited_metric_ids": [],
+      "trust_tier": "DETERMINISTIC_EXACT",
+      "conflicts": [],
+      "repair_traces": []
+    },
+    {
+      "claim_id": "c14",
+      "module": "COVENANT_TRAPS",
+      "prose_template": "Lease obligations total [@metric:m:10-K_0001389170_000119312526059296:m9] for operating leases and [@metric:m:10-K_0001389170_000119312526059296:m10] for finance leases on an undiscounted basis [@span:s:10-K_0001389170_000119312526059296:NOTE_LEASES:P0006]. Operating lease costs for 2025 were [@cell:c:10-K_0001389170_000119312526059296:T060:R04:C01], while finance lease costs (amortization and interest) totaled [@cell:c:10-K_0001389170_000119312526059296:T060:R08:C01] plus [@cell:c:10-K_0001389170_000119312526059296:T060:R09:C01] [@span:s:10-K_0001389170_000119312526059296:NOTE_LEASES:P0003]. These obligations are not subject to financial maintenance covenants but represent fixed cash commitments [@span:s:10-K_0001389170_000119312526059296:NOTE_LEASES:P0001].",
+      "cited_cell_ids": [
+        "c:10-K_0001389170_000119312526059296:T060:R04:C01",
+        "c:10-K_0001389170_000119312526059296:T060:R08:C01",
+        "c:10-K_0001389170_000119312526059296:T060:R09:C01"
+      ],
+      "cited_span_ids": [
+        "s:10-K_0001389170_000119312526059296:NOTE_LEASES:P0006",
+        "s:10-K_0001389170_000119312526059296:NOTE_LEASES:P0003",
+        "s:10-K_0001389170_000119312526059296:NOTE_LEASES:P0001"
+      ],
+      "cited_metric_ids": [
+        "m:10-K_0001389170_000119312526059296:m9",
+        "m:10-K_0001389170_000119312526059296:m10"
+      ],
+      "trust_tier": "DERIVED_AST",
+      "conflicts": [],
+      "repair_traces": []
+    }
+  ],
+  "final_metrics": {
+    "m:10-K_0001389170_000119312526059296:m1": {
+      "metric_id": "m:10-K_0001389170_000119312526059296:m1",
+      "label": "Total Debt (Current + Long-term)",
+      "basis": "GAAP",
+      "formula_expr": "current_debt + longterm_debt",
+      "operands": {
+        "current_debt": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0001389170_000119312526059296:IX_BS:0036"
+        },
+        "longterm_debt": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0001389170_000119312526059296:IX_BS:0040"
+        }
+      },
+      "result_unit": "USD",
+      "computed_decimal": "17432500000.0",
+      "claimed_display": "$17,432.5M",
+      "verification_status": "VERIFIED"
+    },
+    "m:10-K_0001389170_000119312526059296:m10": {
+      "metric_id": "m:10-K_0001389170_000119312526059296:m10",
+      "label": "Total Finance Leases Undiscounted",
+      "basis": "GAAP",
+      "formula_expr": "finance_lease_total",
+      "operands": {
+        "finance_lease_total": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0001389170_000119312526059296:T062:R09:C02"
+        }
+      },
+      "result_unit": "USD",
+      "computed_decimal": "388000000.0",
+      "claimed_display": "$388.0M",
+      "verification_status": "VERIFIED"
+    },
+    "m:10-K_0001389170_000119312526059296:m11": {
+      "metric_id": "m:10-K_0001389170_000119312526059296:m11",
+      "label": "Weighted Average Interest Rate on Revolver & CP",
+      "basis": "GAAP",
+      "formula_expr": "revolver_cp_rate",
+      "operands": {
+        "revolver_cp_rate": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0001389170_000119312526059296:T055:R02:C02"
+        }
+      },
+      "result_unit": "PERCENT",
+      "computed_decimal": "4.6",
+      "claimed_display": "4.6%",
+      "verification_status": "VERIFIED"
+    },
+    "m:10-K_0001389170_000119312526059296:m12": {
+      "metric_id": "m:10-K_0001389170_000119312526059296:m12",
+      "label": "Securitization Facility Weighted Average Rate",
+      "basis": "GAAP",
+      "formula_expr": "securitization_rate",
+      "operands": {
+        "securitization_rate": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0001389170_000119312526059296:T055:R03:C02"
+        }
+      },
+      "result_unit": "PERCENT",
+      "computed_decimal": "5.2",
+      "claimed_display": "5.2%",
+      "verification_status": "VERIFIED"
+    },
+    "m:10-K_0001389170_000119312526059296:m2": {
+      "metric_id": "m:10-K_0001389170_000119312526059296:m2",
+      "label": "Net Debt (Total Debt less Cash)",
+      "basis": "GAAP",
+      "formula_expr": "total_debt - cash",
+      "operands": {
+        "total_debt": {
+          "ref_type": "METRIC",
+          "ref_id": "m:10-K_0001389170_000119312526059296:m1"
+        },
+        "cash": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0001389170_000119312526059296:IX_BS:0002"
+        }
+      },
+      "result_unit": "USD",
+      "computed_decimal": "17266400000.0",
+      "claimed_display": "$17,266.4M",
+      "verification_status": "VERIFIED"
+    },
+    "m:10-K_0001389170_000119312526059296:m3": {
+      "metric_id": "m:10-K_0001389170_000119312526059296:m3",
+      "label": "Leverage Ratio (Net Debt / Operating Income)",
+      "basis": "ANALYST_BRIDGE",
+      "formula_expr": "net_debt / operating_income",
+      "operands": {
+        "net_debt": {
+          "ref_type": "METRIC",
+          "ref_id": "m:10-K_0001389170_000119312526059296:m2"
+        },
+        "operating_income": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0001389170_000119312526059296:IX_IS:0021"
+        }
+      },
+      "result_unit": "RATIO",
+      "computed_decimal": "5.183237271853986551392891451",
+      "claimed_display": "5.2x",
+      "verification_status": "VERIFIED"
+    },
+    "m:10-K_0001389170_000119312526059296:m4": {
+      "metric_id": "m:10-K_0001389170_000119312526059296:m4",
+      "label": "Interest Coverage (Operating Income / Interest Expense)",
+      "basis": "ANALYST_BRIDGE",
+      "formula_expr": "operating_income / abs(interest_expense)",
+      "operands": {
+        "operating_income": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0001389170_000119312526059296:IX_IS:0021"
+        },
+        "interest_expense": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0001389170_000119312526059296:IX_IS:0024"
+        }
+      },
+      "result_unit": "RATIO",
+      "computed_decimal": "3.906191369606003752345215760",
+      "claimed_display": "3.9x",
+      "verification_status": "VERIFIED"
+    },
+    "m:10-K_0001389170_000119312526059296:m5": {
+      "metric_id": "m:10-K_0001389170_000119312526059296:m5",
+      "label": "Operating Cash Flow less Capex (Free Cash Flow)",
+      "basis": "GAAP",
+      "formula_expr": "operating_cf - capex_cash",
+      "operands": {
+        "operating_cf": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0001389170_000119312526059296:IX_CF:0042"
+        },
+        "capex_cash": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0001389170_000119312526059296:IX_CF:0045"
+        }
+      },
+      "result_unit": "USD",
+      "computed_decimal": "584100000.0",
+      "claimed_display": "$584.1M",
+      "verification_status": "VERIFIED"
+    },
+    "m:10-K_0001389170_000119312526059296:m6": {
+      "metric_id": "m:10-K_0001389170_000119312526059296:m6",
+      "label": "Total Liquidity (Cash + Revolver + Securitization Availability)",
+      "basis": "NON_GAAP_MANAGEMENT",
+      "formula_expr": "cash_on_hand + revolver_avail + securitization_avail - revolver_drawn - securitization_drawn - letters_of_credit",
+      "operands": {
+        "cash_on_hand": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0001389170_000119312526059296:T021:R03:C01"
+        },
+        "revolver_avail": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0001389170_000119312526059296:T021:R05:C01"
+        },
+        "securitization_avail": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0001389170_000119312526059296:T021:R04:C01"
+        },
+        "revolver_drawn": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0001389170_000119312526059296:T021:R09:C01"
+        },
+        "securitization_drawn": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0001389170_000119312526059296:T021:R08:C01"
+        },
+        "letters_of_credit": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0001389170_000119312526059296:T021:R10:C01"
+        }
+      },
+      "result_unit": "USD",
+      "computed_decimal": "6684200000.0",
+      "claimed_display": "$6,684.2M",
+      "verification_status": "VERIFIED"
+    },
+    "m:10-K_0001389170_000119312526059296:m7": {
+      "metric_id": "m:10-K_0001389170_000119312526059296:m7",
+      "label": "Debt Maturing Within 12 Months",
+      "basis": "GAAP",
+      "formula_expr": "current_debt_obligations + debt_due_2026",
+      "operands": {
+        "current_debt_obligations": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0001389170_000119312526059296:IX_BS:0036"
+        },
+        "debt_due_2026": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0001389170_000119312526059296:T056:R07:C04"
+        }
+      },
+      "result_unit": "USD",
+      "computed_decimal": "1449400000.0",
+      "claimed_display": "$1,449.4M",
+      "verification_status": "VERIFIED"
+    },
+    "m:10-K_0001389170_000119312526059296:m8": {
+      "metric_id": "m:10-K_0001389170_000119312526059296:m8",
+      "label": "Debt Maturing 2027-2029",
+      "basis": "GAAP",
+      "formula_expr": "debt_2027 + debt_2028 + debt_2029",
+      "operands": {
+        "debt_2027": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0001389170_000119312526059296:T056:R07:C07"
+        },
+        "debt_2028": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0001389170_000119312526059296:T056:R07:C10"
+        },
+        "debt_2029": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0001389170_000119312526059296:T056:R07:C13"
+        }
+      },
+      "result_unit": "USD",
+      "computed_decimal": "3200300000.0",
+      "claimed_display": "$3,200.3M",
+      "verification_status": "VERIFIED"
+    },
+    "m:10-K_0001389170_000119312526059296:m9": {
+      "metric_id": "m:10-K_0001389170_000119312526059296:m9",
+      "label": "Total Operating Leases Undiscounted",
+      "basis": "GAAP",
+      "formula_expr": "operating_lease_total",
+      "operands": {
+        "operating_lease_total": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0001389170_000119312526059296:T062:R09:C01"
+        }
+      },
+      "result_unit": "USD",
+      "computed_decimal": "130000000.0",
+      "claimed_display": "$130.0M",
+      "verification_status": "VERIFIED"
+    }
+  },
+  "redaction_records": [
+    {
+      "claim_id": "c1",
+      "retained_sentences": 0,
+      "redacted_sentences": 2,
+      "redacted_prose": "[REDACTED] [REDACTED]"
+    },
+    {
+      "claim_id": "c2",
+      "retained_sentences": 1,
+      "redacted_sentences": 1,
+      "redacted_prose": "[REDACTED] This mid-term maturity profile requires active refinancing management, particularly given the elevated leverage environment"
+    },
+    {
+      "claim_id": "c3",
+      "retained_sentences": 2,
+      "redacted_sentences": 0,
+      "redacted_prose": "The TRGP Revolver, which provides [@c240] in aggregate commitment, matures on February 18, 2030 [@s67], with an option to extend by one year up to two times subject to lender consent. As of December 31, 2025, the Revolver had no borrowings outstanding [@s58], providing a backstop for near-term liquidity needs."
+    },
+    {
+      "claim_id": "c4",
+      "retained_sentences": 2,
+      "redacted_sentences": 0,
+      "redacted_prose": "The Securitization Facility, which provides [@c239] in borrowing capacity, was amended in July 2025 to extend its termination date to August 31, 2026 [@s8], [@s55]. As of December 31, 2025, the facility had no outstanding borrowings [@s55], but on January 6, 2026, Targa drew [@c242] to fund the Stakeholder Acquisition [@s9], [@s103]."
+    },
+    {
+      "claim_id": "c5",
+      "retained_sentences": 0,
+      "redacted_sentences": 1,
+      "redacted_prose": "[REDACTED]"
+    },
+    {
+      "claim_id": "c6",
+      "retained_sentences": 2,
+      "redacted_sentences": 0,
+      "redacted_prose": "Operating cash flow for 2025 was [@c107], an increase of [@c248] compared to 2024 [@c247], driven by higher customer collections from increased revenues [@s25]. Capital expenditures totaled [@c110], resulting in free cash flow of [@m5], which provides a cushion for debt service and dividends [@s38], [@s39]."
+    },
+    {
+      "claim_id": "c7",
+      "retained_sentences": 2,
+      "redacted_sentences": 0,
+      "redacted_prose": "Targa's working capital decreased by [@c251] in 2025 compared to 2024, primarily due to higher current debt obligations from the reclassification of the 6.875% Notes due 2029, higher payables related to growth capital projects, and lower trade receivables from lower NGL prices [@s12]. Despite this, management believes liquidity is sufficient for at least the next twelve months [@s2]."
+    },
+    {
+      "claim_id": "c8",
+      "retained_sentences": 2,
+      "redacted_sentences": 0,
+      "redacted_prose": "Targa maintains access to capital markets, having completed three underwritten debt offerings in 2025: [@s15] (February, [@c142] net proceeds), [@s16] (June, [@c141] net proceeds), and [@s17] (November, [@c142] net proceeds). These issuances funded acquisitions, debt redemptions, and repayment of commercial paper borrowings, demonstrating continued market access [@s94], [@s95], [@s96]."
+    },
+    {
+      "claim_id": "c9",
+      "retained_sentences": 2,
+      "redacted_sentences": 0,
+      "redacted_prose": "As of December 31, 2025, total debt obligations were [@m1], comprising [@c36] in current debt and [@c40] in long-term debt. Net debt stood at [@m2] after deducting [@c2] in cash and cash equivalents [@s54]."
+    },
+    {
+      "claim_id": "c10",
+      "retained_sentences": 2,
+      "redacted_sentences": 1,
+      "redacted_prose": "Operating income for 2025 was [@c195], yielding a leverage ratio of [@m3] on a net debt basis [REDACTED] These metrics indicate elevated leverage relative to operating cash generation [@s25]"
+    },
+    {
+      "claim_id": "c11",
+      "retained_sentences": 2,
+      "redacted_sentences": 0,
+      "redacted_prose": "The composition of Targa's debt is predominantly fixed-rate senior unsecured notes issued by both TRGP and the Partnership. TRGP's notes total [@c389], while the Partnership's notes total [@c394], with weighted average rates on variable-rate borrowings (Revolver and Commercial Paper) of [@m11] and [@m12] on the Securitization Facility [@s61], [@s78]."
+    },
+    {
+      "claim_id": "c12",
+      "retained_sentences": 2,
+      "redacted_sentences": 1,
+      "redacted_prose": "[REDACTED] As of December 31, 2025, Targa was in compliance with all covenants in its debt agreements [@s22], [@s63] The Revolver also restricts dividend payments if an event of default exists or would result from such distribution [@s72]"
+    },
+    {
+      "claim_id": "c13",
+      "retained_sentences": 3,
+      "redacted_sentences": 0,
+      "redacted_prose": "Targa's senior unsecured notes (both TRGP and Partnership) contain restrictive covenants limiting the incurrence of liens and mergers/consolidations, subject to important exceptions and qualifications [@s81], [@s86]. The Partnership's notes are effectively subordinated to the Securitization Facility to the extent of collateral value [@s85]. All TRGP Notes are unconditionally guaranteed by subsidiaries that guarantee the TRGP Revolver [@s80]."
+    },
+    {
+      "claim_id": "c14",
+      "retained_sentences": 3,
+      "redacted_sentences": 0,
+      "redacted_prose": "Lease obligations total [@m9] for operating leases and [@m10] for finance leases on an undiscounted basis [@s110]. Operating lease costs for 2025 were [@c418], while finance lease costs (amortization and interest) totaled [@c427] plus [@c430] [@s107]. These obligations are not subject to financial maintenance covenants but represent fixed cash commitments [@s105]."
+    }
+  ]
+}

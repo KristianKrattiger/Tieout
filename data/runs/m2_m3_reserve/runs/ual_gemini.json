@@ -1,0 +1,423 @@
+{
+  "status": "ok",
+  "ticker": "UAL",
+  "cik": "0000100517",
+  "issuer_name": "United Airlines Holdings, Inc.",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash",
+  "rendered": {
+    "char_count": 48108,
+    "approx_tokens": 12027,
+    "track_a_tables": 3,
+    "track_b_tables": 9,
+    "cell_count": 419,
+    "span_count": 60,
+    "not_read_count": 2
+  },
+  "telemetry": {
+    "turn0_in_tokens": 16732,
+    "turn0_out_tokens": 2569,
+    "turn0_latency_ms": 78526,
+    "turn1_in_tokens": 0,
+    "turn1_out_tokens": 0,
+    "turn1_latency_ms": 0,
+    "total_in_tokens": 16732,
+    "total_out_tokens": 2569,
+    "total_latency_ms": 78526,
+    "est_cost_usd": 0.004051
+  },
+  "metrics_summary": {
+    "turn0_claims_total": 12,
+    "turn0_passed": 12,
+    "turn0_pass_pct": 100.0,
+    "turn0_violations": {},
+    "d_only_triggered": 0,
+    "repair_called": false,
+    "turn1_rescued": 0,
+    "turn1_rescue_pct": 0.0,
+    "final_claims_total": 12,
+    "final_admitted": 12,
+    "final_admitted_pct": 100.0,
+    "final_tiers": {
+      "DETERMINISTIC_EXACT": 7,
+      "DERIVED_AST": 5
+    },
+    "conflict_flagged_count": 0,
+    "redaction_claim_retention_pct": 100.0,
+    "redaction_sentence_retention_pct": 100.0,
+    "redaction_total_sentences": 12,
+    "redaction_retained_sentences": 12,
+    "redaction_partially_redacted": 0,
+    "redaction_fully_redacted": 0,
+    "parse_warnings": []
+  },
+  "final_claims": [
+    {
+      "claim_id": "claim_1",
+      "module": "MATURITY_WALL",
+      "prose_template": "Contractual debt principal maturities in 2026 total [@cell:c:10-K_0000100517_000010051726000023:T083:R02:C03] out of total contractual debt principal payments of [@cell:c:10-K_0000100517_000010051726000023:T083:R02:C15] as detailed in Item 8 [@span:s:10-K_0000100517_000010051726000023:ITEM7_LIQUIDITY:P0035].",
+      "cited_cell_ids": [
+        "c:10-K_0000100517_000010051726000023:T083:R02:C03",
+        "c:10-K_0000100517_000010051726000023:T083:R02:C15"
+      ],
+      "cited_span_ids": [
+        "s:10-K_0000100517_000010051726000023:ITEM7_LIQUIDITY:P0035"
+      ],
+      "cited_metric_ids": [],
+      "trust_tier": "DETERMINISTIC_EXACT",
+      "conflicts": [],
+      "repair_traces": []
+    },
+    {
+      "claim_id": "claim_2",
+      "module": "MATURITY_WALL",
+      "prose_template": "The contractual debt principal schedule reflects maturities of [@cell:c:10-K_0000100517_000010051726000023:T083:R02:C05] in 2027, [@cell:c:10-K_0000100517_000010051726000023:T083:R02:C07] in 2028, [@cell:c:10-K_0000100517_000010051726000023:T083:R02:C09] in 2029, [@cell:c:10-K_0000100517_000010051726000023:T083:R02:C11] in 2030, and [@cell:c:10-K_0000100517_000010051726000023:T083:R02:C13] thereafter.",
+      "cited_cell_ids": [
+        "c:10-K_0000100517_000010051726000023:T083:R02:C05",
+        "c:10-K_0000100517_000010051726000023:T083:R02:C07",
+        "c:10-K_0000100517_000010051726000023:T083:R02:C09",
+        "c:10-K_0000100517_000010051726000023:T083:R02:C11",
+        "c:10-K_0000100517_000010051726000023:T083:R02:C13"
+      ],
+      "cited_span_ids": [],
+      "cited_metric_ids": [],
+      "trust_tier": "DETERMINISTIC_EXACT",
+      "conflicts": [],
+      "repair_traces": []
+    },
+    {
+      "claim_id": "claim_3",
+      "module": "MATURITY_WALL",
+      "prose_template": "Subsequent to year-end 2025, UAL issued senior notes in public offerings, including the 2031 Notes per [@span:s:10-K_0000100517_000010051726000023:ITEM7_LIQUIDITY:P0006] and the 2029 Notes per [@span:s:10-K_0000100517_000010051726000023:ITEM7_LIQUIDITY:P0008].",
+      "cited_cell_ids": [],
+      "cited_span_ids": [
+        "s:10-K_0000100517_000010051726000023:ITEM7_LIQUIDITY:P0006",
+        "s:10-K_0000100517_000010051726000023:ITEM7_LIQUIDITY:P0008"
+      ],
+      "cited_metric_ids": [],
+      "trust_tier": "DETERMINISTIC_EXACT",
+      "conflicts": [],
+      "repair_traces": []
+    },
+    {
+      "claim_id": "claim_4",
+      "module": "LIQUIDITY_RUNWAY",
+      "prose_template": "As of December 31, 2025, cash and cash equivalents stood at [@cell:c:10-K_0000100517_000010051726000023:IX_BS:0002] and short-term investments were [@cell:c:10-K_0000100517_000010051726000023:IX_BS:0004], providing combined liquid reserves of [@metric:m:10-K_0000100517_000010051726000023:m1] per Item 7 [@span:s:10-K_0000100517_000010051726000023:ITEM7_LIQUIDITY:P0001].",
+      "cited_cell_ids": [
+        "c:10-K_0000100517_000010051726000023:IX_BS:0002",
+        "c:10-K_0000100517_000010051726000023:IX_BS:0004"
+      ],
+      "cited_span_ids": [
+        "s:10-K_0000100517_000010051726000023:ITEM7_LIQUIDITY:P0001"
+      ],
+      "cited_metric_ids": [
+        "m:10-K_0000100517_000010051726000023:m1"
+      ],
+      "trust_tier": "DERIVED_AST",
+      "conflicts": [],
+      "repair_traces": []
+    },
+    {
+      "claim_id": "claim_5",
+      "module": "LIQUIDITY_RUNWAY",
+      "prose_template": "The credit profile is supported by an undrawn revolving credit facility per Item 7 [@span:s:10-K_0000100517_000010051726000023:ITEM7_LIQUIDITY:P0002] and [@span:s:10-K_0000100517_000010051726000023:NOTE_DEBT:P0001].",
+      "cited_cell_ids": [],
+      "cited_span_ids": [
+        "s:10-K_0000100517_000010051726000023:ITEM7_LIQUIDITY:P0002",
+        "s:10-K_0000100517_000010051726000023:NOTE_DEBT:P0001"
+      ],
+      "cited_metric_ids": [],
+      "trust_tier": "DETERMINISTIC_EXACT",
+      "conflicts": [],
+      "repair_traces": []
+    },
+    {
+      "claim_id": "claim_6",
+      "module": "LIQUIDITY_RUNWAY",
+      "prose_template": "For fiscal year 2025, net cash provided by operating activities was [@cell:c:10-K_0000100517_000010051726000023:IX_CF:0042], while capital expenditures totaled [@cell:c:10-K_0000100517_000010051726000023:IX_CF:0045], yielding free cash flow of [@metric:m:10-K_0000100517_000010051726000023:m4].",
+      "cited_cell_ids": [
+        "c:10-K_0000100517_000010051726000023:IX_CF:0042",
+        "c:10-K_0000100517_000010051726000023:IX_CF:0045"
+      ],
+      "cited_span_ids": [],
+      "cited_metric_ids": [
+        "m:10-K_0000100517_000010051726000023:m4"
+      ],
+      "trust_tier": "DERIVED_AST",
+      "conflicts": [],
+      "repair_traces": []
+    },
+    {
+      "claim_id": "claim_7",
+      "module": "LEVERAGE_COVERAGE",
+      "prose_template": "Total carrying financial obligations comprise current maturities of [@cell:c:10-K_0000100517_000010051726000023:IX_BS:0036] and long-term liabilities of [@cell:c:10-K_0000100517_000010051726000023:IX_BS:0044], leading to net debt of [@metric:m:10-K_0000100517_000010051726000023:m2] after deducting cash and short-term investments.",
+      "cited_cell_ids": [
+        "c:10-K_0000100517_000010051726000023:IX_BS:0036",
+        "c:10-K_0000100517_000010051726000023:IX_BS:0044"
+      ],
+      "cited_span_ids": [],
+      "cited_metric_ids": [
+        "m:10-K_0000100517_000010051726000023:m2"
+      ],
+      "trust_tier": "DERIVED_AST",
+      "conflicts": [],
+      "repair_traces": []
+    },
+    {
+      "claim_id": "claim_8",
+      "module": "LEVERAGE_COVERAGE",
+      "prose_template": "For 2025, GAAP operating income reached [@cell:c:10-K_0000100517_000010051726000023:IX_IS:0039] and depreciation and amortization was [@cell:c:10-K_0000100517_000010051726000023:IX_IS:0018], resulting in an operating EBITDA proxy of [@metric:m:10-K_0000100517_000010051726000023:m3].",
+      "cited_cell_ids": [
+        "c:10-K_0000100517_000010051726000023:IX_IS:0039",
+        "c:10-K_0000100517_000010051726000023:IX_IS:0018"
+      ],
+      "cited_span_ids": [],
+      "cited_metric_ids": [
+        "m:10-K_0000100517_000010051726000023:m3"
+      ],
+      "trust_tier": "DERIVED_AST",
+      "conflicts": [],
+      "repair_traces": []
+    },
+    {
+      "claim_id": "claim_9",
+      "module": "LEVERAGE_COVERAGE",
+      "prose_template": "Nonoperating interest expense totaled [@cell:c:10-K_0000100517_000010051726000023:IX_IS:0042] in 2025, generating an operating interest coverage ratio of [@metric:m:10-K_0000100517_000010051726000023:m5].",
+      "cited_cell_ids": [
+        "c:10-K_0000100517_000010051726000023:IX_IS:0042"
+      ],
+      "cited_span_ids": [],
+      "cited_metric_ids": [
+        "m:10-K_0000100517_000010051726000023:m5"
+      ],
+      "trust_tier": "DERIVED_AST",
+      "conflicts": [],
+      "repair_traces": []
+    },
+    {
+      "claim_id": "claim_10",
+      "module": "COVENANT_TRAPS",
+      "prose_template": "Debt agreements require maintaining unrestricted liquidity at all times and a minimum senior secured collateral appraisal ratio per Note 10 [@span:s:10-K_0000100517_000010051726000023:ITEM7_LIQUIDITY:P0005] and [@span:s:10-K_0000100517_000010051726000023:NOTE_DEBT:P0005].",
+      "cited_cell_ids": [],
+      "cited_span_ids": [
+        "s:10-K_0000100517_000010051726000023:ITEM7_LIQUIDITY:P0005",
+        "s:10-K_0000100517_000010051726000023:NOTE_DEBT:P0005"
+      ],
+      "cited_metric_ids": [],
+      "trust_tier": "DETERMINISTIC_EXACT",
+      "conflicts": [],
+      "repair_traces": []
+    },
+    {
+      "claim_id": "claim_11",
+      "module": "COVENANT_TRAPS",
+      "prose_template": "On July 7, 2025, Mileage Plus Holdings redeemed its senior secured notes in full per Note 10 [@span:s:10-K_0000100517_000010051726000023:ITEM7_LIQUIDITY:P0003] and [@span:s:10-K_0000100517_000010051726000023:NOTE_DEBT:P0004].",
+      "cited_cell_ids": [],
+      "cited_span_ids": [
+        "s:10-K_0000100517_000010051726000023:ITEM7_LIQUIDITY:P0003",
+        "s:10-K_0000100517_000010051726000023:NOTE_DEBT:P0004"
+      ],
+      "cited_metric_ids": [],
+      "trust_tier": "DETERMINISTIC_EXACT",
+      "conflicts": [],
+      "repair_traces": []
+    },
+    {
+      "claim_id": "claim_12",
+      "module": "COVENANT_TRAPS",
+      "prose_template": "Off-balance sheet commitments and contingent obligations include letters of credit and surety bonds alongside airport fuel consortia loan guarantees per Item 7 [@span:s:10-K_0000100517_000010051726000023:ITEM7_LIQUIDITY:P0042].",
+      "cited_cell_ids": [],
+      "cited_span_ids": [
+        "s:10-K_0000100517_000010051726000023:ITEM7_LIQUIDITY:P0042"
+      ],
+      "cited_metric_ids": [],
+      "trust_tier": "DETERMINISTIC_EXACT",
+      "conflicts": [],
+      "repair_traces": []
+    }
+  ],
+  "final_metrics": {
+    "m:10-K_0000100517_000010051726000023:m1": {
+      "metric_id": "m:10-K_0000100517_000010051726000023:m1",
+      "label": "Total Cash and Short-Term Investments",
+      "basis": "GAAP",
+      "formula_expr": "cash + st_inv",
+      "operands": {
+        "cash": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0000100517_000010051726000023:IX_BS:0002"
+        },
+        "st_inv": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0000100517_000010051726000023:IX_BS:0004"
+        }
+      },
+      "result_unit": "USD",
+      "computed_decimal": "12240000000",
+      "claimed_display": "$12,240M",
+      "verification_status": "VERIFIED"
+    },
+    "m:10-K_0000100517_000010051726000023:m2": {
+      "metric_id": "m:10-K_0000100517_000010051726000023:m2",
+      "label": "Net Carrying Debt",
+      "basis": "ANALYST_BRIDGE",
+      "formula_expr": "(curr_debt + lt_debt) - (cash + st_inv)",
+      "operands": {
+        "curr_debt": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0000100517_000010051726000023:IX_BS:0036"
+        },
+        "lt_debt": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0000100517_000010051726000023:IX_BS:0044"
+        },
+        "cash": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0000100517_000010051726000023:IX_BS:0002"
+        },
+        "st_inv": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0000100517_000010051726000023:IX_BS:0004"
+        }
+      },
+      "result_unit": "USD",
+      "computed_decimal": "12748000000",
+      "claimed_display": "$12,748M",
+      "verification_status": "VERIFIED"
+    },
+    "m:10-K_0000100517_000010051726000023:m3": {
+      "metric_id": "m:10-K_0000100517_000010051726000023:m3",
+      "label": "Operating EBITDA Proxy",
+      "basis": "ANALYST_BRIDGE",
+      "formula_expr": "op_inc + dep_amort",
+      "operands": {
+        "op_inc": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0000100517_000010051726000023:IX_IS:0039"
+        },
+        "dep_amort": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0000100517_000010051726000023:IX_IS:0018"
+        }
+      },
+      "result_unit": "USD",
+      "computed_decimal": "7652000000",
+      "claimed_display": "$7,652M",
+      "verification_status": "VERIFIED"
+    },
+    "m:10-K_0000100517_000010051726000023:m4": {
+      "metric_id": "m:10-K_0000100517_000010051726000023:m4",
+      "label": "Free Cash Flow",
+      "basis": "ANALYST_BRIDGE",
+      "formula_expr": "ocf - capex",
+      "operands": {
+        "ocf": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0000100517_000010051726000023:IX_CF:0042"
+        },
+        "capex": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0000100517_000010051726000023:IX_CF:0045"
+        }
+      },
+      "result_unit": "USD",
+      "computed_decimal": "2557000000",
+      "claimed_display": "$2,557M",
+      "verification_status": "VERIFIED"
+    },
+    "m:10-K_0000100517_000010051726000023:m5": {
+      "metric_id": "m:10-K_0000100517_000010051726000023:m5",
+      "label": "Operating Interest Coverage Ratio",
+      "basis": "ANALYST_BRIDGE",
+      "formula_expr": "op_inc / int_exp",
+      "operands": {
+        "op_inc": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0000100517_000010051726000023:IX_IS:0039"
+        },
+        "int_exp": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0000100517_000010051726000023:IX_IS:0042"
+        }
+      },
+      "result_unit": "RATIO",
+      "computed_decimal": "3.432629278951201747997086672",
+      "claimed_display": "3.43x",
+      "verification_status": "VERIFIED"
+    }
+  },
+  "redaction_records": [
+    {
+      "claim_id": "claim_1",
+      "retained_sentences": 1,
+      "redacted_sentences": 0,
+      "redacted_prose": "Contractual debt principal maturities in 2026 total [@c346] out of total contractual debt principal payments of [@c352] as detailed in Item 8 [@s35]."
+    },
+    {
+      "claim_id": "claim_2",
+      "retained_sentences": 1,
+      "redacted_sentences": 0,
+      "redacted_prose": "The contractual debt principal schedule reflects maturities of [@c347] in 2027, [@c348] in 2028, [@c349] in 2029, [@c350] in 2030, and [@c351] thereafter."
+    },
+    {
+      "claim_id": "claim_3",
+      "retained_sentences": 1,
+      "redacted_sentences": 0,
+      "redacted_prose": "Subsequent to year-end 2025, UAL issued senior notes in public offerings, including the 2031 Notes per [@s6] and the 2029 Notes per [@s8]."
+    },
+    {
+      "claim_id": "claim_4",
+      "retained_sentences": 1,
+      "redacted_sentences": 0,
+      "redacted_prose": "As of December 31, 2025, cash and cash equivalents stood at [@c2] and short-term investments were [@c4], providing combined liquid reserves of [@m1] per Item 7 [@s1]."
+    },
+    {
+      "claim_id": "claim_5",
+      "retained_sentences": 1,
+      "redacted_sentences": 0,
+      "redacted_prose": "The credit profile is supported by an undrawn revolving credit facility per Item 7 [@s2] and [@s43]."
+    },
+    {
+      "claim_id": "claim_6",
+      "retained_sentences": 1,
+      "redacted_sentences": 0,
+      "redacted_prose": "For fiscal year 2025, net cash provided by operating activities was [@c114], while capital expenditures totaled [@c117], yielding free cash flow of [@m4]."
+    },
+    {
+      "claim_id": "claim_7",
+      "retained_sentences": 1,
+      "redacted_sentences": 0,
+      "redacted_prose": "Total carrying financial obligations comprise current maturities of [@c36] and long-term liabilities of [@c44], leading to net debt of [@m2] after deducting cash and short-term investments."
+    },
+    {
+      "claim_id": "claim_8",
+      "retained_sentences": 1,
+      "redacted_sentences": 0,
+      "redacted_prose": "For 2025, GAAP operating income reached [@c207] and depreciation and amortization was [@c186], resulting in an operating EBITDA proxy of [@m3]."
+    },
+    {
+      "claim_id": "claim_9",
+      "retained_sentences": 1,
+      "redacted_sentences": 0,
+      "redacted_prose": "Nonoperating interest expense totaled [@c210] in 2025, generating an operating interest coverage ratio of [@m5]."
+    },
+    {
+      "claim_id": "claim_10",
+      "retained_sentences": 1,
+      "redacted_sentences": 0,
+      "redacted_prose": "Debt agreements require maintaining unrestricted liquidity at all times and a minimum senior secured collateral appraisal ratio per Note 10 [@s5] and [@s47]."
+    },
+    {
+      "claim_id": "claim_11",
+      "retained_sentences": 1,
+      "redacted_sentences": 0,
+      "redacted_prose": "On July 7, 2025, Mileage Plus Holdings redeemed its senior secured notes in full per Note 10 [@s3] and [@s46]."
+    },
+    {
+      "claim_id": "claim_12",
+      "retained_sentences": 1,
+      "redacted_sentences": 0,
+      "redacted_prose": "Off-balance sheet commitments and contingent obligations include letters of credit and surety bonds alongside airport fuel consortia loan guarantees per Item 7 [@s42]."
+    }
+  ]
+}

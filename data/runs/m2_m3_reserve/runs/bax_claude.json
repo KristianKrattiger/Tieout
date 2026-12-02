@@ -1,0 +1,744 @@
+{
+  "status": "ok",
+  "ticker": "BAX",
+  "cik": "0000010456",
+  "issuer_name": "BAXTER INTERNATIONAL INC",
+  "provider": "claude",
+  "model": "claude-haiku-4-5",
+  "rendered": {
+    "char_count": 51954,
+    "approx_tokens": 12988,
+    "track_a_tables": 3,
+    "track_b_tables": 13,
+    "cell_count": 463,
+    "span_count": 74,
+    "not_read_count": 3
+  },
+  "telemetry": {
+    "turn0_in_tokens": 18224,
+    "turn0_out_tokens": 4128,
+    "turn0_latency_ms": 37546,
+    "turn1_in_tokens": 5551,
+    "turn1_out_tokens": 617,
+    "turn1_latency_ms": 7589,
+    "total_in_tokens": 23775,
+    "total_out_tokens": 4745,
+    "total_latency_ms": 45135,
+    "est_cost_usd": 0.038
+  },
+  "metrics_summary": {
+    "turn0_claims_total": 14,
+    "turn0_passed": 10,
+    "turn0_pass_pct": 71.43,
+    "turn0_violations": {
+      "SMUGGLED_NUMBER": 7
+    },
+    "d_only_triggered": 3,
+    "repair_called": true,
+    "turn1_rescued": 3,
+    "turn1_rescue_pct": 100.0,
+    "final_claims_total": 14,
+    "final_admitted": 13,
+    "final_admitted_pct": 92.86,
+    "final_tiers": {
+      "DERIVED_AST": 6,
+      "DETERMINISTIC_EXACT": 7,
+      "UNVERIFIED_WITHHELD": 1
+    },
+    "conflict_flagged_count": 0,
+    "redaction_claim_retention_pct": 71.43,
+    "redaction_sentence_retention_pct": 84.62,
+    "redaction_total_sentences": 26,
+    "redaction_retained_sentences": 22,
+    "redaction_partially_redacted": 3,
+    "redaction_fully_redacted": 1,
+    "parse_warnings": []
+  },
+  "final_claims": [
+    {
+      "claim_id": "c1",
+      "module": "MATURITY_WALL",
+      "prose_template": "As of December 31, 2025, Baxter faces a near-term maturity cliff with minimal debt due within [@cell:c:10-K_0000010456_000162828026007733:IX_IS:0020] months at [@metric:m:10-K_0000010456_000162828026007733:m8], but material refinancing obligations emerge in 2027\u20132030. Specifically, [@metric:m:10-K_0000010456_000162828026007733:m9] matures in 2027, [@metric:m:10-K_0000010456_000162828026007733:m10] in 2028, [@metric:m:10-K_0000010456_000162828026007733:m11] in 2029, and [@metric:m:10-K_0000010456_000162828026007733:m12] in 2030, with [@metric:m:10-K_0000010456_000162828026007733:m13] due thereafter [@span:s:10-K_0000010456_000162828026007733:NOTE_DEBT:P0004] [@span:s:10-K_0000010456_000162828026007733:NOTE_DEBT:P0005] [@span:s:10-K_0000010456_000162828026007733:NOTE_DEBT:P0007]. The company successfully refinanced its 2026 notes and a portion of its 2027 notes through a December 2025 debt issuance, reducing near-term pressure [@span:s:10-K_0000010456_000162828026007733:NOTE_DEBT:P0004] [@span:s:10-K_0000010456_000162828026007733:NOTE_DEBT:P0005].",
+      "cited_cell_ids": [
+        "c:10-K_0000010456_000162828026007733:IX_IS:0020"
+      ],
+      "cited_span_ids": [
+        "s:10-K_0000010456_000162828026007733:NOTE_DEBT:P0004",
+        "s:10-K_0000010456_000162828026007733:NOTE_DEBT:P0005",
+        "s:10-K_0000010456_000162828026007733:NOTE_DEBT:P0007"
+      ],
+      "cited_metric_ids": [
+        "m:10-K_0000010456_000162828026007733:m8",
+        "m:10-K_0000010456_000162828026007733:m9",
+        "m:10-K_0000010456_000162828026007733:m10",
+        "m:10-K_0000010456_000162828026007733:m11",
+        "m:10-K_0000010456_000162828026007733:m12",
+        "m:10-K_0000010456_000162828026007733:m13"
+      ],
+      "trust_tier": "DERIVED_AST",
+      "conflicts": [],
+      "repair_traces": [
+        {
+          "trace_id": "rt:c1:t0:01",
+          "turn_index": 0,
+          "target_claim_id": "c1",
+          "violation_code": "SMUGGLED_NUMBER",
+          "offending_fragment": "12 months",
+          "deterministic_hint": "Unbound numeric literal '12 months' detected in prose. Replace it with a bound ledger handle from candidate_refs: [@c206].",
+          "candidate_refs": [
+            "c206"
+          ],
+          "repair_triggered": true,
+          "post_repair_outcome": "RESOLVED"
+        }
+      ]
+    },
+    {
+      "claim_id": "c2",
+      "module": "MATURITY_WALL",
+      "prose_template": "The company's term loan facility was amended and restated in June 2025 and subsequently terminated in December 2025 following repayment of the outstanding balance [@span:s:10-K_0000010456_000162828026007733:NOTE_DEBT:P0003] [@span:s:10-K_0000010456_000162828026007733:NOTE_DEBT:P0009]. A bridge facility of $1.83 billion, drawn in late 2024 to refinance maturing obligations, was repaid in full in January 2025 using proceeds from the Kidney Care business sale [@span:s:10-K_0000010456_000162828026007733:ITEM7_LIQUIDITY:P0016] [@span:s:10-K_0000010456_000162828026007733:NOTE_DEBT:P0012].",
+      "cited_cell_ids": [],
+      "cited_span_ids": [
+        "s:10-K_0000010456_000162828026007733:ITEM7_LIQUIDITY:P0016",
+        "s:10-K_0000010456_000162828026007733:NOTE_DEBT:P0003",
+        "s:10-K_0000010456_000162828026007733:NOTE_DEBT:P0009",
+        "s:10-K_0000010456_000162828026007733:NOTE_DEBT:P0012"
+      ],
+      "cited_metric_ids": [],
+      "trust_tier": "DETERMINISTIC_EXACT",
+      "conflicts": [],
+      "repair_traces": []
+    },
+    {
+      "claim_id": "c3",
+      "module": "LIQUIDITY_RUNWAY",
+      "prose_template": "Baxter maintains unrestricted cash and cash equivalents of [@metric:m:10-K_0000010456_000162828026007733:m6] as of December 31, 2025, down from [@cell:c:10-K_0000010456_000162828026007733:IX_BS:0002] in 2024, reflecting significant debt repayment activity [@span:s:10-K_0000010456_000162828026007733:ITEM7_LIQUIDITY:P0021]. Operating cash flow from continuing operations was [@cell:c:10-K_0000010456_000162828026007733:T019:R02:C03] in 2025, compared to [@cell:c:10-K_0000010456_000162828026007733:T019:R02:C05] in 2024, providing a solid foundation for near-term obligations [@span:s:10-K_0000010456_000162828026007733:ITEM7_LIQUIDITY:P0003] [@span:s:10-K_0000010456_000162828026007733:ITEM7_LIQUIDITY:P0004].",
+      "cited_cell_ids": [
+        "c:10-K_0000010456_000162828026007733:IX_BS:0003",
+        "c:10-K_0000010456_000162828026007733:IX_BS:0002",
+        "c:10-K_0000010456_000162828026007733:T019:R02:C03",
+        "c:10-K_0000010456_000162828026007733:T019:R02:C05"
+      ],
+      "cited_span_ids": [
+        "s:10-K_0000010456_000162828026007733:ITEM7_LIQUIDITY:P0003",
+        "s:10-K_0000010456_000162828026007733:ITEM7_LIQUIDITY:P0004",
+        "s:10-K_0000010456_000162828026007733:ITEM7_LIQUIDITY:P0021"
+      ],
+      "cited_metric_ids": [
+        "m:10-K_0000010456_000162828026007733:m6"
+      ],
+      "trust_tier": "DERIVED_AST",
+      "conflicts": [],
+      "repair_traces": []
+    },
+    {
+      "claim_id": "c4",
+      "module": "LIQUIDITY_RUNWAY",
+      "prose_template": "Free cash flow (operating cash flow less capital expenditures) totaled [@metric:m:10-K_0000010456_000162828026007733:m4] in 2025, with capital expenditures of [@cell:c:10-K_0000010456_000162828026007733:IX_CF:0066] against operating cash flow from continuing operations of [@cell:c:10-K_0000010456_000162828026007733:T019:R02:C03]. The company's Multicurrency Revolver, which matures in 2030, has a maximum capacity of $2.20 billion with no borrowings outstanding as of December 31, 2025, and approximately $1.79 billion of available capacity after covenant headroom [@span:s:10-K_0000010456_000162828026007733:ITEM7_LIQUIDITY:P0015] [@span:s:10-K_0000010456_000162828026007733:ITEM7_LIQUIDITY:P0017] [@span:s:10-K_0000010456_000162828026007733:NOTE_DEBT:P0010].",
+      "cited_cell_ids": [
+        "c:10-K_0000010456_000162828026007733:IX_CF:0066",
+        "c:10-K_0000010456_000162828026007733:T019:R02:C03"
+      ],
+      "cited_span_ids": [
+        "s:10-K_0000010456_000162828026007733:ITEM7_LIQUIDITY:P0015",
+        "s:10-K_0000010456_000162828026007733:ITEM7_LIQUIDITY:P0017",
+        "s:10-K_0000010456_000162828026007733:NOTE_DEBT:P0010"
+      ],
+      "cited_metric_ids": [
+        "m:10-K_0000010456_000162828026007733:m4"
+      ],
+      "trust_tier": "DERIVED_AST",
+      "conflicts": [],
+      "repair_traces": []
+    },
+    {
+      "claim_id": "c5",
+      "module": "LIQUIDITY_RUNWAY",
+      "prose_template": "The company's commercial paper program had no outstanding borrowings as of December 31, 2025, compared to $300 million outstanding at December 31, 2024, which was repaid in the first quarter of 2025 [@span:s:10-K_0000010456_000162828026007733:ITEM7_LIQUIDITY:P0018] [@span:s:10-K_0000010456_000162828026007733:NOTE_DEBT:P0015]. Commercial paper arrangements require maintenance of undrawn revolver capacity equal to outstanding commercial paper borrowings, providing a backstop liquidity mechanism [@span:s:10-K_0000010456_000162828026007733:ITEM7_LIQUIDITY:P0018].",
+      "cited_cell_ids": [],
+      "cited_span_ids": [
+        "s:10-K_0000010456_000162828026007733:ITEM7_LIQUIDITY:P0018",
+        "s:10-K_0000010456_000162828026007733:NOTE_DEBT:P0015"
+      ],
+      "cited_metric_ids": [],
+      "trust_tier": "DETERMINISTIC_EXACT",
+      "conflicts": [],
+      "repair_traces": []
+    },
+    {
+      "claim_id": "c6",
+      "module": "LEVERAGE_COVERAGE",
+      "prose_template": "Total debt and finance lease obligations stood at [@metric:m:10-K_0000010456_000162828026007733:m2] as of December 31, 2025, down from [@cell:c:10-K_0000010456_000162828026007733:T047:R24:C07] in 2024, reflecting [@cell:c:10-K_0000010456_000162828026007733:IX_CF:0093] in debt repayments during 2025, primarily funded by net after-tax proceeds of approximately [@cell:c:10-K_0000010456_000162828026007733:IX_CF:0081] from the Kidney Care business sale and $2.00 billion in new debt issuances [@span:s:10-K_0000010456_000162828026007733:ITEM7_LIQUIDITY:P0008] [@span:s:10-K_0000010456_000162828026007733:ITEM7_LIQUIDITY:P0021] [@span:s:10-K_0000010456_000162828026007733:ITEM7_LIQUIDITY:P0022].",
+      "cited_cell_ids": [
+        "c:10-K_0000010456_000162828026007733:IX_CF:0093",
+        "c:10-K_0000010456_000162828026007733:IX_CF:0081",
+        "c:10-K_0000010456_000162828026007733:T047:R24:C07"
+      ],
+      "cited_span_ids": [
+        "s:10-K_0000010456_000162828026007733:ITEM7_LIQUIDITY:P0008",
+        "s:10-K_0000010456_000162828026007733:ITEM7_LIQUIDITY:P0021",
+        "s:10-K_0000010456_000162828026007733:ITEM7_LIQUIDITY:P0022"
+      ],
+      "cited_metric_ids": [
+        "m:10-K_0000010456_000162828026007733:m2"
+      ],
+      "trust_tier": "DERIVED_AST",
+      "conflicts": [],
+      "repair_traces": [
+        {
+          "trace_id": "rt:c6:t0:01",
+          "turn_index": 0,
+          "target_claim_id": "c6",
+          "violation_code": "SMUGGLED_NUMBER",
+          "offending_fragment": "$5.49 billion",
+          "deterministic_hint": "Unbound numeric literal '$5.49 billion' detected in prose. Replace it with a bound ledger handle from candidate_refs: [@c162].",
+          "candidate_refs": [
+            "c162"
+          ],
+          "repair_triggered": true,
+          "post_repair_outcome": "RESOLVED"
+        },
+        {
+          "trace_id": "rt:c6:t0:02",
+          "turn_index": 0,
+          "target_claim_id": "c6",
+          "violation_code": "SMUGGLED_NUMBER",
+          "offending_fragment": "$3.3 billion",
+          "deterministic_hint": "Unbound numeric literal '$3.3 billion' detected in prose. Replace it with a bound ledger handle from candidate_refs: [@c150].",
+          "candidate_refs": [
+            "c150"
+          ],
+          "repair_triggered": true,
+          "post_repair_outcome": "RESOLVED"
+        }
+      ]
+    },
+    {
+      "claim_id": "c7",
+      "module": "LEVERAGE_COVERAGE",
+      "prose_template": "Net debt (total debt less unrestricted cash) was [@metric:m:10-K_0000010456_000162828026007733:m1] as of December 31, 2025. Operating income from continuing operations was negative at [@cell:c:10-K_0000010456_000162828026007733:IX_IS:0024] for 2025, reflecting goodwill impairments of [@cell:c:10-K_0000010456_000162828026007733:IX_IS:0018] and other operating expenses, making traditional leverage multiples not meaningful in the current period [@span:s:10-K_0000010456_000162828026007733:ITEM7_LIQUIDITY:P0004].",
+      "cited_cell_ids": [
+        "c:10-K_0000010456_000162828026007733:IX_IS:0024",
+        "c:10-K_0000010456_000162828026007733:IX_IS:0018"
+      ],
+      "cited_span_ids": [
+        "s:10-K_0000010456_000162828026007733:ITEM7_LIQUIDITY:P0004"
+      ],
+      "cited_metric_ids": [
+        "m:10-K_0000010456_000162828026007733:m1"
+      ],
+      "trust_tier": "DERIVED_AST",
+      "conflicts": [],
+      "repair_traces": []
+    },
+    {
+      "claim_id": "c8",
+      "module": "LEVERAGE_COVERAGE",
+      "prose_template": "Interest expense, net, was [@cell:c:10-K_0000010456_000162828026007733:IX_IS:0027] in 2025, compared to [@cell:c:10-K_0000010456_000162828026007733:IX_IS:0026] in 2024, reflecting lower debt balances and refinancing activity. The company's weighted-average interest rate on outstanding debt reflects a mix of fixed-rate notes ranging from 1.3% to 7.65%, with effective rates on recent issuances in the 4.45% to 5.65% range [@span:s:10-K_0000010456_000162828026007733:NOTE_DEBT:P0005].",
+      "cited_cell_ids": [
+        "c:10-K_0000010456_000162828026007733:IX_IS:0027",
+        "c:10-K_0000010456_000162828026007733:IX_IS:0026"
+      ],
+      "cited_span_ids": [
+        "s:10-K_0000010456_000162828026007733:NOTE_DEBT:P0005"
+      ],
+      "cited_metric_ids": [],
+      "trust_tier": "UNVERIFIED_WITHHELD",
+      "conflicts": [],
+      "repair_traces": [
+        {
+          "trace_id": "rt:c8:t0:01",
+          "turn_index": 0,
+          "target_claim_id": "c8",
+          "violation_code": "SMUGGLED_NUMBER",
+          "offending_fragment": "1.3%",
+          "deterministic_hint": null,
+          "candidate_refs": [],
+          "repair_triggered": false,
+          "post_repair_outcome": "WITHHELD"
+        },
+        {
+          "trace_id": "rt:c8:t0:02",
+          "turn_index": 0,
+          "target_claim_id": "c8",
+          "violation_code": "SMUGGLED_NUMBER",
+          "offending_fragment": "7.65%",
+          "deterministic_hint": null,
+          "candidate_refs": [],
+          "repair_triggered": false,
+          "post_repair_outcome": "WITHHELD"
+        }
+      ]
+    },
+    {
+      "claim_id": "c9",
+      "module": "COVENANT_TRAPS",
+      "prose_template": "The Multicurrency Revolver contains a maximum net leverage ratio covenant, which was increased for the four fiscal quarters ending December 31, 2025, March 31, 2026, June 30, 2026, and September 30, 2026 pursuant to a November 2025 amendment [@span:s:10-K_0000010456_000162828026007733:ITEM7_LIQUIDITY:P0015] [@span:s:10-K_0000010456_000162828026007733:NOTE_DEBT:P0010]. As of December 31, 2025, the company was in compliance with all financial covenants in the Multicurrency Revolver [@span:s:10-K_0000010456_000162828026007733:ITEM7_LIQUIDITY:P0017] [@span:s:10-K_0000010456_000162828026007733:NOTE_DEBT:P0014].",
+      "cited_cell_ids": [],
+      "cited_span_ids": [
+        "s:10-K_0000010456_000162828026007733:ITEM7_LIQUIDITY:P0015",
+        "s:10-K_0000010456_000162828026007733:ITEM7_LIQUIDITY:P0017",
+        "s:10-K_0000010456_000162828026007733:NOTE_DEBT:P0010",
+        "s:10-K_0000010456_000162828026007733:NOTE_DEBT:P0014"
+      ],
+      "cited_metric_ids": [],
+      "trust_tier": "DETERMINISTIC_EXACT",
+      "conflicts": [],
+      "repair_traces": []
+    },
+    {
+      "claim_id": "c10",
+      "module": "COVENANT_TRAPS",
+      "prose_template": "The indentures governing the December 2025 debt issuances contain various covenants, including limitations on the company's ability and the ability of certain subsidiaries to create, incur, assume or guarantee secured debt and restrictions on mergers, consolidations, and sales or transfers of substantially all properties and assets [@span:s:10-K_0000010456_000162828026007733:NOTE_DEBT:P0006]. The company recognized a net pre-tax gain of $16 million from early extinguishment of debt in 2025 [@span:s:10-K_0000010456_000162828026007733:NOTE_DEBT:P0007].",
+      "cited_cell_ids": [],
+      "cited_span_ids": [
+        "s:10-K_0000010456_000162828026007733:NOTE_DEBT:P0006",
+        "s:10-K_0000010456_000162828026007733:NOTE_DEBT:P0007"
+      ],
+      "cited_metric_ids": [],
+      "trust_tier": "DETERMINISTIC_EXACT",
+      "conflicts": [],
+      "repair_traces": []
+    },
+    {
+      "claim_id": "c11",
+      "module": "COVENANT_TRAPS",
+      "prose_template": "Operating and finance lease obligations total [@metric:m:10-K_0000010456_000162828026007733:m14] as of December 31, 2025, with operating lease right-of-use assets of [@cell:c:10-K_0000010456_000162828026007733:IX_BS:0021] and operating lease liabilities of [@cell:c:10-K_0000010456_000162828026007733:IX_BS:0043]. Finance lease obligations consist of current maturities of [@cell:c:10-K_0000010456_000162828026007733:T052:R14:C03] and long-term obligations of [@cell:c:10-K_0000010456_000162828026007733:T052:R15:C03], with a weighted-average remaining lease term of [@cell:c:10-K_0000010456_000162828026007733:T053:R03:C03] for operating leases and [@cell:c:10-K_0000010456_000162828026007733:T053:R04:C03] for finance leases [@span:s:10-K_0000010456_000162828026007733:NOTE_LEASES:P0001] [@span:s:10-K_0000010456_000162828026007733:NOTE_LEASES:P0007].",
+      "cited_cell_ids": [
+        "c:10-K_0000010456_000162828026007733:IX_BS:0021",
+        "c:10-K_0000010456_000162828026007733:IX_BS:0043",
+        "c:10-K_0000010456_000162828026007733:T052:R14:C03",
+        "c:10-K_0000010456_000162828026007733:T052:R15:C03",
+        "c:10-K_0000010456_000162828026007733:T053:R03:C03",
+        "c:10-K_0000010456_000162828026007733:T053:R04:C03"
+      ],
+      "cited_span_ids": [
+        "s:10-K_0000010456_000162828026007733:NOTE_LEASES:P0001",
+        "s:10-K_0000010456_000162828026007733:NOTE_LEASES:P0007"
+      ],
+      "cited_metric_ids": [
+        "m:10-K_0000010456_000162828026007733:m14"
+      ],
+      "trust_tier": "DERIVED_AST",
+      "conflicts": [],
+      "repair_traces": [
+        {
+          "trace_id": "rt:c11:t0:01",
+          "turn_index": 0,
+          "target_claim_id": "c11",
+          "violation_code": "SMUGGLED_NUMBER",
+          "offending_fragment": "5 years",
+          "deterministic_hint": "Unbound numeric literal '5 years' detected in prose. Replace it with a bound ledger handle from candidate_refs: [@c404].",
+          "candidate_refs": [
+            "c404"
+          ],
+          "repair_triggered": true,
+          "post_repair_outcome": "RESOLVED"
+        },
+        {
+          "trace_id": "rt:c11:t0:02",
+          "turn_index": 0,
+          "target_claim_id": "c11",
+          "violation_code": "SMUGGLED_NUMBER",
+          "offending_fragment": "7 years",
+          "deterministic_hint": "Unbound numeric literal '7 years' detected in prose. Replace it with a bound ledger handle from candidate_refs: [@c406].",
+          "candidate_refs": [
+            "c406"
+          ],
+          "repair_triggered": true,
+          "post_repair_outcome": "RESOLVED"
+        }
+      ]
+    },
+    {
+      "claim_id": "c12",
+      "module": "COVENANT_TRAPS",
+      "prose_template": "The company's credit ratings were revised downward in the fourth quarter of 2025: Standard & Poor's downgraded senior debt from BBB to BBB- and revised the outlook from Negative to Stable, while Moody's downgraded senior debt from Baa2 to Baa3 and revised the outlook from Negative to Stable [@span:s:10-K_0000010456_000162828026007733:ITEM7_LIQUIDITY:P0024]. These downgrades may affect the company's ability to access capital markets on favorable terms and could trigger rating-based interest rate adjustments on certain debt instruments [@span:s:10-K_0000010456_000162828026007733:NOTE_DEBT:P0005].",
+      "cited_cell_ids": [],
+      "cited_span_ids": [
+        "s:10-K_0000010456_000162828026007733:ITEM7_LIQUIDITY:P0024",
+        "s:10-K_0000010456_000162828026007733:NOTE_DEBT:P0005"
+      ],
+      "cited_metric_ids": [],
+      "trust_tier": "DETERMINISTIC_EXACT",
+      "conflicts": [],
+      "repair_traces": []
+    },
+    {
+      "claim_id": "c13",
+      "module": "COVENANT_TRAPS",
+      "prose_template": "The company maintains other credit arrangements totaling approximately $385 million as of December 31, 2025, with no amounts outstanding [@span:s:10-K_0000010456_000162828026007733:NOTE_DEBT:P0013]. Pension plan liabilities included in other non-current liabilities were $513 million as of December 31, 2025, with no required funding obligation in 2026 for principal U.S. plans, though discretionary contributions of at least $10 million to the Puerto Rico plan and $5 million to foreign plans are expected [@span:s:10-K_0000010456_000162828026007733:ITEM7_LIQUIDITY:P0029] [@span:s:10-K_0000010456_000162828026007733:ITEM7_LIQUIDITY:P0030].",
+      "cited_cell_ids": [],
+      "cited_span_ids": [
+        "s:10-K_0000010456_000162828026007733:ITEM7_LIQUIDITY:P0029",
+        "s:10-K_0000010456_000162828026007733:ITEM7_LIQUIDITY:P0030",
+        "s:10-K_0000010456_000162828026007733:NOTE_DEBT:P0013"
+      ],
+      "cited_metric_ids": [],
+      "trust_tier": "DETERMINISTIC_EXACT",
+      "conflicts": [],
+      "repair_traces": []
+    },
+    {
+      "claim_id": "c14",
+      "module": "COVENANT_TRAPS",
+      "prose_template": "The company's ability to generate cash flows, issue debt, or enter into financing arrangements could be adversely affected by material declines in product demand, deterioration in customer or supplier solvency, further credit rating downgrades, or unfavorable changes in key financial ratios [@span:s:10-K_0000010456_000162828026007733:ITEM7_LIQUIDITY:P0023]. However, management believes the company has sufficient financial flexibility to issue additional debt and attract long-term capital to support growth objectives and reduce debt levels [@span:s:10-K_0000010456_000162828026007733:ITEM7_LIQUIDITY:P0023].",
+      "cited_cell_ids": [],
+      "cited_span_ids": [
+        "s:10-K_0000010456_000162828026007733:ITEM7_LIQUIDITY:P0023"
+      ],
+      "cited_metric_ids": [],
+      "trust_tier": "DETERMINISTIC_EXACT",
+      "conflicts": [],
+      "repair_traces": []
+    }
+  ],
+  "final_metrics": {
+    "m:10-K_0000010456_000162828026007733:m1": {
+      "metric_id": "m:10-K_0000010456_000162828026007733:m1",
+      "label": "Net Debt (2025)",
+      "basis": "GAAP",
+      "formula_expr": "total_debt - cash",
+      "operands": {
+        "total_debt": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0000010456_000162828026007733:T047:R24:C05"
+        },
+        "cash": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0000010456_000162828026007733:IX_BS:0003"
+        }
+      },
+      "result_unit": "USD",
+      "computed_decimal": "7510000000",
+      "claimed_display": "$7,510M",
+      "verification_status": "VERIFIED"
+    },
+    "m:10-K_0000010456_000162828026007733:m10": {
+      "metric_id": "m:10-K_0000010456_000162828026007733:m10",
+      "label": "Debt Maturing 2028 (2025)",
+      "basis": "GAAP",
+      "formula_expr": "debt_2028",
+      "operands": {
+        "debt_2028": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0000010456_000162828026007733:T048:R04:C03"
+        }
+      },
+      "result_unit": "USD",
+      "computed_decimal": "1342000000",
+      "claimed_display": "$1,342M",
+      "verification_status": "VERIFIED"
+    },
+    "m:10-K_0000010456_000162828026007733:m11": {
+      "metric_id": "m:10-K_0000010456_000162828026007733:m11",
+      "label": "Debt Maturing 2029 (2025)",
+      "basis": "GAAP",
+      "formula_expr": "debt_2029",
+      "operands": {
+        "debt_2029": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0000010456_000162828026007733:T048:R05:C03"
+        }
+      },
+      "result_unit": "USD",
+      "computed_decimal": "1180000000",
+      "claimed_display": "$1,180M",
+      "verification_status": "VERIFIED"
+    },
+    "m:10-K_0000010456_000162828026007733:m12": {
+      "metric_id": "m:10-K_0000010456_000162828026007733:m12",
+      "label": "Debt Maturing 2030 (2025)",
+      "basis": "GAAP",
+      "formula_expr": "debt_2030",
+      "operands": {
+        "debt_2030": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0000010456_000162828026007733:T048:R06:C03"
+        }
+      },
+      "result_unit": "USD",
+      "computed_decimal": "1200000000",
+      "claimed_display": "$1,200M",
+      "verification_status": "VERIFIED"
+    },
+    "m:10-K_0000010456_000162828026007733:m13": {
+      "metric_id": "m:10-K_0000010456_000162828026007733:m13",
+      "label": "Debt Maturing Thereafter (2025)",
+      "basis": "GAAP",
+      "formula_expr": "debt_thereafter",
+      "operands": {
+        "debt_thereafter": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0000010456_000162828026007733:T048:R07:C03"
+        }
+      },
+      "result_unit": "USD",
+      "computed_decimal": "4931000000",
+      "claimed_display": "$4,931M",
+      "verification_status": "VERIFIED"
+    },
+    "m:10-K_0000010456_000162828026007733:m14": {
+      "metric_id": "m:10-K_0000010456_000162828026007733:m14",
+      "label": "Total Operating & Finance Lease Obligations (2025)",
+      "basis": "GAAP",
+      "formula_expr": "op_lease_liab + fin_lease_liab",
+      "operands": {
+        "op_lease_liab": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0000010456_000162828026007733:IX_BS:0043"
+        },
+        "fin_lease_liab": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0000010456_000162828026007733:T052:R16:C03"
+        }
+      },
+      "result_unit": "USD",
+      "computed_decimal": "246000000",
+      "claimed_display": "$246M",
+      "verification_status": "VERIFIED"
+    },
+    "m:10-K_0000010456_000162828026007733:m2": {
+      "metric_id": "m:10-K_0000010456_000162828026007733:m2",
+      "label": "Total Debt Including Finance Leases (2025)",
+      "basis": "GAAP",
+      "formula_expr": "st_debt + current_lt_debt + lt_debt",
+      "operands": {
+        "st_debt": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0000010456_000162828026007733:IX_BS:0029"
+        },
+        "current_lt_debt": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0000010456_000162828026007733:IX_BS:0031"
+        },
+        "lt_debt": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0000010456_000162828026007733:IX_BS:0041"
+        }
+      },
+      "result_unit": "USD",
+      "computed_decimal": "9476000000",
+      "claimed_display": "$9,476M",
+      "verification_status": "VERIFIED"
+    },
+    "m:10-K_0000010456_000162828026007733:m3": {
+      "metric_id": "m:10-K_0000010456_000162828026007733:m3",
+      "label": "Gross Leverage Ratio (2025)",
+      "basis": "ANALYST_BRIDGE",
+      "formula_expr": "total_debt / ebitda_proxy",
+      "operands": {
+        "total_debt": {
+          "ref_type": "METRIC",
+          "ref_id": "m:10-K_0000010456_000162828026007733:m2"
+        },
+        "ebitda_proxy": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0000010456_000162828026007733:IX_IS:0024"
+        }
+      },
+      "result_unit": "RATIO",
+      "computed_decimal": "-30.76623376623376623376623377",
+      "claimed_display": "Not calculable (negative operating income)",
+      "verification_status": "MATH_MISMATCH"
+    },
+    "m:10-K_0000010456_000162828026007733:m4": {
+      "metric_id": "m:10-K_0000010456_000162828026007733:m4",
+      "label": "Operating Cash Flow Less Capex (2025)",
+      "basis": "GAAP",
+      "formula_expr": "ocf_cont - capex",
+      "operands": {
+        "ocf_cont": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0000010456_000162828026007733:T019:R02:C03"
+        },
+        "capex": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0000010456_000162828026007733:IX_CF:0066"
+        }
+      },
+      "result_unit": "USD",
+      "computed_decimal": "438000000",
+      "claimed_display": "$438M",
+      "verification_status": "VERIFIED"
+    },
+    "m:10-K_0000010456_000162828026007733:m5": {
+      "metric_id": "m:10-K_0000010456_000162828026007733:m5",
+      "label": "Current Ratio (2025)",
+      "basis": "GAAP",
+      "formula_expr": "current_assets / current_liabilities",
+      "operands": {
+        "current_assets": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0000010456_000162828026007733:IX_BS:0013"
+        },
+        "current_liabilities": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0000010456_000162828026007733:IX_BS:0039"
+        }
+      },
+      "result_unit": "RATIO",
+      "computed_decimal": "2.313804713804713804713804714",
+      "claimed_display": "2.31x",
+      "verification_status": "VERIFIED"
+    },
+    "m:10-K_0000010456_000162828026007733:m6": {
+      "metric_id": "m:10-K_0000010456_000162828026007733:m6",
+      "label": "Unrestricted Cash & Equivalents (2025)",
+      "basis": "GAAP",
+      "formula_expr": "cash",
+      "operands": {
+        "cash": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0000010456_000162828026007733:IX_BS:0003"
+        }
+      },
+      "result_unit": "USD",
+      "computed_decimal": "1966000000",
+      "claimed_display": "$1,966M",
+      "verification_status": "VERIFIED"
+    },
+    "m:10-K_0000010456_000162828026007733:m7": {
+      "metric_id": "m:10-K_0000010456_000162828026007733:m7",
+      "label": "Revolver Availability (2025)",
+      "basis": "NON_GAAP_MANAGEMENT",
+      "formula_expr": "revolver_capacity - revolver_drawn",
+      "operands": {
+        "revolver_capacity": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0000010456_000162828026007733:T021:R06:C03"
+        },
+        "revolver_drawn": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0000010456_000162828026007733:T021:R02:C05"
+        }
+      },
+      "result_unit": "USD",
+      "computed_decimal": "12964000000",
+      "claimed_display": "$2,200M available; ~$1,790M usable after covenant headroom",
+      "verification_status": "MATH_MISMATCH"
+    },
+    "m:10-K_0000010456_000162828026007733:m8": {
+      "metric_id": "m:10-K_0000010456_000162828026007733:m8",
+      "label": "Debt Maturing Within 12 Months (2025)",
+      "basis": "GAAP",
+      "formula_expr": "st_debt + current_lt_debt",
+      "operands": {
+        "st_debt": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0000010456_000162828026007733:IX_BS:0029"
+        },
+        "current_lt_debt": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0000010456_000162828026007733:IX_BS:0031"
+        }
+      },
+      "result_unit": "USD",
+      "computed_decimal": "3000000",
+      "claimed_display": "$3M",
+      "verification_status": "VERIFIED"
+    },
+    "m:10-K_0000010456_000162828026007733:m9": {
+      "metric_id": "m:10-K_0000010456_000162828026007733:m9",
+      "label": "Debt Maturing 2027 (2025)",
+      "basis": "GAAP",
+      "formula_expr": "debt_2027",
+      "operands": {
+        "debt_2027": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0000010456_000162828026007733:T048:R03:C03"
+        }
+      },
+      "result_unit": "USD",
+      "computed_decimal": "841000000",
+      "claimed_display": "$841M",
+      "verification_status": "VERIFIED"
+    }
+  },
+  "redaction_records": [
+    {
+      "claim_id": "c1",
+      "retained_sentences": 1,
+      "redacted_sentences": 1,
+      "redacted_prose": "[REDACTED] The company successfully refinanced its 2026 notes and a portion of its 2027 notes through a December 2025 debt issuance, reducing near-term pressure [@s51] [@s52]"
+    },
+    {
+      "claim_id": "c2",
+      "retained_sentences": 2,
+      "redacted_sentences": 0,
+      "redacted_prose": "The company's term loan facility was amended and restated in June 2025 and subsequently terminated in December 2025 following repayment of the outstanding balance [@s50] [@s56]. A bridge facility of $1.83 billion, drawn in late 2024 to refinance maturing obligations, was repaid in full in January 2025 using proceeds from the Kidney Care business sale [@s16] [@s59]."
+    },
+    {
+      "claim_id": "c3",
+      "retained_sentences": 2,
+      "redacted_sentences": 0,
+      "redacted_prose": "Baxter maintains unrestricted cash and cash equivalents of [@m6] as of December 31, 2025, down from [@c2] in 2024, reflecting significant debt repayment activity [@s21]. Operating cash flow from continuing operations was [@c265] in 2025, compared to [@c266] in 2024, providing a solid foundation for near-term obligations [@s3] [@s4]."
+    },
+    {
+      "claim_id": "c4",
+      "retained_sentences": 2,
+      "redacted_sentences": 0,
+      "redacted_prose": "Free cash flow (operating cash flow less capital expenditures) totaled [@m4] in 2025, with capital expenditures of [@c135] against operating cash flow from continuing operations of [@c265]. The company's Multicurrency Revolver, which matures in 2030, has a maximum capacity of $2.20 billion with no borrowings outstanding as of December 31, 2025, and approximately $1.79 billion of available capacity after covenant headroom [@s15] [@s17] [@s57]."
+    },
+    {
+      "claim_id": "c5",
+      "retained_sentences": 2,
+      "redacted_sentences": 0,
+      "redacted_prose": "The company's commercial paper program had no outstanding borrowings as of December 31, 2025, compared to $300 million outstanding at December 31, 2024, which was repaid in the first quarter of 2025 [@s18] [@s62]. Commercial paper arrangements require maintenance of undrawn revolver capacity equal to outstanding commercial paper borrowings, providing a backstop liquidity mechanism [@s18]."
+    },
+    {
+      "claim_id": "c6",
+      "retained_sentences": 0,
+      "redacted_sentences": 1,
+      "redacted_prose": "[REDACTED]"
+    },
+    {
+      "claim_id": "c7",
+      "retained_sentences": 1,
+      "redacted_sentences": 0,
+      "redacted_prose": "Net debt (total debt less unrestricted cash) was [@m1] as of December 31, 2025. Operating income from continuing operations was negative at [@c210] for 2025, reflecting goodwill impairments of [@c204] and other operating expenses, making traditional leverage multiples not meaningful in the current period [@s4]."
+    },
+    {
+      "claim_id": "c8",
+      "retained_sentences": 1,
+      "redacted_sentences": 1,
+      "redacted_prose": "Interest expense, net, was [@c213] in 2025, compared to [@c212] in 2024, reflecting lower debt balances and refinancing activity [REDACTED]"
+    },
+    {
+      "claim_id": "c9",
+      "retained_sentences": 2,
+      "redacted_sentences": 0,
+      "redacted_prose": "The Multicurrency Revolver contains a maximum net leverage ratio covenant, which was increased for the four fiscal quarters ending December 31, 2025, March 31, 2026, June 30, 2026, and September 30, 2026 pursuant to a November 2025 amendment [@s15] [@s57]. As of December 31, 2025, the company was in compliance with all financial covenants in the Multicurrency Revolver [@s17] [@s61]."
+    },
+    {
+      "claim_id": "c10",
+      "retained_sentences": 2,
+      "redacted_sentences": 0,
+      "redacted_prose": "The indentures governing the December 2025 debt issuances contain various covenants, including limitations on the company's ability and the ability of certain subsidiaries to create, incur, assume or guarantee secured debt and restrictions on mergers, consolidations, and sales or transfers of substantially all properties and assets [@s53]. The company recognized a net pre-tax gain of $16 million from early extinguishment of debt in 2025 [@s54]."
+    },
+    {
+      "claim_id": "c11",
+      "retained_sentences": 1,
+      "redacted_sentences": 1,
+      "redacted_prose": "Operating and finance lease obligations total [@m14] as of December 31, 2025, with operating lease right-of-use assets of [@c21] and operating lease liabilities of [@c43] [REDACTED]"
+    },
+    {
+      "claim_id": "c12",
+      "retained_sentences": 2,
+      "redacted_sentences": 0,
+      "redacted_prose": "The company's credit ratings were revised downward in the fourth quarter of 2025: Standard & Poor's downgraded senior debt from BBB to BBB- and revised the outlook from Negative to Stable, while Moody's downgraded senior debt from Baa2 to Baa3 and revised the outlook from Negative to Stable [@s24]. These downgrades may affect the company's ability to access capital markets on favorable terms and could trigger rating-based interest rate adjustments on certain debt instruments [@s52]."
+    },
+    {
+      "claim_id": "c13",
+      "retained_sentences": 2,
+      "redacted_sentences": 0,
+      "redacted_prose": "The company maintains other credit arrangements totaling approximately $385 million as of December 31, 2025, with no amounts outstanding [@s60]. Pension plan liabilities included in other non-current liabilities were $513 million as of December 31, 2025, with no required funding obligation in 2026 for principal U.S. plans, though discretionary contributions of at least $10 million to the Puerto Rico plan and $5 million to foreign plans are expected [@s29] [@s30]."
+    },
+    {
+      "claim_id": "c14",
+      "retained_sentences": 2,
+      "redacted_sentences": 0,
+      "redacted_prose": "The company's ability to generate cash flows, issue debt, or enter into financing arrangements could be adversely affected by material declines in product demand, deterioration in customer or supplier solvency, further credit rating downgrades, or unfavorable changes in key financial ratios [@s23]. However, management believes the company has sufficient financial flexibility to issue additional debt and attract long-term capital to support growth objectives and reduce debt levels [@s23]."
+    }
+  ]
+}

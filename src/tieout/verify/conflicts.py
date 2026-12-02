@@ -259,56 +259,71 @@ def _find_footnote_face_debt(
     return best, best.scaled_value
 
 
+_CASH_FLOW_EXCLUDE_KWS: tuple[str, ...] = (
+    "beginning",
+    "start of",
+    "increase",
+    "decrease",
+    "change",
+    "effect of exchange",
+    "foreign currency",
+    "supplemental",
+    "reconciliation",
+)
+
+
 def _find_cash_vs_restricted_pair(
     ledger: FilingLedger,
     target_year: str | None,
 ) -> LedgerConflictPair | None:
-    """Compare Balance Sheet unrestricted cash vs. Cash Flow / Note cash + restricted cash."""
-    unrestricted: list[TypedCell] = []
-    with_restricted: list[TypedCell] = []
+    """Compare same-date INSTANT ending unrestricted cash vs. ending cash + restricted cash."""
+    unres_by_date: dict[str, list[TypedCell]] = {}
+    total_by_date: dict[str, list[TypedCell]] = {}
 
     for c in ledger.cells.values():
         if c.unit != "USD" or c.decimal_value <= 0:
             continue
+        if c.period_type != "INSTANT" or not c.period_end:
+            continue
         if target_year is not None and _cell_period_year(c) != target_year:
             continue
+
+        full_row_low = " ".join(c.row_header_path).lower()
         leaf = c.row_header_path[-1].lower()
+        if any(excl in full_row_low for excl in _CASH_FLOW_EXCLUDE_KWS):
+            continue
         tag = c.xbrl_tag or ""
 
-        if tag in _TOTAL_RESTRICTED_CASH_XBRL_TAGS or (
-            "cash" in leaf and "restricted" in leaf and "change" not in leaf and "net" not in leaf
-        ):
-            with_restricted.append(c)
+        if tag in _TOTAL_RESTRICTED_CASH_XBRL_TAGS or ("cash" in leaf and "restricted" in leaf):
+            total_by_date.setdefault(c.period_end, []).append(c)
         elif tag in _UNRESTRICTED_CASH_XBRL_TAGS or (
-            "cash and cash equivalents" in leaf and "restricted" not in leaf and "change" not in leaf
+            "cash and cash equivalents" in leaf and "restricted" not in leaf
         ):
-            unrestricted.append(c)
+            unres_by_date.setdefault(c.period_end, []).append(c)
 
-    if not unrestricted or not with_restricted:
-        return None
+    common_dates = sorted(set(unres_by_date.keys()) & set(total_by_date.keys()), reverse=True)
+    for period_dt in common_dates:
+        best_unres = max(unres_by_date[period_dt], key=lambda x: x.scaled_value)
+        best_total = max(total_by_date[period_dt], key=lambda x: x.scaled_value)
+        if best_unres.cell_id == best_total.cell_id:
+            continue
+        is_mat, abs_diff, rel_pct = is_material_discrepancy(
+            best_unres.scaled_value, best_total.scaled_value
+        )
+        if is_mat:
+            return LedgerConflictPair(
+                conflict_type="TABLE_VS_PROSE_MISMATCH",
+                surface_a_cell_ids=(best_unres.cell_id,),
+                surface_b_cell_ids=(best_total.cell_id,),
+                value_a=best_unres.scaled_value,
+                value_b=best_total.scaled_value,
+                abs_diff=abs_diff,
+                rel_diff_pct=rel_pct,
+                label_a=f"Unrestricted Cash ({best_unres.row_header_path[-1]}, {period_dt})",
+                label_b=f"Total Cash & Restricted Cash ({best_total.row_header_path[-1]}, {period_dt})",
+            )
 
-    best_unres = max(unrestricted, key=lambda x: x.scaled_value)
-    best_total = max(with_restricted, key=lambda x: x.scaled_value)
-    if best_unres.cell_id == best_total.cell_id:
-        return None
-
-    is_mat, abs_diff, rel_pct = is_material_discrepancy(
-        best_unres.scaled_value, best_total.scaled_value
-    )
-    if not is_mat:
-        return None
-
-    return LedgerConflictPair(
-        conflict_type="TABLE_VS_PROSE_MISMATCH",
-        surface_a_cell_ids=(best_unres.cell_id,),
-        surface_b_cell_ids=(best_total.cell_id,),
-        value_a=best_unres.scaled_value,
-        value_b=best_total.scaled_value,
-        abs_diff=abs_diff,
-        rel_diff_pct=rel_pct,
-        label_a=f"Unrestricted Cash ({best_unres.row_header_path[-1]})",
-        label_b=f"Total Cash & Restricted Cash ({best_total.row_header_path[-1]})",
-    )
+    return None
 
 
 def detect_ledger_conflicts(ledger: FilingLedger) -> tuple[LedgerConflictPair, ...]:

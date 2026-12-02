@@ -136,9 +136,28 @@ def _norm(text: str) -> str:
     return re.sub(r"\s+", " ", unicodedata.normalize("NFKC", text)).strip().lower()
 
 
+def _singularize_token(token: str) -> str:
+    """Lightweight deterministic singularization for financial nouns (interests -> interest, liabilities -> liability)."""
+    if len(token) > 4 and token.endswith("ies"):
+        return f"{token[:-3]}y"
+    if len(token) > 4 and token.endswith(("ses", "xes", "zes", "ches", "shes")):
+        return token[:-2]
+    if len(token) > 3 and token.endswith("s") and not token.endswith(("ss", "us", "is")):
+        return token[:-1]
+    return token
+
+
 def _content_tokens(text: str) -> set[str]:
     tokens = re.findall(r"[a-z0-9]+", _norm(text))
-    return {t for t in tokens if len(t) >= 3 and t not in _STOPWORDS and not t.isdigit()}
+    return {
+        _singularize_token(t)
+        for t in tokens
+        if len(t) >= 3 and t not in _STOPWORDS and not t.isdigit()
+    }
+
+
+def _norm_singular_phrase(text: str) -> str:
+    return " ".join(_singularize_token(t) for t in re.findall(r"[a-z0-9]+", _norm(text)))
 
 
 def _resolve_id(
@@ -172,15 +191,19 @@ def _validate_byte_anchor(
 
 
 def _build_ledger_row_leaf_index(ledger: FilingLedger) -> dict[str, tuple[str, ...]]:
-    """Index normalized distinctive row leaf labels -> tuple of canonical ``cell_id``s."""
+    """Index normalized distinctive multi-word row leaf labels -> canonical ``cell_id``s."""
+    issuer_text = _norm(" ".join((ledger.issuer_name, *ledger.issuer_aliases)))
     index: dict[str, list[str]] = {}
     for cid, cell in ledger.cells.items():
         if not cell.row_header_path:
             continue
         leaf = _norm(cell.row_header_path[-1])
+        if leaf.startswith("total / subtotal (unlabeled row"):
+            continue
         tokens = _content_tokens(leaf)
-        # Index only distinctive multi-token or specific financial line items.
-        if len(tokens) >= 2 or (len(tokens) == 1 and len(next(iter(tokens))) >= 6):
+        # Index only distinctive multi-token financial line items (never single generic words
+        # like "budget" that collide with issuer names such as "Avis Budget").
+        if len(tokens) >= 2 and leaf not in issuer_text:
             index.setdefault(leaf, []).append(cid)
     return {k: tuple(sorted(v)) for k, v in index.items()}
 
@@ -209,6 +232,7 @@ def _check_inline_entity_swaps(
     """Detect deterministic entity-number swaps on inline ``[@cell:<cid>]`` bindings."""
     violations: list[ViolationEvent] = []
     prev_handle_end = 0
+    prev_cell_tokens: set[str] = set()
 
     for m in _INLINE_CANONICAL_RE.finditer(expanded_prose):
         window_start = max(prev_handle_end, m.start() - 120)
@@ -216,21 +240,25 @@ def _check_inline_entity_swaps(
         prev_handle_end = m.end()
 
         if m.group(1) != "cell":
+            prev_cell_tokens = set()
             continue
         cid = m.group(2)
         cell = ledger.cells.get(cid)
         if cell is None:
+            prev_cell_tokens = set()
             continue
+
+        prior_tokens = prev_cell_tokens
+        cell_hdr_text = _norm(" ".join((*cell.row_header_path, *cell.col_header_path)))
+        cell_tokens = _content_tokens(cell_hdr_text)
+        prev_cell_tokens = cell_tokens
 
         # Isolate immediate clause preceding this cell handle (bounded by prior handle + sentence break).
         clause = re.split(r"[.;:\n]", prefix_raw)[-1]
         clause_norm = _norm(clause)
-        cell_hdr_text = _norm(" ".join((*cell.row_header_path, *cell.col_header_path)))
-        cell_tokens = _content_tokens(cell_hdr_text)
+        clause_sing = _norm_singular_phrase(clause)
 
         # (a) Explicit maturity/fiscal year mismatch in local sub-clause vs. bound cell period.
-        # Split on coordinating conjunctions so a prior handle's post-modifier ("[@c1] due in 2026 and [@c2]")
-        # is never misattributed to the next handle.
         year_clause = re.split(
             r"[.;:,\n]|\b(?:and|while|versus|vs\.?|followed\s+by|compared\s+to|with)\b",
             prefix_raw,
@@ -254,18 +282,47 @@ def _check_inline_entity_swaps(
                 )
                 continue
 
+        # Skip unlabeled total rows for cross-cell leaf swap (no descriptive row leaf to compare).
+        if cell.row_header_path[-1].lower().startswith("total / subtotal (unlabeled row"):
+            continue
+
         # (b) Cross-cell header-swap guard: local clause explicitly names a distinct line item
-        #     that exists in FilingLedger while sharing zero content words with the bound cell.
+        #     that exists in FilingLedger while sharing zero singularized content words with
+        #     the bound cell AND NOT merely post-modifying the immediately preceding cell handle
+        #     (e.g., "[@c_cash] in cash on hand, [@c_rev] available under Revolver").
+        swap_segment = re.split(
+            r"[.;:,\n]|\b(?:including|while|versus|vs\.?|followed\s+by|compared\s+to)\b",
+            prefix_raw,
+            flags=re.IGNORECASE,
+        )[-1]
+        swap_seg_norm = _norm(swap_segment)
+        swap_seg_sing = _norm_singular_phrase(swap_segment)
+
         best_swap: tuple[int, str, tuple[str, ...]] | None = None
         for other_leaf, other_cids in row_leaf_index.items():
             if cid in other_cids:
                 continue
-            if other_leaf in clause_norm:
-                other_tokens = _content_tokens(other_leaf)
-                if other_tokens and not (other_tokens & cell_tokens):
-                    cand_score = len(other_tokens)
-                    if best_swap is None or cand_score > best_swap[0]:
-                        best_swap = (cand_score, other_leaf, other_cids)
+            other_sing = _norm_singular_phrase(other_leaf)
+            in_local_seg = other_leaf in swap_seg_norm or (
+                bool(other_sing) and other_sing in swap_seg_sing
+            )
+            if not in_local_seg:
+                continue
+            other_tokens = _content_tokens(other_leaf)
+            if not other_tokens:
+                continue
+            # If the phrase matches the bound cell (under singular/plural normalization), it is NOT a swap.
+            if other_tokens & cell_tokens:
+                continue
+            # If the phrase sits immediately after a preceding cell handle and matches THAT handle's
+            # header (post-modifier like "[@c1] in cash on hand and [@c2]"), skip it!
+            if prior_tokens and (other_tokens & prior_tokens) and (
+                other_leaf in clause_norm or other_sing in clause_sing
+            ):
+                continue
+            cand_score = len(other_tokens)
+            if best_swap is None or cand_score > best_swap[0]:
+                best_swap = (cand_score, other_leaf, other_cids)
 
         if best_swap is not None:
             _, named_leaf, matching_cids = best_swap
@@ -334,18 +391,21 @@ def _check_referenced_entities(
         if cell is not None:
             grounding_parts.append(_norm(" ".join((*cell.row_header_path, *cell.col_header_path))))
     grounding_corpus = "\n".join(grounding_parts)
+    grounding_sing_corpus = "\n".join(_norm_singular_phrase(p) for p in grounding_parts)
 
     violations: list[ViolationEvent] = []
     for entity in referenced_entities:
         needle = _norm(entity)
+        needle_sing = _norm_singular_phrase(entity)
         if not needle:
             continue
-        if needle not in grounding_corpus:
+        if needle not in grounding_corpus and (not needle_sing or needle_sing not in grounding_sing_corpus):
             # Check if any uncited span in FilingLedger defines or mentions this entity so we can suggest it!
             defining_spans = tuple(
                 sid
                 for sid, span in sorted(ledger.spans.items())
                 if needle in _norm(span.canonical_text)
+                or (bool(needle_sing) and needle_sing in _norm_singular_phrase(span.canonical_text))
             )[:5]
             violations.append(
                 ViolationEvent(
@@ -576,6 +636,12 @@ def verify_workpaper(
             cited_cell_ids=valid_cells_t,
         )
         for sf in smuggled_findings:
+            # Extract local prose clause around the smuggled fragment for semantic candidate alignment.
+            left_ctx = expanded_prose[max(0, sf.char_start - 100) : sf.char_start]
+            right_ctx = expanded_prose[sf.char_end : min(len(expanded_prose), sf.char_end + 80)]
+            left_clause = re.split(r"[.;:\n]", left_ctx)[-1]
+            right_clause = re.split(r"[.;:\n]", right_ctx)[0]
+            local_clause = f"{left_clause}{sf.fragment}{right_clause}".strip()
             violations.append(
                 ViolationEvent(
                     violation_code="SMUGGLED_NUMBER",
@@ -584,6 +650,7 @@ def verify_workpaper(
                     smuggled=sf,
                     cited_span_ids=valid_spans_t,
                     cited_cell_ids=valid_cells_t,
+                    clause_context=local_clause,
                 )
             )
 

@@ -1,0 +1,968 @@
+{
+  "status": "ok",
+  "ticker": "SBAC",
+  "cik": "0001034054",
+  "issuer_name": "SBA COMMUNICATIONS CORP",
+  "provider": "claude",
+  "model": "claude-haiku-4-5",
+  "rendered": {
+    "char_count": 60741,
+    "approx_tokens": 15185,
+    "track_a_tables": 3,
+    "track_b_tables": 19,
+    "cell_count": 588,
+    "span_count": 89,
+    "not_read_count": 0
+  },
+  "telemetry": {
+    "turn0_in_tokens": 22105,
+    "turn0_out_tokens": 4417,
+    "turn0_latency_ms": 40284,
+    "turn1_in_tokens": 7785,
+    "turn1_out_tokens": 1258,
+    "turn1_latency_ms": 13836,
+    "total_in_tokens": 29890,
+    "total_out_tokens": 5675,
+    "total_latency_ms": 54120,
+    "est_cost_usd": 0.046612
+  },
+  "metrics_summary": {
+    "turn0_claims_total": 13,
+    "turn0_passed": 3,
+    "turn0_pass_pct": 23.08,
+    "turn0_violations": {
+      "UNGROUNDED_ENTITY": 2,
+      "SMUGGLED_NUMBER": 18,
+      "MATH_MISMATCH": 2
+    },
+    "d_only_triggered": 5,
+    "repair_called": true,
+    "turn1_rescued": 3,
+    "turn1_rescue_pct": 60.0,
+    "final_claims_total": 13,
+    "final_admitted": 6,
+    "final_admitted_pct": 46.15,
+    "final_tiers": {
+      "DERIVED_AST": 2,
+      "UNVERIFIED_WITHHELD": 7,
+      "DETERMINISTIC_EXACT": 2,
+      "CONFLICT_FLAGGED": 2
+    },
+    "conflict_flagged_count": 2,
+    "redaction_claim_retention_pct": 23.08,
+    "redaction_sentence_retention_pct": 60.53,
+    "redaction_total_sentences": 38,
+    "redaction_retained_sentences": 23,
+    "redaction_partially_redacted": 8,
+    "redaction_fully_redacted": 2,
+    "parse_warnings": []
+  },
+  "final_claims": [
+    {
+      "claim_id": "mw1",
+      "module": "MATURITY_WALL",
+      "prose_template": "As of December 31, 2025, SBAC faces a significant near-term maturity wall with [@cell:c:10-K_0001034054_000103405426000002:T075:R03:C03] due in 2026, representing [@metric:m:10-K_0001034054_000103405426000002:m8] of total debt outstanding. The 2026 maturity consists primarily of the 2020-1C Tower Securities, which were repaid on January 9, 2026 [@span:s:10-K_0001034054_000103405426000002:NOTE_DEBT:P0003] using borrowings from the Revolving Credit Facility. The company's 2027 maturity cliff is even steeper at [@cell:c:10-K_0001034054_000103405426000002:T075:R04:C03], followed by [@cell:c:10-K_0001034054_000103405426000002:T075:R05:C03] in 2028 and [@cell:c:10-K_0001034054_000103405426000002:T075:R06:C03] in 2029, creating substantial refinancing risk over the next four years [@span:s:10-K_0001034054_000103405426000002:NOTE_DEBT:P0004].",
+      "cited_cell_ids": [
+        "c:10-K_0001034054_000103405426000002:T075:R03:C03",
+        "c:10-K_0001034054_000103405426000002:T075:R04:C03",
+        "c:10-K_0001034054_000103405426000002:T075:R05:C03",
+        "c:10-K_0001034054_000103405426000002:T075:R06:C03",
+        "c:10-K_0001034054_000103405426000002:T074:R20:C04"
+      ],
+      "cited_span_ids": [
+        "s:10-K_0001034054_000103405426000002:NOTE_DEBT:P0003",
+        "s:10-K_0001034054_000103405426000002:NOTE_DEBT:P0004"
+      ],
+      "cited_metric_ids": [
+        "m:10-K_0001034054_000103405426000002:m8"
+      ],
+      "trust_tier": "DERIVED_AST",
+      "conflicts": [],
+      "repair_traces": []
+    },
+    {
+      "claim_id": "mw2",
+      "module": "MATURITY_WALL",
+      "prose_template": "The 2024 Term Loan, with a principal balance of [@cell:c:10-K_0001034054_000103405426000002:T074:R08:C04] as of December 31, 2025, matures on January [@cell:c:10-K_0001034054_000103405426000002:T076:R10:C01] and requires quarterly principal payments of $5.75 million [@span:s:10-K_0001034054_000103405426000002:ITEM7_LIQUIDITY:P0038]. During 2025, the company repaid [@cell:c:10-K_0001034054_000103405426000002:IX_CF:0086] of principal on this facility [@span:s:10-K_0001034054_000103405426000002:ITEM7_LIQUIDITY:P0039]. The Revolving Credit Facility matures on January 2029 with [@cell:c:10-K_0001034054_000103405426000002:T074:R07:C04] outstanding as of year-end [@span:s:10-K_0001034054_000103405426000002:ITEM7_LIQUIDITY:P0028].",
+      "cited_cell_ids": [
+        "c:10-K_0001034054_000103405426000002:T074:R08:C04",
+        "c:10-K_0001034054_000103405426000002:T076:R10:C01",
+        "c:10-K_0001034054_000103405426000002:IX_CF:0086",
+        "c:10-K_0001034054_000103405426000002:T074:R07:C04"
+      ],
+      "cited_span_ids": [
+        "s:10-K_0001034054_000103405426000002:ITEM7_LIQUIDITY:P0038",
+        "s:10-K_0001034054_000103405426000002:ITEM7_LIQUIDITY:P0039",
+        "s:10-K_0001034054_000103405426000002:ITEM7_LIQUIDITY:P0028"
+      ],
+      "cited_metric_ids": [],
+      "trust_tier": "UNVERIFIED_WITHHELD",
+      "conflicts": [],
+      "repair_traces": [
+        {
+          "trace_id": "rt:mw2:t0:01",
+          "turn_index": 0,
+          "target_claim_id": "mw2",
+          "violation_code": "UNGROUNDED_ENTITY",
+          "offending_fragment": "revolving credit facility",
+          "deterministic_hint": "Entity/label 'revolving credit facility' does not match the cited cell/span canonical headers (Entity-number swap detected: prose names 'revolving credit facility', but bound cell c:10-K_0001034054_000103405426000002:T029:R10:C01 is labeled 'Ending outstanding balance'.). Rebind to a matching canonical handle ([@c331], [@c332], [@c365], [@c366], [@c367]) or substitute the exact canonical term from the cited span/cell.",
+          "candidate_refs": [
+            "c331",
+            "c332",
+            "c365",
+            "c366",
+            "c367"
+          ],
+          "repair_triggered": true,
+          "post_repair_outcome": "STILL_FAILED"
+        },
+        {
+          "trace_id": "rt:mw2:t0:02",
+          "turn_index": 0,
+          "target_claim_id": "mw2",
+          "violation_code": "SMUGGLED_NUMBER",
+          "offending_fragment": "25",
+          "deterministic_hint": null,
+          "candidate_refs": [],
+          "repair_triggered": false,
+          "post_repair_outcome": "STILL_FAILED"
+        },
+        {
+          "trace_id": "rt:mw2:t0:03",
+          "turn_index": 0,
+          "target_claim_id": "mw2",
+          "violation_code": "SMUGGLED_NUMBER",
+          "offending_fragment": "$5.75 million",
+          "deterministic_hint": null,
+          "candidate_refs": [],
+          "repair_triggered": false,
+          "post_repair_outcome": "STILL_FAILED"
+        },
+        {
+          "trace_id": "rt:mw2:t0:04",
+          "turn_index": 0,
+          "target_claim_id": "mw2",
+          "violation_code": "SMUGGLED_NUMBER",
+          "offending_fragment": "25",
+          "deterministic_hint": null,
+          "candidate_refs": [],
+          "repair_triggered": false,
+          "post_repair_outcome": "STILL_FAILED"
+        },
+        {
+          "trace_id": "rt:mw2:t1:01",
+          "turn_index": 1,
+          "target_claim_id": "mw2",
+          "violation_code": "SMUGGLED_NUMBER",
+          "offending_fragment": "$5.75 million",
+          "deterministic_hint": null,
+          "candidate_refs": [],
+          "repair_triggered": false,
+          "post_repair_outcome": "STILL_FAILED"
+        }
+      ]
+    },
+    {
+      "claim_id": "mw3",
+      "module": "MATURITY_WALL",
+      "prose_template": "Tower Securities represent the largest component of SBAC's debt stack, with [@cell:c:10-K_0001034054_000103405426000002:T074:R12:C04] outstanding in 2021-1C Tower Securities, [@cell:c:10-K_0001034054_000103405426000002:T074:R13:C04] in 2021-2C Tower Securities, [@cell:c:10-K_0001034054_000103405426000002:T074:R14:C04] in 2021-3C Tower Securities, [@cell:c:10-K_0001034054_000103405426000002:T074:R15:C04] in 2022-1C Tower Securities, [@cell:c:10-K_0001034054_000103405426000002:T074:R16:C04] in 2024-1C Tower Securities, and [@cell:c:10-K_0001034054_000103405426000002:T074:R17:C04] in 2024-2C Tower Securities [@span:s:10-K_0001034054_000103405426000002:NOTE_DEBT:P0031]. These securities have staggered anticipated repayment dates ranging from 2026 through 2029, with prepayment penalties applicable outside specified windows [@span:s:10-K_0001034054_000103405426000002:NOTE_DEBT:P0027].",
+      "cited_cell_ids": [
+        "c:10-K_0001034054_000103405426000002:T074:R12:C04",
+        "c:10-K_0001034054_000103405426000002:T074:R13:C04",
+        "c:10-K_0001034054_000103405426000002:T074:R14:C04",
+        "c:10-K_0001034054_000103405426000002:T074:R15:C04",
+        "c:10-K_0001034054_000103405426000002:T074:R16:C04",
+        "c:10-K_0001034054_000103405426000002:T074:R17:C04"
+      ],
+      "cited_span_ids": [
+        "s:10-K_0001034054_000103405426000002:NOTE_DEBT:P0027",
+        "s:10-K_0001034054_000103405426000002:NOTE_DEBT:P0031"
+      ],
+      "cited_metric_ids": [],
+      "trust_tier": "DETERMINISTIC_EXACT",
+      "conflicts": [],
+      "repair_traces": []
+    },
+    {
+      "claim_id": "lq1",
+      "module": "LIQUIDITY_RUNWAY",
+      "prose_template": "As of December 31, 2025, SBAC held unrestricted cash and cash equivalents of [@cell:c:10-K_0001034054_000103405426000002:IX_BS:0002], down from [@cell:c:10-K_0001034054_000103405426000002:IX_BS:0001] at year-end 2024. Restricted cash totaled [@cell:c:10-K_0001034054_000103405426000002:IX_BS:0004], primarily representing tenant rents held in controlled deposit accounts for Tower Securities debt service [@span:s:10-K_0001034054_000103405426000002:NOTE_DEBT:P0029]. Total liquidity available from the Revolving Credit Facility was [@metric:m:10-K_0001034054_000103405426000002:m6], with the facility carrying a borrowing rate of [@cell:c:10-K_0001034054_000103405426000002:T028:R07:C01] and an unused commitment fee of [@cell:c:10-K_0001034054_000103405426000002:T028:R07:C02] [@span:s:10-K_0001034054_000103405426000002:ITEM7_LIQUIDITY:P0028].",
+      "cited_cell_ids": [
+        "c:10-K_0001034054_000103405426000002:IX_BS:0002",
+        "c:10-K_0001034054_000103405426000002:IX_BS:0001",
+        "c:10-K_0001034054_000103405426000002:IX_BS:0004",
+        "c:10-K_0001034054_000103405426000002:T028:R07:C01",
+        "c:10-K_0001034054_000103405426000002:T028:R07:C02"
+      ],
+      "cited_span_ids": [
+        "s:10-K_0001034054_000103405426000002:NOTE_DEBT:P0029",
+        "s:10-K_0001034054_000103405426000002:ITEM7_LIQUIDITY:P0028"
+      ],
+      "cited_metric_ids": [
+        "m:10-K_0001034054_000103405426000002:m6"
+      ],
+      "trust_tier": "CONFLICT_FLAGGED",
+      "conflicts": [
+        {
+          "conflicting_ref_id": "c:10-K_0001034054_000103405426000002:T023:R11:C01",
+          "conflict_type": "TABLE_VS_PROSE_MISMATCH",
+          "summary": "Unrestricted Cash (Cash and cash equivalents) ($264.6M) differs from Total Cash & Restricted Cash (Cash, cash equivalents, and restricted cash, beginning of year) ($1400.7M) by $1136.1M (81.11%)."
+        }
+      ],
+      "repair_traces": [
+        {
+          "trace_id": "rt:lq1:t0:01",
+          "turn_index": 0,
+          "target_claim_id": "lq1",
+          "violation_code": "MATH_MISMATCH",
+          "offending_fragment": "$1,525.0M",
+          "deterministic_hint": "Metric [m6] math mismatch: exact computed Decimal value is 0 (USD), which does not match claimed_display '$1,525.0M' within half-ULP rounding. Correct claimed_display or fix the formula/operands.",
+          "candidate_refs": [
+            "m6"
+          ],
+          "repair_triggered": true,
+          "post_repair_outcome": "RESOLVED"
+        }
+      ]
+    },
+    {
+      "claim_id": "lq2",
+      "module": "LIQUIDITY_RUNWAY",
+      "prose_template": "Operating cash flow for 2025 was [@cell:c:10-K_0001034054_000103405426000002:IX_CF:0052], compared to [@cell:c:10-K_0001034054_000103405426000002:IX_CF:0051] in 2024, representing a modest decline of $43.5 million [@span:s:10-K_0001034054_000103405426000002:ITEM7_LIQUIDITY:P0005]. The company generated [@metric:m:10-K_0001034054_000103405426000002:m7] in free cash flow after capital expenditures of [@cell:c:10-K_0001034054_000103405426000002:IX_CF:0058], providing a cushion for debt service and shareholder distributions [@span:s:10-K_0001034054_000103405426000002:ITEM7_LIQUIDITY:P0010]. Subsequent to year-end, the company borrowed an additional $775.0 million under the Revolving Credit Facility and repaid $45.0 million, bringing the outstanding balance to $1.205 billion [@span:s:10-K_0001034054_000103405426000002:ITEM7_LIQUIDITY:P0035].",
+      "cited_cell_ids": [
+        "c:10-K_0001034054_000103405426000002:IX_CF:0052",
+        "c:10-K_0001034054_000103405426000002:IX_CF:0051",
+        "c:10-K_0001034054_000103405426000002:IX_CF:0058"
+      ],
+      "cited_span_ids": [
+        "s:10-K_0001034054_000103405426000002:ITEM7_LIQUIDITY:P0005",
+        "s:10-K_0001034054_000103405426000002:ITEM7_LIQUIDITY:P0010",
+        "s:10-K_0001034054_000103405426000002:ITEM7_LIQUIDITY:P0035"
+      ],
+      "cited_metric_ids": [
+        "m:10-K_0001034054_000103405426000002:m7"
+      ],
+      "trust_tier": "UNVERIFIED_WITHHELD",
+      "conflicts": [],
+      "repair_traces": [
+        {
+          "trace_id": "rt:lq2:t0:01",
+          "turn_index": 0,
+          "target_claim_id": "lq2",
+          "violation_code": "SMUGGLED_NUMBER",
+          "offending_fragment": "$43.5 million",
+          "deterministic_hint": null,
+          "candidate_refs": [],
+          "repair_triggered": false,
+          "post_repair_outcome": "WITHHELD"
+        }
+      ]
+    },
+    {
+      "claim_id": "lq3",
+      "module": "LIQUIDITY_RUNWAY",
+      "prose_template": "The company's liquidity position is constrained by a current ratio of [@metric:m:10-K_0001034054_000103405426000002:m4], reflecting [@cell:c:10-K_0001034054_000103405426000002:IX_BS:0040] in current liabilities against [@cell:c:10-K_0001034054_000103405426000002:IX_BS:0012] in current assets. Current maturities of long-term debt totaled [@cell:c:10-K_0001034054_000103405426000002:IX_BS:0030], a significant increase from [@cell:c:10-K_0001034054_000103405426000002:IX_BS:0029] in 2024, driven by the anticipated 2026 repayment of Tower Securities [@span:s:10-K_0001034054_000103405426000002:NOTE_DEBT:P0003]. The company expects to fund 2026 capital expenditures of $430.0 million to $450.0 million from cash on hand, operating cash flow, and the Revolving Credit Facility [@span:s:10-K_0001034054_000103405426000002:ITEM7_LIQUIDITY:P0010].",
+      "cited_cell_ids": [
+        "c:10-K_0001034054_000103405426000002:IX_BS:0040",
+        "c:10-K_0001034054_000103405426000002:IX_BS:0012",
+        "c:10-K_0001034054_000103405426000002:IX_BS:0030",
+        "c:10-K_0001034054_000103405426000002:IX_BS:0029"
+      ],
+      "cited_span_ids": [
+        "s:10-K_0001034054_000103405426000002:ITEM7_LIQUIDITY:P0010",
+        "s:10-K_0001034054_000103405426000002:NOTE_DEBT:P0003"
+      ],
+      "cited_metric_ids": [
+        "m:10-K_0001034054_000103405426000002:m4"
+      ],
+      "trust_tier": "UNVERIFIED_WITHHELD",
+      "conflicts": [],
+      "repair_traces": [
+        {
+          "trace_id": "rt:lq3:t0:01",
+          "turn_index": 0,
+          "target_claim_id": "lq3",
+          "violation_code": "SMUGGLED_NUMBER",
+          "offending_fragment": "$450.0 million",
+          "deterministic_hint": null,
+          "candidate_refs": [],
+          "repair_triggered": false,
+          "post_repair_outcome": "WITHHELD"
+        }
+      ]
+    },
+    {
+      "claim_id": "lc1",
+      "module": "LEVERAGE_COVERAGE",
+      "prose_template": "Total debt outstanding as of December 31, 2025 was [@cell:c:10-K_0001034054_000103405426000002:T074:R20:C04] on a principal basis, with a carrying value of [@cell:c:10-K_0001034054_000103405426000002:T074:R20:C08]. This compares to [@cell:c:10-K_0001034054_000103405426000002:T074:R20:C10] principal balance at December 31, 2024, representing a net debt reduction of [@metric:m:10-K_0001034054_000103405426000002:m1] during the year. Net debt stood at [@metric:m:10-K_0001034054_000103405426000002:m1], implying a leverage multiple of [@metric:m:10-K_0001034054_000103405426000002:m2] based on 2025 operating income of [@cell:c:10-K_0001034054_000103405426000002:IX_IS:0033] [@span:s:10-K_0001034054_000103405426000002:NOTE_DEBT:P0001].",
+      "cited_cell_ids": [
+        "c:10-K_0001034054_000103405426000002:T074:R20:C04",
+        "c:10-K_0001034054_000103405426000002:T074:R20:C08",
+        "c:10-K_0001034054_000103405426000002:T074:R20:C10",
+        "c:10-K_0001034054_000103405426000002:IX_IS:0033"
+      ],
+      "cited_span_ids": [
+        "s:10-K_0001034054_000103405426000002:NOTE_DEBT:P0001"
+      ],
+      "cited_metric_ids": [
+        "m:10-K_0001034054_000103405426000002:m1",
+        "m:10-K_0001034054_000103405426000002:m2"
+      ],
+      "trust_tier": "CONFLICT_FLAGGED",
+      "conflicts": [
+        {
+          "conflicting_ref_id": "c:10-K_0001034054_000103405426000002:T023:R11:C01",
+          "conflict_type": "TABLE_VS_PROSE_MISMATCH",
+          "summary": "Unrestricted Cash (Cash and cash equivalents) ($264.6M) differs from Total Cash & Restricted Cash (Cash, cash equivalents, and restricted cash, beginning of year) ($1400.7M) by $1136.1M (81.11%)."
+        }
+      ],
+      "repair_traces": [
+        {
+          "trace_id": "rt:lc1:t0:01",
+          "turn_index": 0,
+          "target_claim_id": "lc1",
+          "violation_code": "MATH_MISMATCH",
+          "offending_fragment": "9.6x",
+          "deterministic_hint": "Metric [m2] math mismatch: exact computed Decimal value is 9.651388977841592033280061007 (RATIO), which does not match claimed_display '9.6x' within half-ULP rounding. Correct claimed_display or fix the formula/operands.",
+          "candidate_refs": [
+            "m2"
+          ],
+          "repair_triggered": true,
+          "post_repair_outcome": "RESOLVED"
+        },
+        {
+          "trace_id": "rt:lc1:t0:02",
+          "turn_index": 0,
+          "target_claim_id": "lc1",
+          "violation_code": "SMUGGLED_NUMBER",
+          "offending_fragment": "$712.9 million",
+          "deterministic_hint": null,
+          "candidate_refs": [],
+          "repair_triggered": false,
+          "post_repair_outcome": "RESOLVED"
+        }
+      ]
+    },
+    {
+      "claim_id": "lc2",
+      "module": "LEVERAGE_COVERAGE",
+      "prose_template": "Interest coverage remains adequate at [@metric:m:10-K_0001034054_000103405426000002:m3], with 2025 cash interest expense of [@cell:c:10-K_0001034054_000103405426000002:T076:R24:C02] against operating income of [@cell:c:10-K_0001034054_000103405426000002:IX_IS:0033]. The company's interest expense (cash and non-cash) totaled [@cell:c:10-K_0001034054_000103405426000002:IX_IS:0039] for 2025, up from [@cell:c:10-K_0001034054_000103405426000002:IX_IS:0038] in 2024, reflecting higher debt levels and rising interest rates [@span:s:10-K_0001034054_000103405426000002:NOTE_DEBT:P0005]. The 2024 Term Loan carries a blended rate of [@cell:c:10-K_0001034054_000103405426000002:T076:R10:C01] including interest rate swaps [@span:s:10-K_0001034054_000103405426000002:ITEM7_LIQUIDITY:P0037], while Tower Securities rates range from [@cell:c:10-K_0001034054_000103405426000002:T076:R15:C01] to [@cell:c:10-K_0001034054_000103405426000002:T076:R18:C01] [@span:s:10-K_0001034054_000103405426000002:NOTE_DEBT:P0031].",
+      "cited_cell_ids": [
+        "c:10-K_0001034054_000103405426000002:T076:R24:C02",
+        "c:10-K_0001034054_000103405426000002:IX_IS:0033",
+        "c:10-K_0001034054_000103405426000002:IX_IS:0039",
+        "c:10-K_0001034054_000103405426000002:IX_IS:0038",
+        "c:10-K_0001034054_000103405426000002:T076:R10:C01",
+        "c:10-K_0001034054_000103405426000002:T076:R15:C01",
+        "c:10-K_0001034054_000103405426000002:T076:R18:C01"
+      ],
+      "cited_span_ids": [
+        "s:10-K_0001034054_000103405426000002:NOTE_DEBT:P0005",
+        "s:10-K_0001034054_000103405426000002:ITEM7_LIQUIDITY:P0037",
+        "s:10-K_0001034054_000103405426000002:NOTE_DEBT:P0031"
+      ],
+      "cited_metric_ids": [
+        "m:10-K_0001034054_000103405426000002:m3"
+      ],
+      "trust_tier": "UNVERIFIED_WITHHELD",
+      "conflicts": [],
+      "repair_traces": [
+        {
+          "trace_id": "rt:lc2:t0:01",
+          "turn_index": 0,
+          "target_claim_id": "lc2",
+          "violation_code": "UNGROUNDED_ENTITY",
+          "offending_fragment": "interest expense",
+          "deterministic_hint": "Entity/label 'interest expense' does not match the cited cell/span canonical headers (Entity-number swap detected: prose names 'interest expense', but bound cell c:10-K_0001034054_000103405426000002:T076:R24:C02 is labeled 'Total'.). Rebind to a matching canonical handle ([@c227], [@c228], [@c229]) or substitute the exact canonical term from the cited span/cell.",
+          "candidate_refs": [
+            "c227",
+            "c228",
+            "c229"
+          ],
+          "repair_triggered": true,
+          "post_repair_outcome": "STILL_FAILED"
+        },
+        {
+          "trace_id": "rt:lc2:t0:02",
+          "turn_index": 0,
+          "target_claim_id": "lc2",
+          "violation_code": "SMUGGLED_NUMBER",
+          "offending_fragment": "5.200%",
+          "deterministic_hint": "Unbound numeric literal '5.200%' detected in prose. Replace it with a bound ledger handle from candidate_refs: [@c461].",
+          "candidate_refs": [
+            "c461"
+          ],
+          "repair_triggered": true,
+          "post_repair_outcome": "STILL_FAILED"
+        },
+        {
+          "trace_id": "rt:lc2:t0:03",
+          "turn_index": 0,
+          "target_claim_id": "lc2",
+          "violation_code": "SMUGGLED_NUMBER",
+          "offending_fragment": "1.631%",
+          "deterministic_hint": "Unbound numeric literal '1.631%' detected in prose. Replace it with a bound ledger handle from candidate_refs: [@c479], [@c537].",
+          "candidate_refs": [
+            "c479",
+            "c537"
+          ],
+          "repair_triggered": true,
+          "post_repair_outcome": "STILL_FAILED"
+        },
+        {
+          "trace_id": "rt:lc2:t0:04",
+          "turn_index": 0,
+          "target_claim_id": "lc2",
+          "violation_code": "SMUGGLED_NUMBER",
+          "offending_fragment": "6.599%",
+          "deterministic_hint": "Unbound numeric literal '6.599%' detected in prose. Replace it with a bound ledger handle from candidate_refs: [@c491], [@c543].",
+          "candidate_refs": [
+            "c491",
+            "c543"
+          ],
+          "repair_triggered": true,
+          "post_repair_outcome": "STILL_FAILED"
+        },
+        {
+          "trace_id": "rt:lc2:t1:01",
+          "turn_index": 1,
+          "target_claim_id": "lc2",
+          "violation_code": "UNGROUNDED_ENTITY",
+          "offending_fragment": "interest expense",
+          "deterministic_hint": "Entity/label 'interest expense' does not match the cited cell/span canonical headers (Entity-number swap detected: prose names 'interest expense', but bound cell c:10-K_0001034054_000103405426000002:T076:R24:C02 is labeled 'Total'.). Rebind to a matching canonical handle ([@c227], [@c228], [@c229]) or substitute the exact canonical term from the cited span/cell.",
+          "candidate_refs": [
+            "c227",
+            "c228",
+            "c229"
+          ],
+          "repair_triggered": false,
+          "post_repair_outcome": "STILL_FAILED"
+        }
+      ]
+    },
+    {
+      "claim_id": "lc3",
+      "module": "LEVERAGE_COVERAGE",
+      "prose_template": "The Senior Credit Agreement requires SBA Senior Finance II to maintain a Consolidated Net Debt to Annualized Borrower EBITDA ratio not exceeding 6.5x and an Annualized Borrower EBITDA to Annualized Cash Interest Expense ratio of not less than 2.0x [@span:s:10-K_0001034054_000103405426000002:ITEM7_LIQUIDITY:P0026]. As of December 31, 2025, the company was in compliance with all financial covenants contained in the Senior Credit Agreement [@span:s:10-K_0001034054_000103405426000002:NOTE_DEBT:P0012]. Operating income of [@cell:c:10-K_0001034054_000103405426000002:IX_IS:0033] provides a foundation for EBITDA calculations, though the company does not separately disclose pro forma EBITDA in the 10-K [@span:s:10-K_0001034054_000103405426000002:ITEM7_LIQUIDITY:P0026].",
+      "cited_cell_ids": [
+        "c:10-K_0001034054_000103405426000002:IX_IS:0033"
+      ],
+      "cited_span_ids": [
+        "s:10-K_0001034054_000103405426000002:ITEM7_LIQUIDITY:P0026",
+        "s:10-K_0001034054_000103405426000002:NOTE_DEBT:P0012"
+      ],
+      "cited_metric_ids": [],
+      "trust_tier": "UNVERIFIED_WITHHELD",
+      "conflicts": [],
+      "repair_traces": [
+        {
+          "trace_id": "rt:lc3:t0:01",
+          "turn_index": 0,
+          "target_claim_id": "lc3",
+          "violation_code": "SMUGGLED_NUMBER",
+          "offending_fragment": "6.5x",
+          "deterministic_hint": null,
+          "candidate_refs": [],
+          "repair_triggered": false,
+          "post_repair_outcome": "WITHHELD"
+        },
+        {
+          "trace_id": "rt:lc3:t0:02",
+          "turn_index": 0,
+          "target_claim_id": "lc3",
+          "violation_code": "SMUGGLED_NUMBER",
+          "offending_fragment": "2.0x",
+          "deterministic_hint": null,
+          "candidate_refs": [],
+          "repair_triggered": false,
+          "post_repair_outcome": "WITHHELD"
+        }
+      ]
+    },
+    {
+      "claim_id": "ct1",
+      "module": "COVENANT_TRAPS",
+      "prose_template": "The Senior Credit Agreement contains customary financial maintenance covenants, including a maximum Consolidated Net Debt to Annualized Borrower EBITDA ratio of 6.5x for any fiscal quarter and a minimum Annualized Borrower EBITDA to Annualized Cash Interest Expense ratio of 2.0x [@span:s:10-K_0001034054_000103405426000002:ITEM7_LIQUIDITY:P0026]. The agreement also restricts the ability of SBA Senior Finance II and its subsidiaries to incur indebtedness, grant liens, make investments, enter into sale-leaseback transactions, merge or consolidate, make restricted payments, and engage in asset dispositions [@span:s:10-K_0001034054_000103405426000002:ITEM7_LIQUIDITY:P0026]. Amounts borrowed under the Revolving Credit Facility and Term Loans are secured by a first lien on substantially all assets of SBA Senior Finance II and the Subsidiary Guarantors [@span:s:10-K_0001034054_000103405426000002:ITEM7_LIQUIDITY:P0026].",
+      "cited_cell_ids": [],
+      "cited_span_ids": [
+        "s:10-K_0001034054_000103405426000002:ITEM7_LIQUIDITY:P0026"
+      ],
+      "cited_metric_ids": [],
+      "trust_tier": "UNVERIFIED_WITHHELD",
+      "conflicts": [],
+      "repair_traces": [
+        {
+          "trace_id": "rt:ct1:t0:01",
+          "turn_index": 0,
+          "target_claim_id": "ct1",
+          "violation_code": "SMUGGLED_NUMBER",
+          "offending_fragment": "6.5x",
+          "deterministic_hint": null,
+          "candidate_refs": [],
+          "repair_triggered": false,
+          "post_repair_outcome": "WITHHELD"
+        },
+        {
+          "trace_id": "rt:ct1:t0:02",
+          "turn_index": 0,
+          "target_claim_id": "ct1",
+          "violation_code": "SMUGGLED_NUMBER",
+          "offending_fragment": "2.0x",
+          "deterministic_hint": null,
+          "candidate_refs": [],
+          "repair_triggered": false,
+          "post_repair_outcome": "WITHHELD"
+        }
+      ]
+    },
+    {
+      "claim_id": "ct2",
+      "module": "COVENANT_TRAPS",
+      "prose_template": "Tower Securities are subject to a Debt Service Coverage Ratio covenant, defined as net cash flow divided by interest, servicing fees, and trustee fees due over the succeeding twelve months [@span:s:10-K_0001034054_000103405426000002:NOTE_DEBT:P0029]. If the DSCR falls to 1.30x or lower, excess cash flow is trapped in a reserve account and released only if DSCR exceeds 1.30x for two consecutive quarters [@span:s:10-K_0001034054_000103405426000002:NOTE_DEBT:P0029]. If DSCR falls below 1.15x, an amortization period commences and reserve funds are applied to prepay the mortgage loan [@span:s:10-K_0001034054_000103405426000002:NOTE_DEBT:P0029]. As of December 31, 2025, the Borrowers met the debt service coverage ratio required by the mortgage loan agreement and were in compliance with all other covenants [@span:s:10-K_0001034054_000103405426000002:NOTE_DEBT:P0047].",
+      "cited_cell_ids": [],
+      "cited_span_ids": [
+        "s:10-K_0001034054_000103405426000002:NOTE_DEBT:P0029",
+        "s:10-K_0001034054_000103405426000002:NOTE_DEBT:P0047"
+      ],
+      "cited_metric_ids": [],
+      "trust_tier": "UNVERIFIED_WITHHELD",
+      "conflicts": [],
+      "repair_traces": [
+        {
+          "trace_id": "rt:ct2:t0:01",
+          "turn_index": 0,
+          "target_claim_id": "ct2",
+          "violation_code": "SMUGGLED_NUMBER",
+          "offending_fragment": "1.15x",
+          "deterministic_hint": null,
+          "candidate_refs": [],
+          "repair_triggered": false,
+          "post_repair_outcome": "WITHHELD"
+        }
+      ]
+    },
+    {
+      "claim_id": "ct3",
+      "module": "COVENANT_TRAPS",
+      "prose_template": "The Indentures governing the Senior Notes contain restrictions on SBAC and Telecommunications' ability to incur additional indebtedness unless the Consolidated Indebtedness to Annualized Consolidated Adjusted EBITDA Ratio does not exceed 9.5x pro forma for any fiscal quarter [@span:s:10-K_0001034054_000103405426000002:NOTE_DEBT:P0049]. The Indentures also restrict mergers, asset sales, restricted payments (including dividends), affiliate transactions, and sale-leaseback transactions [@span:s:10-K_0001034054_000103405426000002:NOTE_DEBT:P0049]. The company may redeem each Senior Note prior to maturity at 100% of principal plus accrued and unpaid interest [@span:s:10-K_0001034054_000103405426000002:NOTE_DEBT:P0049].",
+      "cited_cell_ids": [],
+      "cited_span_ids": [
+        "s:10-K_0001034054_000103405426000002:NOTE_DEBT:P0049"
+      ],
+      "cited_metric_ids": [],
+      "trust_tier": "DETERMINISTIC_EXACT",
+      "conflicts": [],
+      "repair_traces": []
+    },
+    {
+      "claim_id": "ct4",
+      "module": "COVENANT_TRAPS",
+      "prose_template": "Operating and finance lease obligations total [@metric:m:10-K_0001034054_000103405426000002:m11] on a present value basis as of December 31, 2025, with [@metric:m:10-K_0001034054_000103405426000002:m10] due over the next five years [@span:s:10-K_0001034054_000103405426000002:NOTE_DEBT:P0029]. Operating leases carry a weighted-average remaining term of [@cell:c:10-K_0001034054_000103405426000002:T060:R14:C05] years at a discount rate of [@cell:c:10-K_0001034054_000103405426000002:T060:R18:C05], while finance leases average [@cell:c:10-K_0001034054_000103405426000002:T060:R15:C05] years at [@cell:c:10-K_0001034054_000103405426000002:T060:R19:C05] [@cell:c:10-K_0001034054_000103405426000002:T060:R14:C05], [@cell:c:10-K_0001034054_000103405426000002:T060:R14:C07], [@cell:c:10-K_0001034054_000103405426000002:T060:R18:C05], [@cell:c:10-K_0001034054_000103405426000002:T060:R19:C05]. These lease obligations are not subject to financial maintenance covenants but represent significant fixed obligations that constrain financial flexibility [@span:s:10-K_0001034054_000103405426000002:NOTE_DEBT:P0029].",
+      "cited_cell_ids": [
+        "c:10-K_0001034054_000103405426000002:T060:R14:C05",
+        "c:10-K_0001034054_000103405426000002:T060:R14:C07",
+        "c:10-K_0001034054_000103405426000002:T060:R15:C05",
+        "c:10-K_0001034054_000103405426000002:T060:R18:C05",
+        "c:10-K_0001034054_000103405426000002:T060:R19:C05"
+      ],
+      "cited_span_ids": [
+        "s:10-K_0001034054_000103405426000002:NOTE_DEBT:P0029"
+      ],
+      "cited_metric_ids": [
+        "m:10-K_0001034054_000103405426000002:m11",
+        "m:10-K_0001034054_000103405426000002:m10"
+      ],
+      "trust_tier": "DERIVED_AST",
+      "conflicts": [],
+      "repair_traces": [
+        {
+          "trace_id": "rt:ct4:t0:01",
+          "turn_index": 0,
+          "target_claim_id": "ct4",
+          "violation_code": "SMUGGLED_NUMBER",
+          "offending_fragment": "16.0 years",
+          "deterministic_hint": "Unbound numeric literal '16.0 years' detected in prose. Replace it with a bound ledger handle from candidate_refs: [@c351], [@c352].",
+          "candidate_refs": [
+            "c351",
+            "c352"
+          ],
+          "repair_triggered": true,
+          "post_repair_outcome": "RESOLVED"
+        },
+        {
+          "trace_id": "rt:ct4:t0:02",
+          "turn_index": 0,
+          "target_claim_id": "ct4",
+          "violation_code": "SMUGGLED_NUMBER",
+          "offending_fragment": "6.9%",
+          "deterministic_hint": "Unbound numeric literal '6.9%' detected in prose. Replace it with a bound ledger handle from candidate_refs: [@c355].",
+          "candidate_refs": [
+            "c355"
+          ],
+          "repair_triggered": true,
+          "post_repair_outcome": "RESOLVED"
+        },
+        {
+          "trace_id": "rt:ct4:t0:03",
+          "turn_index": 0,
+          "target_claim_id": "ct4",
+          "violation_code": "SMUGGLED_NUMBER",
+          "offending_fragment": "48.5 years",
+          "deterministic_hint": "Unbound numeric literal '48.5 years' detected in prose. Replace it with a bound ledger handle from candidate_refs: [@c353].",
+          "candidate_refs": [
+            "c353"
+          ],
+          "repair_triggered": true,
+          "post_repair_outcome": "RESOLVED"
+        },
+        {
+          "trace_id": "rt:ct4:t0:04",
+          "turn_index": 0,
+          "target_claim_id": "ct4",
+          "violation_code": "SMUGGLED_NUMBER",
+          "offending_fragment": "5.5%",
+          "deterministic_hint": "Unbound numeric literal '5.5%' detected in prose. Replace it with a bound ledger handle from candidate_refs: [@c357].",
+          "candidate_refs": [
+            "c357"
+          ],
+          "repair_triggered": true,
+          "post_repair_outcome": "RESOLVED"
+        }
+      ]
+    }
+  ],
+  "final_metrics": {
+    "m:10-K_0001034054_000103405426000002:m1": {
+      "metric_id": "m:10-K_0001034054_000103405426000002:m1",
+      "label": "Net Debt",
+      "basis": "GAAP",
+      "formula_expr": "total_debt - unrestricted_cash",
+      "operands": {
+        "total_debt": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0001034054_000103405426000002:T074:R20:C04"
+        },
+        "unrestricted_cash": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0001034054_000103405426000002:IX_BS:0002"
+        }
+      },
+      "result_unit": "USD",
+      "computed_decimal": "12695182000",
+      "claimed_display": "$12,695.2M",
+      "verification_status": "VERIFIED"
+    },
+    "m:10-K_0001034054_000103405426000002:m10": {
+      "metric_id": "m:10-K_0001034054_000103405426000002:m10",
+      "label": "Operating Lease Obligations (Next 5 Years)",
+      "basis": "GAAP",
+      "formula_expr": "lease_2026 + lease_2027 + lease_2028 + lease_2029 + lease_2030",
+      "operands": {
+        "lease_2026": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0001034054_000103405426000002:T103:R04:C03"
+        },
+        "lease_2027": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0001034054_000103405426000002:T103:R05:C03"
+        },
+        "lease_2028": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0001034054_000103405426000002:T103:R06:C03"
+        },
+        "lease_2029": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0001034054_000103405426000002:T103:R07:C03"
+        },
+        "lease_2030": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0001034054_000103405426000002:T103:R08:C03"
+        }
+      },
+      "result_unit": "USD",
+      "computed_decimal": "1483523000",
+      "claimed_display": "$1,483.5M",
+      "verification_status": "VERIFIED"
+    },
+    "m:10-K_0001034054_000103405426000002:m11": {
+      "metric_id": "m:10-K_0001034054_000103405426000002:m11",
+      "label": "Total Lease Obligations (PV of Future Payments)",
+      "basis": "GAAP",
+      "formula_expr": "operating_lease_pv + finance_lease_pv",
+      "operands": {
+        "operating_lease_pv": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0001034054_000103405426000002:T103:R12:C03"
+        },
+        "finance_lease_pv": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0001034054_000103405426000002:T103:R12:C01"
+        }
+      },
+      "result_unit": "USD",
+      "computed_decimal": "2418862000",
+      "claimed_display": "$2,418.9M",
+      "verification_status": "VERIFIED"
+    },
+    "m:10-K_0001034054_000103405426000002:m12": {
+      "metric_id": "m:10-K_0001034054_000103405426000002:m12",
+      "label": "Debt Service (Principal + Interest) 2026",
+      "basis": "GAAP",
+      "formula_expr": "debt_maturity_2026 + interest_2026_est",
+      "operands": {
+        "debt_maturity_2026": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0001034054_000103405426000002:T075:R03:C03"
+        },
+        "interest_2026_est": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0001034054_000103405426000002:T076:R24:C02"
+        }
+      },
+      "result_unit": "USD",
+      "computed_decimal": "2405910000",
+      "claimed_display": "$2,405.9M",
+      "verification_status": "VERIFIED"
+    },
+    "m:10-K_0001034054_000103405426000002:m2": {
+      "metric_id": "m:10-K_0001034054_000103405426000002:m2",
+      "label": "Total Debt to Operating Income",
+      "basis": "NON_GAAP_MANAGEMENT",
+      "formula_expr": "total_debt / operating_income",
+      "operands": {
+        "total_debt": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0001034054_000103405426000002:T074:R20:C04"
+        },
+        "operating_income": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0001034054_000103405426000002:IX_IS:0033"
+        }
+      },
+      "result_unit": "RATIO",
+      "computed_decimal": "9.651388977841592033280061007",
+      "claimed_display": "9.7x",
+      "verification_status": "VERIFIED"
+    },
+    "m:10-K_0001034054_000103405426000002:m3": {
+      "metric_id": "m:10-K_0001034054_000103405426000002:m3",
+      "label": "Interest Coverage (Operating Income / Cash Interest Expense)",
+      "basis": "GAAP",
+      "formula_expr": "operating_income / cash_interest",
+      "operands": {
+        "operating_income": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0001034054_000103405426000002:IX_IS:0033"
+        },
+        "cash_interest": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0001034054_000103405426000002:T076:R24:C02"
+        }
+      },
+      "result_unit": "RATIO",
+      "computed_decimal": "2.869752730225898142805240324",
+      "claimed_display": "2.9x",
+      "verification_status": "VERIFIED"
+    },
+    "m:10-K_0001034054_000103405426000002:m4": {
+      "metric_id": "m:10-K_0001034054_000103405426000002:m4",
+      "label": "Current Ratio",
+      "basis": "GAAP",
+      "formula_expr": "current_assets / current_liabilities",
+      "operands": {
+        "current_assets": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0001034054_000103405426000002:IX_BS:0012"
+        },
+        "current_liabilities": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0001034054_000103405426000002:IX_BS:0040"
+        }
+      },
+      "result_unit": "RATIO",
+      "computed_decimal": "0.2887767282318156174380698809",
+      "claimed_display": "0.29x",
+      "verification_status": "VERIFIED"
+    },
+    "m:10-K_0001034054_000103405426000002:m5": {
+      "metric_id": "m:10-K_0001034054_000103405426000002:m5",
+      "label": "Operating Cash Flow to Current Debt Maturities",
+      "basis": "GAAP",
+      "formula_expr": "ocf / current_debt_maturities",
+      "operands": {
+        "ocf": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0001034054_000103405426000002:IX_CF:0052"
+        },
+        "current_debt_maturities": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0001034054_000103405426000002:IX_BS:0030"
+        }
+      },
+      "result_unit": "RATIO",
+      "computed_decimal": "0.6670764881945570879666412164",
+      "claimed_display": "0.67x",
+      "verification_status": "VERIFIED"
+    },
+    "m:10-K_0001034054_000103405426000002:m6": {
+      "metric_id": "m:10-K_0001034054_000103405426000002:m6",
+      "label": "Revolver Availability (Commitment less Outstanding)",
+      "basis": "NON_GAAP_MANAGEMENT",
+      "formula_expr": "revolver_commitment - revolver_outstanding",
+      "operands": {
+        "revolver_commitment": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0001034054_000103405426000002:T074:R07:C04"
+        },
+        "revolver_outstanding": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0001034054_000103405426000002:T029:R10:C01"
+        }
+      },
+      "result_unit": "USD",
+      "computed_decimal": "0",
+      "claimed_display": "$0.0M",
+      "verification_status": "VERIFIED"
+    },
+    "m:10-K_0001034054_000103405426000002:m7": {
+      "metric_id": "m:10-K_0001034054_000103405426000002:m7",
+      "label": "Free Cash Flow (OCF less Capex)",
+      "basis": "GAAP",
+      "formula_expr": "ocf - capex",
+      "operands": {
+        "ocf": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0001034054_000103405426000002:IX_CF:0052"
+        },
+        "capex": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0001034054_000103405426000002:IX_CF:0058"
+        }
+      },
+      "result_unit": "USD",
+      "computed_decimal": "1066509000",
+      "claimed_display": "$1,066.5M",
+      "verification_status": "VERIFIED"
+    },
+    "m:10-K_0001034054_000103405426000002:m8": {
+      "metric_id": "m:10-K_0001034054_000103405426000002:m8",
+      "label": "2026 Debt Maturity as % of Total Debt",
+      "basis": "GAAP",
+      "formula_expr": "debt_2026 / total_debt * 100",
+      "operands": {
+        "debt_2026": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0001034054_000103405426000002:T075:R03:C03"
+        },
+        "total_debt": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0001034054_000103405426000002:T074:R20:C04"
+        }
+      },
+      "result_unit": "PERCENT",
+      "computed_decimal": "14.95399216805879743050598970",
+      "claimed_display": "15.0%",
+      "verification_status": "VERIFIED"
+    },
+    "m:10-K_0001034054_000103405426000002:m9": {
+      "metric_id": "m:10-K_0001034054_000103405426000002:m9",
+      "label": "Restricted Cash as % of Current Liabilities",
+      "basis": "GAAP",
+      "formula_expr": "restricted_cash / current_liabilities * 100",
+      "operands": {
+        "restricted_cash": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0001034054_000103405426000002:IX_BS:0004"
+        },
+        "current_liabilities": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0001034054_000103405426000002:IX_BS:0040"
+        }
+      },
+      "result_unit": "PERCENT",
+      "computed_decimal": "6.265315212890560097614121788",
+      "claimed_display": "6.3%",
+      "verification_status": "VERIFIED"
+    }
+  },
+  "redaction_records": [
+    {
+      "claim_id": "mw1",
+      "retained_sentences": 3,
+      "redacted_sentences": 0,
+      "redacted_prose": "As of December 31, 2025, SBAC faces a significant near-term maturity wall with [@c447] due in 2026, representing [@m8] of total debt outstanding. The 2026 maturity consists primarily of the 2020-1C Tower Securities, which were repaid on January 9, 2026 [@s42] using borrowings from the Revolving Credit Facility. The company's 2027 maturity cliff is even steeper at [@c448], followed by [@c449] in 2028 and [@c450] in 2029, creating substantial refinancing risk over the next four years [@s43]."
+    },
+    {
+      "claim_id": "mw2",
+      "retained_sentences": 0,
+      "redacted_sentences": 3,
+      "redacted_prose": "[REDACTED] [REDACTED] [REDACTED]"
+    },
+    {
+      "claim_id": "mw3",
+      "retained_sentences": 2,
+      "redacted_sentences": 0,
+      "redacted_prose": "Tower Securities represent the largest component of SBAC's debt stack, with [@c389] outstanding in 2021-1C Tower Securities, [@c395] in 2021-2C Tower Securities, [@c401] in 2021-3C Tower Securities, [@c407] in 2022-1C Tower Securities, [@c413] in 2024-1C Tower Securities, and [@c419] in 2024-2C Tower Securities [@s70]. These securities have staggered anticipated repayment dates ranging from 2026 through 2029, with prepayment penalties applicable outside specified windows [@s66]."
+    },
+    {
+      "claim_id": "lq1",
+      "retained_sentences": 1,
+      "redacted_sentences": 1,
+      "redacted_prose": "As of December 31, 2025, SBAC held unrestricted cash and cash equivalents of [@c2], down from [@c1] at year-end 2024. Restricted cash totaled [@c4], primarily representing tenant rents held in controlled deposit accounts for Tower Securities debt service [@s68] [REDACTED]"
+    },
+    {
+      "claim_id": "lq2",
+      "retained_sentences": 2,
+      "redacted_sentences": 1,
+      "redacted_prose": "[REDACTED] The company generated [@m7] in free cash flow after capital expenditures of [@c120], providing a cushion for debt service and shareholder distributions [@s10] Subsequent to year-end, the company borrowed an additional $775.0 million under the Revolving Credit Facility and repaid $45.0 million, bringing the outstanding balance to $1.205 billion [@s35]"
+    },
+    {
+      "claim_id": "lq3",
+      "retained_sentences": 2,
+      "redacted_sentences": 1,
+      "redacted_prose": "The company's liquidity position is constrained by a current ratio of [@m4], reflecting [@c40] in current liabilities against [@c12] in current assets Current maturities of long-term debt totaled [@c30], a significant increase from [@c29] in 2024, driven by the anticipated 2026 repayment of Tower Securities [@s42] [REDACTED]"
+    },
+    {
+      "claim_id": "lc1",
+      "retained_sentences": 1,
+      "redacted_sentences": 2,
+      "redacted_prose": "Total debt outstanding as of December 31, 2025 was [@c437] on a principal basis, with a carrying value of [@c439] [REDACTED] [REDACTED]"
+    },
+    {
+      "claim_id": "lc2",
+      "retained_sentences": 0,
+      "redacted_sentences": 3,
+      "redacted_prose": "[REDACTED] [REDACTED] [REDACTED]"
+    },
+    {
+      "claim_id": "lc3",
+      "retained_sentences": 2,
+      "redacted_sentences": 1,
+      "redacted_prose": "[REDACTED] As of December 31, 2025, the company was in compliance with all financial covenants contained in the Senior Credit Agreement [@s51] Operating income of [@c223] provides a foundation for EBITDA calculations, though the company does not separately disclose pro forma EBITDA in the 10-K [@s26]"
+    },
+    {
+      "claim_id": "ct1",
+      "retained_sentences": 2,
+      "redacted_sentences": 1,
+      "redacted_prose": "[REDACTED] The agreement also restricts the ability of SBA Senior Finance II and its subsidiaries to incur indebtedness, grant liens, make investments, enter into sale-leaseback transactions, merge or consolidate, make restricted payments, and engage in asset dispositions [@s26] Amounts borrowed under the Revolving Credit Facility and Term Loans are secured by a first lien on substantially all assets of SBA Senior Finance II and the Subsidiary Guarantors [@s26]"
+    },
+    {
+      "claim_id": "ct2",
+      "retained_sentences": 3,
+      "redacted_sentences": 1,
+      "redacted_prose": "Tower Securities are subject to a Debt Service Coverage Ratio covenant, defined as net cash flow divided by interest, servicing fees, and trustee fees due over the succeeding twelve months [@s68] If the DSCR falls to 1.30x or lower, excess cash flow is trapped in a reserve account and released only if DSCR exceeds 1.30x for two consecutive quarters [@s68] [REDACTED] As of December 31, 2025, the Borrowers met the debt service coverage ratio required by the mortgage loan agreement and were in compliance with all other covenants [@s86]"
+    },
+    {
+      "claim_id": "ct3",
+      "retained_sentences": 3,
+      "redacted_sentences": 0,
+      "redacted_prose": "The Indentures governing the Senior Notes contain restrictions on SBAC and Telecommunications' ability to incur additional indebtedness unless the Consolidated Indebtedness to Annualized Consolidated Adjusted EBITDA Ratio does not exceed 9.5x pro forma for any fiscal quarter [@s88]. The Indentures also restrict mergers, asset sales, restricted payments (including dividends), affiliate transactions, and sale-leaseback transactions [@s88]. The company may redeem each Senior Note prior to maturity at 100% of principal plus accrued and unpaid interest [@s88]."
+    },
+    {
+      "claim_id": "ct4",
+      "retained_sentences": 2,
+      "redacted_sentences": 1,
+      "redacted_prose": "Operating and finance lease obligations total [@m11] on a present value basis as of December 31, 2025, with [@m10] due over the next five years [@s68] [REDACTED] These lease obligations are not subject to financial maintenance covenants but represent significant fixed obligations that constrain financial flexibility [@s68]"
+    }
+  ]
+}

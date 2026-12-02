@@ -1,0 +1,756 @@
+{
+  "status": "ok",
+  "ticker": "IRDM",
+  "cik": "0001418819",
+  "issuer_name": "Iridium Communications Inc.",
+  "provider": "claude",
+  "model": "claude-haiku-4-5",
+  "rendered": {
+    "char_count": 39129,
+    "approx_tokens": 9782,
+    "track_a_tables": 3,
+    "track_b_tables": 4,
+    "cell_count": 256,
+    "span_count": 49,
+    "not_read_count": 3
+  },
+  "telemetry": {
+    "turn0_in_tokens": 13766,
+    "turn0_out_tokens": 3889,
+    "turn0_latency_ms": 36294,
+    "turn1_in_tokens": 5954,
+    "turn1_out_tokens": 1167,
+    "turn1_latency_ms": 12207,
+    "total_in_tokens": 19720,
+    "total_out_tokens": 5056,
+    "total_latency_ms": 48501,
+    "est_cost_usd": 0.036
+  },
+  "metrics_summary": {
+    "turn0_claims_total": 13,
+    "turn0_passed": 8,
+    "turn0_pass_pct": 61.54,
+    "turn0_violations": {
+      "MATH_MISMATCH": 3,
+      "UNGROUNDED_ENTITY": 1,
+      "SMUGGLED_NUMBER": 5
+    },
+    "d_only_triggered": 4,
+    "repair_called": true,
+    "turn1_rescued": 3,
+    "turn1_rescue_pct": 75.0,
+    "final_claims_total": 13,
+    "final_admitted": 11,
+    "final_admitted_pct": 84.62,
+    "final_tiers": {
+      "DERIVED_AST": 6,
+      "DETERMINISTIC_EXACT": 5,
+      "UNVERIFIED_WITHHELD": 2
+    },
+    "conflict_flagged_count": 0,
+    "redaction_claim_retention_pct": 61.54,
+    "redaction_sentence_retention_pct": 71.05,
+    "redaction_total_sentences": 38,
+    "redaction_retained_sentences": 27,
+    "redaction_partially_redacted": 3,
+    "redaction_fully_redacted": 2,
+    "parse_warnings": []
+  },
+  "final_claims": [
+    {
+      "claim_id": "c1",
+      "module": "MATURITY_WALL",
+      "prose_template": "As of December 31, 2025, Iridium's debt maturity schedule is heavily back-loaded, with minimal near-term amortization. The 2026 scheduled principal payment is [@metric:m:10-K_0001418819_000141881926000009:m9], followed by modest annual tranches of [@cell:c:10-K_0001418819_000141881926000009:T029:R04:C03], [@cell:c:10-K_0001418819_000141881926000009:T029:R05:C03], and [@cell:c:10-K_0001418819_000141881926000009:T029:R06:C03] in 2027\u20132029, respectively. The material refinancing cliff occurs in September 2030, when [@metric:m:10-K_0001418819_000141881926000009:m10] of principal becomes due [@span:s:10-K_0001418819_000141881926000009:ITEM7_LIQUIDITY:P0004]. This concentration creates a significant refinancing risk in the 2030 maturity window, requiring either capital markets access or operational cash generation to retire the balloon payment.",
+      "cited_cell_ids": [
+        "c:10-K_0001418819_000141881926000009:T029:R03:C03",
+        "c:10-K_0001418819_000141881926000009:T029:R04:C03",
+        "c:10-K_0001418819_000141881926000009:T029:R05:C03",
+        "c:10-K_0001418819_000141881926000009:T029:R06:C03",
+        "c:10-K_0001418819_000141881926000009:T029:R07:C03"
+      ],
+      "cited_span_ids": [
+        "s:10-K_0001418819_000141881926000009:ITEM7_LIQUIDITY:P0004"
+      ],
+      "cited_metric_ids": [
+        "m:10-K_0001418819_000141881926000009:m9",
+        "m:10-K_0001418819_000141881926000009:m10"
+      ],
+      "trust_tier": "DERIVED_AST",
+      "conflicts": [],
+      "repair_traces": []
+    },
+    {
+      "claim_id": "c2",
+      "module": "MATURITY_WALL",
+      "prose_template": "The Term Loan matures in September 2030 [@span:s:10-K_0001418819_000141881926000009:ITEM7_LIQUIDITY:P0004], while the Revolving Facility matures in September 2028 [@span:s:10-K_0001418819_000141881926000009:ITEM7_LIQUIDITY:P0004]. The Revolving Facility maturity creates an intermediate refinancing event two years prior to the Term Loan balloon, requiring the Company to either renew the revolver or secure alternative liquidity sources by that date. As of December 31, 2025, the Company had [@cell:c:10-K_0001418819_000141881926000009:T035:R11:C03] available under the Revolving Facility [@span:s:10-K_0001418819_000141881926000009:ITEM7_LIQUIDITY:P0001].",
+      "cited_cell_ids": [
+        "c:10-K_0001418819_000141881926000009:T035:R11:C03"
+      ],
+      "cited_span_ids": [
+        "s:10-K_0001418819_000141881926000009:ITEM7_LIQUIDITY:P0001",
+        "s:10-K_0001418819_000141881926000009:ITEM7_LIQUIDITY:P0004"
+      ],
+      "cited_metric_ids": [],
+      "trust_tier": "DETERMINISTIC_EXACT",
+      "conflicts": [],
+      "repair_traces": []
+    },
+    {
+      "claim_id": "c3",
+      "module": "MATURITY_WALL",
+      "prose_template": "Iridium made an excess cash flow prepayment of $28.6 million in May 2025 [@span:s:10-K_0001418819_000141881926000009:NOTE_DEBT:P0008], which suspended quarterly principal payments for the last three quarters of 2025 and the first three quarters of 2026 [@span:s:10-K_0001418819_000141881926000009:NOTE_DEBT:P0004]. This suspension reduces near-term cash outflows but does not alter the September 2030 maturity date or the magnitude of the balloon payment [@metric:m:10-K_0001418819_000141881926000009:m10].",
+      "cited_cell_ids": [],
+      "cited_span_ids": [
+        "s:10-K_0001418819_000141881926000009:NOTE_DEBT:P0004",
+        "s:10-K_0001418819_000141881926000009:NOTE_DEBT:P0008"
+      ],
+      "cited_metric_ids": [
+        "m:10-K_0001418819_000141881926000009:m10"
+      ],
+      "trust_tier": "DERIVED_AST",
+      "conflicts": [],
+      "repair_traces": []
+    },
+    {
+      "claim_id": "c4",
+      "module": "LIQUIDITY_RUNWAY",
+      "prose_template": "As of December 31, 2025, Iridium's primary liquidity sources consist of unrestricted cash of [@cell:c:10-K_0001418819_000141881926000009:IX_BS:0002] and [@cell:c:10-K_0001418819_000141881926000009:T035:R11:C03] of available borrowing capacity under the Revolving Facility, totaling [@metric:m:10-K_0001418819_000141881926000009:m8] [@span:s:10-K_0001418819_000141881926000009:ITEM7_LIQUIDITY:P0001]. Operating cash flow for 2025 was [@metric:m:10-K_0001418819_000141881926000009:m5], and free cash flow (after capital expenditures) was [@metric:m:10-K_0001418819_000141881926000009:m6]. These sources are expected to meet short-term and long-term liquidity needs, including annual debt service, capital expenditures, working capital, and dividend payments [@span:s:10-K_0001418819_000141881926000009:ITEM7_LIQUIDITY:P0001].",
+      "cited_cell_ids": [
+        "c:10-K_0001418819_000141881926000009:IX_BS:0002",
+        "c:10-K_0001418819_000141881926000009:T035:R11:C03"
+      ],
+      "cited_span_ids": [
+        "s:10-K_0001418819_000141881926000009:ITEM7_LIQUIDITY:P0001"
+      ],
+      "cited_metric_ids": [
+        "m:10-K_0001418819_000141881926000009:m8",
+        "m:10-K_0001418819_000141881926000009:m5",
+        "m:10-K_0001418819_000141881926000009:m6"
+      ],
+      "trust_tier": "DERIVED_AST",
+      "conflicts": [],
+      "repair_traces": [
+        {
+          "trace_id": "rt:c4:t0:01",
+          "turn_index": 0,
+          "target_claim_id": "c4",
+          "violation_code": "MATH_MISMATCH",
+          "offending_fragment": "$196.5M",
+          "deterministic_hint": "Metric [m8] math mismatch: exact computed Decimal value is 126903000 (USD), which does not match claimed_display '$196.5M' within half-ULP rounding. Correct claimed_display or fix the formula/operands.",
+          "candidate_refs": [
+            "m8"
+          ],
+          "repair_triggered": true,
+          "post_repair_outcome": "RESOLVED"
+        }
+      ]
+    },
+    {
+      "claim_id": "c5",
+      "module": "LIQUIDITY_RUNWAY",
+      "prose_template": "Operating cash flow increased $24.1 million year-over-year to [@metric:m:10-K_0001418819_000141881926000009:m5] in 2025 [@cell:c:10-K_0001418819_000141881926000009:T013:R05:C13], driven by higher net income and favorable non-cash adjustments, partially offset by working capital timing changes [@span:s:10-K_0001418819_000141881926000009:ITEM7_LIQUIDITY:P0029]. Capital expenditures increased to [@cell:c:10-K_0001418819_000141881926000009:IX_CF:0051] in 2025 compared to [@cell:c:10-K_0001418819_000141881926000009:IX_CF:0050] in 2024, with management expecting 2026 capex to be comparable to 2025 levels [@span:s:10-K_0001418819_000141881926000009:ITEM7_LIQUIDITY:P0031]. The Company's free cash flow generation of [@metric:m:10-K_0001418819_000141881926000009:m6] provides a cushion for debt service and shareholder distributions.",
+      "cited_cell_ids": [
+        "c:10-K_0001418819_000141881926000009:IX_CF:0050",
+        "c:10-K_0001418819_000141881926000009:IX_CF:0051",
+        "c:10-K_0001418819_000141881926000009:T013:R05:C13"
+      ],
+      "cited_span_ids": [
+        "s:10-K_0001418819_000141881926000009:ITEM7_LIQUIDITY:P0029",
+        "s:10-K_0001418819_000141881926000009:ITEM7_LIQUIDITY:P0031"
+      ],
+      "cited_metric_ids": [
+        "m:10-K_0001418819_000141881926000009:m5",
+        "m:10-K_0001418819_000141881926000009:m6"
+      ],
+      "trust_tier": "DERIVED_AST",
+      "conflicts": [],
+      "repair_traces": []
+    },
+    {
+      "claim_id": "c6",
+      "module": "LIQUIDITY_RUNWAY",
+      "prose_template": "During 2025, Iridium drew $50.0 million on its Revolving Facility in March and April for general corporate purposes, all of which was repaid by December 31, 2025 [@span:s:10-K_0001418819_000141881926000009:NOTE_DEBT:P0003]. The Company maintains no outstanding balance under the Revolving Facility as of December 31, 2025, preserving full borrowing capacity of [@cell:c:10-K_0001418819_000141881926000009:T035:R11:C03] for contingencies [@span:s:10-K_0001418819_000141881926000009:NOTE_DEBT:P0007].",
+      "cited_cell_ids": [
+        "c:10-K_0001418819_000141881926000009:T035:R11:C03"
+      ],
+      "cited_span_ids": [
+        "s:10-K_0001418819_000141881926000009:NOTE_DEBT:P0003",
+        "s:10-K_0001418819_000141881926000009:NOTE_DEBT:P0007"
+      ],
+      "cited_metric_ids": [],
+      "trust_tier": "DETERMINISTIC_EXACT",
+      "conflicts": [],
+      "repair_traces": []
+    },
+    {
+      "claim_id": "c7",
+      "module": "LEVERAGE_COVERAGE",
+      "prose_template": "Total debt outstanding as of December 31, 2025 was [@metric:m:10-K_0001418819_000141881926000009:m1], consisting of [@cell:c:10-K_0001418819_000141881926000009:IX_BS:0024] in short-term debt and [@cell:c:10-K_0001418819_000141881926000009:IX_BS:0034] in long-term debt, net of deferred financing costs [@span:s:10-K_0001418819_000141881926000009:NOTE_DEBT:P0006]. Net debt (total debt less unrestricted cash) was [@metric:m:10-K_0001418819_000141881926000009:m2], implying a leverage ratio of [@metric:m:10-K_0001418819_000141881926000009:m3] based on 2025 operating income of [@cell:c:10-K_0001418819_000141881926000009:IX_IS:0018].",
+      "cited_cell_ids": [
+        "c:10-K_0001418819_000141881926000009:IX_BS:0024",
+        "c:10-K_0001418819_000141881926000009:IX_BS:0034",
+        "c:10-K_0001418819_000141881926000009:IX_IS:0018"
+      ],
+      "cited_span_ids": [
+        "s:10-K_0001418819_000141881926000009:NOTE_DEBT:P0006"
+      ],
+      "cited_metric_ids": [
+        "m:10-K_0001418819_000141881926000009:m1",
+        "m:10-K_0001418819_000141881926000009:m2",
+        "m:10-K_0001418819_000141881926000009:m3"
+      ],
+      "trust_tier": "DERIVED_AST",
+      "conflicts": [],
+      "repair_traces": []
+    },
+    {
+      "claim_id": "c8",
+      "module": "LEVERAGE_COVERAGE",
+      "prose_template": "Interest coverage, measured as operating income divided by interest expense, was [@metric:m:10-K_0001418819_000141881926000009:m4] for 2025 [@cell:c:10-K_0001418819_000141881926000009:IX_IS:0018] and [@cell:c:10-K_0001418819_000141881926000009:IX_IS:0021]. Total interest incurred (including [@cell:c:10-K_0001418819_000141881926000009:T028:R05:C03] and capitalized interest) was [@cell:c:10-K_0001418819_000141881926000009:T028:R04:C03], down from [@cell:c:10-K_0001418819_000141881926000009:T028:R04:C08] in 2024, reflecting the benefit of the interest rate cap and lower SOFR rates [@span:s:10-K_0001418819_000141881926000009:ITEM7_LIQUIDITY:P0018]. The Company's interest rate cap, with a notional amount of $1.0 billion, provides protection if one-month SOFR exceeds [@span:s:10-K_0001418819_000141881926000009:ITEM7_LIQUIDITY:P0014].",
+      "cited_cell_ids": [
+        "c:10-K_0001418819_000141881926000009:IX_IS:0018",
+        "c:10-K_0001418819_000141881926000009:IX_IS:0021",
+        "c:10-K_0001418819_000141881926000009:T028:R04:C03",
+        "c:10-K_0001418819_000141881926000009:T028:R04:C08",
+        "c:10-K_0001418819_000141881926000009:T028:R05:C03"
+      ],
+      "cited_span_ids": [
+        "s:10-K_0001418819_000141881926000009:ITEM7_LIQUIDITY:P0018",
+        "s:10-K_0001418819_000141881926000009:ITEM7_LIQUIDITY:P0014"
+      ],
+      "cited_metric_ids": [
+        "m:10-K_0001418819_000141881926000009:m4"
+      ],
+      "trust_tier": "UNVERIFIED_WITHHELD",
+      "conflicts": [],
+      "repair_traces": [
+        {
+          "trace_id": "rt:c8:t0:01",
+          "turn_index": 0,
+          "target_claim_id": "c8",
+          "violation_code": "MATH_MISMATCH",
+          "offending_fragment": "2.7x",
+          "deterministic_hint": "Metric [m4] math mismatch: exact computed Decimal value is -2.673933735212799709921588179 (RATIO), which does not match claimed_display '2.7x' within half-ULP rounding. Correct claimed_display or fix the formula/operands.",
+          "candidate_refs": [
+            "m4"
+          ],
+          "repair_triggered": true,
+          "post_repair_outcome": "STILL_FAILED"
+        },
+        {
+          "trace_id": "rt:c8:t0:02",
+          "turn_index": 0,
+          "target_claim_id": "c8",
+          "violation_code": "UNGROUNDED_ENTITY",
+          "offending_fragment": "amortization of deferred financing fees",
+          "deterministic_hint": "Entity/label 'amortization of deferred financing fees' does not match the cited cell/span canonical headers (Entity-number swap detected: prose names 'amortization of deferred financing fees', but bound cell c:10-K_0001418819_000141881926000009:T028:R04:C03 is labeled 'Total interest incurred'.). Rebind to a matching canonical handle ([@c65], [@c66], [@c67], [@c233], [@c234]) or substitute the exact canonical term from the cited span/cell.",
+          "candidate_refs": [
+            "c65",
+            "c66",
+            "c67",
+            "c233",
+            "c234"
+          ],
+          "repair_triggered": true,
+          "post_repair_outcome": "STILL_FAILED"
+        },
+        {
+          "trace_id": "rt:c8:t0:03",
+          "turn_index": 0,
+          "target_claim_id": "c8",
+          "violation_code": "SMUGGLED_NUMBER",
+          "offending_fragment": "1.436%",
+          "deterministic_hint": null,
+          "candidate_refs": [],
+          "repair_triggered": false,
+          "post_repair_outcome": "STILL_FAILED"
+        },
+        {
+          "trace_id": "rt:c8:t1:01",
+          "turn_index": 1,
+          "target_claim_id": "c8",
+          "violation_code": "MATH_MISMATCH",
+          "offending_fragment": "ABS",
+          "deterministic_hint": null,
+          "candidate_refs": [],
+          "repair_triggered": false,
+          "post_repair_outcome": "STILL_FAILED"
+        },
+        {
+          "trace_id": "rt:c8:t1:02",
+          "turn_index": 1,
+          "target_claim_id": "c8",
+          "violation_code": "UNGROUNDED_ENTITY",
+          "offending_fragment": "total interest incurred",
+          "deterministic_hint": "Entity/label 'total interest incurred' does not match the cited cell/span canonical headers (Entity-number swap detected: prose names 'total interest incurred', but bound cell c:10-K_0001418819_000141881926000009:T028:R05:C03 is labeled 'Amortization of deferred financing fees'.). Rebind to a matching canonical handle ([@c230], [@c231], [@c232]) or substitute the exact canonical term from the cited span/cell.",
+          "candidate_refs": [
+            "c230",
+            "c231",
+            "c232"
+          ],
+          "repair_triggered": false,
+          "post_repair_outcome": "STILL_FAILED"
+        }
+      ]
+    },
+    {
+      "claim_id": "c9",
+      "module": "LEVERAGE_COVERAGE",
+      "prose_template": "Debt service coverage, measured as operating cash flow divided by the sum of interest paid and short-term debt, was [@metric:m:10-K_0001418819_000141881926000009:m7] for 2025 [@cell:c:10-K_0001418819_000141881926000009:IX_CF:0048], [@cell:c:10-K_0001418819_000141881926000009:IX_CF:0099], and [@cell:c:10-K_0001418819_000141881926000009:IX_BS:0024]. This ratio demonstrates the Company's ability to service debt obligations from operating cash generation without reliance on asset sales or additional borrowing.",
+      "cited_cell_ids": [
+        "c:10-K_0001418819_000141881926000009:IX_CF:0048",
+        "c:10-K_0001418819_000141881926000009:IX_CF:0099",
+        "c:10-K_0001418819_000141881926000009:IX_BS:0024"
+      ],
+      "cited_span_ids": [],
+      "cited_metric_ids": [
+        "m:10-K_0001418819_000141881926000009:m7"
+      ],
+      "trust_tier": "DERIVED_AST",
+      "conflicts": [],
+      "repair_traces": [
+        {
+          "trace_id": "rt:c9:t0:01",
+          "turn_index": 0,
+          "target_claim_id": "c9",
+          "violation_code": "MATH_MISMATCH",
+          "offending_fragment": "4.2x",
+          "deterministic_hint": "Metric [m7] math mismatch: exact computed Decimal value is 4.276157291121110742953644225 (RATIO), which does not match claimed_display '4.2x' within half-ULP rounding. Correct claimed_display or fix the formula/operands.",
+          "candidate_refs": [
+            "m7"
+          ],
+          "repair_triggered": true,
+          "post_repair_outcome": "RESOLVED"
+        }
+      ]
+    },
+    {
+      "claim_id": "c10",
+      "module": "COVENANT_TRAPS",
+      "prose_template": "The Term Loan contains no financial maintenance covenants [@span:s:10-K_0001418819_000141881926000009:NOTE_DEBT:P0009]. The Revolving Facility requires maintenance of a consolidated first lien net leverage ratio of no greater than 6.25 to 1 if more than 35% of the facility has been drawn [@span:s:10-K_0001418819_000141881926000009:NOTE_DEBT:P0009]. As of December 31, 2025, the Company was in compliance with all covenants and had no amounts outstanding under the Revolving Facility [@span:s:10-K_0001418819_000141881926000009:NOTE_DEBT:P0009].",
+      "cited_cell_ids": [],
+      "cited_span_ids": [
+        "s:10-K_0001418819_000141881926000009:NOTE_DEBT:P0009"
+      ],
+      "cited_metric_ids": [],
+      "trust_tier": "DETERMINISTIC_EXACT",
+      "conflicts": [],
+      "repair_traces": []
+    },
+    {
+      "claim_id": "c11",
+      "module": "COVENANT_TRAPS",
+      "prose_template": "The Credit Agreement contains a mandatory excess cash flow prepayment sweep mechanism triggered if the Company's consolidated first lien net leverage ratio rises above 3.5 to [@cell:c:10-K_0001418819_000141881926000009:IX_IS:0051] [@span:s:10-K_0001418819_000141881926000009:NOTE_DEBT:P0008]. As of December 31, 2025, the Company was below this threshold and therefore no mandatory prepayment sweep was required [@span:s:10-K_0001418819_000141881926000009:NOTE_DEBT:P0008]. The Company's mandatory prepayment obligation as of December 31, 2024 was $28.6 million, which was paid in May 2025, suspending quarterly principal payments for the remainder of 2025 and the first three quarters of 2026 [@span:s:10-K_0001418819_000141881926000009:NOTE_DEBT:P0004].",
+      "cited_cell_ids": [
+        "c:10-K_0001418819_000141881926000009:IX_IS:0051"
+      ],
+      "cited_span_ids": [
+        "s:10-K_0001418819_000141881926000009:NOTE_DEBT:P0008",
+        "s:10-K_0001418819_000141881926000009:NOTE_DEBT:P0004"
+      ],
+      "cited_metric_ids": [],
+      "trust_tier": "DETERMINISTIC_EXACT",
+      "conflicts": [],
+      "repair_traces": [
+        {
+          "trace_id": "rt:c11:t0:01",
+          "turn_index": 0,
+          "target_claim_id": "c11",
+          "violation_code": "SMUGGLED_NUMBER",
+          "offending_fragment": "1",
+          "deterministic_hint": "Unbound numeric literal '1' detected in prose. Replace it with a bound ledger handle from candidate_refs: [@c207], [@c208], [@c210], [@c211].",
+          "candidate_refs": [
+            "c207",
+            "c208",
+            "c210",
+            "c211"
+          ],
+          "repair_triggered": true,
+          "post_repair_outcome": "RESOLVED"
+        }
+      ]
+    },
+    {
+      "claim_id": "c12",
+      "module": "COVENANT_TRAPS",
+      "prose_template": "The Credit Agreement restricts the Company's ability to incur liens, engage in mergers or asset sales, pay dividends, repay subordinated indebtedness, incur indebtedness, make investments and loans, and engage in other transactions [@span:s:10-K_0001418819_000141881926000009:NOTE_DEBT:P0008]. The agreement provides specified exceptions, including baskets measured as a percentage of trailing twelve-month EBITDA, and unlimited exceptions for incurring indebtedness and liens and making investments and dividend payments based on achievement and maintenance of specified leverage ratios [@span:s:10-K_0001418819_000141881926000009:NOTE_DEBT:P0008]. The Company was in compliance with all covenants as of December 31, 2025 [@span:s:10-K_0001418819_000141881926000009:NOTE_DEBT:P0009].",
+      "cited_cell_ids": [],
+      "cited_span_ids": [
+        "s:10-K_0001418819_000141881926000009:NOTE_DEBT:P0008",
+        "s:10-K_0001418819_000141881926000009:NOTE_DEBT:P0009"
+      ],
+      "cited_metric_ids": [],
+      "trust_tier": "DETERMINISTIC_EXACT",
+      "conflicts": [],
+      "repair_traces": []
+    },
+    {
+      "claim_id": "c13",
+      "module": "COVENANT_TRAPS",
+      "prose_template": "Iridium has operating lease obligations totaling [@metric:m:10-K_0001418819_000141881926000009:m11] (discounted), with annual payments of [@cell:c:10-K_0001418819_000141881926000009:T035:R03:C03], [@cell:c:10-K_0001418819_000141881926000009:T035:R04:C03], [@cell:c:10-K_0001418819_000141881926000009:T035:R05:C03], [@cell:c:10-K_0001418819_000141881926000009:T035:R06:C03], [@cell:c:10-K_0001418819_000141881926000009:T035:R07:C03], and [@cell:c:10-K_0001418819_000141881926000009:T035:R08:C03] thereafter through maturity [@span:s:10-K_0001418819_000141881926000009:NOTE_LEASES:P0001]. These lease obligations are subordinate to debt service but represent fixed cash outflows that reduce available liquidity. Additionally, the Company has non-cancelable purchase obligations of approximately $8.4 million for inventory purchases due in 2026 [@span:s:10-K_0001418819_000141881926000009:ITEM7_LIQUIDITY:P0021]. The Credit Agreement permits repayment, prepayment, and repricing transactions, subject to a 1% penalty on Term Loan prepayments or repricings within six months of a refinancing date [@span:s:10-K_0001418819_000141881926000009:NOTE_DEBT:P0008]. Certain exhibits containing detailed indenture and credit agreement terms (Exhibits 10.16, 10.23, 10.30) were excluded from this analysis and are not verified herein.",
+      "cited_cell_ids": [
+        "c:10-K_0001418819_000141881926000009:T035:R03:C03",
+        "c:10-K_0001418819_000141881926000009:T035:R04:C03",
+        "c:10-K_0001418819_000141881926000009:T035:R05:C03",
+        "c:10-K_0001418819_000141881926000009:T035:R06:C03",
+        "c:10-K_0001418819_000141881926000009:T035:R07:C03",
+        "c:10-K_0001418819_000141881926000009:T035:R08:C03"
+      ],
+      "cited_span_ids": [
+        "s:10-K_0001418819_000141881926000009:ITEM7_LIQUIDITY:P0021",
+        "s:10-K_0001418819_000141881926000009:NOTE_DEBT:P0008",
+        "s:10-K_0001418819_000141881926000009:NOTE_LEASES:P0001"
+      ],
+      "cited_metric_ids": [
+        "m:10-K_0001418819_000141881926000009:m11"
+      ],
+      "trust_tier": "UNVERIFIED_WITHHELD",
+      "conflicts": [],
+      "repair_traces": [
+        {
+          "trace_id": "rt:c13:t0:01",
+          "turn_index": 0,
+          "target_claim_id": "c13",
+          "violation_code": "SMUGGLED_NUMBER",
+          "offending_fragment": "1%",
+          "deterministic_hint": null,
+          "candidate_refs": [],
+          "repair_triggered": false,
+          "post_repair_outcome": "WITHHELD"
+        },
+        {
+          "trace_id": "rt:c13:t0:02",
+          "turn_index": 0,
+          "target_claim_id": "c13",
+          "violation_code": "SMUGGLED_NUMBER",
+          "offending_fragment": "10.23",
+          "deterministic_hint": null,
+          "candidate_refs": [],
+          "repair_triggered": false,
+          "post_repair_outcome": "WITHHELD"
+        },
+        {
+          "trace_id": "rt:c13:t0:03",
+          "turn_index": 0,
+          "target_claim_id": "c13",
+          "violation_code": "SMUGGLED_NUMBER",
+          "offending_fragment": "10.30",
+          "deterministic_hint": null,
+          "candidate_refs": [],
+          "repair_triggered": false,
+          "post_repair_outcome": "WITHHELD"
+        }
+      ]
+    }
+  ],
+  "final_metrics": {
+    "m:10-K_0001418819_000141881926000009:m1": {
+      "metric_id": "m:10-K_0001418819_000141881926000009:m1",
+      "label": "Total Debt (Principal)",
+      "basis": "GAAP",
+      "formula_expr": "st_debt + lt_debt",
+      "operands": {
+        "st_debt": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0001418819_000141881926000009:IX_BS:0024"
+        },
+        "lt_debt": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0001418819_000141881926000009:IX_BS:0034"
+        }
+      },
+      "result_unit": "USD",
+      "computed_decimal": "1760526000",
+      "claimed_display": "$1,760.5M",
+      "verification_status": "VERIFIED"
+    },
+    "m:10-K_0001418819_000141881926000009:m10": {
+      "metric_id": "m:10-K_0001418819_000141881926000009:m10",
+      "label": "2030 Debt Maturity (Balloon)",
+      "basis": "GAAP",
+      "formula_expr": "debt_2030",
+      "operands": {
+        "debt_2030": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0001418819_000141881926000009:T029:R07:C03"
+        }
+      },
+      "result_unit": "USD",
+      "computed_decimal": "1716538000",
+      "claimed_display": "$1,716.5M",
+      "verification_status": "VERIFIED"
+    },
+    "m:10-K_0001418819_000141881926000009:m11": {
+      "metric_id": "m:10-K_0001418819_000141881926000009:m11",
+      "label": "Total Lease Obligations (Discounted)",
+      "basis": "GAAP",
+      "formula_expr": "lease_liability",
+      "operands": {
+        "lease_liability": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0001418819_000141881926000009:T035:R11:C03"
+        }
+      },
+      "result_unit": "USD",
+      "computed_decimal": "30402000",
+      "claimed_display": "$30.4M",
+      "verification_status": "VERIFIED"
+    },
+    "m:10-K_0001418819_000141881926000009:m2": {
+      "metric_id": "m:10-K_0001418819_000141881926000009:m2",
+      "label": "Net Debt",
+      "basis": "GAAP",
+      "formula_expr": "total_debt - cash",
+      "operands": {
+        "total_debt": {
+          "ref_type": "METRIC",
+          "ref_id": "m:10-K_0001418819_000141881926000009:m1"
+        },
+        "cash": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0001418819_000141881926000009:IX_BS:0002"
+        }
+      },
+      "result_unit": "USD",
+      "computed_decimal": "1664025000",
+      "claimed_display": "$1,664.0M",
+      "verification_status": "VERIFIED"
+    },
+    "m:10-K_0001418819_000141881926000009:m3": {
+      "metric_id": "m:10-K_0001418819_000141881926000009:m3",
+      "label": "Leverage Ratio (Net Debt / Operating Income)",
+      "basis": "ANALYST_BRIDGE",
+      "formula_expr": "net_debt / op_income",
+      "operands": {
+        "net_debt": {
+          "ref_type": "METRIC",
+          "ref_id": "m:10-K_0001418819_000141881926000009:m2"
+        },
+        "op_income": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0001418819_000141881926000009:IX_IS:0018"
+        }
+      },
+      "result_unit": "RATIO",
+      "computed_decimal": "7.051550978896516653953724892",
+      "claimed_display": "7.1x",
+      "verification_status": "VERIFIED"
+    },
+    "m:10-K_0001418819_000141881926000009:m4": {
+      "metric_id": "m:10-K_0001418819_000141881926000009:m4",
+      "label": "Interest Coverage (Operating Income / Interest Expense)",
+      "basis": "GAAP",
+      "formula_expr": "op_income / ABS(interest_exp)",
+      "operands": {
+        "op_income": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0001418819_000141881926000009:IX_IS:0018"
+        },
+        "interest_exp": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0001418819_000141881926000009:IX_IS:0021"
+        }
+      },
+      "result_unit": "RATIO",
+      "computed_decimal": null,
+      "claimed_display": "2.7x",
+      "verification_status": "MATH_MISMATCH"
+    },
+    "m:10-K_0001418819_000141881926000009:m5": {
+      "metric_id": "m:10-K_0001418819_000141881926000009:m5",
+      "label": "Operating Cash Flow",
+      "basis": "GAAP",
+      "formula_expr": "ocf_2025",
+      "operands": {
+        "ocf_2025": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0001418819_000141881926000009:IX_CF:0048"
+        }
+      },
+      "result_unit": "USD",
+      "computed_decimal": "400073000",
+      "claimed_display": "$400.1M",
+      "verification_status": "VERIFIED"
+    },
+    "m:10-K_0001418819_000141881926000009:m6": {
+      "metric_id": "m:10-K_0001418819_000141881926000009:m6",
+      "label": "Free Cash Flow (OCF - Capex)",
+      "basis": "NON_GAAP_MANAGEMENT",
+      "formula_expr": "ocf - capex",
+      "operands": {
+        "ocf": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0001418819_000141881926000009:IX_CF:0048"
+        },
+        "capex": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0001418819_000141881926000009:IX_CF:0051"
+        }
+      },
+      "result_unit": "USD",
+      "computed_decimal": "299793000",
+      "claimed_display": "$299.8M",
+      "verification_status": "VERIFIED"
+    },
+    "m:10-K_0001418819_000141881926000009:m7": {
+      "metric_id": "m:10-K_0001418819_000141881926000009:m7",
+      "label": "Debt Service Coverage (OCF / (Interest + ST Debt))",
+      "basis": "GAAP",
+      "formula_expr": "ocf / (interest_paid + st_debt)",
+      "operands": {
+        "ocf": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0001418819_000141881926000009:IX_CF:0048"
+        },
+        "interest_paid": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0001418819_000141881926000009:IX_CF:0099"
+        },
+        "st_debt": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0001418819_000141881926000009:IX_BS:0024"
+        }
+      },
+      "result_unit": "RATIO",
+      "computed_decimal": "4.276157291121110742953644225",
+      "claimed_display": "4.3x",
+      "verification_status": "VERIFIED"
+    },
+    "m:10-K_0001418819_000141881926000009:m8": {
+      "metric_id": "m:10-K_0001418819_000141881926000009:m8",
+      "label": "Unrestricted Cash & Revolver Availability",
+      "basis": "GAAP",
+      "formula_expr": "cash + revolver_avail",
+      "operands": {
+        "cash": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0001418819_000141881926000009:IX_BS:0002"
+        },
+        "revolver_avail": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0001418819_000141881926000009:T035:R11:C03"
+        }
+      },
+      "result_unit": "USD",
+      "computed_decimal": "126903000",
+      "claimed_display": "$126.9M",
+      "verification_status": "VERIFIED"
+    },
+    "m:10-K_0001418819_000141881926000009:m12": {
+      "metric_id": "m:10-K_0001418819_000141881926000009:m12",
+      "label": "Liquidity Runway (Months of Debt Service)",
+      "basis": "ANALYST_BRIDGE",
+      "formula_expr": "liquidity / monthly_debt_service",
+      "operands": {
+        "liquidity": {
+          "ref_type": "METRIC",
+          "ref_id": "m:10-K_0001418819_000141881926000009:m8"
+        },
+        "monthly_debt_service": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0001418819_000141881926000009:IX_CF:0099"
+        }
+      },
+      "result_unit": "YEARS",
+      "computed_decimal": "1.407577891899686103131204454",
+      "claimed_display": "26.1 months",
+      "verification_status": "MATH_MISMATCH"
+    },
+    "m:10-K_0001418819_000141881926000009:m9": {
+      "metric_id": "m:10-K_0001418819_000141881926000009:m9",
+      "label": "2026 Debt Maturity",
+      "basis": "GAAP",
+      "formula_expr": "debt_2026",
+      "operands": {
+        "debt_2026": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0001418819_000141881926000009:T029:R03:C03"
+        }
+      },
+      "result_unit": "USD",
+      "computed_decimal": "3402000",
+      "claimed_display": "$3.4M",
+      "verification_status": "VERIFIED"
+    }
+  },
+  "redaction_records": [
+    {
+      "claim_id": "c1",
+      "retained_sentences": 4,
+      "redacted_sentences": 0,
+      "redacted_prose": "As of December 31, 2025, Iridium's debt maturity schedule is heavily back-loaded, with minimal near-term amortization. The 2026 scheduled principal payment is [@m9], followed by modest annual tranches of [@c240], [@c241], and [@c242] in 2027\u20132029, respectively. The material refinancing cliff occurs in September 2030, when [@m10] of principal becomes due [@s4]. This concentration creates a significant refinancing risk in the 2030 maturity window, requiring either capital markets access or operational cash generation to retire the balloon payment."
+    },
+    {
+      "claim_id": "c2",
+      "retained_sentences": 3,
+      "redacted_sentences": 0,
+      "redacted_prose": "The Term Loan matures in September 2030 [@s4], while the Revolving Facility matures in September 2028 [@s4]. The Revolving Facility maturity creates an intermediate refinancing event two years prior to the Term Loan balloon, requiring the Company to either renew the revolver or secure alternative liquidity sources by that date. As of December 31, 2025, the Company had [@c256] available under the Revolving Facility [@s1]."
+    },
+    {
+      "claim_id": "c3",
+      "retained_sentences": 2,
+      "redacted_sentences": 0,
+      "redacted_prose": "Iridium made an excess cash flow prepayment of $28.6 million in May 2025 [@s44], which suspended quarterly principal payments for the last three quarters of 2025 and the first three quarters of 2026 [@s40]. This suspension reduces near-term cash outflows but does not alter the September 2030 maturity date or the magnitude of the balloon payment [@m10]."
+    },
+    {
+      "claim_id": "c4",
+      "retained_sentences": 1,
+      "redacted_sentences": 2,
+      "redacted_prose": "[REDACTED] [REDACTED] These sources are expected to meet short-term and long-term liquidity needs, including annual debt service, capital expenditures, working capital, and dividend payments [@s1]"
+    },
+    {
+      "claim_id": "c5",
+      "retained_sentences": 3,
+      "redacted_sentences": 0,
+      "redacted_prose": "Operating cash flow increased $24.1 million year-over-year to [@m5] in 2025 [@c223], driven by higher net income and favorable non-cash adjustments, partially offset by working capital timing changes [@s29]. Capital expenditures increased to [@c103] in 2025 compared to [@c102] in 2024, with management expecting 2026 capex to be comparable to 2025 levels [@s31]. The Company's free cash flow generation of [@m6] provides a cushion for debt service and shareholder distributions."
+    },
+    {
+      "claim_id": "c6",
+      "retained_sentences": 2,
+      "redacted_sentences": 0,
+      "redacted_prose": "During 2025, Iridium drew $50.0 million on its Revolving Facility in March and April for general corporate purposes, all of which was repaid by December 31, 2025 [@s39]. The Company maintains no outstanding balance under the Revolving Facility as of December 31, 2025, preserving full borrowing capacity of [@c256] for contingencies [@s43]."
+    },
+    {
+      "claim_id": "c7",
+      "retained_sentences": 2,
+      "redacted_sentences": 0,
+      "redacted_prose": "Total debt outstanding as of December 31, 2025 was [@m1], consisting of [@c24] in short-term debt and [@c34] in long-term debt, net of deferred financing costs [@s42]. Net debt (total debt less unrestricted cash) was [@m2], implying a leverage ratio of [@m3] based on 2025 operating income of [@c178]."
+    },
+    {
+      "claim_id": "c8",
+      "retained_sentences": 0,
+      "redacted_sentences": 3,
+      "redacted_prose": "[REDACTED] [REDACTED] [REDACTED]"
+    },
+    {
+      "claim_id": "c9",
+      "retained_sentences": 1,
+      "redacted_sentences": 1,
+      "redacted_prose": "[REDACTED] This ratio demonstrates the Company's ability to service debt obligations from operating cash generation without reliance on asset sales or additional borrowing"
+    },
+    {
+      "claim_id": "c10",
+      "retained_sentences": 3,
+      "redacted_sentences": 0,
+      "redacted_prose": "The Term Loan contains no financial maintenance covenants [@s45]. The Revolving Facility requires maintenance of a consolidated first lien net leverage ratio of no greater than 6.25 to 1 if more than 35% of the facility has been drawn [@s45]. As of December 31, 2025, the Company was in compliance with all covenants and had no amounts outstanding under the Revolving Facility [@s45]."
+    },
+    {
+      "claim_id": "c11",
+      "retained_sentences": 0,
+      "redacted_sentences": 3,
+      "redacted_prose": "[REDACTED] [REDACTED] [REDACTED]"
+    },
+    {
+      "claim_id": "c12",
+      "retained_sentences": 3,
+      "redacted_sentences": 0,
+      "redacted_prose": "The Credit Agreement restricts the Company's ability to incur liens, engage in mergers or asset sales, pay dividends, repay subordinated indebtedness, incur indebtedness, make investments and loans, and engage in other transactions [@s44]. The agreement provides specified exceptions, including baskets measured as a percentage of trailing twelve-month EBITDA, and unlimited exceptions for incurring indebtedness and liens and making investments and dividend payments based on achievement and maintenance of specified leverage ratios [@s44]. The Company was in compliance with all covenants as of December 31, 2025 [@s45]."
+    },
+    {
+      "claim_id": "c13",
+      "retained_sentences": 3,
+      "redacted_sentences": 2,
+      "redacted_prose": "Iridium has operating lease obligations totaling [@m11] (discounted), with annual payments of [@c248], [@c249], [@c250], [@c251], [@c252], and [@c253] thereafter through maturity [@s49] These lease obligations are subordinate to debt service but represent fixed cash outflows that reduce available liquidity Additionally, the Company has non-cancelable purchase obligations of approximately $8.4 million for inventory purchases due in 2026 [@s21] [REDACTED] [REDACTED]"
+    }
+  ]
+}

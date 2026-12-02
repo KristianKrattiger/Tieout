@@ -1,0 +1,941 @@
+{
+  "status": "ok",
+  "ticker": "APA",
+  "cik": "0001841666",
+  "issuer_name": "APA Corp",
+  "provider": "claude",
+  "model": "claude-haiku-4-5",
+  "rendered": {
+    "char_count": 40237,
+    "approx_tokens": 10059,
+    "track_a_tables": 3,
+    "track_b_tables": 5,
+    "cell_count": 365,
+    "span_count": 69,
+    "not_read_count": 1
+  },
+  "telemetry": {
+    "turn0_in_tokens": 15223,
+    "turn0_out_tokens": 3965,
+    "turn0_latency_ms": 38350,
+    "turn1_in_tokens": 7422,
+    "turn1_out_tokens": 1109,
+    "turn1_latency_ms": 12221,
+    "total_in_tokens": 22645,
+    "total_out_tokens": 5074,
+    "total_latency_ms": 50571,
+    "est_cost_usd": 0.038412
+  },
+  "metrics_summary": {
+    "turn0_claims_total": 17,
+    "turn0_passed": 8,
+    "turn0_pass_pct": 47.06,
+    "turn0_violations": {
+      "SMUGGLED_NUMBER": 13,
+      "MISSING_OPERAND": 1,
+      "UNGROUNDED_ENTITY": 2
+    },
+    "d_only_triggered": 6,
+    "repair_called": true,
+    "turn1_rescued": 4,
+    "turn1_rescue_pct": 66.67,
+    "final_claims_total": 17,
+    "final_admitted": 12,
+    "final_admitted_pct": 70.59,
+    "final_tiers": {
+      "UNVERIFIED_WITHHELD": 5,
+      "DETERMINISTIC_EXACT": 8,
+      "DERIVED_AST": 4
+    },
+    "conflict_flagged_count": 0,
+    "redaction_claim_retention_pct": 47.06,
+    "redaction_sentence_retention_pct": 69.44,
+    "redaction_total_sentences": 36,
+    "redaction_retained_sentences": 25,
+    "redaction_partially_redacted": 7,
+    "redaction_fully_redacted": 2,
+    "parse_warnings": []
+  },
+  "final_claims": [
+    {
+      "claim_id": "MW1",
+      "module": "MATURITY_WALL",
+      "prose_template": "APA faces a near-term maturity wall with [@metric:m:10-K_0001841666_000184166626000015:m6] of fixed-rate notes due in 2026, comprised primarily of [@cell:c:10-K_0001841666_000184166626000015:T083:R07:C03] of 7.70% notes and [@cell:c:10-K_0001841666_000184166626000015:T083:R08:C03] of 7.95% notes per [@span:s:10-K_0001841666_000184166626000015:NOTE_DEBT:P0012]. Combined 2026\u20132027 maturities total [@metric:m:10-K_0001841666_000184166626000015:m10], representing a manageable refinancing requirement relative to [@metric:m:10-K_0001841666_000184166626000015:m8] free cash flow generation.",
+      "cited_cell_ids": [
+        "c:10-K_0001841666_000184166626000015:T084:R02:C03",
+        "c:10-K_0001841666_000184166626000015:T084:R03:C03",
+        "c:10-K_0001841666_000184166626000015:T083:R07:C03",
+        "c:10-K_0001841666_000184166626000015:T083:R08:C03"
+      ],
+      "cited_span_ids": [
+        "s:10-K_0001841666_000184166626000015:NOTE_DEBT:P0012"
+      ],
+      "cited_metric_ids": [
+        "m:10-K_0001841666_000184166626000015:m6",
+        "m:10-K_0001841666_000184166626000015:m10",
+        "m:10-K_0001841666_000184166626000015:m8"
+      ],
+      "trust_tier": "UNVERIFIED_WITHHELD",
+      "conflicts": [],
+      "repair_traces": [
+        {
+          "trace_id": "rt:MW1:t0:01",
+          "turn_index": 0,
+          "target_claim_id": "MW1",
+          "violation_code": "SMUGGLED_NUMBER",
+          "offending_fragment": "7.70%",
+          "deterministic_hint": null,
+          "candidate_refs": [],
+          "repair_triggered": false,
+          "post_repair_outcome": "WITHHELD"
+        },
+        {
+          "trace_id": "rt:MW1:t0:02",
+          "turn_index": 0,
+          "target_claim_id": "MW1",
+          "violation_code": "SMUGGLED_NUMBER",
+          "offending_fragment": "7.95%",
+          "deterministic_hint": null,
+          "candidate_refs": [],
+          "repair_triggered": false,
+          "post_repair_outcome": "WITHHELD"
+        }
+      ]
+    },
+    {
+      "claim_id": "MW2",
+      "module": "MATURITY_WALL",
+      "prose_template": "The debt maturity schedule shows a ladder structure with [@cell:c:10-K_0001841666_000184166626000015:T084:R04:C03] due 2028, [@cell:c:10-K_0001841666_000184166626000015:T084:R05:C03] due 2029, and [@cell:c:10-K_0001841666_000184166626000015:T084:R06:C03] due 2030, with [@cell:c:10-K_0001841666_000184166626000015:T084:R07:C03] of notes and debentures maturing thereafter through 2096 per [@span:s:10-K_0001841666_000184166626000015:NOTE_DEBT:P0012]. No material refinancing cliff is evident in the 2026\u20132030 window.",
+      "cited_cell_ids": [
+        "c:10-K_0001841666_000184166626000015:T084:R04:C03",
+        "c:10-K_0001841666_000184166626000015:T084:R05:C03",
+        "c:10-K_0001841666_000184166626000015:T084:R06:C03",
+        "c:10-K_0001841666_000184166626000015:T084:R07:C03"
+      ],
+      "cited_span_ids": [
+        "s:10-K_0001841666_000184166626000015:NOTE_DEBT:P0012"
+      ],
+      "cited_metric_ids": [],
+      "trust_tier": "DETERMINISTIC_EXACT",
+      "conflicts": [],
+      "repair_traces": []
+    },
+    {
+      "claim_id": "MW3",
+      "module": "MATURITY_WALL",
+      "prose_template": "On August 20, 2025, Apache redeemed the outstanding [@cell:c:10-K_0001841666_000184166626000015:T083:R06:C08] principal amount of 4.625% Notes due 2025 at par plus accrued interest [@span:s:10-K_0001841666_000184166626000015:NOTE_DEBT:P0016], eliminating the 2025 maturity. During 2025, APA repurchased [@cell:c:10-K_0001841666_000184166626000015:T083:R23:C03] aggregate principal of indenture debt in open-market transactions, recognizing a [@cell:c:10-K_0001841666_000184166626000015:T085:R08:C03] gain on extinguishment [@span:s:10-K_0001841666_000184166626000015:NOTE_DEBT:P0017].",
+      "cited_cell_ids": [
+        "c:10-K_0001841666_000184166626000015:T083:R06:C08",
+        "c:10-K_0001841666_000184166626000015:T083:R23:C03",
+        "c:10-K_0001841666_000184166626000015:T085:R08:C03"
+      ],
+      "cited_span_ids": [
+        "s:10-K_0001841666_000184166626000015:NOTE_DEBT:P0016",
+        "s:10-K_0001841666_000184166626000015:NOTE_DEBT:P0017"
+      ],
+      "cited_metric_ids": [],
+      "trust_tier": "DETERMINISTIC_EXACT",
+      "conflicts": [],
+      "repair_traces": []
+    },
+    {
+      "claim_id": "LR1",
+      "module": "LIQUIDITY_RUNWAY",
+      "prose_template": "As of December 31, 2025, APA held [@cell:c:10-K_0001841666_000184166626000015:IX_BS:0002] in unrestricted cash and cash equivalents, down from [@cell:c:10-K_0001841666_000184166626000015:IX_BS:0001] at year-end 2024 [@span:s:10-K_0001841666_000184166626000015:NOTE_DEBT:P0039]. The company maintains [@metric:m:10-K_0001841666_000184166626000015:m7] in total available liquidity, comprising cash and undrawn capacity under the 2025 USD Agreement ([@cell:c:10-K_0001841666_000184166626000015:IX_BS:0003] committed).",
+      "cited_cell_ids": [
+        "c:10-K_0001841666_000184166626000015:IX_BS:0001",
+        "c:10-K_0001841666_000184166626000015:IX_BS:0002",
+        "c:10-K_0001841666_000184166626000015:IX_BS:0003"
+      ],
+      "cited_span_ids": [
+        "s:10-K_0001841666_000184166626000015:NOTE_DEBT:P0039"
+      ],
+      "cited_metric_ids": [
+        "m:10-K_0001841666_000184166626000015:m7"
+      ],
+      "trust_tier": "DERIVED_AST",
+      "conflicts": [],
+      "repair_traces": [
+        {
+          "trace_id": "rt:LR1:t0:01",
+          "turn_index": 0,
+          "target_claim_id": "LR1",
+          "violation_code": "MISSING_OPERAND",
+          "offending_fragment": "c366",
+          "deterministic_hint": "DerivedMetricAST [m7] references missing or unverified operand 'c366'. Replace with a valid handle from the FilingLedger or verified upstream metric.",
+          "candidate_refs": [],
+          "repair_triggered": true,
+          "post_repair_outcome": "RESOLVED"
+        },
+        {
+          "trace_id": "rt:LR1:t0:02",
+          "turn_index": 0,
+          "target_claim_id": "LR1",
+          "violation_code": "SMUGGLED_NUMBER",
+          "offending_fragment": "$2.0 billion",
+          "deterministic_hint": "Unbound numeric literal '$2.0 billion' detected in prose. Replace it with a bound ledger handle from candidate_refs: [@c3], [@c8], [@c23], [@c33], [@c53].",
+          "candidate_refs": [
+            "c3",
+            "c8",
+            "c23",
+            "c33",
+            "c53"
+          ],
+          "repair_triggered": true,
+          "post_repair_outcome": "RESOLVED"
+        }
+      ]
+    },
+    {
+      "claim_id": "LR2",
+      "module": "LIQUIDITY_RUNWAY",
+      "prose_template": "Operating cash flow of [@cell:c:10-K_0001841666_000184166626000015:IX_CF:0057] in 2025 exceeded capital expenditures of [@cell:c:10-K_0001841666_000184166626000015:IX_CF:0060], generating [@metric:m:10-K_0001841666_000184166626000015:m8] in free cash flow. This cash generation supported [@cell:c:10-K_0001841666_000184166626000015:IX_CF:0102] in dividends to common stockholders, [@cell:c:10-K_0001841666_000184166626000015:IX_CF:0099] in distributions to noncontrolling interests, and [@cell:c:10-K_0001841666_000184166626000015:IX_CF:0096] in debt repayments [@span:s:10-K_0001841666_000184166626000015:NOTE_DEBT:P0059].",
+      "cited_cell_ids": [
+        "c:10-K_0001841666_000184166626000015:IX_CF:0057",
+        "c:10-K_0001841666_000184166626000015:IX_CF:0060",
+        "c:10-K_0001841666_000184166626000015:IX_CF:0102",
+        "c:10-K_0001841666_000184166626000015:IX_CF:0099",
+        "c:10-K_0001841666_000184166626000015:IX_CF:0096"
+      ],
+      "cited_span_ids": [
+        "s:10-K_0001841666_000184166626000015:NOTE_DEBT:P0059"
+      ],
+      "cited_metric_ids": [
+        "m:10-K_0001841666_000184166626000015:m8"
+      ],
+      "trust_tier": "UNVERIFIED_WITHHELD",
+      "conflicts": [],
+      "repair_traces": [
+        {
+          "trace_id": "rt:LR2:t0:01",
+          "turn_index": 0,
+          "target_claim_id": "LR2",
+          "violation_code": "UNGROUNDED_ENTITY",
+          "offending_fragment": "distributions to noncontrolling interest",
+          "deterministic_hint": "Entity/label 'distributions to noncontrolling interest' does not match the cited cell/span canonical headers (Entity-number swap detected: prose names 'distributions to noncontrolling interest', but bound cell c:10-K_0001841666_000184166626000015:IX_CF:0096 is labeled 'Payments on fixed-rate debt'.). Rebind to a matching canonical handle ([@c162], [@c163], [@c164]) or substitute the exact canonical term from the cited span/cell.",
+          "candidate_refs": [
+            "c162",
+            "c163",
+            "c164"
+          ],
+          "repair_triggered": true,
+          "post_repair_outcome": "STILL_FAILED"
+        },
+        {
+          "trace_id": "rt:LR2:t1:01",
+          "turn_index": 1,
+          "target_claim_id": "LR2",
+          "violation_code": "UNGROUNDED_ENTITY",
+          "offending_fragment": "distributions to noncontrolling interest",
+          "deterministic_hint": "Entity/label 'distributions to noncontrolling interest' does not match the cited cell/span canonical headers (Entity-number swap detected: prose names 'distributions to noncontrolling interest', but bound cell c:10-K_0001841666_000184166626000015:IX_CF:0096 is labeled 'Payments on fixed-rate debt'.). Rebind to a matching canonical handle ([@c162], [@c163], [@c164]) or substitute the exact canonical term from the cited span/cell.",
+          "candidate_refs": [
+            "c162",
+            "c163",
+            "c164"
+          ],
+          "repair_triggered": false,
+          "post_repair_outcome": "STILL_FAILED"
+        }
+      ]
+    },
+    {
+      "claim_id": "LR3",
+      "module": "LIQUIDITY_RUNWAY",
+      "prose_template": "The 2025 USD Agreement and 2025 GBP Agreement (\u00a31.5 billion committed) replaced prior 2022 facilities on substantially the same terms, maturing January 2030 with two one-year extension options [@span:s:10-K_0001841666_000184166626000015:NOTE_DEBT:P0032]. As of December 31, 2025, no borrowings were outstanding under the USD facility and only \u00a31.0 million in letters of credit under the GBP facility [@span:s:10-K_0001841666_000184166626000015:NOTE_DEBT:P0039].",
+      "cited_cell_ids": [],
+      "cited_span_ids": [
+        "s:10-K_0001841666_000184166626000015:NOTE_DEBT:P0032",
+        "s:10-K_0001841666_000184166626000015:NOTE_DEBT:P0039"
+      ],
+      "cited_metric_ids": [],
+      "trust_tier": "UNVERIFIED_WITHHELD",
+      "conflicts": [],
+      "repair_traces": [
+        {
+          "trace_id": "rt:LR3:t0:01",
+          "turn_index": 0,
+          "target_claim_id": "LR3",
+          "violation_code": "SMUGGLED_NUMBER",
+          "offending_fragment": "(\u00a31.5 billion",
+          "deterministic_hint": null,
+          "candidate_refs": [],
+          "repair_triggered": false,
+          "post_repair_outcome": "WITHHELD"
+        }
+      ]
+    },
+    {
+      "claim_id": "LR4",
+      "module": "LIQUIDITY_RUNWAY",
+      "prose_template": "APA fully prepaid the [@cell:c:10-K_0001841666_000184166626000015:IX_CF:0083] term loan facility on March 10, 2025, with repayment financed by borrowings under the 2025 USD Agreement and commercial paper program [@span:s:10-K_0001841666_000184166626000015:NOTE_DEBT:P0060]. As of December 31, 2025, no commercial paper notes were outstanding, compared to [@cell:c:10-K_0001841666_000184166626000015:T083:R24:C08] outstanding at year-end 2024.",
+      "cited_cell_ids": [
+        "c:10-K_0001841666_000184166626000015:IX_CF:0083",
+        "c:10-K_0001841666_000184166626000015:T083:R24:C08"
+      ],
+      "cited_span_ids": [
+        "s:10-K_0001841666_000184166626000015:NOTE_DEBT:P0060"
+      ],
+      "cited_metric_ids": [],
+      "trust_tier": "DETERMINISTIC_EXACT",
+      "conflicts": [],
+      "repair_traces": [
+        {
+          "trace_id": "rt:LR4:t0:01",
+          "turn_index": 0,
+          "target_claim_id": "LR4",
+          "violation_code": "SMUGGLED_NUMBER",
+          "offending_fragment": "$1.5 billion",
+          "deterministic_hint": "Unbound numeric literal '$1.5 billion' detected in prose. Replace it with a bound ledger handle from candidate_refs: [@c148], [@c34], [@c78], [@c203], [@c216].",
+          "candidate_refs": [
+            "c148",
+            "c34",
+            "c78",
+            "c203",
+            "c216"
+          ],
+          "repair_triggered": true,
+          "post_repair_outcome": "RESOLVED"
+        }
+      ]
+    },
+    {
+      "claim_id": "LC1",
+      "module": "LEVERAGE_COVERAGE",
+      "prose_template": "Total debt (principal and finance leases) stood at [@metric:m:10-K_0001841666_000184166626000015:m1] as of December 31, 2025, compared to [@cell:c:10-K_0001841666_000184166626000015:T083:R30:C08] at December 31, 2024, reflecting debt reduction of approximately [@cell:c:10-K_0001841666_000184166626000015:IX_CF:0083] through repayment and open-market repurchases [@span:s:10-K_0001841666_000184166626000015:NOTE_DEBT:P0017]. Net debt of [@metric:m:10-K_0001841666_000184166626000015:m2] implies [@metric:m:10-K_0001841666_000184166626000015:m3] leverage on 2025 operating cash flow of [@cell:c:10-K_0001841666_000184166626000015:IX_CF:0057].",
+      "cited_cell_ids": [
+        "c:10-K_0001841666_000184166626000015:T083:R30:C08",
+        "c:10-K_0001841666_000184166626000015:IX_CF:0083",
+        "c:10-K_0001841666_000184166626000015:IX_CF:0057"
+      ],
+      "cited_span_ids": [
+        "s:10-K_0001841666_000184166626000015:NOTE_DEBT:P0017"
+      ],
+      "cited_metric_ids": [
+        "m:10-K_0001841666_000184166626000015:m1",
+        "m:10-K_0001841666_000184166626000015:m2",
+        "m:10-K_0001841666_000184166626000015:m3"
+      ],
+      "trust_tier": "DERIVED_AST",
+      "conflicts": [],
+      "repair_traces": [
+        {
+          "trace_id": "rt:LC1:t0:01",
+          "turn_index": 0,
+          "target_claim_id": "LC1",
+          "violation_code": "SMUGGLED_NUMBER",
+          "offending_fragment": "$1.5 billion",
+          "deterministic_hint": "Unbound numeric literal '$1.5 billion' detected in prose. Replace it with a bound ledger handle from candidate_refs: [@c148], [@c34], [@c78], [@c203], [@c216].",
+          "candidate_refs": [
+            "c148",
+            "c34",
+            "c78",
+            "c203",
+            "c216"
+          ],
+          "repair_triggered": true,
+          "post_repair_outcome": "RESOLVED"
+        }
+      ]
+    },
+    {
+      "claim_id": "LC2",
+      "module": "LEVERAGE_COVERAGE",
+      "prose_template": "Interest expense for 2025 was [@cell:c:10-K_0001841666_000184166626000015:T085:R05:C03], down from [@cell:c:10-K_0001841666_000184166626000015:T085:R05:C08] in 2024, reflecting lower debt balances and the benefit of [@cell:c:10-K_0001841666_000184166626000015:T085:R08:C03] gain on debt extinguishment [@span:s:10-K_0001841666_000184166626000015:NOTE_DEBT:P0014]. Interest coverage, measured as operating cash flow to interest paid, was [@metric:m:10-K_0001841666_000184166626000015:m4], indicating strong debt service capacity.",
+      "cited_cell_ids": [
+        "c:10-K_0001841666_000184166626000015:T085:R05:C03",
+        "c:10-K_0001841666_000184166626000015:T085:R05:C08",
+        "c:10-K_0001841666_000184166626000015:T085:R08:C03"
+      ],
+      "cited_span_ids": [
+        "s:10-K_0001841666_000184166626000015:NOTE_DEBT:P0014"
+      ],
+      "cited_metric_ids": [
+        "m:10-K_0001841666_000184166626000015:m4"
+      ],
+      "trust_tier": "DERIVED_AST",
+      "conflicts": [],
+      "repair_traces": []
+    },
+    {
+      "claim_id": "LC3",
+      "module": "LEVERAGE_COVERAGE",
+      "prose_template": "APA's debt-to-capital ratio of [@metric:m:10-K_0001841666_000184166626000015:m5] remains well below the 65% covenant threshold per the 2025 USD Agreement [@span:s:10-K_0001841666_000184166626000015:NOTE_DEBT:P0044]. Shareholders' equity of [@cell:c:10-K_0001841666_000184166626000015:IX_BS:0060] increased from [@cell:c:10-K_0001841666_000184166626000015:IX_BS:0059] year-over-year, supported by net income of [@cell:c:10-K_0001841666_000184166626000015:IX_IS:0063] and offset by [@cell:c:10-K_0001841666_000184166626000015:IX_CF:0102] in dividends paid.",
+      "cited_cell_ids": [
+        "c:10-K_0001841666_000184166626000015:IX_BS:0060",
+        "c:10-K_0001841666_000184166626000015:IX_BS:0059",
+        "c:10-K_0001841666_000184166626000015:IX_IS:0063",
+        "c:10-K_0001841666_000184166626000015:IX_CF:0102"
+      ],
+      "cited_span_ids": [
+        "s:10-K_0001841666_000184166626000015:NOTE_DEBT:P0044"
+      ],
+      "cited_metric_ids": [
+        "m:10-K_0001841666_000184166626000015:m5"
+      ],
+      "trust_tier": "DERIVED_AST",
+      "conflicts": [],
+      "repair_traces": []
+    },
+    {
+      "claim_id": "LC4",
+      "module": "LEVERAGE_COVERAGE",
+      "prose_template": "The company's indenture debt comprises [@cell:c:10-K_0001841666_000184166626000015:T083:R23:C03] in notes and debentures ([@cell:c:10-K_0001841666_000184166626000015:T083:R14:C03] in 6.000% notes due 2037, [@cell:c:10-K_0001841666_000184166626000015:T083:R15:C03] in 5.100% notes due 2040, and [@cell:c:10-K_0001841666_000184166626000015:T083:R20:C03] in 5.350% notes due 2049 representing the largest tranches) plus [@cell:c:10-K_0001841666_000184166626000015:T083:R27:C03] in finance lease obligations [@span:s:10-K_0001841666_000184166626000015:NOTE_DEBT:P0007]. Weighted average coupon on fixed-rate debt is approximately [@cell:c:10-K_0001841666_000184166626000015:T097:R03:C03] based on disclosed interest expense.",
+      "cited_cell_ids": [
+        "c:10-K_0001841666_000184166626000015:T083:R23:C03",
+        "c:10-K_0001841666_000184166626000015:T083:R14:C03",
+        "c:10-K_0001841666_000184166626000015:T083:R15:C03",
+        "c:10-K_0001841666_000184166626000015:T083:R20:C03",
+        "c:10-K_0001841666_000184166626000015:T083:R27:C03",
+        "c:10-K_0001841666_000184166626000015:T097:R03:C03"
+      ],
+      "cited_span_ids": [
+        "s:10-K_0001841666_000184166626000015:NOTE_DEBT:P0007"
+      ],
+      "cited_metric_ids": [],
+      "trust_tier": "UNVERIFIED_WITHHELD",
+      "conflicts": [],
+      "repair_traces": [
+        {
+          "trace_id": "rt:LC4:t0:01",
+          "turn_index": 0,
+          "target_claim_id": "LC4",
+          "violation_code": "UNGROUNDED_ENTITY",
+          "offending_fragment": "due 2049 -> c:10-K_0001841666_000184166626000015:T083:R27:C03",
+          "deterministic_hint": "Ungrounded entity or alias 'due 2049 -> c:10-K_0001841666_000184166626000015:T083:R27:C03': not found in cited CanonicalSpan text, cited TypedCell headers, or issuer aliases. Substitute the exact canonical term from the cited span_id or cite the span_id where the filing defines this alias. Canonical issuer terms: 'APA Corp', 'APA CORPORATION', 'APA'.",
+          "candidate_refs": [],
+          "repair_triggered": true,
+          "post_repair_outcome": "STILL_FAILED"
+        },
+        {
+          "trace_id": "rt:LC4:t0:02",
+          "turn_index": 0,
+          "target_claim_id": "LC4",
+          "violation_code": "SMUGGLED_NUMBER",
+          "offending_fragment": "6.000%",
+          "deterministic_hint": "Unbound numeric literal '6.000%' detected in prose. Replace it with a bound ledger handle from candidate_refs: [@c335].",
+          "candidate_refs": [
+            "c335"
+          ],
+          "repair_triggered": true,
+          "post_repair_outcome": "STILL_FAILED"
+        },
+        {
+          "trace_id": "rt:LC4:t0:03",
+          "turn_index": 0,
+          "target_claim_id": "LC4",
+          "violation_code": "SMUGGLED_NUMBER",
+          "offending_fragment": "5.100%",
+          "deterministic_hint": null,
+          "candidate_refs": [],
+          "repair_triggered": false,
+          "post_repair_outcome": "STILL_FAILED"
+        },
+        {
+          "trace_id": "rt:LC4:t0:04",
+          "turn_index": 0,
+          "target_claim_id": "LC4",
+          "violation_code": "SMUGGLED_NUMBER",
+          "offending_fragment": "5.350%",
+          "deterministic_hint": null,
+          "candidate_refs": [],
+          "repair_triggered": false,
+          "post_repair_outcome": "STILL_FAILED"
+        },
+        {
+          "trace_id": "rt:LC4:t0:05",
+          "turn_index": 0,
+          "target_claim_id": "LC4",
+          "violation_code": "SMUGGLED_NUMBER",
+          "offending_fragment": "5.4%",
+          "deterministic_hint": null,
+          "candidate_refs": [],
+          "repair_triggered": false,
+          "post_repair_outcome": "STILL_FAILED"
+        },
+        {
+          "trace_id": "rt:LC4:t1:01",
+          "turn_index": 1,
+          "target_claim_id": "LC4",
+          "violation_code": "UNGROUNDED_ENTITY",
+          "offending_fragment": "due 2049 -> c:10-K_0001841666_000184166626000015:T083:R27:C03",
+          "deterministic_hint": "Ungrounded entity or alias 'due 2049 -> c:10-K_0001841666_000184166626000015:T083:R27:C03': not found in cited CanonicalSpan text, cited TypedCell headers, or issuer aliases. Substitute the exact canonical term from the cited span_id or cite the span_id where the filing defines this alias. Canonical issuer terms: 'APA Corp', 'APA CORPORATION', 'APA'.",
+          "candidate_refs": [],
+          "repair_triggered": false,
+          "post_repair_outcome": "STILL_FAILED"
+        },
+        {
+          "trace_id": "rt:LC4:t1:02",
+          "turn_index": 1,
+          "target_claim_id": "LC4",
+          "violation_code": "SMUGGLED_NUMBER",
+          "offending_fragment": "6.000%",
+          "deterministic_hint": "Unbound numeric literal '6.000%' detected in prose. Replace it with a bound ledger handle from candidate_refs: [@c335].",
+          "candidate_refs": [
+            "c335"
+          ],
+          "repair_triggered": false,
+          "post_repair_outcome": "STILL_FAILED"
+        },
+        {
+          "trace_id": "rt:LC4:t1:03",
+          "turn_index": 1,
+          "target_claim_id": "LC4",
+          "violation_code": "SMUGGLED_NUMBER",
+          "offending_fragment": "5.100%",
+          "deterministic_hint": null,
+          "candidate_refs": [],
+          "repair_triggered": false,
+          "post_repair_outcome": "STILL_FAILED"
+        },
+        {
+          "trace_id": "rt:LC4:t1:04",
+          "turn_index": 1,
+          "target_claim_id": "LC4",
+          "violation_code": "SMUGGLED_NUMBER",
+          "offending_fragment": "5.350%",
+          "deterministic_hint": null,
+          "candidate_refs": [],
+          "repair_triggered": false,
+          "post_repair_outcome": "STILL_FAILED"
+        }
+      ]
+    },
+    {
+      "claim_id": "CT1",
+      "module": "COVENANT_TRAPS",
+      "prose_template": "The 2025 USD and GBP Agreements contain a financial maintenance covenant requiring APA to maintain an adjusted debt-to-capital ratio not exceeding 65% at the end of any fiscal quarter [@span:s:10-K_0001841666_000184166626000015:NOTE_DEBT:P0044]. As of December 31, 2025, APA was in compliance with all terms of the 2025 Agreements [@span:s:10-K_0001841666_000184166626000015:NOTE_DEBT:P0051].",
+      "cited_cell_ids": [],
+      "cited_span_ids": [
+        "s:10-K_0001841666_000184166626000015:NOTE_DEBT:P0044",
+        "s:10-K_0001841666_000184166626000015:NOTE_DEBT:P0051"
+      ],
+      "cited_metric_ids": [],
+      "trust_tier": "DETERMINISTIC_EXACT",
+      "conflicts": [],
+      "repair_traces": []
+    },
+    {
+      "claim_id": "CT2",
+      "module": "COVENANT_TRAPS",
+      "prose_template": "The 2025 Agreements restrict APA and its subsidiaries from creating liens on hydrocarbon-related assets, with exceptions for liens on subsidiary assets outside the U.S. and Canada and liens securing debt not exceeding 15% of consolidated net tangible assets [@span:s:10-K_0001841666_000184166626000015:NOTE_DEBT:P0045]. Negative covenants also restrict mergers, asset dispositions, and guarantees of non-consolidated entity debt above stated thresholds [@span:s:10-K_0001841666_000184166626000015:NOTE_DEBT:P0046].",
+      "cited_cell_ids": [],
+      "cited_span_ids": [
+        "s:10-K_0001841666_000184166626000015:NOTE_DEBT:P0045",
+        "s:10-K_0001841666_000184166626000015:NOTE_DEBT:P0046"
+      ],
+      "cited_metric_ids": [],
+      "trust_tier": "DETERMINISTIC_EXACT",
+      "conflicts": [],
+      "repair_traces": []
+    },
+    {
+      "claim_id": "CT3",
+      "module": "COVENANT_TRAPS",
+      "prose_template": "APA's indentures restrict issuance or guarantee of certain secured indebtedness, consolidation or merger, and transfer or lease of substantially all properties and assets [@span:s:10-K_0001841666_000184166626000015:NOTE_DEBT:P0019]. Indentures do not contain prepayment obligations upon credit rating declines. Apache's indentures were amended on January 10, 2025 to remove certain restrictive and reporting covenants, except those applicable to notes maturing in 2026 and 2027 [@span:s:10-K_0001841666_000184166626000015:NOTE_DEBT:P0019].",
+      "cited_cell_ids": [],
+      "cited_span_ids": [
+        "s:10-K_0001841666_000184166626000015:NOTE_DEBT:P0019"
+      ],
+      "cited_metric_ids": [],
+      "trust_tier": "DETERMINISTIC_EXACT",
+      "conflicts": [],
+      "repair_traces": []
+    },
+    {
+      "claim_id": "CT4",
+      "module": "COVENANT_TRAPS",
+      "prose_template": "Operating lease obligations total [@cell:c:10-K_0001841666_000184166626000015:T098:R10:C03] and finance lease obligations total [@cell:c:10-K_0001841666_000184166626000015:T098:R10:C08] with imputed interest of [@cell:c:10-K_0001841666_000184166626000015:T098:R11:C03] and [@cell:c:10-K_0001841666_000184166626000015:T098:R11:C08] respectively, maturing through 2030+ [@span:s:10-K_0001841666_000184166626000015:NOTE_LEASES:P0004]. Purchase obligations of [@cell:c:10-K_0001841666_000184166626000015:T098:R10:C13] include take-or-pay contracts, NGL processing agreements, and pipeline capacity commitments, with 2025 costs of $263 million [@span:s:10-K_0001841666_000184166626000015:NOTE_LEASES:P0007]. These contractual obligations do not trigger acceleration under credit facility events of default but represent material fixed commitments.",
+      "cited_cell_ids": [
+        "c:10-K_0001841666_000184166626000015:T098:R10:C03",
+        "c:10-K_0001841666_000184166626000015:T098:R10:C08",
+        "c:10-K_0001841666_000184166626000015:T098:R11:C03",
+        "c:10-K_0001841666_000184166626000015:T098:R11:C08",
+        "c:10-K_0001841666_000184166626000015:T098:R10:C13"
+      ],
+      "cited_span_ids": [
+        "s:10-K_0001841666_000184166626000015:NOTE_LEASES:P0004",
+        "s:10-K_0001841666_000184166626000015:NOTE_LEASES:P0007"
+      ],
+      "cited_metric_ids": [],
+      "trust_tier": "UNVERIFIED_WITHHELD",
+      "conflicts": [],
+      "repair_traces": [
+        {
+          "trace_id": "rt:CT4:t0:01",
+          "turn_index": 0,
+          "target_claim_id": "CT4",
+          "violation_code": "SMUGGLED_NUMBER",
+          "offending_fragment": "$263 million",
+          "deterministic_hint": null,
+          "candidate_refs": [],
+          "repair_triggered": false,
+          "post_repair_outcome": "WITHHELD"
+        }
+      ]
+    },
+    {
+      "claim_id": "CT5",
+      "module": "COVENANT_TRAPS",
+      "prose_template": "Apache's guarantees of APA's 2025 Agreements and commercial paper program terminated on May 16, 2025 and June 20, 2025 respectively, once aggregate principal of Apache indenture debt fell below [@cell:c:10-K_0001841666_000184166626000015:IX_BS:0001] [@span:s:10-K_0001841666_000184166626000015:NOTE_DEBT:P0037], [@span:s:10-K_0001841666_000184166626000015:NOTE_DEBT:P0056]. This structural subordination change reflects the January 2025 exchange and tender offers that transferred [@cell:c:10-K_0001841666_000184166626000015:IX_CF:0111] of Apache notes to APA [@span:s:10-K_0001841666_000184166626000015:NOTE_DEBT:P0023].",
+      "cited_cell_ids": [
+        "c:10-K_0001841666_000184166626000015:IX_BS:0001",
+        "c:10-K_0001841666_000184166626000015:IX_CF:0111"
+      ],
+      "cited_span_ids": [
+        "s:10-K_0001841666_000184166626000015:NOTE_DEBT:P0037",
+        "s:10-K_0001841666_000184166626000015:NOTE_DEBT:P0056",
+        "s:10-K_0001841666_000184166626000015:NOTE_DEBT:P0023"
+      ],
+      "cited_metric_ids": [],
+      "trust_tier": "DETERMINISTIC_EXACT",
+      "conflicts": [],
+      "repair_traces": [
+        {
+          "trace_id": "rt:CT5:t0:01",
+          "turn_index": 0,
+          "target_claim_id": "CT5",
+          "violation_code": "SMUGGLED_NUMBER",
+          "offending_fragment": "$1.0 billion",
+          "deterministic_hint": "Unbound numeric literal '$1.0 billion' detected in prose. Replace it with a bound ledger handle from candidate_refs: [@c1], [@c2], [@c4], [@c5], [@c6].",
+          "candidate_refs": [
+            "c1",
+            "c2",
+            "c4",
+            "c5",
+            "c6"
+          ],
+          "repair_triggered": true,
+          "post_repair_outcome": "RESOLVED"
+        },
+        {
+          "trace_id": "rt:CT5:t0:02",
+          "turn_index": 0,
+          "target_claim_id": "CT5",
+          "violation_code": "SMUGGLED_NUMBER",
+          "offending_fragment": "$2.5 billion",
+          "deterministic_hint": "Unbound numeric literal '$2.5 billion' detected in prose. Replace it with a bound ledger handle from candidate_refs: [@c176].",
+          "candidate_refs": [
+            "c176"
+          ],
+          "repair_triggered": true,
+          "post_repair_outcome": "RESOLVED"
+        }
+      ]
+    },
+    {
+      "claim_id": "CT6",
+      "module": "COVENANT_TRAPS",
+      "prose_template": "Exhibit 4 (Debt Indenture / Credit-Agreement exhibit ex1021-2026xperformancesha.htm) was excluded from this analysis per NotReadManifest; contractual basket caps, LME pricing terms, and detailed cross-default thresholds in indentures remain unverified [@span:s:10-K_0001841666_000184166626000015:NOTE_DEBT:P0001]. The company's senior unsecured debt has equal priority for principal and interest payment [@span:s:10-K_0001841666_000184166626000015:NOTE_DEBT:P0001].",
+      "cited_cell_ids": [],
+      "cited_span_ids": [
+        "s:10-K_0001841666_000184166626000015:NOTE_DEBT:P0001"
+      ],
+      "cited_metric_ids": [],
+      "trust_tier": "DETERMINISTIC_EXACT",
+      "conflicts": [],
+      "repair_traces": []
+    }
+  ],
+  "final_metrics": {
+    "m:10-K_0001841666_000184166626000015:m1": {
+      "metric_id": "m:10-K_0001841666_000184166626000015:m1",
+      "label": "Total Debt (Principal + Finance Leases)",
+      "basis": "GAAP",
+      "formula_expr": "notes_debentures + finance_lease_obligations",
+      "operands": {
+        "notes_debentures": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0001841666_000184166626000015:T083:R23:C03"
+        },
+        "finance_lease_obligations": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0001841666_000184166626000015:T083:R27:C03"
+        }
+      },
+      "result_unit": "USD",
+      "computed_decimal": "4539000000",
+      "claimed_display": "$4,539M",
+      "verification_status": "VERIFIED"
+    },
+    "m:10-K_0001841666_000184166626000015:m10": {
+      "metric_id": "m:10-K_0001841666_000184166626000015:m10",
+      "label": "Debt Maturing 2026\u20132027 (Near-Term Refinancing Need)",
+      "basis": "GAAP",
+      "formula_expr": "debt_2026 + debt_2027",
+      "operands": {
+        "debt_2026": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0001841666_000184166626000015:T084:R02:C03"
+        },
+        "debt_2027": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0001841666_000184166626000015:T084:R03:C03"
+        }
+      },
+      "result_unit": "USD",
+      "computed_decimal": "319000000",
+      "claimed_display": "$319M",
+      "verification_status": "VERIFIED"
+    },
+    "m:10-K_0001841666_000184166626000015:m2": {
+      "metric_id": "m:10-K_0001841666_000184166626000015:m2",
+      "label": "Net Debt (Total Debt less Unrestricted Cash)",
+      "basis": "GAAP",
+      "formula_expr": "total_debt - cash",
+      "operands": {
+        "total_debt": {
+          "ref_type": "METRIC",
+          "ref_id": "m:10-K_0001841666_000184166626000015:m1"
+        },
+        "cash": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0001841666_000184166626000015:IX_BS:0002"
+        }
+      },
+      "result_unit": "USD",
+      "computed_decimal": "4023000000",
+      "claimed_display": "$4,023M",
+      "verification_status": "VERIFIED"
+    },
+    "m:10-K_0001841666_000184166626000015:m3": {
+      "metric_id": "m:10-K_0001841666_000184166626000015:m3",
+      "label": "Leverage Ratio (Net Debt / Operating Cash Flow)",
+      "basis": "ANALYST_BRIDGE",
+      "formula_expr": "net_debt / operating_cf",
+      "operands": {
+        "net_debt": {
+          "ref_type": "METRIC",
+          "ref_id": "m:10-K_0001841666_000184166626000015:m2"
+        },
+        "operating_cf": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0001841666_000184166626000015:IX_CF:0057"
+        }
+      },
+      "result_unit": "RATIO",
+      "computed_decimal": "0.8851485148514851485148514851",
+      "claimed_display": "0.89x",
+      "verification_status": "VERIFIED"
+    },
+    "m:10-K_0001841666_000184166626000015:m4": {
+      "metric_id": "m:10-K_0001841666_000184166626000015:m4",
+      "label": "Interest Coverage (Operating Cash Flow / Interest Paid)",
+      "basis": "ANALYST_BRIDGE",
+      "formula_expr": "operating_cf / interest_paid",
+      "operands": {
+        "operating_cf": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0001841666_000184166626000015:IX_CF:0057"
+        },
+        "interest_paid": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0001841666_000184166626000015:IX_CF:0117"
+        }
+      },
+      "result_unit": "RATIO",
+      "computed_decimal": "16.17437722419928825622775801",
+      "claimed_display": "16.2x",
+      "verification_status": "VERIFIED"
+    },
+    "m:10-K_0001841666_000184166626000015:m5": {
+      "metric_id": "m:10-K_0001841666_000184166626000015:m5",
+      "label": "Debt-to-Capital Ratio (Total Debt / Total Capitalization)",
+      "basis": "GAAP",
+      "formula_expr": "total_debt / (total_debt + equity)",
+      "operands": {
+        "total_debt": {
+          "ref_type": "METRIC",
+          "ref_id": "m:10-K_0001841666_000184166626000015:m1"
+        },
+        "equity": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0001841666_000184166626000015:IX_BS:0063"
+        }
+      },
+      "result_unit": "PERCENT",
+      "computed_decimal": "39.32594004505285045919251430",
+      "claimed_display": "39.3%",
+      "verification_status": "VERIFIED"
+    },
+    "m:10-K_0001841666_000184166626000015:m6": {
+      "metric_id": "m:10-K_0001841666_000184166626000015:m6",
+      "label": "Current Debt Maturity (2026)",
+      "basis": "GAAP",
+      "formula_expr": "debt_2026",
+      "operands": {
+        "debt_2026": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0001841666_000184166626000015:T084:R02:C03"
+        }
+      },
+      "result_unit": "USD",
+      "computed_decimal": "211000000",
+      "claimed_display": "$211M",
+      "verification_status": "VERIFIED"
+    },
+    "m:10-K_0001841666_000184166626000015:m7": {
+      "metric_id": "m:10-K_0001841666_000184166626000015:m7",
+      "label": "Liquidity Available (Cash + Revolver Capacity)",
+      "basis": "NON_GAAP_MANAGEMENT",
+      "formula_expr": "cash + revolver_capacity",
+      "operands": {
+        "cash": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0001841666_000184166626000015:IX_BS:0002"
+        },
+        "revolver_capacity": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0001841666_000184166626000015:IX_BS:0003"
+        }
+      },
+      "result_unit": "USD",
+      "computed_decimal": "2475000000",
+      "claimed_display": "$2,475M",
+      "verification_status": "VERIFIED"
+    },
+    "m:10-K_0001841666_000184166626000015:m8": {
+      "metric_id": "m:10-K_0001841666_000184166626000015:m8",
+      "label": "Operating Cash Flow less Capex (Free Cash Flow)",
+      "basis": "GAAP",
+      "formula_expr": "operating_cf - capex",
+      "operands": {
+        "operating_cf": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0001841666_000184166626000015:IX_CF:0057"
+        },
+        "capex": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0001841666_000184166626000015:IX_CF:0060"
+        }
+      },
+      "result_unit": "USD",
+      "computed_decimal": "1805000000",
+      "claimed_display": "$1,805M",
+      "verification_status": "VERIFIED"
+    },
+    "m:10-K_0001841666_000184166626000015:m9": {
+      "metric_id": "m:10-K_0001841666_000184166626000015:m9",
+      "label": "Adjusted Debt-to-Capital (per Covenant)",
+      "basis": "NON_GAAP_MANAGEMENT",
+      "formula_expr": "total_debt / (total_debt + equity)",
+      "operands": {
+        "total_debt": {
+          "ref_type": "METRIC",
+          "ref_id": "m:10-K_0001841666_000184166626000015:m1"
+        },
+        "equity": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0001841666_000184166626000015:IX_BS:0063"
+        }
+      },
+      "result_unit": "PERCENT",
+      "computed_decimal": "39.32594004505285045919251430",
+      "claimed_display": "39.3%",
+      "verification_status": "VERIFIED"
+    }
+  },
+  "redaction_records": [
+    {
+      "claim_id": "MW1",
+      "retained_sentences": 1,
+      "redacted_sentences": 1,
+      "redacted_prose": "[REDACTED] Combined 2026\u20132027 maturities total [@m10], representing a manageable refinancing requirement relative to [@m8] free cash flow generation"
+    },
+    {
+      "claim_id": "MW2",
+      "retained_sentences": 2,
+      "redacted_sentences": 0,
+      "redacted_prose": "The debt maturity schedule shows a ladder structure with [@c311] due 2028, [@c312] due 2029, and [@c313] due 2030, with [@c314] of notes and debentures maturing thereafter through 2096 per [@s12]. No material refinancing cliff is evident in the 2026\u20132030 window."
+    },
+    {
+      "claim_id": "MW3",
+      "retained_sentences": 2,
+      "redacted_sentences": 0,
+      "redacted_prose": "On August 20, 2025, Apache redeemed the outstanding [@c261] principal amount of 4.625% Notes due 2025 at par plus accrued interest [@s16], eliminating the 2025 maturity. During 2025, APA repurchased [@c292] aggregate principal of indenture debt in open-market transactions, recognizing a [@c325] gain on extinguishment [@s17]."
+    },
+    {
+      "claim_id": "LR1",
+      "retained_sentences": 1,
+      "redacted_sentences": 1,
+      "redacted_prose": "As of December 31, 2025, APA held [@c2] in unrestricted cash and cash equivalents, down from [@c1] at year-end 2024 [@s39] [REDACTED]"
+    },
+    {
+      "claim_id": "LR2",
+      "retained_sentences": 1,
+      "redacted_sentences": 1,
+      "redacted_prose": "Operating cash flow of [@c122] in 2025 exceeded capital expenditures of [@c125], generating [@m8] in free cash flow [REDACTED]"
+    },
+    {
+      "claim_id": "LR3",
+      "retained_sentences": 1,
+      "redacted_sentences": 1,
+      "redacted_prose": "[REDACTED] As of December 31, 2025, no borrowings were outstanding under the USD facility and only \u00a31.0 million in letters of credit under the GBP facility [@s39]"
+    },
+    {
+      "claim_id": "LR4",
+      "retained_sentences": 1,
+      "redacted_sentences": 1,
+      "redacted_prose": "[REDACTED] As of December 31, 2025, no commercial paper notes were outstanding, compared to [@c294] outstanding at year-end 2024."
+    },
+    {
+      "claim_id": "LC1",
+      "retained_sentences": 1,
+      "redacted_sentences": 1,
+      "redacted_prose": "[REDACTED] Net debt of [@m2] implies [@m3] leverage on 2025 operating cash flow of [@c122]"
+    },
+    {
+      "claim_id": "LC2",
+      "retained_sentences": 2,
+      "redacted_sentences": 0,
+      "redacted_prose": "Interest expense for 2025 was [@c316], down from [@c317] in 2024, reflecting lower debt balances and the benefit of [@c325] gain on debt extinguishment [@s14]. Interest coverage, measured as operating cash flow to interest paid, was [@m4], indicating strong debt service capacity."
+    },
+    {
+      "claim_id": "LC3",
+      "retained_sentences": 2,
+      "redacted_sentences": 0,
+      "redacted_prose": "APA's debt-to-capital ratio of [@m5] remains well below the 65% covenant threshold per the 2025 USD Agreement [@s44]. Shareholders' equity of [@c60] increased from [@c59] year-over-year, supported by net income of [@c248] and offset by [@c167] in dividends paid."
+    },
+    {
+      "claim_id": "LC4",
+      "retained_sentences": 0,
+      "redacted_sentences": 2,
+      "redacted_prose": "[REDACTED] [REDACTED]"
+    },
+    {
+      "claim_id": "CT1",
+      "retained_sentences": 2,
+      "redacted_sentences": 0,
+      "redacted_prose": "The 2025 USD and GBP Agreements contain a financial maintenance covenant requiring APA to maintain an adjusted debt-to-capital ratio not exceeding 65% at the end of any fiscal quarter [@s44]. As of December 31, 2025, APA was in compliance with all terms of the 2025 Agreements [@s51]."
+    },
+    {
+      "claim_id": "CT2",
+      "retained_sentences": 2,
+      "redacted_sentences": 0,
+      "redacted_prose": "The 2025 Agreements restrict APA and its subsidiaries from creating liens on hydrocarbon-related assets, with exceptions for liens on subsidiary assets outside the U.S. and Canada and liens securing debt not exceeding 15% of consolidated net tangible assets [@s45]. Negative covenants also restrict mergers, asset dispositions, and guarantees of non-consolidated entity debt above stated thresholds [@s46]."
+    },
+    {
+      "claim_id": "CT3",
+      "retained_sentences": 3,
+      "redacted_sentences": 0,
+      "redacted_prose": "APA's indentures restrict issuance or guarantee of certain secured indebtedness, consolidation or merger, and transfer or lease of substantially all properties and assets [@s19]. Indentures do not contain prepayment obligations upon credit rating declines. Apache's indentures were amended on January 10, 2025 to remove certain restrictive and reporting covenants, except those applicable to notes maturing in 2026 and 2027 [@s19]."
+    },
+    {
+      "claim_id": "CT4",
+      "retained_sentences": 2,
+      "redacted_sentences": 1,
+      "redacted_prose": "Operating lease obligations total [@c355] and finance lease obligations total [@c356] with imputed interest of [@c358] and [@c359] respectively, maturing through 2030+ [@s65] [REDACTED] These contractual obligations do not trigger acceleration under credit facility events of default but represent material fixed commitments"
+    },
+    {
+      "claim_id": "CT5",
+      "retained_sentences": 0,
+      "redacted_sentences": 2,
+      "redacted_prose": "[REDACTED] [REDACTED]"
+    },
+    {
+      "claim_id": "CT6",
+      "retained_sentences": 2,
+      "redacted_sentences": 0,
+      "redacted_prose": "Exhibit 4 (Debt Indenture / Credit-Agreement exhibit ex1021-2026xperformancesha.htm) was excluded from this analysis per NotReadManifest; contractual basket caps, LME pricing terms, and detailed cross-default thresholds in indentures remain unverified [@s1]. The company's senior unsecured debt has equal priority for principal and interest payment [@s1]."
+    }
+  ]
+}

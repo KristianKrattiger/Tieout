@@ -616,6 +616,54 @@ class TestProseAntiSmuggling:
         uncited_findings = scan_prose_for_smuggled_numbers(uncited, ledger, cited_span_ids=())
         assert len(uncited_findings) >= 2
 
+    def test_m2_v1_anti_smuggling_false_alarm_regressions(self) -> None:
+        # Regressions for EHC #01/#16 (space before %), BYD #02/#03 (to 1.00),
+        # MSGE #70 / BALL #72 / UAL #25 (Year 1 / Years 4-5 / 12-month), OXY #20 ($5.9 billion.).
+        base = _make_synthetic_ledger(include_face_conflict=False)
+        ehc_cell = _make_cell(
+            "c:10K25:T089:R08:C03",
+            table_id="T089",
+            raw_text="792.0",
+            decimal_value="792.0",
+            scale_exp=6,
+            row_header_path=("Item 8 - Debt Footnote", "4.50 % Senior Notes due 2028"),
+            col_header_path=("December 31, 2025",),
+            extraction_source="HTML_TABLE_PARSER",
+            byte_start=900,
+            byte_end=905,
+        )
+        oxy_span = CanonicalSpan(
+            span_id="s:10K25:ITEM7:P0004",
+            filing_id=_FILING_ID,
+            section_path=("Item 7 - Liquidity and Capital Resources",),
+            canonical_text=(
+                "The Company's planned 2026 capital expenditures are between $5.5 billion and $5.9 billion. "
+                "The Credit Agreement requires a minimum coverage ratio of 2.50 to 1.00."
+            ),
+            raw_anchor=ByteAnchor(filing_id=_FILING_ID, raw_byte_start=4000, raw_byte_end=4200),
+            char_to_raw_byte_map=((0, 4000), (160, 4180)),
+        )
+        ledger = base.model_copy(
+            update={
+                "cells": {**base.cells, ehc_cell.cell_id: ehc_cell},
+                "spans": {**base.spans, oxy_span.span_id: oxy_span},
+            }
+        )
+
+        prose = (
+            "The 4.50% Senior Notes due 2028 carry [@cell:c:10K25:T089:R08:C03] across Year 1, "
+            "Years 2-3, and Years 4-5 over a 12-month liquidity horizon (next 12 months). "
+            "Planned 2026 capex is between $5.5 billion and $5.9 billion under a minimum 2.50 to 1.00 "
+            "coverage covenant [@span:s:10K25:ITEM7:P0004]."
+        )
+        findings = scan_prose_for_smuggled_numbers(
+            prose,
+            ledger,
+            cited_span_ids=("s:10K25:ITEM7:P0004",),
+            cited_cell_ids=("c:10K25:T089:R08:C03",),
+        )
+        assert findings == ()
+
 
 class TestAdversarialSwapConflictsAndDOnly:
     def test_entity_number_swap_and_year_swap_probes_rejected(self) -> None:
@@ -714,6 +762,220 @@ class TestAdversarialSwapConflictsAndDOnly:
         res = verify_workpaper([prop], [], ledger, alias_map=amap, turn_index=0)
         assert len(res.admitted_claims) == 1
         assert res.admitted_claims[0].trust_tier == "DETERMINISTIC_EXACT"
+
+    def test_candidate_cell_stuffing_guard_blocks_unrelated_numeric_matches(self) -> None:
+        # Dedicated adversarial regression for M3-C Candidate-Cell Stuffing:
+        # APA #65 ($2.0B revolver vs $1,959M Receivables), MGM #67 ($275M/$240M cash interest vs
+        # ROU lease assets & income taxes), UAL #69 (1.0 ratio vs 1.00% PSP rate),
+        # MSGE #70 / BALL #72 (bare 1 / 12 vs Basic EPS), BYD #78 ($400.0M Term A vs $400.4M Capex).
+        base = _make_synthetic_ledger(include_face_conflict=False)
+        decoys = {
+            "c:10K25:BS:REC": _make_cell(
+                "c:10K25:BS:REC",
+                table_id="BS",
+                raw_text="1,959",
+                decimal_value="1959",
+                scale_exp=6,
+                row_header_path=("Consolidated Balance Sheet", "Receivables, net of allowance"),
+                byte_start=1100,
+                byte_end=1105,
+            ),
+            "c:10K25:LS:ROU": _make_cell(
+                "c:10K25:LS:ROU",
+                table_id="T69",
+                raw_text="275,455",
+                decimal_value="275455",
+                scale_exp=3,
+                row_header_path=("Item 8 - Leases Footnote", "ROU assets obtained in exchange for new lease liabilities"),
+                extraction_source="HTML_TABLE_PARSER",
+                byte_start=1200,
+                byte_end=1207,
+            ),
+            "c:10K25:IS:TAX": _make_cell(
+                "c:10K25:IS:TAX",
+                table_id="IS",
+                raw_text="240,093",
+                decimal_value="240093",
+                scale_exp=3,
+                row_header_path=("Consolidated Statement of Operations", "Benefit (provision) for income taxes"),
+                byte_start=1300,
+                byte_end=1307,
+            ),
+            "c:10K25:T14:PSP": _make_cell(
+                "c:10K25:T14:PSP",
+                table_id="T14",
+                raw_text="1.00",
+                decimal_value="1.00",
+                scale_exp=0,
+                unit="PERCENT",
+                row_header_path=("Item 8 - Debt Footnote", "PSP Notes"),
+                col_header_path=("Interest Rate",),
+                extraction_source="HTML_TABLE_PARSER",
+                byte_start=1400,
+                byte_end=1404,
+            ),
+            "c:10K25:IS:EPS1": _make_cell(
+                "c:10K25:IS:EPS1",
+                table_id="IS",
+                raw_text="0.78",
+                decimal_value="0.78",
+                scale_exp=0,
+                row_header_path=("Consolidated Statement of Operations", "Earnings per share: Basic (in dollars per share)"),
+                byte_start=1500,
+                byte_end=1504,
+            ),
+            "c:10K25:IS:EPS12": _make_cell(
+                "c:10K25:IS:EPS12",
+                table_id="IS",
+                raw_text="11.73",
+                decimal_value="11.73",
+                scale_exp=0,
+                unit="OTHER",
+                row_header_path=("Consolidated Statement of Operations", "Earnings per share: Basic - discontinued operations"),
+                byte_start=1600,
+                byte_end=1605,
+            ),
+            "c:10K25:CF:CAPEX": _make_cell(
+                "c:10K25:CF:CAPEX",
+                table_id="CF",
+                raw_text="400.4",
+                decimal_value="400.4",
+                scale_exp=6,
+                row_header_path=("Consolidated Statement of Cash Flows", "Capital expenditures"),
+                byte_start=1700,
+                byte_end=1705,
+            ),
+        }
+        ledger = base.model_copy(update={"cells": {**base.cells, **decoys}})
+        amap = HandleAliasMap.from_ledger(ledger)
+        s1 = amap.to_short("s:10K25:N11:P001")
+
+        probes = [
+            ClaimProposal(
+                claim_id="stuff_revolver",
+                module="LIQUIDITY_RUNWAY",
+                prose_template=f"The company maintains a $2.0 billion revolving credit facility [@{s1}].",
+            ),
+            ClaimProposal(
+                claim_id="stuff_interest",
+                module="LEVERAGE_COVERAGE",
+                prose_template=f"Expected cash interest payments are $275 million and $240 million [@{s1}].",
+            ),
+            ClaimProposal(
+                claim_id="stuff_ratio",
+                module="COVENANT_TRAPS",
+                prose_template=f"Collateral coverage ratio must remain at least 1.0 [@{s1}].",
+            ),
+            ClaimProposal(
+                claim_id="stuff_eps",
+                module="LIQUIDITY_RUNWAY",
+                prose_template=f"Maturity tranche 1 has a 12 month window [@{s1}].",
+            ),
+            ClaimProposal(
+                claim_id="stuff_capex",
+                module="LIQUIDITY_RUNWAY",
+                prose_template=f"The delayed-draw Term A loan facility permits a $400.0 million draw [@{s1}].",
+            ),
+        ]
+        res = verify_workpaper(probes, [], ledger, alias_map=amap, turn_index=0)
+        assert len(res.admitted_claims) == 0
+        for claim in res.withheld_claims:
+            assert claim.repair_traces, f"Expected SMUGGLED_NUMBER trace on {claim.claim_id}"
+            for tr in claim.repair_traces:
+                assert tr.violation_code == "SMUGGLED_NUMBER"
+                assert tr.candidate_refs == (), f"Cell stuffing leaked on {claim.claim_id}: {tr.candidate_refs}"
+                assert tr.deterministic_hint is None
+                assert tr.repair_triggered is False
+        assert res.claims_needing_repair == ()
+
+    def test_ungrounded_entity_grounded_in_cited_cell_headers_and_post_modifiers(self) -> None:
+        # Regressions for APA #12 (singular/plural in cited TypedCell), TRGP #13 (post-modifier
+        # "[@c_cash] in cash on hand, [@c_rev]"), CAR #09 (single word in issuer name).
+        base = _make_synthetic_ledger(include_face_conflict=False)
+        extra = {
+            "c:10K25:CF:DIST": _make_cell(
+                "c:10K25:CF:DIST",
+                table_id="CF",
+                raw_text="430",
+                decimal_value="430",
+                scale_exp=6,
+                period_type="DURATION",
+                row_header_path=("Cash Flows", "Distributions to noncontrolling interest"),
+                byte_start=1800,
+                byte_end=1803,
+            ),
+            "c:10K25:T21:CASH": _make_cell(
+                "c:10K25:T21:CASH",
+                table_id="T21",
+                raw_text="203.2",
+                decimal_value="203.2",
+                scale_exp=6,
+                row_header_path=("Item 7 - Liquidity and Capital Resources", "Cash on hand"),
+                extraction_source="HTML_TABLE_PARSER",
+                byte_start=1900,
+                byte_end=1905,
+            ),
+        }
+        ledger = base.model_copy(update={"cells": {**base.cells, **extra}})
+        amap = HandleAliasMap.from_ledger(ledger)
+        c_dist = amap.to_short("c:10K25:CF:DIST")
+        c_cash_hand = amap.to_short("c:10K25:T21:CASH")
+        c_lt = amap.to_short("c:10K25:BS:R03:C01")
+
+        p1 = ClaimProposal(
+            claim_id="clm_plural_cell",
+            module="LIQUIDITY_RUNWAY",
+            prose_template=f"Cash generation funded [@{c_dist}] in distributions to noncontrolling interests.",
+            referenced_entities=("distributions to noncontrolling interests",),
+        )
+        p2 = ClaimProposal(
+            claim_id="clm_post_mod",
+            module="LIQUIDITY_RUNWAY",
+            prose_template=f"Liquidity included [@{c_cash_hand}] in cash on hand, [@{c_lt}] of long-term debt.",
+        )
+        res = verify_workpaper([p1, p2], [], ledger, alias_map=amap, turn_index=0)
+        assert len(res.admitted_claims) == 2
+
+    def test_cash_conflict_ignores_beginning_of_year_and_duration_increase_lines(self) -> None:
+        # Regressions for EHC #36 (beginning-of-year cash) and BYD #41 (Increase in cash DURATION line).
+        base = _make_synthetic_ledger(include_face_conflict=False)
+        # Replace CF ending restricted cash with beginning-of-year and DURATION increase lines only.
+        clean_cells = {
+            cid: c for cid, c in base.cells.items() if cid != "c:10K25:CF:R01:C01"
+        }
+        clean_cells["c:10K25:CF:BEG"] = _make_cell(
+            "c:10K25:CF:BEG",
+            table_id="CF",
+            raw_text="102.9",
+            decimal_value="102.9",
+            scale_exp=6,
+            period_type="INSTANT",
+            period_end="2025-12-31",
+            row_header_path=(
+                "Consolidated Statement of Cash Flows",
+                "Cash, cash equivalents, and restricted cash at beginning of year",
+            ),
+            xbrl_tag="us-gaap:CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalents",
+            byte_start=2100,
+            byte_end=2105,
+        )
+        clean_cells["c:10K25:CF:INC"] = _make_cell(
+            "c:10K25:CF:INC",
+            table_id="CF",
+            raw_text="37.4",
+            decimal_value="37.4",
+            scale_exp=6,
+            period_type="DURATION",
+            period_end="2025-12-31",
+            row_header_path=(
+                "Consolidated Statement of Cash Flows",
+                "Increase in cash, cash equivalents and restricted cash",
+            ),
+            byte_start=2200,
+            byte_end=2204,
+        )
+        ledger = base.model_copy(update={"cells": clean_cells})
+        assert detect_ledger_conflicts(ledger) == ()
 
     def test_face_vs_carrying_and_cash_restricted_conflicts_flagged(self) -> None:
         ledger = _make_synthetic_ledger(include_face_conflict=True)
@@ -902,7 +1164,7 @@ class TestRealCachedFilingSmoke:
             ClaimProposal(
                 claim_id="real_smuggled",
                 module="MATURITY_WALL",
-                prose_template=f"Reported schedule balance was {b1_str} [@{s_sp}].",
+                prose_template=f"Reported {cell_b1.row_header_path[-1]} was {b1_str} [@{s_sp}].",
             ),
             ClaimProposal(
                 claim_id="real_bad_math",

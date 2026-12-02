@@ -1,0 +1,879 @@
+{
+  "status": "ok",
+  "ticker": "OHI",
+  "cik": "0000888491",
+  "issuer_name": "OMEGA HEALTHCARE INVESTORS INC",
+  "provider": "claude",
+  "model": "claude-haiku-4-5",
+  "rendered": {
+    "char_count": 25184,
+    "approx_tokens": 6296,
+    "track_a_tables": 3,
+    "track_b_tables": 2,
+    "cell_count": 312,
+    "span_count": 27,
+    "not_read_count": 11
+  },
+  "telemetry": {
+    "turn0_in_tokens": 10919,
+    "turn0_out_tokens": 4439,
+    "turn0_latency_ms": 40742,
+    "turn1_in_tokens": 5088,
+    "turn1_out_tokens": 1183,
+    "turn1_latency_ms": 12404,
+    "total_in_tokens": 16007,
+    "total_out_tokens": 5622,
+    "total_latency_ms": 53146,
+    "est_cost_usd": 0.035294
+  },
+  "metrics_summary": {
+    "turn0_claims_total": 16,
+    "turn0_passed": 9,
+    "turn0_pass_pct": 56.25,
+    "turn0_violations": {
+      "MATH_MISMATCH": 2,
+      "SMUGGLED_NUMBER": 5,
+      "UNIT_MISMATCH": 1,
+      "MISSING_OPERAND": 1,
+      "UNGROUNDED_ENTITY": 1
+    },
+    "d_only_triggered": 4,
+    "repair_called": true,
+    "turn1_rescued": 1,
+    "turn1_rescue_pct": 25.0,
+    "final_claims_total": 16,
+    "final_admitted": 10,
+    "final_admitted_pct": 62.5,
+    "final_tiers": {
+      "DERIVED_AST": 4,
+      "DETERMINISTIC_EXACT": 6,
+      "UNVERIFIED_WITHHELD": 6
+    },
+    "conflict_flagged_count": 0,
+    "redaction_claim_retention_pct": 56.25,
+    "redaction_sentence_retention_pct": 71.88,
+    "redaction_total_sentences": 32,
+    "redaction_retained_sentences": 23,
+    "redaction_partially_redacted": 4,
+    "redaction_fully_redacted": 3,
+    "parse_warnings": [
+      "derived_metrics[4] has empty operands; skipped."
+    ]
+  },
+  "final_claims": [
+    {
+      "claim_id": "mw1",
+      "module": "MATURITY_WALL",
+      "prose_template": "As of December 31, 2025, Omega has no material debt maturing in 2026 following the repayment of the 2026 Mortgage Loan in November 2025 [@span:s:10-K_0000888491_000088849126000008:NOTE_DEBT:P0005] and the 2026 Term Loan in Q4 2025 [@span:s:10-K_0000888491_000088849126000008:NOTE_DEBT:P0018]. The nearest significant maturity wall begins in 2027 with [@metric:m:10-K_0000888491_000088849126000008:m6] of senior notes due [@cell:c:10-K_0000888491_000088849126000008:T282:R03:C01], followed by [@metric:m:10-K_0000888491_000088849126000008:m7] in 2028 [@cell:c:10-K_0000888491_000088849126000008:T282:R04:C01], creating a concentrated refinancing requirement over the 2027\u20132028 period [@span:s:10-K_0000888491_000088849126000008:NOTE_DEBT:P0021].",
+      "cited_cell_ids": [
+        "c:10-K_0000888491_000088849126000008:T282:R03:C01",
+        "c:10-K_0000888491_000088849126000008:T282:R04:C01"
+      ],
+      "cited_span_ids": [
+        "s:10-K_0000888491_000088849126000008:NOTE_DEBT:P0005",
+        "s:10-K_0000888491_000088849126000008:NOTE_DEBT:P0018",
+        "s:10-K_0000888491_000088849126000008:NOTE_DEBT:P0021"
+      ],
+      "cited_metric_ids": [
+        "m:10-K_0000888491_000088849126000008:m6",
+        "m:10-K_0000888491_000088849126000008:m7"
+      ],
+      "trust_tier": "DERIVED_AST",
+      "conflicts": [],
+      "repair_traces": []
+    },
+    {
+      "claim_id": "mw2",
+      "module": "MATURITY_WALL",
+      "prose_template": "The 2028 Term Loan facility of [@cell:c:10-K_0000888491_000088849126000008:T272:R28:C03] was drawn in Q4 2025 and matures on September 29, 2028 [@span:s:10-K_0000888491_000088849126000008:NOTE_DEBT:P0011], subject to Omega's option to extend for two consecutive twelve-month periods. This facility was used to repay the 2026 Mortgage Loan and refinance the 2026 Term Loan [@span:s:10-K_0000888491_000088849126000008:NOTE_DEBT:P0005], [@span:s:10-K_0000888491_000088849126000008:NOTE_DEBT:P0018], concentrating near-term refinancing risk in the 2027\u20132028 window.",
+      "cited_cell_ids": [
+        "c:10-K_0000888491_000088849126000008:T272:R28:C03"
+      ],
+      "cited_span_ids": [
+        "s:10-K_0000888491_000088849126000008:NOTE_DEBT:P0005",
+        "s:10-K_0000888491_000088849126000008:NOTE_DEBT:P0011",
+        "s:10-K_0000888491_000088849126000008:NOTE_DEBT:P0018"
+      ],
+      "cited_metric_ids": [],
+      "trust_tier": "DETERMINISTIC_EXACT",
+      "conflicts": [],
+      "repair_traces": []
+    },
+    {
+      "claim_id": "mw3",
+      "module": "MATURITY_WALL",
+      "prose_template": "Beyond 2028, Omega faces [@metric:m:10-K_0000888491_000088849126000008:m7] in 2029 [@cell:c:10-K_0000888491_000088849126000008:T282:R05:C01], [@cell:c:10-K_0000888491_000088849126000008:T282:R06:C01] in 2030, and [@cell:c:10-K_0000888491_000088849126000008:T282:R07:C01] in thereafter tranches [@span:s:10-K_0000888491_000088849126000008:NOTE_DEBT:P0021]. The weighted average maturity of the debt portfolio is approximately [@metric:m:10-K_0000888491_000088849126000008:m12], providing moderate medium-term refinancing flexibility, though the 2027\u20132028 concentration remains a near-term credit pressure point.",
+      "cited_cell_ids": [
+        "c:10-K_0000888491_000088849126000008:T282:R05:C01",
+        "c:10-K_0000888491_000088849126000008:T282:R06:C01",
+        "c:10-K_0000888491_000088849126000008:T282:R07:C01"
+      ],
+      "cited_span_ids": [
+        "s:10-K_0000888491_000088849126000008:NOTE_DEBT:P0021"
+      ],
+      "cited_metric_ids": [
+        "m:10-K_0000888491_000088849126000008:m7",
+        "m:10-K_0000888491_000088849126000008:m12"
+      ],
+      "trust_tier": "UNVERIFIED_WITHHELD",
+      "conflicts": [],
+      "repair_traces": [
+        {
+          "trace_id": "rt:mw3:t0:01",
+          "turn_index": 0,
+          "target_claim_id": "mw3",
+          "violation_code": "MATH_MISMATCH",
+          "offending_fragment": "700",
+          "deterministic_hint": null,
+          "candidate_refs": [],
+          "repair_triggered": false,
+          "post_repair_outcome": "WITHHELD"
+        }
+      ]
+    },
+    {
+      "claim_id": "mw4",
+      "module": "MATURITY_WALL",
+      "prose_template": "The 2021 Revolving Credit Facility was extended in January 2025 to October 30, 2025 [@span:s:10-K_0000888491_000088849126000008:NOTE_DEBT:P0009], and was subsequently replaced by the 2025 Omega Credit Agreement on September 30, 2025, establishing a new $2.0 billion Revolving Credit Facility maturing September 28, 2029 [@span:s:10-K_0000888491_000088849126000008:NOTE_DEBT:P0010]. This extension removes near-term revolver maturity risk and provides a three-year runway to the next refinancing event.",
+      "cited_cell_ids": [],
+      "cited_span_ids": [
+        "s:10-K_0000888491_000088849126000008:NOTE_DEBT:P0009",
+        "s:10-K_0000888491_000088849126000008:NOTE_DEBT:P0010"
+      ],
+      "cited_metric_ids": [],
+      "trust_tier": "UNVERIFIED_WITHHELD",
+      "conflicts": [],
+      "repair_traces": [
+        {
+          "trace_id": "rt:mw4:t0:01",
+          "turn_index": 0,
+          "target_claim_id": "mw4",
+          "violation_code": "SMUGGLED_NUMBER",
+          "offending_fragment": "28",
+          "deterministic_hint": null,
+          "candidate_refs": [],
+          "repair_triggered": false,
+          "post_repair_outcome": "WITHHELD"
+        }
+      ]
+    },
+    {
+      "claim_id": "lr1",
+      "module": "LIQUIDITY_RUNWAY",
+      "prose_template": "As of December 31, 2025, Omega held unrestricted cash and cash equivalents of [@cell:c:10-K_0000888491_000088849126000008:IX_BS:0029], down significantly from [@cell:c:10-K_0000888491_000088849126000008:IX_BS:0028] at year-end 2024, reflecting [@cell:c:10-K_0000888491_000088849126000008:IX_CF:0115] net decrease in cash during 2025 [@span:s:10-K_0000888491_000088849126000008:NOTE_DEBT:P0021]. Restricted cash of [@cell:c:10-K_0000888491_000088849126000008:IX_BS:0031] is not available for general corporate purposes.",
+      "cited_cell_ids": [
+        "c:10-K_0000888491_000088849126000008:IX_BS:0029",
+        "c:10-K_0000888491_000088849126000008:IX_BS:0028",
+        "c:10-K_0000888491_000088849126000008:IX_BS:0031",
+        "c:10-K_0000888491_000088849126000008:IX_CF:0115"
+      ],
+      "cited_span_ids": [
+        "s:10-K_0000888491_000088849126000008:NOTE_DEBT:P0021"
+      ],
+      "cited_metric_ids": [],
+      "trust_tier": "DETERMINISTIC_EXACT",
+      "conflicts": [],
+      "repair_traces": []
+    },
+    {
+      "claim_id": "lr2",
+      "module": "LIQUIDITY_RUNWAY",
+      "prose_template": "The 2025 Omega Credit Agreement provides a $2.0 billion Revolving Credit Facility with [@metric:m:10-K_0000888491_000088849126000008:m8] available as of December 31, 2025, after drawing [@cell:c:10-K_0000888491_000088849126000008:T272:R15:C03] [@span:s:10-K_0000888491_000088849126000008:NOTE_DEBT:P0010]. Combined with unrestricted cash of [@cell:c:10-K_0000888491_000088849126000008:IX_BS:0029], total available liquidity stands at [@metric:m:10-K_0000888491_000088849126000008:m9], sufficient to cover near-term operating needs and provide a liquidity cushion against refinancing disruptions [@span:s:10-K_0000888491_000088849126000008:NOTE_DEBT:P0010].",
+      "cited_cell_ids": [
+        "c:10-K_0000888491_000088849126000008:T272:R15:C03",
+        "c:10-K_0000888491_000088849126000008:IX_BS:0029"
+      ],
+      "cited_span_ids": [
+        "s:10-K_0000888491_000088849126000008:NOTE_DEBT:P0010"
+      ],
+      "cited_metric_ids": [
+        "m:10-K_0000888491_000088849126000008:m8",
+        "m:10-K_0000888491_000088849126000008:m9"
+      ],
+      "trust_tier": "UNVERIFIED_WITHHELD",
+      "conflicts": [],
+      "repair_traces": [
+        {
+          "trace_id": "rt:lr2:t0:01",
+          "turn_index": 0,
+          "target_claim_id": "lr2",
+          "violation_code": "UNIT_MISMATCH",
+          "offending_fragment": "YEARS - USD",
+          "deterministic_hint": "Unit mismatch in metric [m8]: Incompatible units for '-': cannot combine YEARS and USD. Align operand units and result_unit (USD).",
+          "candidate_refs": [
+            "m8"
+          ],
+          "repair_triggered": true,
+          "post_repair_outcome": "STILL_FAILED"
+        },
+        {
+          "trace_id": "rt:lr2:t0:02",
+          "turn_index": 0,
+          "target_claim_id": "lr2",
+          "violation_code": "MISSING_OPERAND",
+          "offending_fragment": "m:10-K_0000888491_000088849126000008:m8",
+          "deterministic_hint": "DerivedMetricAST [m9] references missing or unverified operand 'm:10-K_0000888491_000088849126000008:m8'. Replace with a valid handle from the FilingLedger or verified upstream metric.",
+          "candidate_refs": [],
+          "repair_triggered": true,
+          "post_repair_outcome": "STILL_FAILED"
+        },
+        {
+          "trace_id": "rt:lr2:t1:01",
+          "turn_index": 1,
+          "target_claim_id": "lr2",
+          "violation_code": "MATH_MISMATCH",
+          "offending_fragment": "$1,758.0M",
+          "deterministic_hint": "Metric [m8] math mismatch: exact computed Decimal value is 0 (USD), which does not match claimed_display '$1,758.0M' within half-ULP rounding. Correct claimed_display or fix the formula/operands.",
+          "candidate_refs": [
+            "m8"
+          ],
+          "repair_triggered": false,
+          "post_repair_outcome": "STILL_FAILED"
+        },
+        {
+          "trace_id": "rt:lr2:t1:02",
+          "turn_index": 1,
+          "target_claim_id": "lr2",
+          "violation_code": "MISSING_OPERAND",
+          "offending_fragment": "m:10-K_0000888491_000088849126000008:m8",
+          "deterministic_hint": "DerivedMetricAST [m9] references missing or unverified operand 'm:10-K_0000888491_000088849126000008:m8'. Replace with a valid handle from the FilingLedger or verified upstream metric.",
+          "candidate_refs": [],
+          "repair_triggered": false,
+          "post_repair_outcome": "STILL_FAILED"
+        }
+      ]
+    },
+    {
+      "claim_id": "lr3",
+      "module": "LIQUIDITY_RUNWAY",
+      "prose_template": "Operating cash flow for 2025 was [@cell:c:10-K_0000888491_000088849126000008:IX_CF:0048], compared to [@cell:c:10-K_0000888491_000088849126000008:IX_CF:0047] in 2024, representing a [@cell:c:10-K_0000888491_000088849126000008:IX_CF:0048] increase year-over-year. After deducting capital improvements of [@cell:c:10-K_0000888491_000088849126000008:IX_CF:0072], free cash flow approximated [@metric:m:10-K_0000888491_000088849126000008:m10], providing substantial cash generation to service debt and fund dividends [@span:s:10-K_0000888491_000088849126000008:NOTE_DEBT:P0021].",
+      "cited_cell_ids": [
+        "c:10-K_0000888491_000088849126000008:IX_CF:0048",
+        "c:10-K_0000888491_000088849126000008:IX_CF:0047",
+        "c:10-K_0000888491_000088849126000008:IX_CF:0072"
+      ],
+      "cited_span_ids": [
+        "s:10-K_0000888491_000088849126000008:NOTE_DEBT:P0021"
+      ],
+      "cited_metric_ids": [
+        "m:10-K_0000888491_000088849126000008:m10"
+      ],
+      "trust_tier": "DERIVED_AST",
+      "conflicts": [],
+      "repair_traces": []
+    },
+    {
+      "claim_id": "lr4",
+      "module": "LIQUIDITY_RUNWAY",
+      "prose_template": "Omega's liquidity runway is supported by stable rental income of [@cell:c:10-K_0000888491_000088849126000008:IX_IS:0003] in 2025 [@cell:c:10-K_0000888491_000088849126000008:IX_IS:0012] and interest income of [@cell:c:10-K_0000888491_000088849126000008:IX_IS:0006], totaling [@cell:c:10-K_0000888491_000088849126000008:IX_IS:0012] in revenues. However, the company paid dividends of [@cell:c:10-K_0000888491_000088849126000008:IX_CF:0096] and distributions to OP Unit holders of [@cell:c:10-K_0000888491_000088849126000008:IX_CF:0106] in 2025, consuming a material portion of operating cash flow and constraining financial flexibility [@span:s:10-K_0000888491_000088849126000008:NOTE_DEBT:P0021].",
+      "cited_cell_ids": [
+        "c:10-K_0000888491_000088849126000008:IX_IS:0003",
+        "c:10-K_0000888491_000088849126000008:IX_IS:0006",
+        "c:10-K_0000888491_000088849126000008:IX_IS:0012",
+        "c:10-K_0000888491_000088849126000008:IX_CF:0096",
+        "c:10-K_0000888491_000088849126000008:IX_CF:0106"
+      ],
+      "cited_span_ids": [
+        "s:10-K_0000888491_000088849126000008:NOTE_DEBT:P0021"
+      ],
+      "cited_metric_ids": [],
+      "trust_tier": "DETERMINISTIC_EXACT",
+      "conflicts": [],
+      "repair_traces": []
+    },
+    {
+      "claim_id": "lc1",
+      "module": "LEVERAGE_COVERAGE",
+      "prose_template": "Total debt (gross principal) as of December 31, 2025 was [@metric:m:10-K_0000888491_000088849126000008:m1], comprised of [@cell:c:10-K_0000888491_000088849126000008:T272:R15:C03] drawn on the Revolving Credit Facility and [@cell:c:10-K_0000888491_000088849126000008:T272:R33:C03] in senior notes and term loans net of deferred financing costs and discounts [@span:s:10-K_0000888491_000088849126000008:NOTE_DEBT:P0021]. Net debt, after deducting unrestricted cash of [@cell:c:10-K_0000888491_000088849126000008:IX_BS:0029], totaled [@metric:m:10-K_0000888491_000088849126000008:m2].",
+      "cited_cell_ids": [
+        "c:10-K_0000888491_000088849126000008:T272:R15:C03",
+        "c:10-K_0000888491_000088849126000008:T272:R33:C03",
+        "c:10-K_0000888491_000088849126000008:IX_BS:0029"
+      ],
+      "cited_span_ids": [
+        "s:10-K_0000888491_000088849126000008:NOTE_DEBT:P0021"
+      ],
+      "cited_metric_ids": [
+        "m:10-K_0000888491_000088849126000008:m1",
+        "m:10-K_0000888491_000088849126000008:m2"
+      ],
+      "trust_tier": "UNVERIFIED_WITHHELD",
+      "conflicts": [],
+      "repair_traces": [
+        {
+          "trace_id": "rt:lc1:t0:01",
+          "turn_index": 0,
+          "target_claim_id": "lc1",
+          "violation_code": "UNGROUNDED_ENTITY",
+          "offending_fragment": "revolving credit facility",
+          "deterministic_hint": "Entity/label 'revolving credit facility' does not match the cited cell/span canonical headers (Entity-number swap detected: prose names 'revolving credit facility', but bound cell c:10-K_0000888491_000088849126000008:T272:R33:C03 is labeled 'Total unsecured borrowings \u2013 net'.). Rebind to a matching canonical handle ([@c42], [@c260], [@c261]) or substitute the exact canonical term from the cited span/cell.",
+          "candidate_refs": [
+            "c42",
+            "c260",
+            "c261"
+          ],
+          "repair_triggered": true,
+          "post_repair_outcome": "STILL_FAILED"
+        },
+        {
+          "trace_id": "rt:lc1:t1:01",
+          "turn_index": 1,
+          "target_claim_id": "lc1",
+          "violation_code": "UNGROUNDED_ENTITY",
+          "offending_fragment": "revolving credit facility",
+          "deterministic_hint": "Entity/label 'revolving credit facility' does not match the cited cell/span canonical headers (Entity-number swap detected: prose names 'revolving credit facility', but bound cell c:10-K_0000888491_000088849126000008:T272:R33:C03 is labeled 'Total unsecured borrowings \u2013 net'.). Rebind to a matching canonical handle ([@c42], [@c260], [@c261]) or substitute the exact canonical term from the cited span/cell.",
+          "candidate_refs": [
+            "c42",
+            "c260",
+            "c261"
+          ],
+          "repair_triggered": false,
+          "post_repair_outcome": "STILL_FAILED"
+        }
+      ]
+    },
+    {
+      "claim_id": "lc2",
+      "module": "LEVERAGE_COVERAGE",
+      "prose_template": "Total leverage (net debt to operating cash flow) was [@metric:m:10-K_0000888491_000088849126000008:m3] as of December 31, 2025, compared to an implied 2024 leverage of approximately [@metric:m:10-K_0000888491_000088849126000008:m11], indicating modest deleveraging driven by strong operating cash flow of [@cell:c:10-K_0000888491_000088849126000008:IX_CF:0048] and reduced debt levels following the repayment of the 2026 Mortgage Loan and 2026 Term Loan [@span:s:10-K_0000888491_000088849126000008:NOTE_DEBT:P0005], [@span:s:10-K_0000888491_000088849126000008:NOTE_DEBT:P0018].",
+      "cited_cell_ids": [
+        "c:10-K_0000888491_000088849126000008:IX_CF:0048"
+      ],
+      "cited_span_ids": [
+        "s:10-K_0000888491_000088849126000008:NOTE_DEBT:P0005",
+        "s:10-K_0000888491_000088849126000008:NOTE_DEBT:P0018"
+      ],
+      "cited_metric_ids": [
+        "m:10-K_0000888491_000088849126000008:m3",
+        "m:10-K_0000888491_000088849126000008:m11"
+      ],
+      "trust_tier": "UNVERIFIED_WITHHELD",
+      "conflicts": [],
+      "repair_traces": [
+        {
+          "trace_id": "rt:lc2:t0:01",
+          "turn_index": 0,
+          "target_claim_id": "lc2",
+          "violation_code": "MATH_MISMATCH",
+          "offending_fragment": "4.82x",
+          "deterministic_hint": "Metric [m3] math mismatch: exact computed Decimal value is 4.813593064033846640661725956 (RATIO), which does not match claimed_display '4.82x' within half-ULP rounding. Correct claimed_display or fix the formula/operands.",
+          "candidate_refs": [
+            "m3"
+          ],
+          "repair_triggered": true,
+          "post_repair_outcome": "STILL_FAILED"
+        },
+        {
+          "trace_id": "rt:lc2:t0:02",
+          "turn_index": 0,
+          "target_claim_id": "lc2",
+          "violation_code": "SMUGGLED_NUMBER",
+          "offending_fragment": "5.5x",
+          "deterministic_hint": null,
+          "candidate_refs": [],
+          "repair_triggered": false,
+          "post_repair_outcome": "STILL_FAILED"
+        },
+        {
+          "trace_id": "rt:lc2:t1:01",
+          "turn_index": 1,
+          "target_claim_id": "lc2",
+          "violation_code": "MATH_MISMATCH",
+          "offending_fragment": "0.35x",
+          "deterministic_hint": "Metric [m11] math mismatch: exact computed Decimal value is 0.4160213619421979332254629123 (RATIO), which does not match claimed_display '0.35x' within half-ULP rounding. Correct claimed_display or fix the formula/operands.",
+          "candidate_refs": [
+            "m11"
+          ],
+          "repair_triggered": false,
+          "post_repair_outcome": "STILL_FAILED"
+        }
+      ]
+    },
+    {
+      "claim_id": "lc3",
+      "module": "LEVERAGE_COVERAGE",
+      "prose_template": "Interest coverage, measured as operating cash flow to interest expense, was [@metric:m:10-K_0000888491_000088849126000008:m4] in 2025, with interest expense of [@cell:c:10-K_0000888491_000088849126000008:IX_IS:0033] against operating cash flow of [@cell:c:10-K_0000888491_000088849126000008:IX_CF:0048]. This ratio reflects adequate but not robust coverage, particularly given the concentration of debt maturities in 2027\u20132028 and the potential for rising refinancing costs [@span:s:10-K_0000888491_000088849126000008:NOTE_DEBT:P0021].",
+      "cited_cell_ids": [
+        "c:10-K_0000888491_000088849126000008:IX_IS:0033",
+        "c:10-K_0000888491_000088849126000008:IX_CF:0048"
+      ],
+      "cited_span_ids": [
+        "s:10-K_0000888491_000088849126000008:NOTE_DEBT:P0021"
+      ],
+      "cited_metric_ids": [
+        "m:10-K_0000888491_000088849126000008:m4"
+      ],
+      "trust_tier": "DERIVED_AST",
+      "conflicts": [],
+      "repair_traces": []
+    },
+    {
+      "claim_id": "lc4",
+      "module": "LEVERAGE_COVERAGE",
+      "prose_template": "Depreciation and amortization of [@cell:c:10-K_0000888491_000088849126000008:IX_IS:0015] in 2025 represents a significant non-cash charge, while impairment on real estate properties of [@cell:c:10-K_0000888491_000088849126000008:IX_IS:0027] and provision for credit losses of [@cell:c:10-K_0000888491_000088849126000008:IX_IS:0030] indicate ongoing asset quality pressures. These charges reduce GAAP net income to [@cell:c:10-K_0000888491_000088849126000008:IX_IS:0060] but do not directly impact cash flow coverage metrics [@span:s:10-K_0000888491_000088849126000008:NOTE_DEBT:P0021].",
+      "cited_cell_ids": [
+        "c:10-K_0000888491_000088849126000008:IX_IS:0015",
+        "c:10-K_0000888491_000088849126000008:IX_IS:0027",
+        "c:10-K_0000888491_000088849126000008:IX_IS:0030",
+        "c:10-K_0000888491_000088849126000008:IX_IS:0060"
+      ],
+      "cited_span_ids": [
+        "s:10-K_0000888491_000088849126000008:NOTE_DEBT:P0021"
+      ],
+      "cited_metric_ids": [],
+      "trust_tier": "DETERMINISTIC_EXACT",
+      "conflicts": [],
+      "repair_traces": []
+    },
+    {
+      "claim_id": "ct1",
+      "module": "COVENANT_TRAPS",
+      "prose_template": "The 2025 Omega Credit Agreement (Revolving Credit Facility and 2028 Term Loan) contains an accordion feature permitting Omega to increase maximum aggregate commitments to [@metric:m:10-K_0000888491_000088849126000008:m10], subject to compliance with customary conditions [@span:s:10-K_0000888491_000088849126000008:NOTE_DEBT:P0010]. The specific financial maintenance covenants, springing thresholds, and guarantor structure are not fully disclosed in the parsed sections; refer to Exhibit 4 (Indentures) and Exhibit 10 (Credit Agreement) for complete covenant language [@span:s:10-K_0000888491_000088849126000008:NOTE_DEBT:P0010].",
+      "cited_cell_ids": [],
+      "cited_span_ids": [
+        "s:10-K_0000888491_000088849126000008:NOTE_DEBT:P0010"
+      ],
+      "cited_metric_ids": [
+        "m:10-K_0000888491_000088849126000008:m10"
+      ],
+      "trust_tier": "DERIVED_AST",
+      "conflicts": [],
+      "repair_traces": [
+        {
+          "trace_id": "rt:ct1:t0:01",
+          "turn_index": 0,
+          "target_claim_id": "ct1",
+          "violation_code": "SMUGGLED_NUMBER",
+          "offending_fragment": "$3.0 billion",
+          "deterministic_hint": "Unbound numeric literal '$3.0 billion' detected in prose. Replace it with a bound ledger handle from candidate_refs: [@c11], [@c12].",
+          "candidate_refs": [
+            "c11",
+            "c12"
+          ],
+          "repair_triggered": true,
+          "post_repair_outcome": "RESOLVED"
+        }
+      ]
+    },
+    {
+      "claim_id": "ct2",
+      "module": "COVENANT_TRAPS",
+      "prose_template": "Parent and Omega OP have no material assets, liabilities, or operations other than financing activities and investments in non-guarantor subsidiaries [@span:s:10-K_0000888491_000088849126000008:NOTE_DEBT:P0020]. Substantially all assets are held by non-guarantor subsidiaries, creating structural subordination and limiting the guarantor base for senior unsecured notes. This structure may constrain covenant flexibility and increase refinancing risk in a stressed scenario [@span:s:10-K_0000888491_000088849126000008:NOTE_DEBT:P0020].",
+      "cited_cell_ids": [],
+      "cited_span_ids": [
+        "s:10-K_0000888491_000088849126000008:NOTE_DEBT:P0020"
+      ],
+      "cited_metric_ids": [],
+      "trust_tier": "DETERMINISTIC_EXACT",
+      "conflicts": [],
+      "repair_traces": []
+    },
+    {
+      "claim_id": "ct3",
+      "module": "COVENANT_TRAPS",
+      "prose_template": "Omega's lease obligations and operating commitments are substantial but not quantified in the parsed sections. The company operates through a RIDEA structure for certain facilities (including the Alabama facility acquired in January 2026 [@span:s:10-K_0000888491_000088849126000008:NOTE_SUBSEQUENT:P0003]) and leases facilities to third-party operators, creating contingent liabilities and operator credit risk that are not fully captured in the balance sheet debt metrics [@span:s:10-K_0000888491_000088849126000008:NOTE_SUBSEQUENT:P0003].",
+      "cited_cell_ids": [],
+      "cited_span_ids": [
+        "s:10-K_0000888491_000088849126000008:NOTE_SUBSEQUENT:P0003"
+      ],
+      "cited_metric_ids": [],
+      "trust_tier": "DETERMINISTIC_EXACT",
+      "conflicts": [],
+      "repair_traces": []
+    },
+    {
+      "claim_id": "ct4",
+      "module": "COVENANT_TRAPS",
+      "prose_template": "Subsequent to December 31, 2025, Omega acquired a 9.9% equity interest in Saber for $92.6 million cash [@span:s:10-K_0000888491_000088849126000008:NOTE_SUBSEQUENT:P0002], acquired one facility in Alabama for $10.3 million [@span:s:10-K_0000888491_000088849126000008:NOTE_SUBSEQUENT:P0003], and acquired 13 facilities in Georgia for $108.5 million [@span:s:10-K_0000888491_000088849126000008:NOTE_SUBSEQUENT:P0004], totaling approximately $211.4 million in capital deployment. These acquisitions reduce available liquidity and may trigger covenant testing or leverage thresholds; specific covenant impact is not disclosed in the parsed sections [@span:s:10-K_0000888491_000088849126000008:NOTE_SUBSEQUENT:P0002], [@span:s:10-K_0000888491_000088849126000008:NOTE_SUBSEQUENT:P0003], [@span:s:10-K_0000888491_000088849126000008:NOTE_SUBSEQUENT:P0004].}]",
+      "cited_cell_ids": [],
+      "cited_span_ids": [
+        "s:10-K_0000888491_000088849126000008:NOTE_SUBSEQUENT:P0002",
+        "s:10-K_0000888491_000088849126000008:NOTE_SUBSEQUENT:P0003",
+        "s:10-K_0000888491_000088849126000008:NOTE_SUBSEQUENT:P0004"
+      ],
+      "cited_metric_ids": [],
+      "trust_tier": "UNVERIFIED_WITHHELD",
+      "conflicts": [],
+      "repair_traces": [
+        {
+          "trace_id": "rt:ct4:t0:01",
+          "turn_index": 0,
+          "target_claim_id": "ct4",
+          "violation_code": "SMUGGLED_NUMBER",
+          "offending_fragment": "$10.3 million",
+          "deterministic_hint": null,
+          "candidate_refs": [],
+          "repair_triggered": false,
+          "post_repair_outcome": "WITHHELD"
+        },
+        {
+          "trace_id": "rt:ct4:t0:02",
+          "turn_index": 0,
+          "target_claim_id": "ct4",
+          "violation_code": "SMUGGLED_NUMBER",
+          "offending_fragment": "$211.4 million",
+          "deterministic_hint": null,
+          "candidate_refs": [],
+          "repair_triggered": false,
+          "post_repair_outcome": "WITHHELD"
+        }
+      ]
+    }
+  ],
+  "final_metrics": {
+    "m:10-K_0000888491_000088849126000008:m1": {
+      "metric_id": "m:10-K_0000888491_000088849126000008:m1",
+      "label": "Total Debt Principal (Gross)",
+      "basis": "GAAP",
+      "formula_expr": "revolver + senior_notes_2027 + senior_notes_2028 + senior_notes_2029 + senior_notes_2030 + senior_notes_2031 + senior_notes_2033 + term_loan_2028",
+      "operands": {
+        "revolver": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0000888491_000088849126000008:T272:R15:C03"
+        },
+        "senior_notes_2027": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0000888491_000088849126000008:T272:R20:C03"
+        },
+        "senior_notes_2028": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0000888491_000088849126000008:T272:R21:C03"
+        },
+        "senior_notes_2029": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0000888491_000088849126000008:T272:R22:C03"
+        },
+        "senior_notes_2030": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0000888491_000088849126000008:T272:R23:C03"
+        },
+        "senior_notes_2031": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0000888491_000088849126000008:T272:R24:C03"
+        },
+        "senior_notes_2033": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0000888491_000088849126000008:T272:R25:C03"
+        },
+        "term_loan_2028": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0000888491_000088849126000008:T272:R28:C03"
+        }
+      },
+      "result_unit": "USD",
+      "computed_decimal": "4292000000",
+      "claimed_display": "$4,292.0M",
+      "verification_status": "VERIFIED"
+    },
+    "m:10-K_0000888491_000088849126000008:m10": {
+      "metric_id": "m:10-K_0000888491_000088849126000008:m10",
+      "label": "Operating Cash Flow Less Capex",
+      "basis": "GAAP",
+      "formula_expr": "ocf - capex",
+      "operands": {
+        "ocf": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0000888491_000088849126000008:IX_CF:0048"
+        },
+        "capex": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0000888491_000088849126000008:IX_CF:0072"
+        }
+      },
+      "result_unit": "USD",
+      "computed_decimal": "797682000",
+      "claimed_display": "$797.682M",
+      "verification_status": "VERIFIED"
+    },
+    "m:10-K_0000888491_000088849126000008:m11": {
+      "metric_id": "m:10-K_0000888491_000088849126000008:m11",
+      "label": "Debt Service Coverage (OCF / (Interest + Principal Payments))",
+      "basis": "ANALYST_BRIDGE",
+      "formula_expr": "ocf / (interest_exp + principal_paid)",
+      "operands": {
+        "ocf": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0000888491_000088849126000008:IX_CF:0048"
+        },
+        "interest_exp": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0000888491_000088849126000008:IX_IS:0033"
+        },
+        "principal_paid": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0000888491_000088849126000008:IX_CF:0087"
+        }
+      },
+      "result_unit": "RATIO",
+      "computed_decimal": "0.4160213619421979332254629123",
+      "claimed_display": "0.35x",
+      "verification_status": "MATH_MISMATCH"
+    },
+    "m:10-K_0000888491_000088849126000008:m12": {
+      "metric_id": "m:10-K_0000888491_000088849126000008:m12",
+      "label": "Weighted Average Maturity (Years)",
+      "basis": "ANALYST_BRIDGE",
+      "formula_expr": "1 * 700 + 3 * 850 + 4 * 742 + 5 * 600 + 8 * 1400 / 4292",
+      "operands": {
+        "y2027": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0000888491_000088849126000008:T282:R03:C01"
+        },
+        "y2028": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0000888491_000088849126000008:T282:R04:C01"
+        },
+        "y2029": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0000888491_000088849126000008:T282:R05:C01"
+        },
+        "y2030": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0000888491_000088849126000008:T282:R06:C01"
+        },
+        "thereafter": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0000888491_000088849126000008:T282:R07:C01"
+        },
+        "total": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0000888491_000088849126000008:T282:R08:C01"
+        }
+      },
+      "result_unit": "YEARS",
+      "computed_decimal": null,
+      "claimed_display": "5.2 years",
+      "verification_status": "MATH_MISMATCH"
+    },
+    "m:10-K_0000888491_000088849126000008:m2": {
+      "metric_id": "m:10-K_0000888491_000088849126000008:m2",
+      "label": "Net Debt",
+      "basis": "GAAP",
+      "formula_expr": "total_debt_net - unrestricted_cash",
+      "operands": {
+        "total_debt_net": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0000888491_000088849126000008:T272:R33:C03"
+        },
+        "unrestricted_cash": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0000888491_000088849126000008:IX_BS:0029"
+        }
+      },
+      "result_unit": "USD",
+      "computed_decimal": "4228987000",
+      "claimed_display": "$4,228.987M",
+      "verification_status": "VERIFIED"
+    },
+    "m:10-K_0000888491_000088849126000008:m3": {
+      "metric_id": "m:10-K_0000888491_000088849126000008:m3",
+      "label": "Total Leverage (Net Debt / Operating Cash Flow)",
+      "basis": "NON_GAAP_MANAGEMENT",
+      "formula_expr": "net_debt / ocf",
+      "operands": {
+        "net_debt": {
+          "ref_type": "METRIC",
+          "ref_id": "m:10-K_0000888491_000088849126000008:m2"
+        },
+        "ocf": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0000888491_000088849126000008:IX_CF:0048"
+        }
+      },
+      "result_unit": "RATIO",
+      "computed_decimal": "4.813593064033846640661725956",
+      "claimed_display": "4.81x",
+      "verification_status": "VERIFIED"
+    },
+    "m:10-K_0000888491_000088849126000008:m4": {
+      "metric_id": "m:10-K_0000888491_000088849126000008:m4",
+      "label": "Interest Coverage (Operating Cash Flow / Interest Expense)",
+      "basis": "ANALYST_BRIDGE",
+      "formula_expr": "ocf / interest_exp",
+      "operands": {
+        "ocf": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0000888491_000088849126000008:IX_CF:0048"
+        },
+        "interest_exp": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0000888491_000088849126000008:IX_IS:0033"
+        }
+      },
+      "result_unit": "RATIO",
+      "computed_decimal": "4.085618620224614597623642663",
+      "claimed_display": "4.09x",
+      "verification_status": "VERIFIED"
+    },
+    "m:10-K_0000888491_000088849126000008:m6": {
+      "metric_id": "m:10-K_0000888491_000088849126000008:m6",
+      "label": "2027 Debt Maturity",
+      "basis": "GAAP",
+      "formula_expr": "notes_2027",
+      "operands": {
+        "notes_2027": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0000888491_000088849126000008:T282:R03:C01"
+        }
+      },
+      "result_unit": "USD",
+      "computed_decimal": "700000000",
+      "claimed_display": "$700.0M",
+      "verification_status": "VERIFIED"
+    },
+    "m:10-K_0000888491_000088849126000008:m7": {
+      "metric_id": "m:10-K_0000888491_000088849126000008:m7",
+      "label": "2028 Debt Maturity",
+      "basis": "GAAP",
+      "formula_expr": "notes_2028",
+      "operands": {
+        "notes_2028": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0000888491_000088849126000008:T282:R04:C01"
+        }
+      },
+      "result_unit": "USD",
+      "computed_decimal": "850000000",
+      "claimed_display": "$850.0M",
+      "verification_status": "VERIFIED"
+    },
+    "m:10-K_0000888491_000088849126000008:m8": {
+      "metric_id": "m:10-K_0000888491_000088849126000008:m8",
+      "label": "Revolver Availability",
+      "basis": "NON_GAAP_MANAGEMENT",
+      "formula_expr": "revolver_commitment - revolver_drawn",
+      "operands": {
+        "revolver_commitment": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0000888491_000088849126000008:IX_BS:0042"
+        },
+        "revolver_drawn": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0000888491_000088849126000008:T272:R15:C03"
+        }
+      },
+      "result_unit": "USD",
+      "computed_decimal": "0",
+      "claimed_display": "$1,758.0M",
+      "verification_status": "MATH_MISMATCH"
+    },
+    "m:10-K_0000888491_000088849126000008:m9": {
+      "metric_id": "m:10-K_0000888491_000088849126000008:m9",
+      "label": "Liquidity (Cash + Revolver Availability)",
+      "basis": "NON_GAAP_MANAGEMENT",
+      "formula_expr": "unrestricted_cash + revolver_avail",
+      "operands": {
+        "unrestricted_cash": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0000888491_000088849126000008:IX_BS:0029"
+        },
+        "revolver_avail": {
+          "ref_type": "METRIC",
+          "ref_id": "m:10-K_0000888491_000088849126000008:m8"
+        }
+      },
+      "result_unit": "USD",
+      "computed_decimal": null,
+      "claimed_display": "$1,785.024M",
+      "verification_status": "MISSING_OPERAND"
+    }
+  },
+  "redaction_records": [
+    {
+      "claim_id": "mw1",
+      "retained_sentences": 2,
+      "redacted_sentences": 0,
+      "redacted_prose": "As of December 31, 2025, Omega has no material debt maturing in 2026 following the repayment of the 2026 Mortgage Loan in November 2025 [@s5] and the 2026 Term Loan in Q4 2025 [@s18]. The nearest significant maturity wall begins in 2027 with [@m6] of senior notes due [@c307], followed by [@m7] in 2028 [@c308], creating a concentrated refinancing requirement over the 2027\u20132028 period [@s21]."
+    },
+    {
+      "claim_id": "mw2",
+      "retained_sentences": 2,
+      "redacted_sentences": 0,
+      "redacted_prose": "The 2028 Term Loan facility of [@c296] was drawn in Q4 2025 and matures on September 29, 2028 [@s11], subject to Omega's option to extend for two consecutive twelve-month periods. This facility was used to repay the 2026 Mortgage Loan and refinance the 2026 Term Loan [@s5], [@s18], concentrating near-term refinancing risk in the 2027\u20132028 window."
+    },
+    {
+      "claim_id": "mw3",
+      "retained_sentences": 0,
+      "redacted_sentences": 2,
+      "redacted_prose": "[REDACTED] [REDACTED]"
+    },
+    {
+      "claim_id": "mw4",
+      "retained_sentences": 1,
+      "redacted_sentences": 1,
+      "redacted_prose": "[REDACTED] This extension removes near-term revolver maturity risk and provides a three-year runway to the next refinancing event"
+    },
+    {
+      "claim_id": "lr1",
+      "retained_sentences": 2,
+      "redacted_sentences": 0,
+      "redacted_prose": "As of December 31, 2025, Omega held unrestricted cash and cash equivalents of [@c29], down significantly from [@c28] at year-end 2024, reflecting [@c182] net decrease in cash during 2025 [@s21]. Restricted cash of [@c31] is not available for general corporate purposes."
+    },
+    {
+      "claim_id": "lr2",
+      "retained_sentences": 0,
+      "redacted_sentences": 2,
+      "redacted_prose": "[REDACTED] [REDACTED]"
+    },
+    {
+      "claim_id": "lr3",
+      "retained_sentences": 2,
+      "redacted_sentences": 0,
+      "redacted_prose": "Operating cash flow for 2025 was [@c115], compared to [@c114] in 2024, representing a [@c115] increase year-over-year. After deducting capital improvements of [@c139], free cash flow approximated [@m10], providing substantial cash generation to service debt and fund dividends [@s21]."
+    },
+    {
+      "claim_id": "lr4",
+      "retained_sentences": 2,
+      "redacted_sentences": 0,
+      "redacted_prose": "Omega's liquidity runway is supported by stable rental income of [@c185] in 2025 [@c194] and interest income of [@c188], totaling [@c194] in revenues. However, the company paid dividends of [@c163] and distributions to OP Unit holders of [@c173] in 2025, consuming a material portion of operating cash flow and constraining financial flexibility [@s21]."
+    },
+    {
+      "claim_id": "lc1",
+      "retained_sentences": 1,
+      "redacted_sentences": 1,
+      "redacted_prose": "[REDACTED] Net debt, after deducting unrestricted cash of [@c29], totaled [@m2]"
+    },
+    {
+      "claim_id": "lc2",
+      "retained_sentences": 0,
+      "redacted_sentences": 1,
+      "redacted_prose": "[REDACTED]"
+    },
+    {
+      "claim_id": "lc3",
+      "retained_sentences": 2,
+      "redacted_sentences": 0,
+      "redacted_prose": "Interest coverage, measured as operating cash flow to interest expense, was [@m4] in 2025, with interest expense of [@c215] against operating cash flow of [@c115]. This ratio reflects adequate but not robust coverage, particularly given the concentration of debt maturities in 2027\u20132028 and the potential for rising refinancing costs [@s21]."
+    },
+    {
+      "claim_id": "lc4",
+      "retained_sentences": 2,
+      "redacted_sentences": 0,
+      "redacted_prose": "Depreciation and amortization of [@c197] in 2025 represents a significant non-cash charge, while impairment on real estate properties of [@c209] and provision for credit losses of [@c212] indicate ongoing asset quality pressures. These charges reduce GAAP net income to [@c242] but do not directly impact cash flow coverage metrics [@s21]."
+    },
+    {
+      "claim_id": "ct1",
+      "retained_sentences": 1,
+      "redacted_sentences": 1,
+      "redacted_prose": "[REDACTED] The specific financial maintenance covenants, springing thresholds, and guarantor structure are not fully disclosed in the parsed sections; refer to Exhibit 4 (Indentures) and Exhibit 10 (Credit Agreement) for complete covenant language [@s10]"
+    },
+    {
+      "claim_id": "ct2",
+      "retained_sentences": 3,
+      "redacted_sentences": 0,
+      "redacted_prose": "Parent and Omega OP have no material assets, liabilities, or operations other than financing activities and investments in non-guarantor subsidiaries [@s20]. Substantially all assets are held by non-guarantor subsidiaries, creating structural subordination and limiting the guarantor base for senior unsecured notes. This structure may constrain covenant flexibility and increase refinancing risk in a stressed scenario [@s20]."
+    },
+    {
+      "claim_id": "ct3",
+      "retained_sentences": 2,
+      "redacted_sentences": 0,
+      "redacted_prose": "Omega's lease obligations and operating commitments are substantial but not quantified in the parsed sections. The company operates through a RIDEA structure for certain facilities (including the Alabama facility acquired in January 2026 [@s26]) and leases facilities to third-party operators, creating contingent liabilities and operator credit risk that are not fully captured in the balance sheet debt metrics [@s26]."
+    },
+    {
+      "claim_id": "ct4",
+      "retained_sentences": 1,
+      "redacted_sentences": 1,
+      "redacted_prose": "[REDACTED] These acquisitions reduce available liquidity and may trigger covenant testing or leverage thresholds; specific covenant impact is not disclosed in the parsed sections [@s25], [@s26], [@s27].}]"
+    }
+  ]
+}

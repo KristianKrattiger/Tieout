@@ -1,0 +1,978 @@
+{
+  "status": "ok",
+  "ticker": "MSGE",
+  "cik": "0001952073",
+  "issuer_name": "Madison Square Garden Entertainment Corp.",
+  "provider": "claude",
+  "model": "claude-haiku-4-5",
+  "rendered": {
+    "char_count": 47251,
+    "approx_tokens": 11812,
+    "track_a_tables": 3,
+    "track_b_tables": 15,
+    "cell_count": 331,
+    "span_count": 71,
+    "not_read_count": 2
+  },
+  "telemetry": {
+    "turn0_in_tokens": 16170,
+    "turn0_out_tokens": 4225,
+    "turn0_latency_ms": 39222,
+    "turn1_in_tokens": 8728,
+    "turn1_out_tokens": 2235,
+    "turn1_latency_ms": 21353,
+    "total_in_tokens": 24898,
+    "total_out_tokens": 6460,
+    "total_latency_ms": 60575,
+    "est_cost_usd": 0.045758
+  },
+  "metrics_summary": {
+    "turn0_claims_total": 14,
+    "turn0_passed": 4,
+    "turn0_pass_pct": 28.57,
+    "turn0_violations": {
+      "SMUGGLED_NUMBER": 11,
+      "ID_UNKNOWN": 2,
+      "MISSING_OPERAND": 4,
+      "MATH_MISMATCH": 2,
+      "UNGROUNDED_ENTITY": 1
+    },
+    "d_only_triggered": 7,
+    "repair_called": true,
+    "turn1_rescued": 6,
+    "turn1_rescue_pct": 85.71,
+    "final_claims_total": 14,
+    "final_admitted": 10,
+    "final_admitted_pct": 71.43,
+    "final_tiers": {
+      "UNVERIFIED_WITHHELD": 4,
+      "DETERMINISTIC_EXACT": 5,
+      "DERIVED_AST": 5
+    },
+    "conflict_flagged_count": 0,
+    "redaction_claim_retention_pct": 28.57,
+    "redaction_sentence_retention_pct": 51.61,
+    "redaction_total_sentences": 31,
+    "redaction_retained_sentences": 16,
+    "redaction_partially_redacted": 6,
+    "redaction_fully_redacted": 4,
+    "parse_warnings": [
+      "derived_metrics[10] has empty operands; skipped."
+    ]
+  },
+  "final_claims": [
+    {
+      "claim_id": "c1",
+      "module": "MATURITY_WALL",
+      "prose_template": "As of June 30, 2026, MSGE faces a material refinancing cliff in fiscal year 2030 when [@metric:m:10-K_0001952073_000162828026056286:m14] of the National Properties Term Loan Facility principal matures on June 27, 2030 [@span:s:10-K_0001952073_000162828026056286:NOTE_DEBT:P0008]. Near-term annual debt service obligations are modest at [@metric:m:10-K_0001952073_000162828026056286:m13] for FY 2027, [@cell:c:10-K_0001952073_000162828026056286:T047:R03:C03] for FY 2028, and [@cell:c:10-K_0001952073_000162828026056286:T047:R04:C03] for FY 2029, but the balloon maturity represents [@cell:c:10-K_0001952073_000162828026056286:T047:R05:C03] or 84% of total principal outstanding [@cell:c:10-K_0001952073_000162828026056286:T047:R08:C03], creating acute refinancing risk absent debt reduction or capital markets access [@span:s:10-K_0001952073_000162828026056286:ITEM7_LIQUIDITY:P0008].",
+      "cited_cell_ids": [
+        "c:10-K_0001952073_000162828026056286:T047:R02:C03",
+        "c:10-K_0001952073_000162828026056286:T047:R03:C03",
+        "c:10-K_0001952073_000162828026056286:T047:R04:C03",
+        "c:10-K_0001952073_000162828026056286:T047:R05:C03",
+        "c:10-K_0001952073_000162828026056286:T047:R08:C03"
+      ],
+      "cited_span_ids": [
+        "s:10-K_0001952073_000162828026056286:ITEM7_LIQUIDITY:P0008",
+        "s:10-K_0001952073_000162828026056286:NOTE_DEBT:P0008"
+      ],
+      "cited_metric_ids": [
+        "m:10-K_0001952073_000162828026056286:m13",
+        "m:10-K_0001952073_000162828026056286:m14"
+      ],
+      "trust_tier": "UNVERIFIED_WITHHELD",
+      "conflicts": [],
+      "repair_traces": [
+        {
+          "trace_id": "rt:c1:t0:01",
+          "turn_index": 0,
+          "target_claim_id": "c1",
+          "violation_code": "SMUGGLED_NUMBER",
+          "offending_fragment": "84%",
+          "deterministic_hint": null,
+          "candidate_refs": [],
+          "repair_triggered": false,
+          "post_repair_outcome": "WITHHELD"
+        }
+      ]
+    },
+    {
+      "claim_id": "c2",
+      "module": "MATURITY_WALL",
+      "prose_template": "The National Properties Facilities mature on June 27, 2030 [@span:s:10-K_0001952073_000162828026056286:NOTE_DEBT:P0008], with quarterly amortization of 1.25% per annum commencing September 30, 2025 [@span:s:10-K_0001952073_000162828026056286:ITEM7_LIQUIDITY:P0008]. Total contractual debt repayments through maturity aggregate [@cell:c:10-K_0001952073_000162828026056286:T017:R04:C03], with [@cell:c:10-K_0001952073_000162828026056286:T017:R04:C08] due in Year [@cell:c:10-K_0001952073_000162828026056286:IX_IS:0044] (FY 2027), [@cell:c:10-K_0001952073_000162828026056286:T017:R04:C13] in Years [@cell:c:10-K_0001952073_000162828026056286:IX_CF:0024]-[@cell:c:10-K_0001952073_000162828026056286:IX_IS:0046], and [@cell:c:10-K_0001952073_000162828026056286:T017:R04:C18] in Years [@cell:c:10-K_0001952073_000162828026056286:IX_IS:0047]-[@cell:c:10-K_0001952073_000162828026056286:IX_IS:0048] [@span:s:10-K_0001952073_000162828026056286:ITEM7_LIQUIDITY:P0027]. The concentration of [@cell:c:10-K_0001952073_000162828026056286:T017:R04:C18] in FY 2030 creates a significant refinancing event requiring either asset sales, equity raises, or capital markets refinancing [@span:s:10-K_0001952073_000162828026056286:NOTE_DEBT:P0008].",
+      "cited_cell_ids": [
+        "c:10-K_0001952073_000162828026056286:T017:R04:C03",
+        "c:10-K_0001952073_000162828026056286:T017:R04:C08",
+        "c:10-K_0001952073_000162828026056286:T017:R04:C13",
+        "c:10-K_0001952073_000162828026056286:T017:R04:C18",
+        "c:10-K_0001952073_000162828026056286:IX_IS:0044",
+        "c:10-K_0001952073_000162828026056286:IX_CF:0024",
+        "c:10-K_0001952073_000162828026056286:IX_IS:0046",
+        "c:10-K_0001952073_000162828026056286:IX_IS:0047",
+        "c:10-K_0001952073_000162828026056286:IX_IS:0048"
+      ],
+      "cited_span_ids": [
+        "s:10-K_0001952073_000162828026056286:NOTE_DEBT:P0008",
+        "s:10-K_0001952073_000162828026056286:ITEM7_LIQUIDITY:P0008",
+        "s:10-K_0001952073_000162828026056286:ITEM7_LIQUIDITY:P0027"
+      ],
+      "cited_metric_ids": [],
+      "trust_tier": "DETERMINISTIC_EXACT",
+      "conflicts": [],
+      "repair_traces": [
+        {
+          "trace_id": "rt:c2:t0:01",
+          "turn_index": 0,
+          "target_claim_id": "c2",
+          "violation_code": "SMUGGLED_NUMBER",
+          "offending_fragment": "1",
+          "deterministic_hint": "Unbound numeric literal '1' detected in prose. Replace it with a bound ledger handle from candidate_refs: [@c199], [@c200], [@c202], [@c203].",
+          "candidate_refs": [
+            "c199",
+            "c200",
+            "c202",
+            "c203"
+          ],
+          "repair_triggered": true,
+          "post_repair_outcome": "RESOLVED"
+        },
+        {
+          "trace_id": "rt:c2:t0:02",
+          "turn_index": 0,
+          "target_claim_id": "c2",
+          "violation_code": "SMUGGLED_NUMBER",
+          "offending_fragment": "2",
+          "deterministic_hint": "Unbound numeric literal '2' detected in prose. Replace it with a bound ledger handle from candidate_refs: [@c80].",
+          "candidate_refs": [
+            "c80"
+          ],
+          "repair_triggered": true,
+          "post_repair_outcome": "RESOLVED"
+        },
+        {
+          "trace_id": "rt:c2:t0:03",
+          "turn_index": 0,
+          "target_claim_id": "c2",
+          "violation_code": "SMUGGLED_NUMBER",
+          "offending_fragment": "3",
+          "deterministic_hint": "Unbound numeric literal '3' detected in prose. Replace it with a bound ledger handle from candidate_refs: [@c198], [@c201].",
+          "candidate_refs": [
+            "c198",
+            "c201"
+          ],
+          "repair_triggered": true,
+          "post_repair_outcome": "RESOLVED"
+        },
+        {
+          "trace_id": "rt:c2:t0:04",
+          "turn_index": 0,
+          "target_claim_id": "c2",
+          "violation_code": "SMUGGLED_NUMBER",
+          "offending_fragment": "4",
+          "deterministic_hint": null,
+          "candidate_refs": [],
+          "repair_triggered": false,
+          "post_repair_outcome": "RESOLVED"
+        },
+        {
+          "trace_id": "rt:c2:t0:05",
+          "turn_index": 0,
+          "target_claim_id": "c2",
+          "violation_code": "SMUGGLED_NUMBER",
+          "offending_fragment": "5",
+          "deterministic_hint": null,
+          "candidate_refs": [],
+          "repair_triggered": false,
+          "post_repair_outcome": "RESOLVED"
+        }
+      ]
+    },
+    {
+      "claim_id": "c3",
+      "module": "LIQUIDITY_RUNWAY",
+      "prose_template": "As of June 30, 2026, MSGE's unrestricted cash and cash equivalents totaled [@cell:c:10-K_0001952073_000162828026056286:IX_BS:0002], compared to [@cell:c:10-K_0001952073_000162828026056286:IX_BS:0001] at June 30, 2025, representing a [@cell:c:10-K_0001952073_000162828026056286:IX_CF:0090] increase driven by strong operating cash generation [@span:s:10-K_0001952073_000162828026056286:ITEM7_LIQUIDITY:P0003]. Available liquidity comprises [@cell:c:10-K_0001952073_000162828026056286:IX_BS:0002] in cash plus [@metric:m:10-K_0001952073_000162828026056286:m11] of undrawn capacity under the National Properties Revolving Credit Facility, yielding total available liquidity of [@metric:m:10-K_0001952073_000162828026056286:m10] [@span:s:10-K_0001952073_000162828026056286:ITEM7_LIQUIDITY:P0003].",
+      "cited_cell_ids": [
+        "c:10-K_0001952073_000162828026056286:IX_BS:0002",
+        "c:10-K_0001952073_000162828026056286:IX_BS:0001",
+        "c:10-K_0001952073_000162828026056286:IX_CF:0090"
+      ],
+      "cited_span_ids": [
+        "s:10-K_0001952073_000162828026056286:ITEM7_LIQUIDITY:P0003"
+      ],
+      "cited_metric_ids": [
+        "m:10-K_0001952073_000162828026056286:m11",
+        "m:10-K_0001952073_000162828026056286:m10"
+      ],
+      "trust_tier": "UNVERIFIED_WITHHELD",
+      "conflicts": [],
+      "repair_traces": [
+        {
+          "trace_id": "rt:c3:t0:01",
+          "turn_index": 0,
+          "target_claim_id": "c3",
+          "violation_code": "ID_UNKNOWN",
+          "offending_fragment": "m11",
+          "deterministic_hint": "Handle 'm11' does not exist in HandleAliasMap. Use a valid 'm' handle (count=13, e.g. m1..m13).",
+          "candidate_refs": [],
+          "repair_triggered": true,
+          "post_repair_outcome": "STILL_FAILED"
+        },
+        {
+          "trace_id": "rt:c3:t0:02",
+          "turn_index": 0,
+          "target_claim_id": "c3",
+          "violation_code": "ID_UNKNOWN",
+          "offending_fragment": "m11",
+          "deterministic_hint": "Handle 'm11' does not exist in HandleAliasMap. Use a valid 'm' handle (count=13, e.g. m1..m13).",
+          "candidate_refs": [],
+          "repair_triggered": true,
+          "post_repair_outcome": "STILL_FAILED"
+        },
+        {
+          "trace_id": "rt:c3:t0:03",
+          "turn_index": 0,
+          "target_claim_id": "c3",
+          "violation_code": "MISSING_OPERAND",
+          "offending_fragment": "m11",
+          "deterministic_hint": "DerivedMetricAST [m10] references missing or unverified operand 'm11'. Replace with a valid handle from the FilingLedger or verified upstream metric.",
+          "candidate_refs": [],
+          "repair_triggered": true,
+          "post_repair_outcome": "STILL_FAILED"
+        },
+        {
+          "trace_id": "rt:c3:t1:01",
+          "turn_index": 1,
+          "target_claim_id": "c3",
+          "violation_code": "MATH_MISMATCH",
+          "offending_fragment": "$131.8M",
+          "deterministic_hint": "Metric [m11] math mismatch: exact computed Decimal value is 25000000 (USD), which does not match claimed_display '$131.8M' within half-ULP rounding. Correct claimed_display or fix the formula/operands.",
+          "candidate_refs": [
+            "m11"
+          ],
+          "repair_triggered": false,
+          "post_repair_outcome": "STILL_FAILED"
+        },
+        {
+          "trace_id": "rt:c3:t1:02",
+          "turn_index": 1,
+          "target_claim_id": "c3",
+          "violation_code": "MISSING_OPERAND",
+          "offending_fragment": "m:10-K_0001952073_000162828026056286:m11",
+          "deterministic_hint": "DerivedMetricAST [m10] references missing or unverified operand 'm:10-K_0001952073_000162828026056286:m11'. Replace with a valid handle from the FilingLedger or verified upstream metric.",
+          "candidate_refs": [],
+          "repair_triggered": false,
+          "post_repair_outcome": "STILL_FAILED"
+        }
+      ]
+    },
+    {
+      "claim_id": "c4",
+      "module": "LIQUIDITY_RUNWAY",
+      "prose_template": "Operating cash flow for FY 2026 reached [@cell:c:10-K_0001952073_000162828026056286:IX_CF:0048], a substantial [@cell:c:10-K_0001952073_000162828026056286:IX_CF:0048] increase from [@cell:c:10-K_0001952073_000162828026056286:IX_CF:0047] in FY 2025, driven by working capital improvements of [@cell:c:10-K_0001952073_000162828026056286:IX_CF:0039] and higher net income adjusted for non-cash items [@span:s:10-K_0001952073_000162828026056286:ITEM7_LIQUIDITY:P0019]. Free cash flow (operating cash flow less capital expenditures) totaled [@metric:m:10-K_0001952073_000162828026056286:m7], providing substantial cushion for debt service of [@metric:m:10-K_0001952073_000162828026056286:m6] and discretionary uses [@span:s:10-K_0001952073_000162828026056286:ITEM7_LIQUIDITY:P0022].",
+      "cited_cell_ids": [
+        "c:10-K_0001952073_000162828026056286:IX_CF:0047",
+        "c:10-K_0001952073_000162828026056286:IX_CF:0048",
+        "c:10-K_0001952073_000162828026056286:IX_CF:0039"
+      ],
+      "cited_span_ids": [
+        "s:10-K_0001952073_000162828026056286:ITEM7_LIQUIDITY:P0019",
+        "s:10-K_0001952073_000162828026056286:ITEM7_LIQUIDITY:P0022"
+      ],
+      "cited_metric_ids": [
+        "m:10-K_0001952073_000162828026056286:m6",
+        "m:10-K_0001952073_000162828026056286:m7"
+      ],
+      "trust_tier": "DERIVED_AST",
+      "conflicts": [],
+      "repair_traces": []
+    },
+    {
+      "claim_id": "c5",
+      "module": "LIQUIDITY_RUNWAY",
+      "prose_template": "Capital expenditures for FY 2026 were [@cell:c:10-K_0001952073_000162828026056286:IX_CF:0051], compared to [@cell:c:10-K_0001952073_000162828026056286:IX_CF:0050] in FY 2025, representing modest capex intensity of approximately 2.6% of revenues [@cell:c:10-K_0001952073_000162828026056286:IX_IS:0003]. The Company maintains sufficient liquidity from cash, revolver availability, and operating cash flows to fund operations and satisfy obligations for the foreseeable future [@span:s:10-K_0001952073_000162828026056286:ITEM7_LIQUIDITY:P0003].",
+      "cited_cell_ids": [
+        "c:10-K_0001952073_000162828026056286:IX_CF:0050",
+        "c:10-K_0001952073_000162828026056286:IX_CF:0051",
+        "c:10-K_0001952073_000162828026056286:IX_IS:0003"
+      ],
+      "cited_span_ids": [
+        "s:10-K_0001952073_000162828026056286:ITEM7_LIQUIDITY:P0003"
+      ],
+      "cited_metric_ids": [],
+      "trust_tier": "UNVERIFIED_WITHHELD",
+      "conflicts": [],
+      "repair_traces": [
+        {
+          "trace_id": "rt:c5:t0:01",
+          "turn_index": 0,
+          "target_claim_id": "c5",
+          "violation_code": "SMUGGLED_NUMBER",
+          "offending_fragment": "2.6%",
+          "deterministic_hint": null,
+          "candidate_refs": [],
+          "repair_triggered": false,
+          "post_repair_outcome": "WITHHELD"
+        }
+      ]
+    },
+    {
+      "claim_id": "c6",
+      "module": "LEVERAGE_COVERAGE",
+      "prose_template": "Total debt principal outstanding as of June 30, 2026 was [@metric:m:10-K_0001952073_000162828026056286:m2], comprising [@cell:c:10-K_0001952073_000162828026056286:IX_BS:0030] in current portion and [@cell:c:10-K_0001952073_000162828026056286:IX_BS:0038] in long-term debt net of deferred financing costs [@span:s:10-K_0001952073_000162828026056286:NOTE_DEBT:P0001]. Net debt (total debt less unrestricted cash) stood at [@metric:m:10-K_0001952073_000162828026056286:m1], implying a net leverage ratio of [@metric:m:10-K_0001952073_000162828026056286:m3] based on operating income of [@cell:c:10-K_0001952073_000162828026056286:IX_IS:0021] [@span:s:10-K_0001952073_000162828026056286:NOTE_DEBT:P0001].",
+      "cited_cell_ids": [
+        "c:10-K_0001952073_000162828026056286:IX_BS:0030",
+        "c:10-K_0001952073_000162828026056286:IX_BS:0038",
+        "c:10-K_0001952073_000162828026056286:IX_IS:0021"
+      ],
+      "cited_span_ids": [
+        "s:10-K_0001952073_000162828026056286:NOTE_DEBT:P0001"
+      ],
+      "cited_metric_ids": [
+        "m:10-K_0001952073_000162828026056286:m2",
+        "m:10-K_0001952073_000162828026056286:m1",
+        "m:10-K_0001952073_000162828026056286:m3"
+      ],
+      "trust_tier": "DERIVED_AST",
+      "conflicts": [],
+      "repair_traces": [
+        {
+          "trace_id": "rt:c6:t0:01",
+          "turn_index": 0,
+          "target_claim_id": "c6",
+          "violation_code": "MISSING_OPERAND",
+          "offending_fragment": "m:10-K_0001952073_000162828026056286:m2",
+          "deterministic_hint": "DerivedMetricAST [m1] references missing or unverified operand 'm:10-K_0001952073_000162828026056286:m2'. Replace with a valid handle from the FilingLedger or verified upstream metric.",
+          "candidate_refs": [],
+          "repair_triggered": true,
+          "post_repair_outcome": "RESOLVED"
+        },
+        {
+          "trace_id": "rt:c6:t0:02",
+          "turn_index": 0,
+          "target_claim_id": "c6",
+          "violation_code": "MATH_MISMATCH",
+          "offending_fragment": "$1,128.8M",
+          "deterministic_hint": "Metric [m2] math mismatch: exact computed Decimal value is 570803000 (USD), which does not match claimed_display '$1,128.8M' within half-ULP rounding. Correct claimed_display or fix the formula/operands.",
+          "candidate_refs": [
+            "m2"
+          ],
+          "repair_triggered": true,
+          "post_repair_outcome": "RESOLVED"
+        },
+        {
+          "trace_id": "rt:c6:t0:03",
+          "turn_index": 0,
+          "target_claim_id": "c6",
+          "violation_code": "MISSING_OPERAND",
+          "offending_fragment": "m1",
+          "deterministic_hint": "DerivedMetricAST [m3] references missing or unverified operand 'm1'. Replace with a valid handle from the FilingLedger or verified upstream metric.",
+          "candidate_refs": [],
+          "repair_triggered": true,
+          "post_repair_outcome": "RESOLVED"
+        }
+      ]
+    },
+    {
+      "claim_id": "c7",
+      "module": "LEVERAGE_COVERAGE",
+      "prose_template": "Operating income for FY 2026 was [@cell:c:10-K_0001952073_000162828026056286:IX_IS:0021], up from [@cell:c:10-K_0001952073_000162828026056286:IX_IS:0020] in FY 2025, while interest expense declined to [@cell:c:10-K_0001952073_000162828026056286:IX_IS:0027] from [@cell:c:10-K_0001952073_000162828026056286:IX_IS:0026], yielding an interest coverage ratio of [@metric:m:10-K_0001952073_000162828026056286:m4]. This improvement reflects debt reduction of [@cell:c:10-K_0001952073_000162828026056286:IX_CF:0072] in principal repayments during FY 2026 and refinancing benefits from Amendment No. 4 executed June 27, 2025 [@span:s:10-K_0001952073_000162828026056286:NOTE_DEBT:P0008].",
+      "cited_cell_ids": [
+        "c:10-K_0001952073_000162828026056286:IX_IS:0020",
+        "c:10-K_0001952073_000162828026056286:IX_IS:0021",
+        "c:10-K_0001952073_000162828026056286:IX_IS:0026",
+        "c:10-K_0001952073_000162828026056286:IX_IS:0027",
+        "c:10-K_0001952073_000162828026056286:IX_CF:0072"
+      ],
+      "cited_span_ids": [
+        "s:10-K_0001952073_000162828026056286:NOTE_DEBT:P0008"
+      ],
+      "cited_metric_ids": [
+        "m:10-K_0001952073_000162828026056286:m4"
+      ],
+      "trust_tier": "UNVERIFIED_WITHHELD",
+      "conflicts": [],
+      "repair_traces": [
+        {
+          "trace_id": "rt:c7:t0:01",
+          "turn_index": 0,
+          "target_claim_id": "c7",
+          "violation_code": "SMUGGLED_NUMBER",
+          "offending_fragment": "4",
+          "deterministic_hint": null,
+          "candidate_refs": [],
+          "repair_triggered": false,
+          "post_repair_outcome": "WITHHELD"
+        }
+      ]
+    },
+    {
+      "claim_id": "c8",
+      "module": "LEVERAGE_COVERAGE",
+      "prose_template": "Adjusted leverage incorporating undiscounted operating lease obligations of [@metric:m:10-K_0001952073_000162828026056286:m8] yields a pro forma leverage ratio of [@metric:m:10-K_0001952073_000162828026056286:m9], reflecting the capital-intensive nature of MSGE's venue operations and long-term lease commitments [@span:s:10-K_0001952073_000162828026056286:ITEM7_LIQUIDITY:P0026]. The weighted average remaining lease term is [@cell:c:10-K_0001952073_000162828026056286:T040:R03:C03] years at a discount rate of [@cell:c:10-K_0001952073_000162828026056286:T040:R04:C03] [@span:s:10-K_0001952073_000162828026056286:NOTE_LEASES:P0010].",
+      "cited_cell_ids": [
+        "c:10-K_0001952073_000162828026056286:T040:R03:C03",
+        "c:10-K_0001952073_000162828026056286:T040:R04:C03"
+      ],
+      "cited_span_ids": [
+        "s:10-K_0001952073_000162828026056286:ITEM7_LIQUIDITY:P0026",
+        "s:10-K_0001952073_000162828026056286:NOTE_LEASES:P0010"
+      ],
+      "cited_metric_ids": [
+        "m:10-K_0001952073_000162828026056286:m8",
+        "m:10-K_0001952073_000162828026056286:m9"
+      ],
+      "trust_tier": "DERIVED_AST",
+      "conflicts": [],
+      "repair_traces": [
+        {
+          "trace_id": "rt:c8:t0:01",
+          "turn_index": 0,
+          "target_claim_id": "c8",
+          "violation_code": "MISSING_OPERAND",
+          "offending_fragment": "m2",
+          "deterministic_hint": "DerivedMetricAST [m9] references missing or unverified operand 'm2'. Replace with a valid handle from the FilingLedger or verified upstream metric.",
+          "candidate_refs": [],
+          "repair_triggered": true,
+          "post_repair_outcome": "RESOLVED"
+        }
+      ]
+    },
+    {
+      "claim_id": "c9",
+      "module": "LEVERAGE_COVERAGE",
+      "prose_template": "Debt service coverage ratio (operating cash flow divided by annual debt service) reached [@metric:m:10-K_0001952073_000162828026056286:m5] for FY 2026, well above the contractual covenant minimum of [@cell:c:10-K_0001952073_000162828026056286:IX_IS:0044]:[@cell:c:10-K_0001952073_000162828026056286:IX_IS:0044] [@span:s:10-K_0001952073_000162828026056286:NOTE_DEBT:P0009]. This strong coverage reflects [@metric:m:10-K_0001952073_000162828026056286:m7] in free cash flow and demonstrates adequate capacity to service debt obligations through the maturity date [@span:s:10-K_0001952073_000162828026056286:NOTE_DEBT:P0009].",
+      "cited_cell_ids": [
+        "c:10-K_0001952073_000162828026056286:IX_IS:0044"
+      ],
+      "cited_span_ids": [
+        "s:10-K_0001952073_000162828026056286:NOTE_DEBT:P0009"
+      ],
+      "cited_metric_ids": [
+        "m:10-K_0001952073_000162828026056286:m5",
+        "m:10-K_0001952073_000162828026056286:m7"
+      ],
+      "trust_tier": "DERIVED_AST",
+      "conflicts": [],
+      "repair_traces": [
+        {
+          "trace_id": "rt:c9:t0:01",
+          "turn_index": 0,
+          "target_claim_id": "c9",
+          "violation_code": "MATH_MISMATCH",
+          "offending_fragment": "8.2x",
+          "deterministic_hint": "Metric [m5] math mismatch: exact computed Decimal value is 3.394752856853066468321049429 (RATIO), which does not match claimed_display '8.2x' within half-ULP rounding. Correct claimed_display or fix the formula/operands.",
+          "candidate_refs": [
+            "m5"
+          ],
+          "repair_triggered": true,
+          "post_repair_outcome": "RESOLVED"
+        },
+        {
+          "trace_id": "rt:c9:t0:02",
+          "turn_index": 0,
+          "target_claim_id": "c9",
+          "violation_code": "SMUGGLED_NUMBER",
+          "offending_fragment": "1",
+          "deterministic_hint": "Unbound numeric literal '1' detected in prose. Replace it with a bound ledger handle from candidate_refs: [@c199], [@c200], [@c202], [@c203].",
+          "candidate_refs": [
+            "c199",
+            "c200",
+            "c202",
+            "c203"
+          ],
+          "repair_triggered": true,
+          "post_repair_outcome": "RESOLVED"
+        }
+      ]
+    },
+    {
+      "claim_id": "c10",
+      "module": "COVENANT_TRAPS",
+      "prose_template": "The National Properties Credit Agreement includes two primary financial maintenance covenants: (i) a minimum debt service coverage ratio of [@cell:c:10-K_0001952073_000162828026056286:IX_IS:0044]:[@cell:c:10-K_0001952073_000162828026056286:IX_IS:0044], and (ii) a maximum total leverage ratio of [@cell:c:10-K_0001952073_000162828026056286:IX_IS:0047]:[@cell:c:10-K_0001952073_000162828026056286:IX_IS:0048], tested based on consolidated total indebtedness to adjusted operating income [@span:s:10-K_0001952073_000162828026056286:NOTE_DEBT:P0009]. As of June 30, 2026, MSG National Properties and its restricted subsidiaries were in compliance with all covenants [@span:s:10-K_0001952073_000162828026056286:NOTE_DEBT:P0009].",
+      "cited_cell_ids": [
+        "c:10-K_0001952073_000162828026056286:IX_IS:0044",
+        "c:10-K_0001952073_000162828026056286:IX_IS:0047",
+        "c:10-K_0001952073_000162828026056286:IX_IS:0048"
+      ],
+      "cited_span_ids": [
+        "s:10-K_0001952073_000162828026056286:NOTE_DEBT:P0009"
+      ],
+      "cited_metric_ids": [],
+      "trust_tier": "DETERMINISTIC_EXACT",
+      "conflicts": [],
+      "repair_traces": [
+        {
+          "trace_id": "rt:c10:t0:01",
+          "turn_index": 0,
+          "target_claim_id": "c10",
+          "violation_code": "SMUGGLED_NUMBER",
+          "offending_fragment": "1",
+          "deterministic_hint": "Unbound numeric literal '1' detected in prose. Replace it with a bound ledger handle from candidate_refs: [@c199], [@c200], [@c202], [@c203].",
+          "candidate_refs": [
+            "c199",
+            "c200",
+            "c202",
+            "c203"
+          ],
+          "repair_triggered": true,
+          "post_repair_outcome": "RESOLVED"
+        },
+        {
+          "trace_id": "rt:c10:t0:02",
+          "turn_index": 0,
+          "target_claim_id": "c10",
+          "violation_code": "SMUGGLED_NUMBER",
+          "offending_fragment": "1",
+          "deterministic_hint": "Unbound numeric literal '1' detected in prose. Replace it with a bound ledger handle from candidate_refs: [@c199], [@c200], [@c202], [@c203].",
+          "candidate_refs": [
+            "c199",
+            "c200",
+            "c202",
+            "c203"
+          ],
+          "repair_triggered": true,
+          "post_repair_outcome": "RESOLVED"
+        }
+      ]
+    },
+    {
+      "claim_id": "c11",
+      "module": "COVENANT_TRAPS",
+      "prose_template": "The National Properties Credit Agreement restricts MSG National Properties' ability to (i) incur additional indebtedness, (ii) create liens on assets, (iii) make investments or loans to other persons, (iv) pay dividends or repurchase stock (restricting distributions to MSGE), (v) repay or redeem indebtedness, (vi) change lines of business, (vii) engage in affiliate transactions, (viii) amend organizational documents, (ix) merge or consolidate, and (x) make certain asset dispositions [@span:s:10-K_0001952073_000162828026056286:NOTE_DEBT:P0010]. These restrictions are subject to various exceptions and baskets set forth in the credit agreement [@span:s:10-K_0001952073_000162828026056286:NOTE_DEBT:P0010].",
+      "cited_cell_ids": [],
+      "cited_span_ids": [
+        "s:10-K_0001952073_000162828026056286:NOTE_DEBT:P0010"
+      ],
+      "cited_metric_ids": [],
+      "trust_tier": "DETERMINISTIC_EXACT",
+      "conflicts": [],
+      "repair_traces": []
+    },
+    {
+      "claim_id": "c12",
+      "module": "COVENANT_TRAPS",
+      "prose_template": "All obligations under the National Properties Facilities are guaranteed by MSG Entertainment Holdings and MSG National Properties' existing and future direct and indirect domestic subsidiaries, excluding subsidiaries that own The Garden and certain other excluded subsidiaries [@span:s:10-K_0001952073_000162828026056286:NOTE_DEBT:P0011]. Collateral securing the facilities includes pledges of equity interests in Subsidiary Guarantors but excludes interests in The Garden, the Infosys Theater at Madison Square Garden, The Chicago Theatre, and leasehold interests in Radio City Music Hall and the Beacon Theatre [@span:s:10-K_0001952073_000162828026056286:NOTE_DEBT:P0012].",
+      "cited_cell_ids": [],
+      "cited_span_ids": [
+        "s:10-K_0001952073_000162828026056286:NOTE_DEBT:P0011",
+        "s:10-K_0001952073_000162828026056286:NOTE_DEBT:P0012"
+      ],
+      "cited_metric_ids": [],
+      "trust_tier": "DETERMINISTIC_EXACT",
+      "conflicts": [],
+      "repair_traces": []
+    },
+    {
+      "claim_id": "c13",
+      "module": "COVENANT_TRAPS",
+      "prose_template": "Operating lease obligations total [@metric:m:10-K_0001952073_000162828026056286:m8] on an undiscounted basis, with current portion of [@cell:c:10-K_0001952073_000162828026056286:IX_BS:0032] and non-current portion of [@cell:c:10-K_0001952073_000162828026056286:IX_BS:0040], recorded as lease liabilities on the consolidated balance sheet [@span:s:10-K_0001952073_000162828026056286:NOTE_LEASES:P0001]. The Company is party to Arena License Agreements with MSG Sports requiring fixed annual license fees of [@cell:c:10-K_0001952073_000162828026056286:T041:R03:C03] for the Knicks and Rangers' use of The Garden, with additional third-party lease and sublease arrangements of [@cell:c:10-K_0001952073_000162828026056286:T041:R04:C03] [@span:s:10-K_0001952073_000162828026056286:NOTE_LEASES:P0012]. These lease commitments are not subject to financial maintenance covenants but represent material fixed obligations [@span:s:10-K_0001952073_000162828026056286:ITEM7_LIQUIDITY:P0026].",
+      "cited_cell_ids": [
+        "c:10-K_0001952073_000162828026056286:IX_BS:0032",
+        "c:10-K_0001952073_000162828026056286:IX_BS:0040",
+        "c:10-K_0001952073_000162828026056286:T041:R03:C03",
+        "c:10-K_0001952073_000162828026056286:T041:R04:C03"
+      ],
+      "cited_span_ids": [
+        "s:10-K_0001952073_000162828026056286:NOTE_LEASES:P0001",
+        "s:10-K_0001952073_000162828026056286:NOTE_LEASES:P0012",
+        "s:10-K_0001952073_000162828026056286:ITEM7_LIQUIDITY:P0026"
+      ],
+      "cited_metric_ids": [
+        "m:10-K_0001952073_000162828026056286:m8"
+      ],
+      "trust_tier": "DERIVED_AST",
+      "conflicts": [],
+      "repair_traces": [
+        {
+          "trace_id": "rt:c13:t0:01",
+          "turn_index": 0,
+          "target_claim_id": "c13",
+          "violation_code": "UNGROUNDED_ENTITY",
+          "offending_fragment": "revenues",
+          "deterministic_hint": "Entity/label 'revenues' does not match the cited cell/span canonical headers (Entity-number swap detected: prose names 'revenues', but bound cell c:10-K_0001952073_000162828026056286:T041:R04:C03 is labeled 'Third party and related party lease and sublease arrangements'.). Rebind to a matching canonical handle ([@c156], [@c157], [@c158]) or substitute the exact canonical term from the cited span/cell.",
+          "candidate_refs": [
+            "c156",
+            "c157",
+            "c158"
+          ],
+          "repair_triggered": true,
+          "post_repair_outcome": "RESOLVED"
+        }
+      ]
+    },
+    {
+      "claim_id": "c14",
+      "module": "COVENANT_TRAPS",
+      "prose_template": "The Company recorded impairment of long-lived assets of [@cell:c:10-K_0001952073_000162828026056286:IX_IS:0015] in FY 2026 and [@cell:c:10-K_0001952073_000162828026056286:IX_IS:0014] in FY 2025, primarily due to impairment losses on right-of-use lease assets in its New York corporate office [@span:s:10-K_0001952073_000162828026056286:NOTE_LEASES:P0004]. The Company began paying full rent in the second half of FY 2026 following expiration of tenant incentives, with base rent payments scheduled to increase every five years beginning FY 2031 [@span:s:10-K_0001952073_000162828026056286:NOTE_LEASES:P0005]. Excluded exhibits (exhibit1043_loallenemploym.htm and exhibit43_msge63026xdescri.htm) containing detailed credit agreement terms, basket caps, and leverage maintenance event definitions were not ingested; contractual thresholds and LME mechanics remain unverified [@span:s:10-K_0001952073_000162828026056286:NOTE_DEBT:P0010].",
+      "cited_cell_ids": [
+        "c:10-K_0001952073_000162828026056286:IX_IS:0014",
+        "c:10-K_0001952073_000162828026056286:IX_IS:0015"
+      ],
+      "cited_span_ids": [
+        "s:10-K_0001952073_000162828026056286:NOTE_DEBT:P0010",
+        "s:10-K_0001952073_000162828026056286:NOTE_LEASES:P0004",
+        "s:10-K_0001952073_000162828026056286:NOTE_LEASES:P0005"
+      ],
+      "cited_metric_ids": [],
+      "trust_tier": "DETERMINISTIC_EXACT",
+      "conflicts": [],
+      "repair_traces": []
+    }
+  ],
+  "final_metrics": {
+    "m:10-K_0001952073_000162828026056286:m11": {
+      "metric_id": "m:10-K_0001952073_000162828026056286:m11",
+      "label": "Undrawn Revolver Capacity (National Properties Revolving Credit Facility)",
+      "basis": "NON_GAAP_MANAGEMENT",
+      "formula_expr": "revolver_capacity",
+      "operands": {
+        "revolver_capacity": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0001952073_000162828026056286:IX_CF:0075"
+        }
+      },
+      "result_unit": "USD",
+      "computed_decimal": "25000000",
+      "claimed_display": "$131.8M",
+      "verification_status": "MATH_MISMATCH"
+    },
+    "m:10-K_0001952073_000162828026056286:m10": {
+      "metric_id": "m:10-K_0001952073_000162828026056286:m10",
+      "label": "Liquidity (Cash + Revolver Availability)",
+      "basis": "NON_GAAP_MANAGEMENT",
+      "formula_expr": "unrestricted_cash + revolver_available",
+      "operands": {
+        "unrestricted_cash": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0001952073_000162828026056286:IX_BS:0002"
+        },
+        "revolver_available": {
+          "ref_type": "METRIC",
+          "ref_id": "m:10-K_0001952073_000162828026056286:m11"
+        }
+      },
+      "result_unit": "USD",
+      "computed_decimal": null,
+      "claimed_display": "$425.9M",
+      "verification_status": "MISSING_OPERAND"
+    },
+    "m:10-K_0001952073_000162828026056286:m12": {
+      "metric_id": "m:10-K_0001952073_000162828026056286:m12",
+      "label": "Current Ratio (Current Assets / Current Liabilities)",
+      "basis": "GAAP",
+      "formula_expr": "current_assets / current_liabilities",
+      "operands": {
+        "current_assets": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0001952073_000162828026056286:IX_BS:0010"
+        },
+        "current_liabilities": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0001952073_000162828026056286:IX_BS:0036"
+        }
+      },
+      "result_unit": "RATIO",
+      "computed_decimal": "0.6978223913868589726455792968",
+      "claimed_display": "0.70x",
+      "verification_status": "VERIFIED"
+    },
+    "m:10-K_0001952073_000162828026056286:m13": {
+      "metric_id": "m:10-K_0001952073_000162828026056286:m13",
+      "label": "Debt Maturity Year 1 (FY 2027)",
+      "basis": "GAAP",
+      "formula_expr": "debt_due_fy2027",
+      "operands": {
+        "debt_due_fy2027": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0001952073_000162828026056286:T047:R02:C03"
+        }
+      },
+      "result_unit": "USD",
+      "computed_decimal": "30469000",
+      "claimed_display": "$30.5M",
+      "verification_status": "VERIFIED"
+    },
+    "m:10-K_0001952073_000162828026056286:m14": {
+      "metric_id": "m:10-K_0001952073_000162828026056286:m14",
+      "label": "Debt Maturity Year 4 (FY 2030 - Balloon)",
+      "basis": "GAAP",
+      "formula_expr": "debt_due_fy2030",
+      "operands": {
+        "debt_due_fy2030": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0001952073_000162828026056286:T047:R05:C03"
+        }
+      },
+      "result_unit": "USD",
+      "computed_decimal": "487500000",
+      "claimed_display": "$487.5M",
+      "verification_status": "VERIFIED"
+    },
+    "m:10-K_0001952073_000162828026056286:m2": {
+      "metric_id": "m:10-K_0001952073_000162828026056286:m2",
+      "label": "Total Debt (Principal)",
+      "basis": "GAAP",
+      "formula_expr": "current_lt_debt + noncurrent_lt_debt",
+      "operands": {
+        "current_lt_debt": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0001952073_000162828026056286:IX_BS:0030"
+        },
+        "noncurrent_lt_debt": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0001952073_000162828026056286:IX_BS:0038"
+        }
+      },
+      "result_unit": "USD",
+      "computed_decimal": "570803000",
+      "claimed_display": "$570.8M",
+      "verification_status": "VERIFIED"
+    },
+    "m:10-K_0001952073_000162828026056286:m1": {
+      "metric_id": "m:10-K_0001952073_000162828026056286:m1",
+      "label": "Net Debt",
+      "basis": "NON_GAAP_MANAGEMENT",
+      "formula_expr": "total_debt - unrestricted_cash",
+      "operands": {
+        "total_debt": {
+          "ref_type": "METRIC",
+          "ref_id": "m:10-K_0001952073_000162828026056286:m2"
+        },
+        "unrestricted_cash": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0001952073_000162828026056286:IX_BS:0002"
+        }
+      },
+      "result_unit": "USD",
+      "computed_decimal": "276645000",
+      "claimed_display": "$276.6M",
+      "verification_status": "VERIFIED"
+    },
+    "m:10-K_0001952073_000162828026056286:m3": {
+      "metric_id": "m:10-K_0001952073_000162828026056286:m3",
+      "label": "Leverage Ratio (Net Debt / Operating Income)",
+      "basis": "NON_GAAP_MANAGEMENT",
+      "formula_expr": "m1 / operating_income",
+      "operands": {
+        "m1": {
+          "ref_type": "METRIC",
+          "ref_id": "m:10-K_0001952073_000162828026056286:m1"
+        },
+        "operating_income": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0001952073_000162828026056286:IX_IS:0021"
+        }
+      },
+      "result_unit": "RATIO",
+      "computed_decimal": "1.954591058105358354058331449",
+      "claimed_display": "2.0x",
+      "verification_status": "VERIFIED"
+    },
+    "m:10-K_0001952073_000162828026056286:m4": {
+      "metric_id": "m:10-K_0001952073_000162828026056286:m4",
+      "label": "Interest Coverage (Operating Income / Interest Expense)",
+      "basis": "GAAP",
+      "formula_expr": "operating_income / interest_expense",
+      "operands": {
+        "operating_income": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0001952073_000162828026056286:IX_IS:0021"
+        },
+        "interest_expense": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0001952073_000162828026056286:IX_IS:0027"
+        }
+      },
+      "result_unit": "RATIO",
+      "computed_decimal": "3.541764676442620489464991742",
+      "claimed_display": "3.5x",
+      "verification_status": "VERIFIED"
+    },
+    "m:10-K_0001952073_000162828026056286:m6": {
+      "metric_id": "m:10-K_0001952073_000162828026056286:m6",
+      "label": "Annual Debt Service (Interest + Principal)",
+      "basis": "GAAP",
+      "formula_expr": "interest_paid + principal_repaid",
+      "operands": {
+        "interest_paid": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0001952073_000162828026056286:T048:R04:C03"
+        },
+        "principal_repaid": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0001952073_000162828026056286:T048:R04:C15"
+        }
+      },
+      "result_unit": "USD",
+      "computed_decimal": "103523000",
+      "claimed_display": "$103.5M",
+      "verification_status": "VERIFIED"
+    },
+    "m:10-K_0001952073_000162828026056286:m5": {
+      "metric_id": "m:10-K_0001952073_000162828026056286:m5",
+      "label": "Debt Service Coverage Ratio (Operating Cash Flow / Debt Service)",
+      "basis": "NON_GAAP_MANAGEMENT",
+      "formula_expr": "operating_cash_flow / debt_service",
+      "operands": {
+        "operating_cash_flow": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0001952073_000162828026056286:IX_CF:0048"
+        },
+        "debt_service": {
+          "ref_type": "METRIC",
+          "ref_id": "m:10-K_0001952073_000162828026056286:m6"
+        }
+      },
+      "result_unit": "RATIO",
+      "computed_decimal": "3.394752856853066468321049429",
+      "claimed_display": "3.4x",
+      "verification_status": "VERIFIED"
+    },
+    "m:10-K_0001952073_000162828026056286:m7": {
+      "metric_id": "m:10-K_0001952073_000162828026056286:m7",
+      "label": "Free Cash Flow (Operating CF - Capex)",
+      "basis": "ANALYST_BRIDGE",
+      "formula_expr": "operating_cash_flow - capex",
+      "operands": {
+        "operating_cash_flow": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0001952073_000162828026056286:IX_CF:0048"
+        },
+        "capex": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0001952073_000162828026056286:IX_CF:0051"
+        }
+      },
+      "result_unit": "USD",
+      "computed_decimal": "323092000",
+      "claimed_display": "$323.1M",
+      "verification_status": "VERIFIED"
+    },
+    "m:10-K_0001952073_000162828026056286:m8": {
+      "metric_id": "m:10-K_0001952073_000162828026056286:m8",
+      "label": "Total Lease Obligations (Undiscounted)",
+      "basis": "GAAP",
+      "formula_expr": "total_lease_payments",
+      "operands": {
+        "total_lease_payments": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0001952073_000162828026056286:T039:R08:C03"
+        }
+      },
+      "result_unit": "USD",
+      "computed_decimal": "1073265000",
+      "claimed_display": "$1,073.3M",
+      "verification_status": "VERIFIED"
+    },
+    "m:10-K_0001952073_000162828026056286:m9": {
+      "metric_id": "m:10-K_0001952073_000162828026056286:m9",
+      "label": "Adjusted Leverage (Total Debt + Lease Obligations / Operating Income)",
+      "basis": "NON_GAAP_MANAGEMENT",
+      "formula_expr": "(m2 + m8) / operating_income",
+      "operands": {
+        "m2": {
+          "ref_type": "METRIC",
+          "ref_id": "m:10-K_0001952073_000162828026056286:m2"
+        },
+        "m8": {
+          "ref_type": "METRIC",
+          "ref_id": "m:10-K_0001952073_000162828026056286:m8"
+        },
+        "operating_income": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0001952073_000162828026056286:IX_IS:0021"
+        }
+      },
+      "result_unit": "RATIO",
+      "computed_decimal": "11.61589984173637802396563418",
+      "claimed_display": "11.6x",
+      "verification_status": "VERIFIED"
+    }
+  },
+  "redaction_records": [
+    {
+      "claim_id": "c1",
+      "retained_sentences": 1,
+      "redacted_sentences": 1,
+      "redacted_prose": "As of June 30, 2026, MSGE faces a material refinancing cliff in fiscal year 2030 when [@m14] of the National Properties Term Loan Facility principal matures on June 27, 2030 [@s42] [REDACTED]"
+    },
+    {
+      "claim_id": "c2",
+      "retained_sentences": 0,
+      "redacted_sentences": 3,
+      "redacted_prose": "[REDACTED] [REDACTED] [REDACTED]"
+    },
+    {
+      "claim_id": "c3",
+      "retained_sentences": 1,
+      "redacted_sentences": 1,
+      "redacted_prose": "As of June 30, 2026, MSGE's unrestricted cash and cash equivalents totaled [@c2], compared to [@c1] at June 30, 2025, representing a [@c146] increase driven by strong operating cash generation [@s3] [REDACTED]"
+    },
+    {
+      "claim_id": "c4",
+      "retained_sentences": 2,
+      "redacted_sentences": 0,
+      "redacted_prose": "Operating cash flow for FY 2026 reached [@c104], a substantial [@c104] increase from [@c103] in FY 2025, driven by working capital improvements of [@c95] and higher net income adjusted for non-cash items [@s19]. Free cash flow (operating cash flow less capital expenditures) totaled [@m7], providing substantial cushion for debt service of [@m6] and discretionary uses [@s22]."
+    },
+    {
+      "claim_id": "c5",
+      "retained_sentences": 1,
+      "redacted_sentences": 1,
+      "redacted_prose": "[REDACTED] The Company maintains sufficient liquidity from cash, revolver availability, and operating cash flows to fund operations and satisfy obligations for the foreseeable future [@s3]"
+    },
+    {
+      "claim_id": "c6",
+      "retained_sentences": 0,
+      "redacted_sentences": 2,
+      "redacted_prose": "[REDACTED] [REDACTED]"
+    },
+    {
+      "claim_id": "c7",
+      "retained_sentences": 0,
+      "redacted_sentences": 2,
+      "redacted_prose": "[REDACTED] [REDACTED]"
+    },
+    {
+      "claim_id": "c8",
+      "retained_sentences": 1,
+      "redacted_sentences": 1,
+      "redacted_prose": "[REDACTED] The weighted average remaining lease term is [@c281] years at a discount rate of [@c283] [@s64]"
+    },
+    {
+      "claim_id": "c9",
+      "retained_sentences": 0,
+      "redacted_sentences": 2,
+      "redacted_prose": "[REDACTED] [REDACTED]"
+    },
+    {
+      "claim_id": "c10",
+      "retained_sentences": 1,
+      "redacted_sentences": 1,
+      "redacted_prose": "[REDACTED] As of June 30, 2026, MSG National Properties and its restricted subsidiaries were in compliance with all covenants [@s43]"
+    },
+    {
+      "claim_id": "c11",
+      "retained_sentences": 2,
+      "redacted_sentences": 0,
+      "redacted_prose": "The National Properties Credit Agreement restricts MSG National Properties' ability to (i) incur additional indebtedness, (ii) create liens on assets, (iii) make investments or loans to other persons, (iv) pay dividends or repurchase stock (restricting distributions to MSGE), (v) repay or redeem indebtedness, (vi) change lines of business, (vii) engage in affiliate transactions, (viii) amend organizational documents, (ix) merge or consolidate, and (x) make certain asset dispositions [@s44]. These restrictions are subject to various exceptions and baskets set forth in the credit agreement [@s44]."
+    },
+    {
+      "claim_id": "c12",
+      "retained_sentences": 2,
+      "redacted_sentences": 0,
+      "redacted_prose": "All obligations under the National Properties Facilities are guaranteed by MSG Entertainment Holdings and MSG National Properties' existing and future direct and indirect domestic subsidiaries, excluding subsidiaries that own The Garden and certain other excluded subsidiaries [@s45]. Collateral securing the facilities includes pledges of equity interests in Subsidiary Guarantors but excludes interests in The Garden, the Infosys Theater at Madison Square Garden, The Chicago Theatre, and leasehold interests in Radio City Music Hall and the Beacon Theatre [@s46]."
+    },
+    {
+      "claim_id": "c13",
+      "retained_sentences": 2,
+      "redacted_sentences": 1,
+      "redacted_prose": "Operating lease obligations total [@m8] on an undiscounted basis, with current portion of [@c32] and non-current portion of [@c40], recorded as lease liabilities on the consolidated balance sheet [@s55] [REDACTED] These lease commitments are not subject to financial maintenance covenants but represent material fixed obligations [@s26]"
+    },
+    {
+      "claim_id": "c14",
+      "retained_sentences": 3,
+      "redacted_sentences": 0,
+      "redacted_prose": "The Company recorded impairment of long-lived assets of [@c170] in FY 2026 and [@c169] in FY 2025, primarily due to impairment losses on right-of-use lease assets in its New York corporate office [@s58]. The Company began paying full rent in the second half of FY 2026 following expiration of tenant incentives, with base rent payments scheduled to increase every five years beginning FY 2031 [@s59]. Excluded exhibits (exhibit1043_loallenemploym.htm and exhibit43_msge63026xdescri.htm) containing detailed credit agreement terms, basket caps, and leverage maintenance event definitions were not ingested; contractual thresholds and LME mechanics remain unverified [@s44]."
+    }
+  ]
+}
