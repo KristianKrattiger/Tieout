@@ -664,6 +664,28 @@ class TestProseAntiSmuggling:
         )
         assert findings == ()
 
+    def test_anti_smuggling_notes_coupon_not_sliced_and_multi_exhibits_allowed(self) -> None:
+        # Regressions for VSAT lv4 ("the 2027 Notes 5.625%" sliced into "625%")
+        # and UNIT COVENANT_TRAPS_4 ("Exhibits 4 and 10" leaving bare "10").
+        ledger = _make_synthetic_ledger(include_face_conflict=False)
+        s1 = "s:10K25:N11:P001"
+
+        # Exhibits 4 and 10 must be allowlisted cleanly without leaving "10".
+        exh_prose = (
+            "Credit agreements listed in Exhibits 4 and 10 (and Exhibit 4.1) were not ingested "
+            f"[@span:{s1}]."
+        )
+        assert scan_prose_for_smuggled_numbers(exh_prose, ledger, cited_span_ids=(s1,)) == ()
+
+        # Uncited coupon after "Notes" MUST be flagged intact as "5.625%" (never sliced into "625%").
+        notes_prose = "The 2027 Notes 5.625% and 2028 Notes 6.500% mature later."
+        findings = scan_prose_for_smuggled_numbers(notes_prose, ledger, cited_span_ids=())
+        frags = [f.fragment for f in findings]
+        assert "5.625%" in frags
+        assert "6.500%" in frags
+        assert "625%" not in frags
+        assert "500%" not in frags
+
 
 class TestAdversarialSwapConflictsAndDOnly:
     def test_entity_number_swap_and_year_swap_probes_rejected(self) -> None:
@@ -976,6 +998,191 @@ class TestAdversarialSwapConflictsAndDOnly:
         )
         ledger = base.model_copy(update={"cells": clean_cells})
         assert detect_ledger_conflicts(ledger) == ()
+
+    def test_cash_conflict_ignores_standalone_restricted_cash_on_balance_sheet(self) -> None:
+        # Regression for UNIT IX_BS:0004: standalone us-gaap:RestrictedCash ($80.6M) must NOT be
+        # mislabeled as "Total Cash & Restricted Cash" against Cash and cash equivalents ($53.5M).
+        base = _make_synthetic_ledger(include_face_conflict=False)
+        clean_cells = {
+            cid: c for cid, c in base.cells.items() if cid != "c:10K25:CF:R01:C01"
+        }
+        clean_cells["c:10K25:BS:RCASH"] = _make_cell(
+            "c:10K25:BS:RCASH",
+            table_id="IX_BS",
+            raw_text="80.6",
+            decimal_value="80.6",
+            scale_exp=6,
+            period_type="INSTANT",
+            period_end="2025-12-31",
+            row_header_path=("Consolidated Balance Sheet", "Restricted cash"),
+            xbrl_tag="us-gaap:RestrictedCash",
+            byte_start=2300,
+            byte_end=2304,
+        )
+        ledger = base.model_copy(update={"cells": clean_cells})
+        assert detect_ledger_conflicts(ledger) == ()
+
+    def test_ast_operand_semantic_guard_blocks_revolver_bound_to_total_liabilities(self) -> None:
+        # Regression for RRC claim_4 m7: revolver_avail bound to us-gaap:Liabilities ($3,103.3M)
+        # must fail with UNGROUNDED_ENTITY so MATH_MISMATCH cannot rescue it by overwriting display!
+        base = _make_synthetic_ledger(include_face_conflict=False)
+        tot_liab = _make_cell(
+            "c:10K25:BS:LIAB",
+            table_id="IX_BS",
+            raw_text="3,103,267",
+            decimal_value="3103267",
+            scale_exp=3,
+            row_header_path=("Liabilities", "Total liabilities"),
+            xbrl_tag="us-gaap:Liabilities",
+            byte_start=2400,
+            byte_end=2409,
+        )
+        ledger = base.model_copy(update={"cells": {**base.cells, tot_liab.cell_id: tot_liab}})
+        amap = HandleAliasMap.from_ledger(ledger, metric_ids=["m:liq"])
+
+        m_corrupt = DerivedMetricAST(
+            metric_id=amap.to_short("m:liq"),
+            label="Unrestricted Cash & Revolver Availability",
+            basis="NON_GAAP_MANAGEMENT",
+            formula_expr="cash + revolver_avail",
+            operands={
+                "cash": ASTOperand(ref_type="CELL", ref_id=amap.to_short("c:10K25:BS:R01:C01")),
+                "revolver_avail": ASTOperand(ref_type="CELL", ref_id=amap.to_short("c:10K25:BS:LIAB")),
+            },
+            result_unit="USD",
+            claimed_display="$3,353.3M",
+        )
+        prop = ClaimProposal(
+            claim_id="clm_corrupt_m7",
+            module="LIQUIDITY_RUNWAY",
+            prose_template=f"Total liquidity stood at [@{amap.to_short('m:liq')}].",
+        )
+        res = verify_workpaper([prop], [m_corrupt], ledger, alias_map=amap, turn_index=0)
+        assert len(res.admitted_claims) == 0
+        codes = [tr.violation_code for tr in res.withheld_claims[0].repair_traces]
+        assert "UNGROUNDED_ENTITY" in codes
+
+    def test_inline_metric_label_guard_catches_working_capital_metric_stuffing(self) -> None:
+        # Regression for VSAT l4: m5 (Operating Cash Flow Less Capex) and m7 (Debt Due Next 12 Months)
+        # stuffed into a "Working capital ... compared to ..." sentence MUST fire UNGROUNDED_ENTITY.
+        ledger = _make_synthetic_ledger(include_face_conflict=False)
+        amap = HandleAliasMap.from_ledger(ledger, metric_ids=["m:fcf", "m:mat"])
+        m_fcf = DerivedMetricAST(
+            metric_id=amap.to_short("m:fcf"),
+            label="Operating Cash Flow Less Capex",
+            basis="NON_GAAP_MANAGEMENT",
+            formula_expr="oi",
+            operands={"oi": ASTOperand(ref_type="CELL", ref_id=amap.to_short("c:10K25:IS:R01:C01"))},
+            result_unit="USD",
+            claimed_display="$257M",
+        )
+        m_mat = DerivedMetricAST(
+            metric_id=amap.to_short("m:mat"),
+            label="Debt Due Next 12 Months (Principal)",
+            basis="GAAP",
+            formula_expr="mat",
+            operands={"mat": ASTOperand(ref_type="CELL", ref_id=amap.to_short("c:10K25:T14:R02:C01"))},
+            result_unit="USD",
+            claimed_display="$450M",
+        )
+        prop = ClaimProposal(
+            claim_id="clm_vsat_l4",
+            module="LIQUIDITY_RUNWAY",
+            prose_template=(
+                f"Working capital as of December 31, 2025 was [@{amap.to_short('m:fcf')}], "
+                f"compared to [@{amap.to_short('m:mat')}] at year-end 2024."
+            ),
+        )
+        res = verify_workpaper([prop], [m_fcf, m_mat], ledger, alias_map=amap, turn_index=0)
+        assert len(res.admitted_claims) == 0
+        ent_traces = [tr for tr in res.withheld_claims[0].repair_traces if tr.violation_code == "UNGROUNDED_ENTITY"]
+        assert len(ent_traces) == 2
+
+    def test_diagnose_year_token_bypass_closed_and_directional_guard_enforced(self) -> None:
+        # Regressions for ef53e4f bugs:
+        # (1) "2025" year token must NOT match an unrelated 2025 cell (e.g., Operating income)
+        # (2) Empty clause_context fails closed (returns ())
+        # (3) "10% decline" must NOT suggest an "Increase in Commodity Price" cell
+        # (4) Sharp MATH_MISMATCH (>25%) tells repair to verify operands before overwriting display
+        base = _make_synthetic_ledger(include_face_conflict=False)
+        inc_cell = _make_cell(
+            "c:10K25:T45:INC",
+            table_id="T45",
+            raw_text="10",
+            decimal_value="10",
+            scale_exp=0,
+            unit="PERCENT",
+            row_header_path=("Item 7 - Liquidity", "Sensitivity"),
+            col_header_path=("Increase in Commodity Price of",),
+            extraction_source="HTML_TABLE_PARSER",
+            byte_start=2500,
+            byte_end=2502,
+        )
+        dec_cell = _make_cell(
+            "c:10K25:T45:DEC",
+            table_id="T45",
+            raw_text="10",
+            decimal_value="10",
+            scale_exp=0,
+            unit="PERCENT",
+            row_header_path=("Item 7 - Liquidity", "Sensitivity"),
+            col_header_path=("Decrease in Commodity Price of",),
+            extraction_source="HTML_TABLE_PARSER",
+            byte_start=2600,
+            byte_end=2602,
+        )
+        ledger = base.model_copy(
+            update={"cells": {**base.cells, inc_cell.cell_id: inc_cell, dec_cell.cell_id: dec_cell}}
+        )
+        amap = HandleAliasMap.from_ledger(ledger, metric_ids=["m:sharp"])
+        s1 = amap.to_short("s:10K25:N11:P001")
+
+        # (1) Unrelated 2025 clause with "$257 million" must NOT match Operating income solely via "2025"!
+        p_year = ClaimProposal(
+            claim_id="clm_yr_bypass",
+            module="COVENANT_TRAPS",
+            prose_template=f"In 2025, antitrust litigation reserves totaled $257 million [@{s1}].",
+        )
+        # (3) "10% decline in commodity prices" suggests ONLY Decrease cell, NEVER Increase cell!
+        p_dir = ClaimProposal(
+            claim_id="clm_dir_guard",
+            module="LIQUIDITY_RUNWAY",
+            prose_template=f"A 10% decline in commodity prices impacts sensitivity [@{s1}].",
+        )
+        # (4) Sharp MATH_MISMATCH (>25%): computed $1,482M vs claimed $500M -> operand-check hint!
+        m_sharp = DerivedMetricAST(
+            metric_id=amap.to_short("m:sharp"),
+            label="Total Debt",
+            basis="GAAP",
+            formula_expr="a + b",
+            operands={
+                "a": ASTOperand(ref_type="CELL", ref_id=amap.to_short("c:10K25:BS:R02:C01")),
+                "b": ASTOperand(ref_type="CELL", ref_id=amap.to_short("c:10K25:BS:R03:C01")),
+            },
+            result_unit="USD",
+            claimed_display="$500M",
+        )
+        p_sharp = ClaimProposal(
+            claim_id="clm_sharp",
+            module="LEVERAGE_COVERAGE",
+            prose_template=f"Total debt stood at [@{amap.to_short('m:sharp')}].",
+        )
+        res = verify_workpaper([p_year, p_dir, p_sharp], [m_sharp], ledger, alias_map=amap, turn_index=0)
+        by_id = {c.claim_id: c for c in res.withheld_claims}
+
+        # Year-token bypass blocked!
+        assert by_id["clm_yr_bypass"].repair_traces[0].candidate_refs == ()
+        assert by_id["clm_yr_bypass"].repair_traces[0].deterministic_hint is None
+
+        # Directional guard: DEC suggested, INC blocked!
+        dir_cands = by_id["clm_dir_guard"].repair_traces[0].candidate_refs
+        assert amap.to_short("c:10K25:T45:DEC") in dir_cands
+        assert amap.to_short("c:10K25:T45:INC") not in dir_cands
+
+        # Sharp math divergence hint explicitly instructs checking operand handles first!
+        sharp_hint = by_id["clm_sharp"].repair_traces[0].deterministic_hint or ""
+        assert "operand" in sharp_hint.lower()
+        assert "do not blindly overwrite" in sharp_hint.lower()
 
     def test_face_vs_carrying_and_cash_restricted_conflicts_flagged(self) -> None:
         ledger = _make_synthetic_ledger(include_face_conflict=True)

@@ -224,12 +224,203 @@ def _find_cells_matching_label(label: str, ledger: FilingLedger) -> tuple[str, .
     return tuple(cid for _, cid in matches[:5])
 
 
+# Semantic role rules for DerivedMetricAST CELL operands: maps role -> (var_name cues, required cell cues, forbidden cell/XBRL cues).
+_OPERAND_ROLE_RULES: tuple[tuple[str, tuple[str, ...], tuple[str, ...], tuple[str, ...]], ...] = (
+    (
+        "revolver_availability",
+        ("revolver", "revolving", "avail", "undrawn", "borrowing_base", "borrowing_capacity", "unused_commit", "credit_avail"),
+        ("revolver", "revolving", "credit facilit", "credit agreement", "availab", "undrawn", "unused", "commitment", "borrowing base", "capacity", "letter of credit", "letters of credit"),
+        ("us-gaap:liabilities", "total liabilities", "us-gaap:assets", "total assets", "stockholders", "shareholders", "receivable", "revenue", "income tax", "earnings per share", "capital expenditure"),
+    ),
+    (
+        "cash",
+        ("cash", "unrestricted_cash", "cash_equiv", "marketable"),
+        ("cash", "equivalent", "marketable", "liquidity", "short-term investment"),
+        ("us-gaap:liabilities", "total liabilities", "us-gaap:assets", "total assets", "long-term debt", "senior notes", "interest expense", "receivable", "capital expenditure", "income tax", "operating activities"),
+    ),
+    (
+        "debt",
+        ("debt", "notes", "bond", "loan", "borrowing", "principal", "maturit", "tranche", "senior", "secured", "unsecured", "lease_liab"),
+        ("debt", "note", "bond", "loan", "borrowing", "principal", "maturit", "credit", "lease", "obligation", "debenture", "payable", "financing", "202", "203", "thereafter", "total"),
+        ("us-gaap:liabilities", "total liabilities", "us-gaap:assets", "total assets", "cash and cash equivalents", "us-gaap:cashandcashequivalents", "revenue", "operating income", "capital expenditure", "receivable", "earnings per share", "stockholders"),
+    ),
+    (
+        "ebitda_income",
+        ("ebitda", "ebit", "operating_income", "op_inc", "revenue", "sales", "net_income", "depreciation", "amortization"),
+        ("ebitda", "operating", "income", "revenue", "sales", "earnings", "loss", "profit", "depreciation", "amortization", "margin", "ebit"),
+        ("us-gaap:liabilities", "total liabilities", "us-gaap:assets", "total assets", "cash and cash equivalents", "long-term debt", "stockholders"),
+    ),
+    (
+        "interest",
+        ("interest", "int_exp", "coupon"),
+        ("interest", "coupon", "financing", "rate", "borrowing cost"),
+        ("us-gaap:liabilities", "total liabilities", "us-gaap:assets", "total assets", "cash and cash equivalents", "rou asset", "right-of-use", "income tax", "capital expenditure", "receivable"),
+    ),
+    (
+        "cash_flow",
+        ("ocf", "cfo", "operating_cash", "fcf", "capex", "capital_exp"),
+        ("operating", "cash flow", "activities", "property", "equipment", "capex", "capital expenditure", "additions", "investing", "purchases of"),
+        ("us-gaap:liabilities", "total liabilities", "us-gaap:assets", "total assets", "long-term debt", "senior notes"),
+    ),
+    (
+        "working_capital_item",
+        ("current_asset", "current_liab", "working_cap"),
+        ("current", "working capital"),
+        ("long-term debt", "noncurrent", "operating activities", "investing activities", "revenue"),
+    ),
+)
+
+# High-level metric domain families for inline [@metric:...] prose-vs-label alignment.
+_METRIC_DOMAIN_CUES: dict[str, tuple[str, ...]] = {
+    "working_capital": ("working capital", "current ratio", "current assets", "current liabilities"),
+    "cash_flow": ("free cash flow", "fcf", "operating cash flow", "ocf", "capex", "capital expenditure"),
+    "debt_maturity": (
+        "debt",
+        "maturity",
+        "maturities",
+        "maturing",
+        "principal",
+        "borrowing",
+        "notes",
+        "term loan",
+        "lease liability",
+        "lease obligation",
+    ),
+    "liquidity": ("liquidity", "revolver", "availability", "unrestricted cash", "cash and cash equivalents", "runway"),
+    "leverage": ("leverage", "debt to ebitda", "debt/ebitda"),
+    "coverage": ("interest coverage", "coverage ratio", "fixed charge coverage"),
+    "interest": ("interest expense", "cash interest", "interest cost"),
+    "ebitda": ("ebitda", "operating income", "ebit"),
+}
+
+
+def _match_operand_role(var_name: str) -> tuple[str, tuple[str, ...], tuple[str, ...]] | None:
+    v_low = var_name.strip().lower()
+    # Skip cash_flow variables ("operating_cash_flow") from matching balance-sheet "cash" role.
+    if any(kw in v_low for kw in ("ocf", "cfo", "operating_cash", "cash_flow", "fcf", "capex", "capital_exp")):
+        for role, _, req, forb in _OPERAND_ROLE_RULES:
+            if role == "cash_flow":
+                return role, req, forb
+    for role, cues, req, forb in _OPERAND_ROLE_RULES:
+        if any(cue in v_low for cue in cues):
+            return role, req, forb
+    return None
+
+
+def _check_metric_operand_alignment(
+    cited_metric_ids: tuple[str, ...],
+    evaluated_metrics: dict[str, DerivedMetricAST],
+    ledger: FilingLedger,
+) -> list[ViolationEvent]:
+    """Verify every DerivedMetricAST CELL operand's semantic role matches its bound TypedCell."""
+    violations: list[ViolationEvent] = []
+    visited: set[str] = set()
+    stack = list(cited_metric_ids)
+
+    while stack:
+        mid = stack.pop()
+        if mid in visited:
+            continue
+        visited.add(mid)
+        metric = evaluated_metrics.get(mid)
+        if metric is None:
+            continue
+
+        for var_name, op in metric.operands.items():
+            if op.ref_type == "METRIC":
+                stack.append(op.ref_id)
+                continue
+            cell = ledger.cells.get(op.ref_id)
+            if cell is None:
+                continue
+
+            role_info = _match_operand_role(var_name)
+            if role_info is None:
+                continue
+            role, req_cues, forb_cues = role_info
+
+            cell_meta = _norm(
+                " ".join(
+                    (
+                        *cell.row_header_path,
+                        *cell.col_header_path,
+                        cell.xbrl_tag or "",
+                    )
+                )
+            )
+            tag_low = (cell.xbrl_tag or "").lower()
+            leaf_low = _norm(cell.row_header_path[-1]) if cell.row_header_path else ""
+
+            hit_forbidden = any(
+                (fc in tag_low if fc.startswith("us-gaap:") else fc in cell_meta)
+                for fc in forb_cues
+            )
+            # Allow generic us-gaap:Liabilities ONLY if the operand explicitly asked for total liabilities.
+            if hit_forbidden and "total_liab" in var_name.lower() and "liabilit" in leaf_low:
+                hit_forbidden = False
+
+            has_required = any(rc in cell_meta for rc in req_cues)
+            if hit_forbidden or not has_required:
+                violations.append(
+                    ViolationEvent(
+                        violation_code="UNGROUNDED_ENTITY",
+                        offending_fragment=f"{var_name} -> {op.ref_id}",
+                        detail=(
+                            f"AST operand semantic mismatch in {mid} ({metric.label!r}): "
+                            f"operand {var_name!r} (role={role}) is bound to {op.ref_id} "
+                            f"({cell.row_header_path[-1]!r}, xbrl={cell.xbrl_tag!r})."
+                        ),
+                        cited_cell_ids=(op.ref_id,),
+                    )
+                )
+    return violations
+
+
+def _metric_domains(text: str) -> set[str]:
+    norm_t = _norm(text)
+    out: set[str] = set()
+    for dom, cues in _METRIC_DOMAIN_CUES.items():
+        if any(c in norm_t for c in cues):
+            out.add(dom)
+    return out
+
+
+def _metric_semantic_profile(
+    metric: DerivedMetricAST,
+    evaluated_metrics: dict[str, DerivedMetricAST],
+    ledger: FilingLedger,
+) -> set[str]:
+    parts: list[str] = [metric.label]
+    visited: set[str] = set()
+    stack = [metric.metric_id]
+    while stack:
+        mid = stack.pop()
+        if mid in visited:
+            continue
+        visited.add(mid)
+        m = evaluated_metrics.get(mid)
+        if m is None:
+            continue
+        parts.append(m.label)
+        for vname, op in m.operands.items():
+            parts.append(vname.replace("_", " "))
+            if op.ref_type == "METRIC":
+                stack.append(op.ref_id)
+            else:
+                cell = ledger.cells.get(op.ref_id)
+                if cell is not None and cell.row_header_path:
+                    parts.append(cell.row_header_path[-1])
+    return _metric_domains(" ".join(parts))
+
+
 def _check_inline_entity_swaps(
     expanded_prose: str,
     ledger: FilingLedger,
     row_leaf_index: dict[str, tuple[str, ...]],
+    *,
+    evaluated_metrics: dict[str, DerivedMetricAST] | None = None,
 ) -> list[ViolationEvent]:
-    """Detect deterministic entity-number swaps on inline ``[@cell:<cid>]`` bindings."""
+    """Detect deterministic entity-number swaps on inline ``[@cell:...]`` and ``[@metric:...]`` handles."""
     violations: list[ViolationEvent] = []
     prev_handle_end = 0
     prev_cell_tokens: set[str] = set()
@@ -239,7 +430,54 @@ def _check_inline_entity_swaps(
         prefix_raw = expanded_prose[window_start : m.start()]
         prev_handle_end = m.end()
 
-        if m.group(1) != "cell":
+        kind = m.group(1)
+        if kind == "metric" and evaluated_metrics is not None:
+            prev_cell_tokens = set()
+            mid = m.group(2)
+            metric = evaluated_metrics.get(mid)
+            if metric is None:
+                continue
+            # Inspect immediate clause; for comparative constructions ("compared to [@m7]",
+            # "versus [@m7]"), also include the sentence subject before the first handle.
+            local_clause = re.split(r"[.;:\n]", prefix_raw)[-1]
+            local_doms = _metric_domains(local_clause)
+            if not local_doms and re.search(
+                r"\b(?:compared\s+(?:to|with)|versus|vs\.?|down\s+from|up\s+from|from)\b",
+                local_clause,
+                re.IGNORECASE,
+            ):
+                sent_prefix = re.split(r"[.!\n]", expanded_prose[: m.start()])[-1]
+                first_handle = _INLINE_CANONICAL_RE.search(sent_prefix)
+                subj = sent_prefix[: first_handle.start()] if first_handle else sent_prefix
+                local_doms = _metric_domains(subj)
+
+            if local_doms:
+                m_doms = _metric_semantic_profile(metric, evaluated_metrics, ledger)
+                # Compatibility exceptions: liquidity metrics naturally combine cash + revolver,
+                # leverage combines debt + ebitda, coverage combines ebitda + interest.
+                compatible = bool(local_doms & m_doms)
+                if not compatible and "liquidity" in local_doms and ("cash_flow" in m_doms or "working_capital" in m_doms):
+                    compatible = False
+                if not compatible and "leverage" in local_doms and ({"debt_maturity", "ebitda"} <= m_doms):
+                    compatible = True
+                if not compatible and "coverage" in local_doms and ({"interest", "ebitda"} <= m_doms):
+                    compatible = True
+
+                if not compatible:
+                    violations.append(
+                        ViolationEvent(
+                            violation_code="UNGROUNDED_ENTITY",
+                            offending_fragment=f"{mid} ({metric.label})",
+                            detail=(
+                                f"Inline metric label mismatch: prose clause refers to "
+                                f"{sorted(local_doms)}, but bound metric {mid} is labeled "
+                                f"{metric.label!r} (domains={sorted(m_doms)})."
+                            ),
+                        )
+                    )
+            continue
+
+        if kind != "cell":
             prev_cell_tokens = set()
             continue
         cid = m.group(2)
@@ -625,7 +863,15 @@ def verify_workpaper(
             _check_expected_cell_labels(prop.expected_cell_labels, alias_map, ledger)
         )
         violations.extend(
-            _check_inline_entity_swaps(expanded_prose, ledger, row_leaf_index)
+            _check_metric_operand_alignment(valid_metrics_t, evaluated_metrics, ledger)
+        )
+        violations.extend(
+            _check_inline_entity_swaps(
+                expanded_prose,
+                ledger,
+                row_leaf_index,
+                evaluated_metrics=evaluated_metrics,
+            )
         )
 
         # Stage 2.3: Prose anti-smuggling numeric scanner.

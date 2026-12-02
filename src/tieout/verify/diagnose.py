@@ -28,9 +28,28 @@ from tieout.schemas import (
     ViolationCode,
 )
 from tieout.verify.anti_smuggling import SmuggledNumberFinding
-from tieout.verify.ast_eval import ASTViolation
+from tieout.verify.ast_eval import ASTViolation, parse_claimed_display
 
 _MAX_RELATIVE_ROUNDING_ERR = Decimal("0.005")  # 0.5% cap prevents $2.0B matching $1,959M (2.05%)
+_SHARP_MATH_DIVERGENCE_RATIO = Decimal("0.25")  # >25% divergence -> verify operands first!
+
+_DIR_NEG_KWS: tuple[str, ...] = (
+    "decrease",
+    "decline",
+    "drop",
+    "lower",
+    "fall",
+    "downside",
+    "reduction",
+)
+_DIR_POS_KWS: tuple[str, ...] = (
+    "increase",
+    "rise",
+    "higher",
+    "gain",
+    "upside",
+    "expansion",
+)
 
 # Explicit cross-category blockers preventing Candidate-Cell Stuffing (e.g., EPS/receivables/tax/
 # ROU assets/capex suggested for debt/revolver/interest/runway clauses).
@@ -200,7 +219,7 @@ def _diag_tokens(text: str) -> set[str]:
     return {
         t
         for t in re.findall(r"[a-z0-9]+", _norm_diag(text))
-        if len(t) >= 3 and t not in _DIAG_STOPWORDS
+        if len(t) >= 3 and t not in _DIAG_STOPWORDS and not t.isdigit()
     }
 
 
@@ -212,10 +231,21 @@ def _extract_concepts(norm_text: str) -> set[str]:
     return found
 
 
-def _cell_semantically_aligned(cell: TypedCell, clause_context: str) -> bool:
-    """Block cross-category cell stuffing and require positive domain/token alignment."""
-    if not clause_context.strip():
+def _has_directional_conflict(clause_norm: str, hdr_norm: str) -> bool:
+    """Block opposite-direction sensitivity suggestions (e.g., '10% decline' vs 'Increase in Price')."""
+    clause_neg = any(kw in clause_norm for kw in _DIR_NEG_KWS)
+    clause_pos = any(kw in clause_norm for kw in _DIR_POS_KWS)
+    hdr_neg = any(kw in hdr_norm for kw in _DIR_NEG_KWS)
+    hdr_pos = any(kw in hdr_norm for kw in _DIR_POS_KWS)
+    if clause_neg and not clause_pos and hdr_pos and not hdr_neg:
         return True
+    return bool(clause_pos and not clause_neg and hdr_neg and not hdr_pos)
+
+
+def _cell_semantically_aligned(cell: TypedCell, clause_context: str) -> bool:
+    """Fail-closed semantic, directional, and cross-category guard against Candidate-Cell Stuffing."""
+    if not clause_context.strip():
+        return False
 
     clause_norm = _norm_diag(clause_context)
     row_norm = _norm_diag(" ".join(cell.row_header_path))
@@ -230,7 +260,11 @@ def _cell_semantically_aligned(cell: TypedCell, clause_context: str) -> bool:
             if not clause_in_cat:
                 return False
 
-    # 2. Require positive financial domain or meaningful content-token overlap.
+    # 2. Directional alignment guard (decline/decrease vs. increase/rise).
+    if _has_directional_conflict(clause_norm, hdr_norm):
+        return False
+
+    # 3. Require positive financial domain or meaningful non-numeric content-token overlap.
     clause_concepts = _extract_concepts(clause_norm)
     cell_concepts = _extract_concepts(hdr_norm)
     if clause_concepts & cell_concepts:
@@ -238,8 +272,6 @@ def _cell_semantically_aligned(cell: TypedCell, clause_context: str) -> bool:
 
     clause_toks = _diag_tokens(clause_norm)
     cell_toks = _diag_tokens(hdr_norm)
-    if cell.period_end:
-        cell_toks |= _diag_tokens(cell.period_end)
     return bool(clause_toks & cell_toks)
 
 
@@ -371,6 +403,27 @@ def _build_hint_and_candidates(
                 f"to match the exact computed scale."
             )
             return hint, (m_ref,)
+
+        # Guard against overwriting claimed_display when a huge divergence (>25%) signals a wrong operand handle!
+        parsed_disp = parse_claimed_display(av.claimed_display or "")
+        sharp_divergence = False
+        if parsed_disp is not None:
+            claimed_scaled = parsed_disp.scaled_value
+            denom = max(abs(av.computed_decimal), abs(claimed_scaled))
+            if denom > 0 and (av.computed_decimal * claimed_scaled >= 0):
+                rel_div = abs(av.computed_decimal - claimed_scaled) / denom
+                sharp_divergence = rel_div > _SHARP_MATH_DIVERGENCE_RATIO
+
+        if sharp_divergence:
+            hint = (
+                f"Metric [{m_ref}] sharp math divergence (>25%): exact computed Decimal value is "
+                f"{av.computed_decimal} ({av.result_unit}) vs. claimed_display {av.claimed_display!r}. "
+                f"FIRST verify that every operand cell handle in operands[] points to the exact intended "
+                f"line item and period in the FilingLedger—do NOT blindly overwrite claimed_display if "
+                f"an operand handle is misbound; fix the operand handle or formula instead."
+            )
+            return hint, (m_ref,)
+
         hint = (
             f"Metric [{m_ref}] math mismatch: exact computed Decimal value is "
             f"{av.computed_decimal} ({av.result_unit}), which does not match "

@@ -485,3 +485,37 @@ class TestTrackBDevAuditRegressions:
         assert by_val[Decimal(2030)].scale_exp == 0
         assert by_val[Decimal(550000)].unit == "USD"
         assert by_val[Decimal(550000)].scale_exp == 3
+
+    def test_rrc_t045_sensitivity_percent_subheader_row_not_emitted_as_data(self) -> None:
+        # Regression for RRC T045:R03: "Fair Value | 10% | 25% | 10% | 25%" is a column sub-header
+        # row, NOT data cells, and the monetary data cells below it remain USD (not flipped to PERCENT).
+        raw_html = (
+            b"<html><body>"
+            b"<ix:nonNumeric name='us-gaap:DebtDisclosureTextBlock'>"
+            b"<p>Derivative sensitivity analysis (in thousands):</p>"
+            b"<table>"
+            b"<tr><td></td><td colspan='5'>Hypothetical Change in Fair Value</td></tr>"
+            b"<tr><td></td><td></td><td colspan='2'>Increase in Commodity Price of</td>"
+            b"<td colspan='2'>Decrease in Commodity Price of</td></tr>"
+            b"<tr><td></td><td>Fair Value</td><td>10%</td><td>25%</td><td>10%</td><td>25%</td></tr>"
+            b"<tr><td>Swaps</td><td>$ 50,631</td><td>$ (72,105)</td><td>$ (180,264)</td>"
+            b"<td>$ 72,105</td><td>$ 180,264</td></tr>"
+            b"</table></ix:nonNumeric></body></html>"
+        )
+        filing = _make_filing(raw_html)
+        res = extract_html_tables(filing, raw_html)
+        # Only the 5 Swaps USD cells should be emitted (zero 10%/25% sub-header PERCENT cells).
+        assert len(res.cells) == 5
+        assert all(c.unit == "USD" and c.scale_exp == 3 for c in res.cells)
+        by_val = {c.decimal_value: c for c in res.cells}
+        assert by_val[Decimal(50631)].col_header_path == ("Hypothetical Change in Fair Value", "Fair Value")
+        assert by_val[Decimal(-72105)].col_header_path == (
+            "Hypothetical Change in Fair Value",
+            "Increase in Commodity Price of",
+            "10%",
+        )
+        assert by_val[Decimal(72105)].col_header_path == (
+            "Hypothetical Change in Fair Value",
+            "Decrease in Commodity Price of",
+            "10%",
+        )

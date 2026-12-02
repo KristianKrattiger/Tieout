@@ -569,6 +569,36 @@ def _row_has_numeric_data(right_cells: list[_LogicalCell]) -> bool:
     return False
 
 
+def _is_sensitivity_pct_subheader_row(lrow: list[_LogicalCell], row_idx: int) -> bool:
+    """Detect sensitivity shock sub-header rows like 'Fair Value | 10% | 25% | 10% | 25%'."""
+    if row_idx > 4:
+        return False
+    right_cells = _distinct_right_cells(lrow)
+    col0_low = lrow[0].text.strip().lower()
+    non_empty_right = [c.text.strip() for c in right_cells if c.text.strip()]
+    return (
+        (not col0_low or col0_low in ("fair value", "scenario", "sensitivity", "change", "rate"))
+        and bool(non_empty_right)
+        and all(
+            (not c.has_currency)
+            and (
+                bool(
+                    re.fullmatch(
+                        r"[+-]?\d{1,3}(?:\.\d+)?\s*(?:%|bps)", c.text.strip(), re.IGNORECASE
+                    )
+                )
+                or not _is_numeric_like(c.text.strip())
+            )
+            for c in right_cells
+            if c.text.strip()
+        )
+        and any(
+            re.fullmatch(r"[+-]?\d{1,3}(?:\.\d+)?\s*(?:%|bps)", t, re.IGNORECASE)
+            for t in non_empty_right
+        )
+    )
+
+
 def _is_header_row(
     lrow: list[_LogicalCell],
     row_idx: int,
@@ -582,13 +612,17 @@ def _is_header_row(
         return False
 
     right_cells = _distinct_right_cells(lrow)
+    col0_low = lrow[0].text.strip().lower()
+    non_empty_right = [c.text.strip() for c in right_cells if c.text.strip()]
+
+    # Sensitivity sub-header guard (RRC T045:R03): top row with empty/header col 0 and right-side
+    # cells holding only column titles + shock percentages/bps is a column sub-header row.
+    if _is_sensitivity_pct_subheader_row(lrow, row_idx):
+        return True
 
     # If any distinct right-side column has a formatted monetary/decimal figure, it's a data row.
     if _row_has_numeric_data(right_cells):
         return False
-
-    col0_low = lrow[0].text.lower()
-    non_empty_right = [c.text for c in right_cells if c.text]
 
     # Explicit belt-and-suspenders guard (RC3 AMC T248): scale banner in col 0 + bare years on right -> ALWAYS header.
     if (
@@ -604,10 +638,12 @@ def _is_header_row(
     ):
         return True
 
-    # Multi-line split header lookahead (RC1 AMC T252 / RC2 SSP T045 / CZR T048):
-    # Top row with zero numeric data cells followed within 2 rows by an explicit header/scale/year row.
+    # Multi-line split header lookahead (RC1 AMC T252 / RC2 SSP T045 / CZR T048 / RRC T045):
+    # Top row with zero numeric data cells followed within 2 rows by an explicit header/scale/year/shock row.
     if row_idx <= 4 and next_rows and not any(_is_numeric_like(t) and not _YEAR_RE.fullmatch(t) for t in non_empty_right):
-        for nr in next_rows[:2]:
+        for offset, nr in enumerate(next_rows[:2], start=1):
+            if _is_sensitivity_pct_subheader_row(nr, row_idx + offset):
+                return True
             nr_right_cells = _distinct_right_cells(nr)
             if _row_has_numeric_data(nr_right_cells):
                 break
@@ -628,6 +664,8 @@ def _is_header_row(
                     "(thousands)",
                     "principal",
                     "maturity",
+                    "fair value",
+                    "commodity price",
                     "1 year",
                     "2 & 3",
                     "4 & 5",
@@ -945,17 +983,27 @@ def _infer_unit_and_scale(
         for kw in ("principal", "carrying", "fair value", "unamortized", "payment", "amount", "balance")
     )
 
-    if lcell.has_percent or "%" in col_low or any(
-        kw in col_low
-        for kw in (
-            "discount rate",
-            "interest rate",
-            "coupon",
-            "effective rate",
-            "change %",
-            "percentage",
-            "redemption price",
-            "indicated market price",
+    is_scenario_pct_hdr = bool(
+        re.search(
+            r"(?:fair\s+value|increase|decrease|decline|shock|sensitivity).*\b\d{1,3}(?:\.\d+)?\s*%",
+            col_low,
+        )
+    )
+    if (
+        lcell.has_percent
+        or ("%" in col_low and not is_scenario_pct_hdr)
+        or any(
+            kw in col_low
+            for kw in (
+                "discount rate",
+                "interest rate",
+                "coupon",
+                "effective rate",
+                "change %",
+                "percentage",
+                "redemption price",
+                "indicated market price",
+            )
         )
     ):
         return "PERCENT", 0

@@ -1,0 +1,814 @@
+{
+  "ticker": "RRC",
+  "cik": "0000315852",
+  "issuer_name": "Range Resources Corp",
+  "provider": "claude",
+  "model": "claude-haiku-4-5",
+  "rendered": {
+    "char_count": 53373,
+    "approx_tokens": 13343,
+    "track_a_tables": 3,
+    "track_b_tables": 8,
+    "cell_count": 375,
+    "span_count": 74,
+    "not_read_count": 2
+  },
+  "telemetry": {
+    "turn0_in_tokens": 17170,
+    "turn0_out_tokens": 4612,
+    "turn0_latency_ms": 42596,
+    "turn1_in_tokens": 6226,
+    "turn1_out_tokens": 1005,
+    "turn1_latency_ms": 11294,
+    "total_in_tokens": 23396,
+    "total_out_tokens": 5617,
+    "total_latency_ms": 53890,
+    "est_cost_usd": 0.04118
+  },
+  "metrics_summary": {
+    "turn0_claims_total": 12,
+    "turn0_passed": 8,
+    "turn0_pass_pct": 66.67,
+    "turn0_violations": {
+      "ID_UNKNOWN": 2,
+      "MATH_MISMATCH": 2,
+      "UNGROUNDED_ENTITY": 3,
+      "SMUGGLED_NUMBER": 2
+    },
+    "d_only_triggered": 3,
+    "repair_called": true,
+    "turn1_rescued": 1,
+    "turn1_rescue_pct": 33.33,
+    "final_admitted": 9,
+    "final_admitted_pct": 75.0,
+    "final_tiers": {
+      "DERIVED_AST": 5,
+      "UNVERIFIED_WITHHELD": 3,
+      "DETERMINISTIC_EXACT": 4
+    },
+    "redaction_claim_retention_pct": 66.67,
+    "redaction_sentence_retention_pct": 88.64,
+    "redaction_partially_redacted": 4,
+    "redaction_fully_redacted": 0,
+    "parse_warnings": []
+  },
+  "final_claims": [
+    {
+      "claim_id": "MW1",
+      "module": "MATURITY_WALL",
+      "prose_template": "Range Resources faces a significant near-term maturity cliff in 2026, with contractual obligations of [@metric:m:10-K_0000315852_000119312526067292:m9] due within twelve months, primarily consisting of transportation and gathering commitments of [@cell:c:10-K_0000315852_000119312526067292:T043:R11:C01] and operating lease payments of [@cell:c:10-K_0000315852_000119312526067292:T043:R08:C01]. The company's bank credit facility matures on October 2, 2030 [@span:s:10-K_0000315852_000119312526067292:NOTE_DEBT:P0002], with a current balance of [@cell:c:10-K_0000315852_000119312526067292:T064:R03:C01] and committed lender capacity of [@cell:c:10-K_0000315852_000119312526067292:IX_BS:0062]. Senior notes outstanding total [@metric:m:10-K_0000315852_000119312526067292:m2], consisting of [@cell:c:10-K_0000315852_000119312526067292:T064:R06:C01] in 8.25% notes due 2029 and [@cell:c:10-K_0000315852_000119312526067292:T064:R07:C01] in 4.75% notes due 2030 [@span:s:10-K_0000315852_000119312526067292:NOTE_DEBT:P0001]. Post-filing, on January 15, 2026, Range fully redeemed the [@cell:c:10-K_0000315852_000119312526067292:T065:R05:C01] principal of 8.25% senior notes due 2029 using bank facility borrowings [@span:s:10-K_0000315852_000119312526067292:NOTE_DEBT:P0006], materially reshaping the 2029 maturity profile and increasing floating-rate exposure.",
+      "cited_cell_ids": [
+        "c:10-K_0000315852_000119312526067292:T043:R11:C01",
+        "c:10-K_0000315852_000119312526067292:T043:R08:C01",
+        "c:10-K_0000315852_000119312526067292:T064:R03:C01",
+        "c:10-K_0000315852_000119312526067292:IX_BS:0062",
+        "c:10-K_0000315852_000119312526067292:T064:R06:C01",
+        "c:10-K_0000315852_000119312526067292:T064:R07:C01",
+        "c:10-K_0000315852_000119312526067292:T065:R05:C01",
+        "c:10-K_0000315852_000119312526067292:T043:R13:C01"
+      ],
+      "cited_span_ids": [
+        "s:10-K_0000315852_000119312526067292:NOTE_DEBT:P0002",
+        "s:10-K_0000315852_000119312526067292:NOTE_DEBT:P0001",
+        "s:10-K_0000315852_000119312526067292:NOTE_DEBT:P0006"
+      ],
+      "cited_metric_ids": [
+        "m:10-K_0000315852_000119312526067292:m9",
+        "m:10-K_0000315852_000119312526067292:m2"
+      ],
+      "trust_tier": "DERIVED_AST",
+      "conflicts": [],
+      "repair_traces": []
+    },
+    {
+      "claim_id": "MW2",
+      "module": "MATURITY_WALL",
+      "prose_template": "Operating lease obligations total [@metric:m:10-K_0000315852_000119312526067292:m12] on a discounted basis [@span:s:10-K_0000315852_000119312526067292:NOTE_LEASES:P0003], with annual cash payments of [@cell:c:10-K_0000315852_000119312526067292:T083:R03:C01] in 2025 and scheduled maturities of [@cell:c:10-K_0000315852_000119312526067292:T085:R02:C01] in 2026, [@cell:c:10-K_0000315852_000119312526067292:T085:R03:C01] in 2027, and [@cell:c:10-K_0000315852_000119312526067292:T085:R04:C01] in 2028 [@span:s:10-K_0000315852_000119312526067292:NOTE_LEASES:P0003]. These lease commitments are secured by right-of-use assets of [@cell:c:10-K_0000315852_000119312526067292:IX_BS:0020] on the consolidated balance sheet [@span:s:10-K_0000315852_000119312526067292:NOTE_LEASES:P0001]. The company does not have capital leases or significant off-balance sheet debt [@span:s:10-K_0000315852_000119312526067292:ITEM7_LIQUIDITY:P0017].",
+      "cited_cell_ids": [
+        "c:10-K_0000315852_000119312526067292:T083:R03:C01",
+        "c:10-K_0000315852_000119312526067292:T085:R02:C01",
+        "c:10-K_0000315852_000119312526067292:T085:R03:C01",
+        "c:10-K_0000315852_000119312526067292:T085:R04:C01",
+        "c:10-K_0000315852_000119312526067292:IX_BS:0020"
+      ],
+      "cited_span_ids": [
+        "s:10-K_0000315852_000119312526067292:NOTE_LEASES:P0003",
+        "s:10-K_0000315852_000119312526067292:NOTE_LEASES:P0001",
+        "s:10-K_0000315852_000119312526067292:ITEM7_LIQUIDITY:P0017"
+      ],
+      "cited_metric_ids": [
+        "m:10-K_0000315852_000119312526067292:m12"
+      ],
+      "trust_tier": "DERIVED_AST",
+      "conflicts": [],
+      "repair_traces": [
+        {
+          "trace_id": "rt:MW2:t0:01",
+          "turn_index": 0,
+          "target_claim_id": "MW2",
+          "violation_code": "ID_UNKNOWN",
+          "offending_fragment": "s85",
+          "deterministic_hint": "Handle 's85' does not exist in HandleAliasMap. Use a valid 's' handle (count=74, e.g. s1..s74).",
+          "candidate_refs": [],
+          "repair_triggered": true,
+          "post_repair_outcome": "RESOLVED"
+        },
+        {
+          "trace_id": "rt:MW2:t0:02",
+          "turn_index": 0,
+          "target_claim_id": "MW2",
+          "violation_code": "ID_UNKNOWN",
+          "offending_fragment": "s85",
+          "deterministic_hint": "Handle 's85' does not exist in HandleAliasMap. Use a valid 's' handle (count=74, e.g. s1..s74).",
+          "candidate_refs": [],
+          "repair_triggered": true,
+          "post_repair_outcome": "RESOLVED"
+        }
+      ]
+    },
+    {
+      "claim_id": "LR1",
+      "module": "LIQUIDITY_RUNWAY",
+      "prose_template": "As of December 31, 2025, Range Resources reported total liquidity of approximately [@metric:m:10-K_0000315852_000119312526067292:m6], consisting of cash on hand of [@cell:c:10-K_0000315852_000119312526067292:IX_BS:0002] and committed borrowing capacity under its bank credit facility, net of undrawn letters of credit [@span:s:10-K_0000315852_000119312526067292:ITEM7_LIQUIDITY:P0004]. Post-filing, on January 31, 2026, liquidity declined to approximately $1.1 billion following the redemption of the 8.25% senior notes due 2029 [@span:s:10-K_0000315852_000119312526067292:ITEM7_LIQUIDITY:P0001]. The bank credit facility is secured by substantially all assets and has a maturity date of October 2, 2030 [@span:s:10-K_0000315852_000119312526067292:NOTE_DEBT:P0002].",
+      "cited_cell_ids": [
+        "c:10-K_0000315852_000119312526067292:IX_BS:0002"
+      ],
+      "cited_span_ids": [
+        "s:10-K_0000315852_000119312526067292:ITEM7_LIQUIDITY:P0004",
+        "s:10-K_0000315852_000119312526067292:ITEM7_LIQUIDITY:P0001",
+        "s:10-K_0000315852_000119312526067292:NOTE_DEBT:P0002"
+      ],
+      "cited_metric_ids": [
+        "m:10-K_0000315852_000119312526067292:m6"
+      ],
+      "trust_tier": "UNVERIFIED_WITHHELD",
+      "conflicts": [],
+      "repair_traces": [
+        {
+          "trace_id": "rt:LR1:t0:01",
+          "turn_index": 0,
+          "target_claim_id": "LR1",
+          "violation_code": "MATH_MISMATCH",
+          "offending_fragment": "$1,700.2M",
+          "deterministic_hint": "Metric [m6] sharp math divergence (>25%): exact computed Decimal value is 3103471000 (USD) vs. claimed_display '$1,700.2M'. FIRST verify that every operand cell handle in operands[] points to the exact intended line item and period in the FilingLedger\u2014do NOT blindly overwrite claimed_display if an operand handle is misbound; fix the operand handle or formula instead.",
+          "candidate_refs": [
+            "m6"
+          ],
+          "repair_triggered": true,
+          "post_repair_outcome": "STILL_FAILED"
+        },
+        {
+          "trace_id": "rt:LR1:t0:02",
+          "turn_index": 0,
+          "target_claim_id": "LR1",
+          "violation_code": "UNGROUNDED_ENTITY",
+          "offending_fragment": "revolver_capacity -> c:10-K_0000315852_000119312526067292:IX_BS:0062",
+          "deterministic_hint": "Ungrounded entity or alias 'revolver_capacity -> c:10-K_0000315852_000119312526067292:IX_BS:0062': not found in cited CanonicalSpan text, cited TypedCell headers, or issuer aliases. Substitute the exact canonical term from the cited span_id or cite the span_id where the filing defines this alias. Canonical issuer terms: 'Range Resources Corp', 'RANGE RESOURCES CORPORATION', 'RRC'.",
+          "candidate_refs": [],
+          "repair_triggered": true,
+          "post_repair_outcome": "STILL_FAILED"
+        },
+        {
+          "trace_id": "rt:LR1:t1:01",
+          "turn_index": 1,
+          "target_claim_id": "LR1",
+          "violation_code": "UNGROUNDED_ENTITY",
+          "offending_fragment": "revolver_capacity -> c:10-K_0000315852_000119312526067292:IX_BS:0062",
+          "deterministic_hint": "Ungrounded entity or alias 'revolver_capacity -> c:10-K_0000315852_000119312526067292:IX_BS:0062': not found in cited CanonicalSpan text, cited TypedCell headers, or issuer aliases. Substitute the exact canonical term from the cited span_id or cite the span_id where the filing defines this alias. Canonical issuer terms: 'Range Resources Corp', 'RANGE RESOURCES CORPORATION', 'RRC'.",
+          "candidate_refs": [],
+          "repair_triggered": false,
+          "post_repair_outcome": "STILL_FAILED"
+        }
+      ]
+    },
+    {
+      "claim_id": "LR2",
+      "module": "LIQUIDITY_RUNWAY",
+      "prose_template": "Operating cash flow for 2025 totaled [@cell:c:10-K_0000315852_000119312526067292:IX_CF:0051], compared to [@cell:c:10-K_0000315852_000119312526067292:IX_CF:0050] in 2024, providing strong cash generation to fund capital expenditures of [@cell:c:10-K_0000315852_000119312526067292:IX_CF:0054], dividends of [@cell:c:10-K_0000315852_000119312526067292:IX_CF:0084], and debt service. Free cash flow (operating cash flow less capex) was [@metric:m:10-K_0000315852_000119312526067292:m8], demonstrating [@metric:m:10-K_0000315852_000119312526067292:m3] leverage ratio of 1.04x based on total debt principal of [@metric:m:10-K_0000315852_000119312526067292:m2]. The company's 2026 capital budget is approved at $650 million to $700 million [@span:s:10-K_0000315852_000119312526067292:ITEM7_LIQUIDITY:P0008], and management believes short-term and long-term liquidity is adequate to fund operations, debt maturities, and dividends [@span:s:10-K_0000315852_000119312526067292:ITEM7_LIQUIDITY:P0002].",
+      "cited_cell_ids": [
+        "c:10-K_0000315852_000119312526067292:IX_CF:0051",
+        "c:10-K_0000315852_000119312526067292:IX_CF:0050",
+        "c:10-K_0000315852_000119312526067292:IX_CF:0054",
+        "c:10-K_0000315852_000119312526067292:IX_CF:0084"
+      ],
+      "cited_span_ids": [
+        "s:10-K_0000315852_000119312526067292:ITEM7_LIQUIDITY:P0008",
+        "s:10-K_0000315852_000119312526067292:ITEM7_LIQUIDITY:P0002"
+      ],
+      "cited_metric_ids": [
+        "m:10-K_0000315852_000119312526067292:m8",
+        "m:10-K_0000315852_000119312526067292:m3",
+        "m:10-K_0000315852_000119312526067292:m2"
+      ],
+      "trust_tier": "UNVERIFIED_WITHHELD",
+      "conflicts": [],
+      "repair_traces": [
+        {
+          "trace_id": "rt:LR2:t0:01",
+          "turn_index": 0,
+          "target_claim_id": "LR2",
+          "violation_code": "SMUGGLED_NUMBER",
+          "offending_fragment": "1.04x",
+          "deterministic_hint": null,
+          "candidate_refs": [],
+          "repair_triggered": false,
+          "post_repair_outcome": "WITHHELD"
+        }
+      ]
+    },
+    {
+      "claim_id": "LR3",
+      "module": "LIQUIDITY_RUNWAY",
+      "prose_template": "Current assets of [@cell:c:10-K_0000315852_000119312526067292:IX_BS:0012] exceed current liabilities of [@cell:c:10-K_0000315852_000119312526067292:IX_BS:0044], yielding a current ratio of [@metric:m:10-K_0000315852_000119312526067292:m5], reflecting working capital pressure from [@cell:c:10-K_0000315852_000119312526067292:IX_BS:0044] in current liabilities including [@cell:c:10-K_0000315852_000119312526067292:IX_BS:0034] in accrued interest payable due in 2026 [@span:s:10-K_0000315852_000119312526067292:ITEM7_LIQUIDITY:P0017]. Accounts receivable of [@cell:c:10-K_0000315852_000119312526067292:IX_BS:0004] and derivative assets of [@cell:c:10-K_0000315852_000119312526067292:IX_BS:0006] provide near-term liquidity sources, while derivative liabilities of [@cell:c:10-K_0000315852_000119312526067292:IX_BS:0036] represent offsetting obligations [@span:s:10-K_0000315852_000119312526067292:ITEM7_LIQUIDITY:P0021].",
+      "cited_cell_ids": [
+        "c:10-K_0000315852_000119312526067292:IX_BS:0012",
+        "c:10-K_0000315852_000119312526067292:IX_BS:0044",
+        "c:10-K_0000315852_000119312526067292:IX_BS:0034",
+        "c:10-K_0000315852_000119312526067292:IX_BS:0004",
+        "c:10-K_0000315852_000119312526067292:IX_BS:0006",
+        "c:10-K_0000315852_000119312526067292:IX_BS:0036"
+      ],
+      "cited_span_ids": [
+        "s:10-K_0000315852_000119312526067292:ITEM7_LIQUIDITY:P0017",
+        "s:10-K_0000315852_000119312526067292:ITEM7_LIQUIDITY:P0021"
+      ],
+      "cited_metric_ids": [
+        "m:10-K_0000315852_000119312526067292:m5"
+      ],
+      "trust_tier": "DERIVED_AST",
+      "conflicts": [],
+      "repair_traces": []
+    },
+    {
+      "claim_id": "LC1",
+      "module": "LEVERAGE_COVERAGE",
+      "prose_template": "Range Resources' total debt principal of [@metric:m:10-K_0000315852_000119312526067292:m2] comprises bank debt of [@cell:c:10-K_0000315852_000119312526067292:T064:R03:C01] and senior notes of [@cell:c:10-K_0000315852_000119312526067292:T064:R08:C01], net of unamortized debt issuance costs of [@cell:c:10-K_0000315852_000119312526067292:T064:R09:C01], resulting in net debt of [@metric:m:10-K_0000315852_000119312526067292:m1] after deducting cash of [@cell:c:10-K_0000315852_000119312526067292:IX_BS:0002]. Net debt to operating cash flow of [@cell:c:10-K_0000315852_000119312526067292:IX_CF:0051] yields a leverage ratio of [@metric:m:10-K_0000315852_000119312526067292:m3], well below the bank covenant threshold of 3.75x debt-to-EBITDAX [@span:s:10-K_0000315852_000119312526067292:NOTE_DEBT:P0011]. Income before income taxes of [@cell:c:10-K_0000315852_000119312526067292:IX_IS:0048] provides a proxy for EBITDAX, implying a debt-to-EBITDAX ratio of [@metric:m:10-K_0000315852_000119312526067292:m11].",
+      "cited_cell_ids": [
+        "c:10-K_0000315852_000119312526067292:T064:R03:C01",
+        "c:10-K_0000315852_000119312526067292:T064:R08:C01",
+        "c:10-K_0000315852_000119312526067292:T064:R09:C01",
+        "c:10-K_0000315852_000119312526067292:IX_BS:0002",
+        "c:10-K_0000315852_000119312526067292:IX_CF:0051",
+        "c:10-K_0000315852_000119312526067292:IX_IS:0048"
+      ],
+      "cited_span_ids": [
+        "s:10-K_0000315852_000119312526067292:NOTE_DEBT:P0011"
+      ],
+      "cited_metric_ids": [
+        "m:10-K_0000315852_000119312526067292:m2",
+        "m:10-K_0000315852_000119312526067292:m1",
+        "m:10-K_0000315852_000119312526067292:m3",
+        "m:10-K_0000315852_000119312526067292:m11"
+      ],
+      "trust_tier": "DERIVED_AST",
+      "conflicts": [],
+      "repair_traces": []
+    },
+    {
+      "claim_id": "LC2",
+      "module": "LEVERAGE_COVERAGE",
+      "prose_template": "Interest expense for 2025 totaled [@cell:c:10-K_0000315852_000119312526067292:IX_IS:0036], compared to [@cell:c:10-K_0000315852_000119312526067292:IX_IS:0035] in 2024, while senior notes bear fixed interest rates averaging 6.7% with expected annual interest of $73.2 million [@span:s:10-K_0000315852_000119312526067292:ITEM7_LIQUIDITY:P0013]. Bank debt of [@cell:c:10-K_0000315852_000119312526067292:T064:R03:C01] bears floating interest at 5.6% as of December 31, 2025, with expected annual interest of $9.3 million [@span:s:10-K_0000315852_000119312526067292:ITEM7_LIQUIDITY:P0013]. Interest coverage (operating cash flow to interest expense) is [@metric:m:10-K_0000315852_000119312526067292:m4], indicating strong debt service capacity. Post-filing redemption of the 8.25% senior notes due 2029 will increase floating-rate exposure to approximately 50% of total debt as of January 31, 2026 [@span:s:10-K_0000315852_000119312526067292:ITEM7_LIQUIDITY:P0059].",
+      "cited_cell_ids": [
+        "c:10-K_0000315852_000119312526067292:IX_IS:0036",
+        "c:10-K_0000315852_000119312526067292:IX_IS:0035",
+        "c:10-K_0000315852_000119312526067292:T064:R03:C01"
+      ],
+      "cited_span_ids": [
+        "s:10-K_0000315852_000119312526067292:ITEM7_LIQUIDITY:P0013",
+        "s:10-K_0000315852_000119312526067292:ITEM7_LIQUIDITY:P0059"
+      ],
+      "cited_metric_ids": [
+        "m:10-K_0000315852_000119312526067292:m4"
+      ],
+      "trust_tier": "DERIVED_AST",
+      "conflicts": [],
+      "repair_traces": []
+    },
+    {
+      "claim_id": "LC3",
+      "module": "LEVERAGE_COVERAGE",
+      "prose_template": "Depletion, depreciation and amortization expense for 2025 was [@cell:c:10-K_0000315852_000119312526067292:IX_IS:0042], compared to [@cell:c:10-K_0000315852_000119312526067292:IX_IS:0041] in 2024, based on proved reserves of [@cell:c:10-K_0000315852_000119312526067292:T044:R10:C02] at year-end 2025 [@span:s:10-K_0000315852_000119312526067292:ITEM7_LIQUIDITY:P0040]. The company uses the successful efforts method of accounting and estimates that a 1% change in proved reserves would increase or decrease 2026 depletion expense by approximately $3.5 million [@span:s:10-K_0000315852_000119312526067292:ITEM7_LIQUIDITY:P0042]. Proved developed reserves increased to [@cell:c:10-K_0000315852_000119312526067292:T044:R13:C02] from [@cell:c:10-K_0000315852_000119312526067292:T044:R12:C02] at the prior year-end, supporting reserve replacement and production sustainability [@span:s:10-K_0000315852_000119312526067292:ITEM7_LIQUIDITY:P0044].",
+      "cited_cell_ids": [
+        "c:10-K_0000315852_000119312526067292:IX_IS:0042",
+        "c:10-K_0000315852_000119312526067292:IX_IS:0041",
+        "c:10-K_0000315852_000119312526067292:T044:R10:C02",
+        "c:10-K_0000315852_000119312526067292:T044:R13:C02",
+        "c:10-K_0000315852_000119312526067292:T044:R12:C02"
+      ],
+      "cited_span_ids": [
+        "s:10-K_0000315852_000119312526067292:ITEM7_LIQUIDITY:P0040",
+        "s:10-K_0000315852_000119312526067292:ITEM7_LIQUIDITY:P0042",
+        "s:10-K_0000315852_000119312526067292:ITEM7_LIQUIDITY:P0044"
+      ],
+      "cited_metric_ids": [],
+      "trust_tier": "DETERMINISTIC_EXACT",
+      "conflicts": [],
+      "repair_traces": []
+    },
+    {
+      "claim_id": "CT1",
+      "module": "COVENANT_TRAPS",
+      "prose_template": "Range Resources' bank credit facility contains negative covenants limiting dividend payments, debt incurrence, asset sales, hedging contracts, and business changes [@span:s:10-K_0000315852_000119312526067292:NOTE_DEBT:P0011]. The company must maintain a debt-to-EBITDAX ratio of \u22643.75x and a minimum current ratio of 1.0x [@span:s:10-K_0000315852_000119312526067292:NOTE_DEBT:P0011]. As of December 31, 2025, Range was in compliance with all covenants [@span:s:10-K_0000315852_000119312526067292:ITEM7_LIQUIDITY:P0005]. The bank facility provides for annual borrowing base re-determinations, with the next scheduled re-determination in spring 2026 [@span:s:10-K_0000315852_000119312526067292:ITEM7_LIQUIDITY:P0005]. The borrowing base of [@cell:c:10-K_0000315852_000119312526067292:IX_BS:0062] is subject to lender assessment of future cash flows and proved reserves [@span:s:10-K_0000315852_000119312526067292:ITEM7_LIQUIDITY:P0005].",
+      "cited_cell_ids": [
+        "c:10-K_0000315852_000119312526067292:IX_BS:0062"
+      ],
+      "cited_span_ids": [
+        "s:10-K_0000315852_000119312526067292:NOTE_DEBT:P0011",
+        "s:10-K_0000315852_000119312526067292:ITEM7_LIQUIDITY:P0005"
+      ],
+      "cited_metric_ids": [],
+      "trust_tier": "DETERMINISTIC_EXACT",
+      "conflicts": [],
+      "repair_traces": []
+    },
+    {
+      "claim_id": "CT2",
+      "module": "COVENANT_TRAPS",
+      "prose_template": "Senior notes contain a change-of-control provision allowing noteholders to require repurchase at 101% of principal plus accrued interest [@span:s:10-K_0000315852_000119312526067292:NOTE_DEBT:P0004]. Range intends to retire outstanding long-term debt as it matures or when market conditions are favorable [@span:s:10-K_0000315852_000119312526067292:NOTE_DEBT:P0004]. Wholly-owned subsidiaries provide full and unconditional joint and several guarantees of senior notes and bank credit facility, subject to customary release provisions upon asset or equity sales [@span:s:10-K_0000315852_000119312526067292:NOTE_DEBT:P0007]. Subsidiary guarantors may be released if Range designates them as unrestricted subsidiaries per indenture terms [@span:s:10-K_0000315852_000119312526067292:NOTE_DEBT:P0009].",
+      "cited_cell_ids": [],
+      "cited_span_ids": [
+        "s:10-K_0000315852_000119312526067292:NOTE_DEBT:P0004",
+        "s:10-K_0000315852_000119312526067292:NOTE_DEBT:P0007",
+        "s:10-K_0000315852_000119312526067292:NOTE_DEBT:P0009"
+      ],
+      "cited_metric_ids": [],
+      "trust_tier": "DETERMINISTIC_EXACT",
+      "conflicts": [],
+      "repair_traces": []
+    },
+    {
+      "claim_id": "CT3",
+      "module": "COVENANT_TRAPS",
+      "prose_template": "Range Resources has entered into commodity derivative contracts expiring monthly through December 2028, with a net derivative asset position of [@metric:m:10-K_0000315852_000119312526067292:m14] as of December 31, 2025 [@span:s:10-K_0000315852_000119312526067292:ITEM7_LIQUIDITY:P0053]. The company has hedged approximately 20% of projected 2026 total production and 27% of projected natural gas production [@span:s:10-K_0000315852_000119312526067292:ITEM7_LIQUIDITY:P0053]. Derivative counterparties include fourteen financial institutions, of which all but four are secured lenders in the bank credit facility [@span:s:10-K_0000315852_000119312526067292:ITEM7_LIQUIDITY:P0058]. Master netting agreements provide for offsetting payables against receivables, and counterparty credit risk adjustments were immaterial [@span:s:10-K_0000315852_000119312526067292:ITEM7_LIQUIDITY:P0058]. Commodity sensitivity analysis shows that a 10% increase in commodity prices would decrease derivative fair value by approximately [@cell:c:10-K_0000315852_000119312526067292:T045:R04:C02] on swaps [@span:s:10-K_0000315852_000119312526067292:ITEM7_LIQUIDITY:P0057].",
+      "cited_cell_ids": [
+        "c:10-K_0000315852_000119312526067292:T045:R04:C02"
+      ],
+      "cited_span_ids": [
+        "s:10-K_0000315852_000119312526067292:ITEM7_LIQUIDITY:P0053",
+        "s:10-K_0000315852_000119312526067292:ITEM7_LIQUIDITY:P0058",
+        "s:10-K_0000315852_000119312526067292:ITEM7_LIQUIDITY:P0057"
+      ],
+      "cited_metric_ids": [
+        "m:10-K_0000315852_000119312526067292:m14"
+      ],
+      "trust_tier": "UNVERIFIED_WITHHELD",
+      "conflicts": [],
+      "repair_traces": [
+        {
+          "trace_id": "rt:CT3:t0:01",
+          "turn_index": 0,
+          "target_claim_id": "CT3",
+          "violation_code": "MATH_MISMATCH",
+          "offending_fragment": "$105.1M",
+          "deterministic_hint": "Metric [m14] sharp math divergence (>25%): exact computed Decimal value is 65838000 (USD) vs. claimed_display '$105.1M'. FIRST verify that every operand cell handle in operands[] points to the exact intended line item and period in the FilingLedger\u2014do NOT blindly overwrite claimed_display if an operand handle is misbound; fix the operand handle or formula instead.",
+          "candidate_refs": [
+            "m14"
+          ],
+          "repair_triggered": true,
+          "post_repair_outcome": "STILL_FAILED"
+        },
+        {
+          "trace_id": "rt:CT3:t0:02",
+          "turn_index": 0,
+          "target_claim_id": "CT3",
+          "violation_code": "UNGROUNDED_ENTITY",
+          "offending_fragment": "deriv_noncurrent_asset -> c:10-K_0000315852_000119312526067292:IX_BS:0014",
+          "deterministic_hint": "Ungrounded entity or alias 'deriv_noncurrent_asset -> c:10-K_0000315852_000119312526067292:IX_BS:0014': not found in cited CanonicalSpan text, cited TypedCell headers, or issuer aliases. Substitute the exact canonical term from the cited span_id or cite the span_id where the filing defines this alias. Canonical issuer terms: 'Range Resources Corp', 'RANGE RESOURCES CORPORATION', 'RRC'.",
+          "candidate_refs": [],
+          "repair_triggered": true,
+          "post_repair_outcome": "STILL_FAILED"
+        },
+        {
+          "trace_id": "rt:CT3:t0:03",
+          "turn_index": 0,
+          "target_claim_id": "CT3",
+          "violation_code": "UNGROUNDED_ENTITY",
+          "offending_fragment": "deriv_noncurrent_liability -> c:10-K_0000315852_000119312526067292:IX_BS:0052",
+          "deterministic_hint": "Ungrounded entity or alias 'deriv_noncurrent_liability -> c:10-K_0000315852_000119312526067292:IX_BS:0052': not found in cited CanonicalSpan text, cited TypedCell headers, or issuer aliases. Substitute the exact canonical term from the cited span_id or cite the span_id where the filing defines this alias. Canonical issuer terms: 'Range Resources Corp', 'RANGE RESOURCES CORPORATION', 'RRC'.",
+          "candidate_refs": [],
+          "repair_triggered": true,
+          "post_repair_outcome": "STILL_FAILED"
+        },
+        {
+          "trace_id": "rt:CT3:t0:04",
+          "turn_index": 0,
+          "target_claim_id": "CT3",
+          "violation_code": "SMUGGLED_NUMBER",
+          "offending_fragment": "$72.1 million",
+          "deterministic_hint": "Unbound numeric literal '$72.1 million' detected in prose. Replace it with a bound ledger handle from candidate_refs: [@c309], [@c311].",
+          "candidate_refs": [
+            "c309",
+            "c311"
+          ],
+          "repair_triggered": true,
+          "post_repair_outcome": "STILL_FAILED"
+        },
+        {
+          "trace_id": "rt:CT3:t1:01",
+          "turn_index": 1,
+          "target_claim_id": "CT3",
+          "violation_code": "UNGROUNDED_ENTITY",
+          "offending_fragment": "deriv_noncurrent_asset -> c:10-K_0000315852_000119312526067292:IX_BS:0014",
+          "deterministic_hint": "Ungrounded entity or alias 'deriv_noncurrent_asset -> c:10-K_0000315852_000119312526067292:IX_BS:0014': not found in cited CanonicalSpan text, cited TypedCell headers, or issuer aliases. Substitute the exact canonical term from the cited span_id or cite the span_id where the filing defines this alias. Canonical issuer terms: 'Range Resources Corp', 'RANGE RESOURCES CORPORATION', 'RRC'.",
+          "candidate_refs": [],
+          "repair_triggered": false,
+          "post_repair_outcome": "STILL_FAILED"
+        },
+        {
+          "trace_id": "rt:CT3:t1:02",
+          "turn_index": 1,
+          "target_claim_id": "CT3",
+          "violation_code": "UNGROUNDED_ENTITY",
+          "offending_fragment": "deriv_noncurrent_liability -> c:10-K_0000315852_000119312526067292:IX_BS:0052",
+          "deterministic_hint": "Ungrounded entity or alias 'deriv_noncurrent_liability -> c:10-K_0000315852_000119312526067292:IX_BS:0052': not found in cited CanonicalSpan text, cited TypedCell headers, or issuer aliases. Substitute the exact canonical term from the cited span_id or cite the span_id where the filing defines this alias. Canonical issuer terms: 'Range Resources Corp', 'RANGE RESOURCES CORPORATION', 'RRC'.",
+          "candidate_refs": [],
+          "repair_triggered": false,
+          "post_repair_outcome": "STILL_FAILED"
+        }
+      ]
+    },
+    {
+      "claim_id": "CT4",
+      "module": "COVENANT_TRAPS",
+      "prose_template": "Transportation and gathering commitments total [@cell:c:10-K_0000315852_000119312526067292:T043:R11:C15] through 2037, with annual obligations of [@cell:c:10-K_0000315852_000119312526067292:T043:R11:C01] in 2026, [@cell:c:10-K_0000315852_000119312526067292:T043:R11:C04] in 2027, [@cell:c:10-K_0000315852_000119312526067292:T043:R11:C06] in 2028, and [@cell:c:10-K_0000315852_000119312526067292:T043:R11:C12] thereafter [@span:s:10-K_0000315852_000119312526067292:ITEM7_LIQUIDITY:P0022]. Asset retirement obligations (discounted) total [@cell:c:10-K_0000315852_000119312526067292:T043:R12:C15], with [@cell:c:10-K_0000315852_000119312526067292:T043:R12:C01] due in 2026 and [@cell:c:10-K_0000315852_000119312526067292:T043:R12:C12] due thereafter [@span:s:10-K_0000315852_000119312526067292:ITEM7_LIQUIDITY:P0023]. The company does not have off-balance sheet arrangements with unconsolidated entities [@span:s:10-K_0000315852_000119312526067292:ITEM7_LIQUIDITY:P0035]. Accrued interest payable of [@cell:c:10-K_0000315852_000119312526067292:IX_BS:0034] is due in 2026 [@span:s:10-K_0000315852_000119312526067292:ITEM7_LIQUIDITY:P0017]. Excluded from this analysis are Exhibit 4.1 (debt indenture) and certain contingent construction agreements detailed in Note 13 [@span:s:10-K_0000315852_000119312526067292:ITEM7_LIQUIDITY:P0025].",
+      "cited_cell_ids": [
+        "c:10-K_0000315852_000119312526067292:T043:R11:C15",
+        "c:10-K_0000315852_000119312526067292:T043:R11:C01",
+        "c:10-K_0000315852_000119312526067292:T043:R11:C04",
+        "c:10-K_0000315852_000119312526067292:T043:R11:C06",
+        "c:10-K_0000315852_000119312526067292:T043:R11:C12",
+        "c:10-K_0000315852_000119312526067292:T043:R12:C15",
+        "c:10-K_0000315852_000119312526067292:T043:R12:C01",
+        "c:10-K_0000315852_000119312526067292:T043:R12:C12",
+        "c:10-K_0000315852_000119312526067292:IX_BS:0034"
+      ],
+      "cited_span_ids": [
+        "s:10-K_0000315852_000119312526067292:ITEM7_LIQUIDITY:P0022",
+        "s:10-K_0000315852_000119312526067292:ITEM7_LIQUIDITY:P0023",
+        "s:10-K_0000315852_000119312526067292:ITEM7_LIQUIDITY:P0035",
+        "s:10-K_0000315852_000119312526067292:ITEM7_LIQUIDITY:P0017",
+        "s:10-K_0000315852_000119312526067292:ITEM7_LIQUIDITY:P0025"
+      ],
+      "cited_metric_ids": [],
+      "trust_tier": "DETERMINISTIC_EXACT",
+      "conflicts": [],
+      "repair_traces": []
+    }
+  ],
+  "final_metrics": {
+    "m:10-K_0000315852_000119312526067292:m1": {
+      "metric_id": "m:10-K_0000315852_000119312526067292:m1",
+      "label": "Net Debt",
+      "basis": "GAAP",
+      "formula_expr": "total_debt - cash",
+      "operands": {
+        "total_debt": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0000315852_000119312526067292:T064:R10:C01"
+        },
+        "cash": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0000315852_000119312526067292:IX_BS:0002"
+        }
+      },
+      "result_unit": "USD",
+      "computed_decimal": "1198130000",
+      "claimed_display": "$1,198.1M",
+      "verification_status": "VERIFIED"
+    },
+    "m:10-K_0000315852_000119312526067292:m10": {
+      "metric_id": "m:10-K_0000315852_000119312526067292:m10",
+      "label": "2029-2030 Debt Maturity (Senior Notes)",
+      "basis": "GAAP",
+      "formula_expr": "notes_2029 + notes_2030",
+      "operands": {
+        "notes_2029": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0000315852_000119312526067292:T065:R05:C01"
+        },
+        "notes_2030": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0000315852_000119312526067292:T065:R06:C01"
+        }
+      },
+      "result_unit": "USD",
+      "computed_decimal": "1218000000",
+      "claimed_display": "$1,218.0M",
+      "verification_status": "VERIFIED"
+    },
+    "m:10-K_0000315852_000119312526067292:m12": {
+      "metric_id": "m:10-K_0000315852_000119312526067292:m12",
+      "label": "Operating Lease Liability (Current + Non-Current)",
+      "basis": "GAAP",
+      "formula_expr": "lease_current + lease_noncurrent",
+      "operands": {
+        "lease_current": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0000315852_000119312526067292:IX_BS:0038"
+        },
+        "lease_noncurrent": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0000315852_000119312526067292:IX_BS:0056"
+        }
+      },
+      "result_unit": "USD",
+      "computed_decimal": "174293000",
+      "claimed_display": "$174.3M",
+      "verification_status": "VERIFIED"
+    },
+    "m:10-K_0000315852_000119312526067292:m13": {
+      "metric_id": "m:10-K_0000315852_000119312526067292:m13",
+      "label": "Total Contractual Obligations (2026-2030+)",
+      "basis": "GAAP",
+      "formula_expr": "total_obligations",
+      "operands": {
+        "total_obligations": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0000315852_000119312526067292:T043:R13:C15"
+        }
+      },
+      "result_unit": "USD",
+      "computed_decimal": "7442937000",
+      "claimed_display": "$7,442.9M",
+      "verification_status": "VERIFIED"
+    },
+    "m:10-K_0000315852_000119312526067292:m14": {
+      "metric_id": "m:10-K_0000315852_000119312526067292:m14",
+      "label": "Derivative Asset Position (Net)",
+      "basis": "GAAP",
+      "formula_expr": "deriv_current_asset + deriv_noncurrent_asset - deriv_current_liability - deriv_noncurrent_liability",
+      "operands": {
+        "deriv_current_asset": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0000315852_000119312526067292:IX_BS:0006"
+        },
+        "deriv_noncurrent_asset": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0000315852_000119312526067292:IX_BS:0014"
+        },
+        "deriv_current_liability": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0000315852_000119312526067292:IX_BS:0036"
+        },
+        "deriv_noncurrent_liability": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0000315852_000119312526067292:IX_BS:0052"
+        }
+      },
+      "result_unit": "USD",
+      "computed_decimal": "65838000",
+      "claimed_display": "$65.8M",
+      "verification_status": "VERIFIED"
+    },
+    "m:10-K_0000315852_000119312526067292:m2": {
+      "metric_id": "m:10-K_0000315852_000119312526067292:m2",
+      "label": "Total Debt (Principal)",
+      "basis": "GAAP",
+      "formula_expr": "bank_debt + senior_notes",
+      "operands": {
+        "bank_debt": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0000315852_000119312526067292:T064:R03:C01"
+        },
+        "senior_notes": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0000315852_000119312526067292:T064:R08:C01"
+        }
+      },
+      "result_unit": "USD",
+      "computed_decimal": "1218000000",
+      "claimed_display": "$1,218.0M",
+      "verification_status": "VERIFIED"
+    },
+    "m:10-K_0000315852_000119312526067292:m11": {
+      "metric_id": "m:10-K_0000315852_000119312526067292:m11",
+      "label": "Debt-to-EBITDAX Covenant Ratio",
+      "basis": "NON_GAAP_MANAGEMENT",
+      "formula_expr": "total_debt_principal / ebitdax_proxy",
+      "operands": {
+        "total_debt_principal": {
+          "ref_type": "METRIC",
+          "ref_id": "m:10-K_0000315852_000119312526067292:m2"
+        },
+        "ebitdax_proxy": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0000315852_000119312526067292:IX_IS:0048"
+        }
+      },
+      "result_unit": "RATIO",
+      "computed_decimal": "1.464487970277387007178155322",
+      "claimed_display": "1.46x",
+      "verification_status": "VERIFIED"
+    },
+    "m:10-K_0000315852_000119312526067292:m3": {
+      "metric_id": "m:10-K_0000315852_000119312526067292:m3",
+      "label": "Leverage Ratio (Total Debt / Operating Cash Flow)",
+      "basis": "ANALYST_BRIDGE",
+      "formula_expr": "total_debt_principal / ocf",
+      "operands": {
+        "total_debt_principal": {
+          "ref_type": "METRIC",
+          "ref_id": "m:10-K_0000315852_000119312526067292:m2"
+        },
+        "ocf": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0000315852_000119312526067292:IX_CF:0051"
+        }
+      },
+      "result_unit": "RATIO",
+      "computed_decimal": "1.039848923098988836564434776",
+      "claimed_display": "1.04x",
+      "verification_status": "VERIFIED"
+    },
+    "m:10-K_0000315852_000119312526067292:m4": {
+      "metric_id": "m:10-K_0000315852_000119312526067292:m4",
+      "label": "Interest Coverage (Operating Cash Flow / Interest Expense)",
+      "basis": "ANALYST_BRIDGE",
+      "formula_expr": "ocf / interest_exp",
+      "operands": {
+        "ocf": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0000315852_000119312526067292:IX_CF:0051"
+        },
+        "interest_exp": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0000315852_000119312526067292:IX_IS:0036"
+        }
+      },
+      "result_unit": "RATIO",
+      "computed_decimal": "11.16642039333822702269845658",
+      "claimed_display": "11.2x",
+      "verification_status": "VERIFIED"
+    },
+    "m:10-K_0000315852_000119312526067292:m5": {
+      "metric_id": "m:10-K_0000315852_000119312526067292:m5",
+      "label": "Current Ratio",
+      "basis": "GAAP",
+      "formula_expr": "current_assets / current_liabilities",
+      "operands": {
+        "current_assets": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0000315852_000119312526067292:IX_BS:0012"
+        },
+        "current_liabilities": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0000315852_000119312526067292:IX_BS:0044"
+        }
+      },
+      "result_unit": "RATIO",
+      "computed_decimal": "0.6722811093364309568752722521",
+      "claimed_display": "0.67x",
+      "verification_status": "VERIFIED"
+    },
+    "m:10-K_0000315852_000119312526067292:m6": {
+      "metric_id": "m:10-K_0000315852_000119312526067292:m6",
+      "label": "Available Liquidity (Cash + Revolver Capacity)",
+      "basis": "NON_GAAP_MANAGEMENT",
+      "formula_expr": "cash + revolver_capacity",
+      "operands": {
+        "cash": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0000315852_000119312526067292:IX_BS:0002"
+        },
+        "revolver_capacity": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0000315852_000119312526067292:IX_BS:0062"
+        }
+      },
+      "result_unit": "USD",
+      "computed_decimal": "3103471000",
+      "claimed_display": "$3,103.5M",
+      "verification_status": "VERIFIED"
+    },
+    "m:10-K_0000315852_000119312526067292:m7": {
+      "metric_id": "m:10-K_0000315852_000119312526067292:m7",
+      "label": "Capex + Dividends (Annual Burn)",
+      "basis": "ANALYST_BRIDGE",
+      "formula_expr": "capex + dividends",
+      "operands": {
+        "capex": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0000315852_000119312526067292:IX_CF:0054"
+        },
+        "dividends": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0000315852_000119312526067292:IX_CF:0084"
+        }
+      },
+      "result_unit": "USD",
+      "computed_decimal": "667169000",
+      "claimed_display": "$667.2M",
+      "verification_status": "VERIFIED"
+    },
+    "m:10-K_0000315852_000119312526067292:m8": {
+      "metric_id": "m:10-K_0000315852_000119312526067292:m8",
+      "label": "Operating Cash Flow Less Capex (Free Cash Flow)",
+      "basis": "ANALYST_BRIDGE",
+      "formula_expr": "ocf - capex",
+      "operands": {
+        "ocf": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0000315852_000119312526067292:IX_CF:0051"
+        },
+        "capex": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0000315852_000119312526067292:IX_CF:0054"
+        }
+      },
+      "result_unit": "USD",
+      "computed_decimal": "589835000",
+      "claimed_display": "$589.8M",
+      "verification_status": "VERIFIED"
+    },
+    "m:10-K_0000315852_000119312526067292:m9": {
+      "metric_id": "m:10-K_0000315852_000119312526067292:m9",
+      "label": "2026 Debt Maturity",
+      "basis": "GAAP",
+      "formula_expr": "debt_2026",
+      "operands": {
+        "debt_2026": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0000315852_000119312526067292:T043:R13:C01"
+        }
+      },
+      "result_unit": "USD",
+      "computed_decimal": "908349000",
+      "claimed_display": "$908.3M",
+      "verification_status": "VERIFIED"
+    }
+  },
+  "redaction_records": [
+    {
+      "claim_id": "MW1",
+      "retained_sentences": 4,
+      "redacted_sentences": 0,
+      "redacted_prose": "Range Resources faces a significant near-term maturity cliff in 2026, with contractual obligations of [@m9] due within twelve months, primarily consisting of transportation and gathering commitments of [@c277] and operating lease payments of [@c262]. The company's bank credit facility matures on October 2, 2030 [@s61], with a current balance of [@c333] and committed lender capacity of [@c62]. Senior notes outstanding total [@m2], consisting of [@c335] in 8.25% notes due 2029 and [@c337] in 4.75% notes due 2030 [@s60]. Post-filing, on January 15, 2026, Range fully redeemed the [@c348] principal of 8.25% senior notes due 2029 using bank facility borrowings [@s65], materially reshaping the 2029 maturity profile and increasing floating-rate exposure."
+    },
+    {
+      "claim_id": "MW2",
+      "retained_sentences": 2,
+      "redacted_sentences": 1,
+      "redacted_prose": "[REDACTED] These lease commitments are secured by right-of-use assets of [@c20] on the consolidated balance sheet [@s72] The company does not have capital leases or significant off-balance sheet debt [@s17]"
+    },
+    {
+      "claim_id": "LR1",
+      "retained_sentences": 2,
+      "redacted_sentences": 1,
+      "redacted_prose": "[REDACTED] Post-filing, on January 31, 2026, liquidity declined to approximately $1.1 billion following the redemption of the 8.25% senior notes due 2029 [@s1] The bank credit facility is secured by substantially all assets and has a maturity date of October 2, 2030 [@s61]"
+    },
+    {
+      "claim_id": "LR2",
+      "retained_sentences": 2,
+      "redacted_sentences": 1,
+      "redacted_prose": "Operating cash flow for 2025 totaled [@c129], compared to [@c128] in 2024, providing strong cash generation to fund capital expenditures of [@c132], dividends of [@c162], and debt service [REDACTED] The company's 2026 capital budget is approved at $650 million to $700 million [@s8], and management believes short-term and long-term liquidity is adequate to fund operations, debt maturities, and dividends [@s2]"
+    },
+    {
+      "claim_id": "LR3",
+      "retained_sentences": 2,
+      "redacted_sentences": 0,
+      "redacted_prose": "Current assets of [@c12] exceed current liabilities of [@c44], yielding a current ratio of [@m5], reflecting working capital pressure from [@c44] in current liabilities including [@c34] in accrued interest payable due in 2026 [@s17]. Accounts receivable of [@c4] and derivative assets of [@c6] provide near-term liquidity sources, while derivative liabilities of [@c36] represent offsetting obligations [@s21]."
+    },
+    {
+      "claim_id": "LC1",
+      "retained_sentences": 3,
+      "redacted_sentences": 0,
+      "redacted_prose": "Range Resources' total debt principal of [@m2] comprises bank debt of [@c333] and senior notes of [@c339], net of unamortized debt issuance costs of [@c341], resulting in net debt of [@m1] after deducting cash of [@c2]. Net debt to operating cash flow of [@c129] yields a leverage ratio of [@m3], well below the bank covenant threshold of 3.75x debt-to-EBITDAX [@s70]. Income before income taxes of [@c231] provides a proxy for EBITDAX, implying a debt-to-EBITDAX ratio of [@m11]."
+    },
+    {
+      "claim_id": "LC2",
+      "retained_sentences": 4,
+      "redacted_sentences": 0,
+      "redacted_prose": "Interest expense for 2025 totaled [@c219], compared to [@c218] in 2024, while senior notes bear fixed interest rates averaging 6.7% with expected annual interest of $73.2 million [@s13]. Bank debt of [@c333] bears floating interest at 5.6% as of December 31, 2025, with expected annual interest of $9.3 million [@s13]. Interest coverage (operating cash flow to interest expense) is [@m4], indicating strong debt service capacity. Post-filing redemption of the 8.25% senior notes due 2029 will increase floating-rate exposure to approximately 50% of total debt as of January 31, 2026 [@s59]."
+    },
+    {
+      "claim_id": "LC3",
+      "retained_sentences": 3,
+      "redacted_sentences": 0,
+      "redacted_prose": "Depletion, depreciation and amortization expense for 2025 was [@c225], compared to [@c224] in 2024, based on proved reserves of [@c302] at year-end 2025 [@s40]. The company uses the successful efforts method of accounting and estimates that a 1% change in proved reserves would increase or decrease 2026 depletion expense by approximately $3.5 million [@s42]. Proved developed reserves increased to [@c306] from [@c304] at the prior year-end, supporting reserve replacement and production sustainability [@s44]."
+    },
+    {
+      "claim_id": "CT1",
+      "retained_sentences": 5,
+      "redacted_sentences": 0,
+      "redacted_prose": "Range Resources' bank credit facility contains negative covenants limiting dividend payments, debt incurrence, asset sales, hedging contracts, and business changes [@s70]. The company must maintain a debt-to-EBITDAX ratio of \u22643.75x and a minimum current ratio of 1.0x [@s70]. As of December 31, 2025, Range was in compliance with all covenants [@s5]. The bank facility provides for annual borrowing base re-determinations, with the next scheduled re-determination in spring 2026 [@s5]. The borrowing base of [@c62] is subject to lender assessment of future cash flows and proved reserves [@s5]."
+    },
+    {
+      "claim_id": "CT2",
+      "retained_sentences": 4,
+      "redacted_sentences": 0,
+      "redacted_prose": "Senior notes contain a change-of-control provision allowing noteholders to require repurchase at 101% of principal plus accrued interest [@s63]. Range intends to retire outstanding long-term debt as it matures or when market conditions are favorable [@s63]. Wholly-owned subsidiaries provide full and unconditional joint and several guarantees of senior notes and bank credit facility, subject to customary release provisions upon asset or equity sales [@s66]. Subsidiary guarantors may be released if Range designates them as unrestricted subsidiaries per indenture terms [@s68]."
+    },
+    {
+      "claim_id": "CT3",
+      "retained_sentences": 3,
+      "redacted_sentences": 2,
+      "redacted_prose": "[REDACTED] The company has hedged approximately 20% of projected 2026 total production and 27% of projected natural gas production [@s53] Derivative counterparties include fourteen financial institutions, of which all but four are secured lenders in the bank credit facility [@s58] Master netting agreements provide for offsetting payables against receivables, and counterparty credit risk adjustments were immaterial [@s58] [REDACTED]"
+    },
+    {
+      "claim_id": "CT4",
+      "retained_sentences": 5,
+      "redacted_sentences": 0,
+      "redacted_prose": "Transportation and gathering commitments total [@c282] through 2037, with annual obligations of [@c277] in 2026, [@c278] in 2027, [@c279] in 2028, and [@c281] thereafter [@s22]. Asset retirement obligations (discounted) total [@c286], with [@c283] due in 2026 and [@c285] due thereafter [@s23]. The company does not have off-balance sheet arrangements with unconsolidated entities [@s35]. Accrued interest payable of [@c34] is due in 2026 [@s17]. Excluded from this analysis are Exhibit 4.1 (debt indenture) and certain contingent construction agreements detailed in Note 13 [@s25]."
+    }
+  ]
+}

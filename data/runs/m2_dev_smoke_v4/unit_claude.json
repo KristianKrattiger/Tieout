@@ -1,0 +1,708 @@
+{
+  "ticker": "UNIT",
+  "cik": "0002020795",
+  "issuer_name": "Uniti Group Inc.",
+  "provider": "claude",
+  "model": "claude-haiku-4-5",
+  "rendered": {
+    "char_count": 113752,
+    "approx_tokens": 28438,
+    "track_a_tables": 3,
+    "track_b_tables": 15,
+    "cell_count": 510,
+    "span_count": 132,
+    "not_read_count": 3
+  },
+  "telemetry": {
+    "turn0_in_tokens": 34927,
+    "turn0_out_tokens": 4504,
+    "turn0_latency_ms": 42259,
+    "turn1_in_tokens": 3874,
+    "turn1_out_tokens": 656,
+    "turn1_latency_ms": 8211,
+    "total_in_tokens": 38801,
+    "total_out_tokens": 5160,
+    "total_latency_ms": 50470,
+    "est_cost_usd": 0.05168
+  },
+  "metrics_summary": {
+    "turn0_claims_total": 13,
+    "turn0_passed": 11,
+    "turn0_pass_pct": 84.62,
+    "turn0_violations": {
+      "UNGROUNDED_ENTITY": 1,
+      "SMUGGLED_NUMBER": 2,
+      "MATH_MISMATCH": 2
+    },
+    "d_only_triggered": 2,
+    "repair_called": true,
+    "turn1_rescued": 1,
+    "turn1_rescue_pct": 50.0,
+    "final_admitted": 12,
+    "final_admitted_pct": 92.31,
+    "final_tiers": {
+      "DETERMINISTIC_EXACT": 7,
+      "UNVERIFIED_WITHHELD": 1,
+      "DERIVED_AST": 5
+    },
+    "redaction_claim_retention_pct": 84.62,
+    "redaction_sentence_retention_pct": 91.67,
+    "redaction_partially_redacted": 2,
+    "redaction_fully_redacted": 0,
+    "parse_warnings": []
+  },
+  "final_claims": [
+    {
+      "claim_id": "MATURITY_WALL_1",
+      "module": "MATURITY_WALL",
+      "prose_template": "As of December 31, 2025, the Company faces a near-term maturity wall with [@cell:c:10-K_0002020795_000162828026013196:IX_BS:0030] of current portion of debt due within twelve months. The most significant near-term refinancing obligation is the [@cell:c:10-K_0002020795_000162828026013196:T057:R16:C03] aggregate principal amount of 7.50% convertible senior notes due December 1, 2027 [@span:s:10-K_0002020795_000162828026013196:NOTE_DEBT:P0037], which represents a material refinancing risk in the next two years. Additionally, the Company has [@cell:c:10-K_0002020795_000162828026013196:T057:R10:C03] of 4.75% senior secured notes due April 15, 2028 [@span:s:10-K_0002020795_000162828026013196:NOTE_DEBT:P0024], creating a concentrated refinancing cliff in 2028.",
+      "cited_cell_ids": [
+        "c:10-K_0002020795_000162828026013196:IX_BS:0030",
+        "c:10-K_0002020795_000162828026013196:T057:R16:C03",
+        "c:10-K_0002020795_000162828026013196:T057:R10:C03"
+      ],
+      "cited_span_ids": [
+        "s:10-K_0002020795_000162828026013196:NOTE_DEBT:P0037",
+        "s:10-K_0002020795_000162828026013196:NOTE_DEBT:P0024"
+      ],
+      "cited_metric_ids": [],
+      "trust_tier": "DETERMINISTIC_EXACT",
+      "conflicts": [],
+      "repair_traces": []
+    },
+    {
+      "claim_id": "MATURITY_WALL_2",
+      "module": "MATURITY_WALL",
+      "prose_template": "The Company's debt maturity schedule extends beyond 2028 with [@cell:c:10-K_0002020795_000162828026013196:T057:R11:C03] of 8.25% senior secured notes due October 1, 2031 [@span:s:10-K_0002020795_000162828026013196:NOTE_DEBT:P0026], [@cell:c:10-K_0002020795_000162828026013196:T057:R12:C03] of 7.50% senior secured notes due October 15, 2033 [@span:s:10-K_0002020795_000162828026013196:NOTE_DEBT:P0027], and [@cell:c:10-K_0002020795_000162828026013196:T057:R13:C03] of 6.50% senior unsecured notes due February 15, 2029 [@span:s:10-K_0002020795_000162828026013196:NOTE_DEBT:P0031]. These tranches, combined with the Windstream Term Loan of [@cell:c:10-K_0002020795_000162828026013196:T057:R06:C03] due October 1, 2031 [@span:s:10-K_0002020795_000162828026013196:NOTE_DEBT:P0012], create a ladder of obligations extending through 2033, though the 2028-2029 period represents the most acute refinancing pressure.",
+      "cited_cell_ids": [
+        "c:10-K_0002020795_000162828026013196:T057:R11:C03",
+        "c:10-K_0002020795_000162828026013196:T057:R12:C03",
+        "c:10-K_0002020795_000162828026013196:T057:R13:C03",
+        "c:10-K_0002020795_000162828026013196:T057:R06:C03"
+      ],
+      "cited_span_ids": [
+        "s:10-K_0002020795_000162828026013196:NOTE_DEBT:P0026",
+        "s:10-K_0002020795_000162828026013196:NOTE_DEBT:P0027",
+        "s:10-K_0002020795_000162828026013196:NOTE_DEBT:P0031",
+        "s:10-K_0002020795_000162828026013196:NOTE_DEBT:P0012"
+      ],
+      "cited_metric_ids": [],
+      "trust_tier": "DETERMINISTIC_EXACT",
+      "conflicts": [],
+      "repair_traces": []
+    },
+    {
+      "claim_id": "MATURITY_WALL_3",
+      "module": "MATURITY_WALL",
+      "prose_template": "In Q1 2026, subsequent to December 31, 2025, the Company completed refinancing transactions including issuance of [@span:s:10-K_0002020795_000162828026013196:NOTE_SUBSEQUENT:P0002] $1.0 billion of 2026 Unsecured Notes due 2032 and [@span:s:10-K_0002020795_000162828026013196:NOTE_SUBSEQUENT:P0002] $960.1 million of Kinetic ABS Term Notes due February 2031, with net proceeds used to repay the Windstream Term Loan and for general corporate purposes [@span:s:10-K_0002020795_000162828026013196:ITEM7_LIQUIDITY:P0002]. These transactions materially extend the maturity profile and reduce near-term refinancing pressure, though the Company remains dependent on capital markets access for future debt management [@span:s:10-K_0002020795_000162828026013196:ITEM7_LIQUIDITY:P0003].",
+      "cited_cell_ids": [],
+      "cited_span_ids": [
+        "s:10-K_0002020795_000162828026013196:NOTE_SUBSEQUENT:P0002",
+        "s:10-K_0002020795_000162828026013196:ITEM7_LIQUIDITY:P0002",
+        "s:10-K_0002020795_000162828026013196:ITEM7_LIQUIDITY:P0003"
+      ],
+      "cited_metric_ids": [],
+      "trust_tier": "DETERMINISTIC_EXACT",
+      "conflicts": [],
+      "repair_traces": []
+    },
+    {
+      "claim_id": "LIQUIDITY_RUNWAY_1",
+      "module": "LIQUIDITY_RUNWAY",
+      "prose_template": "As of December 31, 2025, the Company's unrestricted liquidity position consisted of [@cell:c:10-K_0002020795_000162828026013196:IX_BS:0002] in cash and cash equivalents. When combined with available borrowing capacity under senior secured revolving credit facilities of [@span:s:10-K_0002020795_000162828026013196:ITEM7_LIQUIDITY:P0001] [@cell:c:10-K_0002020795_000162828026013196:T034:R05:C03] (after accounting for letters of credit of [@cell:c:10-K_0002020795_000162828026013196:T034:R05:C08]), total available liquidity stood at approximately [@cell:c:10-K_0002020795_000162828026013196:T034:R06:C03] [@span:s:10-K_0002020795_000162828026013196:ITEM7_LIQUIDITY:P0001]. This liquidity position is constrained relative to the Company's capital intensity, with [@metric:m:10-K_0002020795_000162828026013196:m9] of capital expenditures incurred during 2025 [@span:s:10-K_0002020795_000162828026013196:ITEM7_LIQUIDITY:P0011].",
+      "cited_cell_ids": [
+        "c:10-K_0002020795_000162828026013196:IX_BS:0002",
+        "c:10-K_0002020795_000162828026013196:T034:R05:C03",
+        "c:10-K_0002020795_000162828026013196:T034:R05:C08",
+        "c:10-K_0002020795_000162828026013196:T034:R06:C03",
+        "c:10-K_0002020795_000162828026013196:IX_CF:0084"
+      ],
+      "cited_span_ids": [
+        "s:10-K_0002020795_000162828026013196:ITEM7_LIQUIDITY:P0001",
+        "s:10-K_0002020795_000162828026013196:ITEM7_LIQUIDITY:P0011"
+      ],
+      "cited_metric_ids": [
+        "m:10-K_0002020795_000162828026013196:m9"
+      ],
+      "trust_tier": "UNVERIFIED_WITHHELD",
+      "conflicts": [],
+      "repair_traces": [
+        {
+          "trace_id": "rt:LIQUIDITY_RUNWAY_1:t0:01",
+          "turn_index": 0,
+          "target_claim_id": "LIQUIDITY_RUNWAY_1",
+          "violation_code": "UNGROUNDED_ENTITY",
+          "offending_fragment": "m:10-K_0002020795_000162828026013196:m9 (Capital Expenditures)",
+          "deterministic_hint": "Ungrounded entity or alias 'm:10-K_0002020795_000162828026013196:m9 (Capital Expenditures)': not found in cited CanonicalSpan text, cited TypedCell headers, or issuer aliases. Substitute the exact canonical term from the cited span_id or cite the span_id where the filing defines this alias. Canonical issuer terms: 'Uniti Group Inc.', 'UNIT'.",
+          "candidate_refs": [],
+          "repair_triggered": true,
+          "post_repair_outcome": "STILL_FAILED"
+        },
+        {
+          "trace_id": "rt:LIQUIDITY_RUNWAY_1:t0:02",
+          "turn_index": 0,
+          "target_claim_id": "LIQUIDITY_RUNWAY_1",
+          "violation_code": "SMUGGLED_NUMBER",
+          "offending_fragment": "$117.9 million)",
+          "deterministic_hint": null,
+          "candidate_refs": [],
+          "repair_triggered": false,
+          "post_repair_outcome": "STILL_FAILED"
+        },
+        {
+          "trace_id": "rt:LIQUIDITY_RUNWAY_1:t0:03",
+          "turn_index": 0,
+          "target_claim_id": "LIQUIDITY_RUNWAY_1",
+          "violation_code": "SMUGGLED_NUMBER",
+          "offending_fragment": "$595.6 million",
+          "deterministic_hint": null,
+          "candidate_refs": [],
+          "repair_triggered": false,
+          "post_repair_outcome": "STILL_FAILED"
+        },
+        {
+          "trace_id": "rt:LIQUIDITY_RUNWAY_1:t1:01",
+          "turn_index": 1,
+          "target_claim_id": "LIQUIDITY_RUNWAY_1",
+          "violation_code": "UNGROUNDED_ENTITY",
+          "offending_fragment": "m:10-K_0002020795_000162828026013196:m9 (Capital Expenditures)",
+          "deterministic_hint": "Ungrounded entity or alias 'm:10-K_0002020795_000162828026013196:m9 (Capital Expenditures)': not found in cited CanonicalSpan text, cited TypedCell headers, or issuer aliases. Substitute the exact canonical term from the cited span_id or cite the span_id where the filing defines this alias. Canonical issuer terms: 'Uniti Group Inc.', 'UNIT'.",
+          "candidate_refs": [],
+          "repair_triggered": false,
+          "post_repair_outcome": "STILL_FAILED"
+        }
+      ]
+    },
+    {
+      "claim_id": "LIQUIDITY_RUNWAY_2",
+      "module": "LIQUIDITY_RUNWAY",
+      "prose_template": "Operating cash flow generation of [@metric:m:10-K_0002020795_000162828026013196:m8] during 2025 was insufficient to cover capital expenditures of [@metric:m:10-K_0002020795_000162828026013196:m9], resulting in negative free cash flow of [@metric:m:10-K_0002020795_000162828026013196:m10] [@span:s:10-K_0002020795_000162828026013196:ITEM7_LIQUIDITY:P0008]. The Company's cash position decreased by [@cell:c:10-K_0002020795_000162828026013196:IX_CF:0129] during 2025, reflecting the capital-intensive nature of the fiber broadband expansion strategy and the incremental cash interest burden of [@cell:c:10-K_0002020795_000162828026013196:T034:R05:C03] following the Windstream Merger [@span:s:10-K_0002020795_000162828026013196:ITEM7_LIQUIDITY:P0008]. Management has determined that available cash combined with cash expected from operating activities will be sufficient to fund working capital, planned capital expenditures and scheduled debt service in both the short-term and long-term [@span:s:10-K_0002020795_000162828026013196:ITEM7_LIQUIDITY:P0001].",
+      "cited_cell_ids": [
+        "c:10-K_0002020795_000162828026013196:IX_CF:0129",
+        "c:10-K_0002020795_000162828026013196:T034:R05:C03"
+      ],
+      "cited_span_ids": [
+        "s:10-K_0002020795_000162828026013196:ITEM7_LIQUIDITY:P0008",
+        "s:10-K_0002020795_000162828026013196:ITEM7_LIQUIDITY:P0001"
+      ],
+      "cited_metric_ids": [
+        "m:10-K_0002020795_000162828026013196:m8",
+        "m:10-K_0002020795_000162828026013196:m9",
+        "m:10-K_0002020795_000162828026013196:m10"
+      ],
+      "trust_tier": "DERIVED_AST",
+      "conflicts": [],
+      "repair_traces": []
+    },
+    {
+      "claim_id": "LIQUIDITY_RUNWAY_3",
+      "module": "LIQUIDITY_RUNWAY",
+      "prose_template": "The Company received [@cell:c:10-K_0002020795_000162828026013196:IX_CF:0093] in grant funds for broadband expansion during 2025 and has secured approximately [@span:s:10-K_0002020795_000162828026013196:ITEM7_LIQUIDITY:P0020] $160.6 million in funding commitments from governmental agencies to help deliver fiber to approximately 91,800 locations, with expected incremental capital expenditures of $131.9 million [@span:s:10-K_0002020795_000162828026013196:ITEM7_LIQUIDITY:P0020]. These external funding sources provide partial offset to the Company's capital requirements, though the Company remains dependent on operating cash generation and debt capital markets access to fund its fiber deployment strategy [@span:s:10-K_0002020795_000162828026013196:ITEM7_LIQUIDITY:P0019].",
+      "cited_cell_ids": [
+        "c:10-K_0002020795_000162828026013196:IX_CF:0093"
+      ],
+      "cited_span_ids": [
+        "s:10-K_0002020795_000162828026013196:ITEM7_LIQUIDITY:P0020",
+        "s:10-K_0002020795_000162828026013196:ITEM7_LIQUIDITY:P0019"
+      ],
+      "cited_metric_ids": [],
+      "trust_tier": "DETERMINISTIC_EXACT",
+      "conflicts": [],
+      "repair_traces": []
+    },
+    {
+      "claim_id": "LEVERAGE_COVERAGE_1",
+      "module": "LEVERAGE_COVERAGE",
+      "prose_template": "As of December 31, 2025, total debt principal stood at [@cell:c:10-K_0002020795_000162828026013196:T058:R02:C03], with [@metric:m:10-K_0002020795_000162828026013196:m12] of long-term debt and [@metric:m:10-K_0002020795_000162828026013196:m11] of current portion due within twelve months [@span:s:10-K_0002020795_000162828026013196:NOTE_DEBT:P0002]. Net debt, calculated as total debt principal less unrestricted cash of [@cell:c:10-K_0002020795_000162828026013196:IX_BS:0002], totaled [@metric:m:10-K_0002020795_000162828026013196:m2]. The Company's leverage ratio, measured as net debt to EBITDA of [@cell:c:10-K_0002020795_000162828026013196:T034:R08:C03], was [@metric:m:10-K_0002020795_000162828026013196:m3], reflecting the significant debt burden incurred in connection with the Windstream Merger completed on August 1, 2025 [@span:s:10-K_0002020795_000162828026013196:ITEM7_LIQUIDITY:P0001].",
+      "cited_cell_ids": [
+        "c:10-K_0002020795_000162828026013196:T058:R02:C03",
+        "c:10-K_0002020795_000162828026013196:IX_BS:0002",
+        "c:10-K_0002020795_000162828026013196:T034:R08:C03"
+      ],
+      "cited_span_ids": [
+        "s:10-K_0002020795_000162828026013196:NOTE_DEBT:P0002",
+        "s:10-K_0002020795_000162828026013196:ITEM7_LIQUIDITY:P0001"
+      ],
+      "cited_metric_ids": [
+        "m:10-K_0002020795_000162828026013196:m12",
+        "m:10-K_0002020795_000162828026013196:m11",
+        "m:10-K_0002020795_000162828026013196:m2",
+        "m:10-K_0002020795_000162828026013196:m3"
+      ],
+      "trust_tier": "DERIVED_AST",
+      "conflicts": [],
+      "repair_traces": []
+    },
+    {
+      "claim_id": "LEVERAGE_COVERAGE_2",
+      "module": "LEVERAGE_COVERAGE",
+      "prose_template": "Adjusted EBITDA for 2025 was [@metric:m:10-K_0002020795_000162828026013196:m4], yielding an adjusted leverage ratio of [@metric:m:10-K_0002020795_000162828026013196:m5] on a net debt basis [@span:s:10-K_0002020795_000162828026013196:ITEM7_LIQUIDITY:P0037]. Interest expense, net, totaled [@metric:m:10-K_0002020795_000162828026013196:m6] during 2025, resulting in an EBITDA interest coverage ratio of [@metric:m:10-K_0002020795_000162828026013196:m7] [@span:s:10-K_0002020795_000162828026013196:NOTE_DEBT:P0056]. The elevated leverage and modest interest coverage reflect the post-Merger capital structure and the Company's transition to a combined operating platform, with incremental interest costs of [@cell:c:10-K_0002020795_000162828026013196:T034:R05:C03] attributable to Windstream debt obligations [@span:s:10-K_0002020795_000162828026013196:ITEM7_LIQUIDITY:P0008].",
+      "cited_cell_ids": [
+        "c:10-K_0002020795_000162828026013196:T034:R05:C03"
+      ],
+      "cited_span_ids": [
+        "s:10-K_0002020795_000162828026013196:ITEM7_LIQUIDITY:P0037",
+        "s:10-K_0002020795_000162828026013196:NOTE_DEBT:P0056",
+        "s:10-K_0002020795_000162828026013196:ITEM7_LIQUIDITY:P0008"
+      ],
+      "cited_metric_ids": [
+        "m:10-K_0002020795_000162828026013196:m4",
+        "m:10-K_0002020795_000162828026013196:m5",
+        "m:10-K_0002020795_000162828026013196:m6",
+        "m:10-K_0002020795_000162828026013196:m7"
+      ],
+      "trust_tier": "DERIVED_AST",
+      "conflicts": [],
+      "repair_traces": [
+        {
+          "trace_id": "rt:LEVERAGE_COVERAGE_2:t0:01",
+          "turn_index": 0,
+          "target_claim_id": "LEVERAGE_COVERAGE_2",
+          "violation_code": "MATH_MISMATCH",
+          "offending_fragment": "$602.8M",
+          "deterministic_hint": "Metric [m6] math mismatch: exact computed Decimal value is -602800000.0 (USD), which does not match claimed_display '$602.8M' within half-ULP rounding. Correct claimed_display or fix the formula/operands.",
+          "candidate_refs": [
+            "m6"
+          ],
+          "repair_triggered": true,
+          "post_repair_outcome": "RESOLVED"
+        },
+        {
+          "trace_id": "rt:LEVERAGE_COVERAGE_2:t0:02",
+          "turn_index": 0,
+          "target_claim_id": "LEVERAGE_COVERAGE_2",
+          "violation_code": "MATH_MISMATCH",
+          "offending_fragment": "4.3x",
+          "deterministic_hint": "Metric [m7] math mismatch: exact computed Decimal value is -4.347378898473788984737889847 (RATIO), which does not match claimed_display '4.3x' within half-ULP rounding. Correct claimed_display or fix the formula/operands.",
+          "candidate_refs": [
+            "m7"
+          ],
+          "repair_triggered": true,
+          "post_repair_outcome": "RESOLVED"
+        }
+      ]
+    },
+    {
+      "claim_id": "LEVERAGE_COVERAGE_3",
+      "module": "LEVERAGE_COVERAGE",
+      "prose_template": "The Company's debt composition includes [@cell:c:10-K_0002020795_000162828026013196:T057:R10:C03] of 4.75% senior secured notes due 2028, [@cell:c:10-K_0002020795_000162828026013196:T057:R11:C03] of 8.25% senior secured notes due 2031, [@cell:c:10-K_0002020795_000162828026013196:T057:R12:C03] of 7.50% senior secured notes due 2033, [@cell:c:10-K_0002020795_000162828026013196:T057:R13:C03] of 6.50% senior unsecured notes due 2029, [@cell:c:10-K_0002020795_000162828026013196:T057:R14:C03] of 6.00% senior unsecured notes due 2030, and [@cell:c:10-K_0002020795_000162828026013196:T057:R15:C03] of 8.625% senior unsecured notes due 2032 [@span:s:10-K_0002020795_000162828026013196:ITEM7_LIQUIDITY:P0021]. The weighted average interest rate across the debt portfolio reflects a mix of fixed-rate senior notes and variable-rate term loans, with the 2025 Term Loan bearing a weighted average rate of [@span:s:10-K_0002020795_000162828026013196:NOTE_DEBT:P0017] 7.98% and the Windstream Term Loan bearing [@span:s:10-K_0002020795_000162828026013196:NOTE_DEBT:P0017] 9.10% during the post-Merger period [@span:s:10-K_0002020795_000162828026013196:NOTE_DEBT:P0017].",
+      "cited_cell_ids": [
+        "c:10-K_0002020795_000162828026013196:T057:R10:C03",
+        "c:10-K_0002020795_000162828026013196:T057:R11:C03",
+        "c:10-K_0002020795_000162828026013196:T057:R12:C03",
+        "c:10-K_0002020795_000162828026013196:T057:R13:C03",
+        "c:10-K_0002020795_000162828026013196:T057:R14:C03",
+        "c:10-K_0002020795_000162828026013196:T057:R15:C03"
+      ],
+      "cited_span_ids": [
+        "s:10-K_0002020795_000162828026013196:ITEM7_LIQUIDITY:P0021",
+        "s:10-K_0002020795_000162828026013196:NOTE_DEBT:P0017"
+      ],
+      "cited_metric_ids": [],
+      "trust_tier": "DETERMINISTIC_EXACT",
+      "conflicts": [],
+      "repair_traces": []
+    },
+    {
+      "claim_id": "COVENANT_TRAPS_1",
+      "module": "COVENANT_TRAPS",
+      "prose_template": "The Uniti Credit Agreement requires maintenance of a consolidated secured net leverage ratio not to exceed 5.00 to 1.00 [@span:s:10-K_0002020795_000162828026013196:NOTE_DEBT:P0011]. The Windstream Credit Agreement includes a financial covenant requiring maintenance of a consolidated total senior secured leverage ratio of no less than 5.00 to 1.00 [@span:s:10-K_0002020795_000162828026013196:NOTE_DEBT:P0020]. As of December 31, 2025, the Company was in compliance with all debt covenants [@span:s:10-K_0002020795_000162828026013196:ITEM7_LIQUIDITY:P0023]. However, the leverage-based maintenance covenants create a potential covenant trap if EBITDA declines materially or if additional debt is incurred, particularly given the Company's current adjusted leverage of [@metric:m:10-K_0002020795_000162828026013196:m5] [@span:s:10-K_0002020795_000162828026013196:NOTE_DEBT:P0011].",
+      "cited_cell_ids": [],
+      "cited_span_ids": [
+        "s:10-K_0002020795_000162828026013196:NOTE_DEBT:P0011",
+        "s:10-K_0002020795_000162828026013196:NOTE_DEBT:P0020",
+        "s:10-K_0002020795_000162828026013196:ITEM7_LIQUIDITY:P0023"
+      ],
+      "cited_metric_ids": [
+        "m:10-K_0002020795_000162828026013196:m5"
+      ],
+      "trust_tier": "DERIVED_AST",
+      "conflicts": [],
+      "repair_traces": []
+    },
+    {
+      "claim_id": "COVENANT_TRAPS_2",
+      "module": "COVENANT_TRAPS",
+      "prose_template": "Both the Uniti Credit Agreement and Windstream Credit Agreement contain customary negative covenants restricting the ability to incur additional indebtedness, grant liens, sell assets, make investments, pay dividends and engage in mergers or consolidations, subject to customary exceptions [@span:s:10-K_0002020795_000162828026013196:NOTE_DEBT:P0011] [@span:s:10-K_0002020795_000162828026013196:NOTE_DEBT:P0020]. The credit agreements include cross-default provisions whereby failure to make payments on other indebtedness aggregating $75.0 million or more, or certain events affecting such indebtedness, could trigger an obligation to repay amounts outstanding under the revolving facilities [@span:s:10-K_0002020795_000162828026013196:NOTE_DEBT:P0011]. These cross-default thresholds create interconnected default risk across the Company's debt portfolio.",
+      "cited_cell_ids": [],
+      "cited_span_ids": [
+        "s:10-K_0002020795_000162828026013196:NOTE_DEBT:P0011",
+        "s:10-K_0002020795_000162828026013196:NOTE_DEBT:P0020"
+      ],
+      "cited_metric_ids": [],
+      "trust_tier": "DETERMINISTIC_EXACT",
+      "conflicts": [],
+      "repair_traces": []
+    },
+    {
+      "claim_id": "COVENANT_TRAPS_3",
+      "module": "COVENANT_TRAPS",
+      "prose_template": "The Company has operating lease obligations of [@metric:m:10-K_0002020795_000162828026013196:m13] and finance lease obligations of [@metric:m:10-K_0002020795_000162828026013196:m14] as of December 31, 2025 [@span:s:10-K_0002020795_000162828026013196:NOTE_LEASES:P0013]. Future operating lease payments total [@cell:c:10-K_0002020795_000162828026013196:T073:R08:C03] and finance lease payments total [@cell:c:10-K_0002020795_000162828026013196:T073:R08:C05] on an undiscounted basis [@span:s:10-K_0002020795_000162828026013196:NOTE_LEASES:P0015]. These lease obligations, combined with the Company's capital expenditure commitments of [@span:s:10-K_0002020795_000162828026013196:ITEM7_LIQUIDITY:P0036] $696.6 million (of which $403.7 million is due in 2026), create substantial fixed obligations that constrain financial flexibility and could impair the Company's ability to meet debt service if operating performance deteriorates [@span:s:10-K_0002020795_000162828026013196:ITEM7_LIQUIDITY:P0036].",
+      "cited_cell_ids": [
+        "c:10-K_0002020795_000162828026013196:T073:R08:C03",
+        "c:10-K_0002020795_000162828026013196:T073:R08:C05"
+      ],
+      "cited_span_ids": [
+        "s:10-K_0002020795_000162828026013196:NOTE_LEASES:P0013",
+        "s:10-K_0002020795_000162828026013196:NOTE_LEASES:P0015",
+        "s:10-K_0002020795_000162828026013196:ITEM7_LIQUIDITY:P0036"
+      ],
+      "cited_metric_ids": [
+        "m:10-K_0002020795_000162828026013196:m13",
+        "m:10-K_0002020795_000162828026013196:m14"
+      ],
+      "trust_tier": "DERIVED_AST",
+      "conflicts": [],
+      "repair_traces": []
+    },
+    {
+      "claim_id": "COVENANT_TRAPS_4",
+      "module": "COVENANT_TRAPS",
+      "prose_template": "The Company's debt indentures contain customary high-yield covenants limiting the ability to incur additional indebtedness, pay dividends, make restricted payments, sell assets and engage in affiliate transactions, subject to significant exceptions and baskets [@span:s:10-K_0002020795_000162828026013196:NOTE_DEBT:P0029] [@span:s:10-K_0002020795_000162828026013196:NOTE_DEBT:P0035]. The secured notes indentures and unsecured notes indentures are governed by separate indenture documents (Exhibits 4 and 10 to the 10-K) that contain detailed basket definitions, LME thresholds and other technical covenant terms that were excluded from this analysis [@span:s:10-K_0002020795_000162828026013196:NOTE_DEBT:P0029] [@span:s:10-K_0002020795_000162828026013196:NOTE_DEBT:P0035]. The Company's ability to refinance or incur new debt is subject to leverage-based incurrence tests under the Uniti Credit Agreement, which permit new term loans if consolidated secured leverage does not exceed 4.00 to 1.00 and other indebtedness if consolidated total net leverage does not exceed 6.50 to 1.00 [@span:s:10-K_0002020795_000162828026013196:NOTE_DEBT:P0008].",
+      "cited_cell_ids": [],
+      "cited_span_ids": [
+        "s:10-K_0002020795_000162828026013196:NOTE_DEBT:P0029",
+        "s:10-K_0002020795_000162828026013196:NOTE_DEBT:P0035",
+        "s:10-K_0002020795_000162828026013196:NOTE_DEBT:P0008"
+      ],
+      "cited_metric_ids": [],
+      "trust_tier": "DETERMINISTIC_EXACT",
+      "conflicts": [],
+      "repair_traces": []
+    }
+  ],
+  "final_metrics": {
+    "m:10-K_0002020795_000162828026013196:m1": {
+      "metric_id": "m:10-K_0002020795_000162828026013196:m1",
+      "label": "Unrestricted Cash & Equivalents",
+      "basis": "GAAP",
+      "formula_expr": "cash",
+      "operands": {
+        "cash": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0002020795_000162828026013196:IX_BS:0002"
+        }
+      },
+      "result_unit": "USD",
+      "computed_decimal": "53500000.0",
+      "claimed_display": "$53.5M",
+      "verification_status": "VERIFIED"
+    },
+    "m:10-K_0002020795_000162828026013196:m10": {
+      "metric_id": "m:10-K_0002020795_000162828026013196:m10",
+      "label": "Free Cash Flow (OCF less CapEx)",
+      "basis": "ANALYST_BRIDGE",
+      "formula_expr": "ocf - capex",
+      "operands": {
+        "ocf": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0002020795_000162828026013196:IX_CF:0081"
+        },
+        "capex": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0002020795_000162828026013196:IX_CF:0084"
+        }
+      },
+      "result_unit": "USD",
+      "computed_decimal": "-437600000.0",
+      "claimed_display": "($437.6M)",
+      "verification_status": "VERIFIED"
+    },
+    "m:10-K_0002020795_000162828026013196:m11": {
+      "metric_id": "m:10-K_0002020795_000162828026013196:m11",
+      "label": "Current Portion of Debt",
+      "basis": "GAAP",
+      "formula_expr": "curr_debt",
+      "operands": {
+        "curr_debt": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0002020795_000162828026013196:IX_BS:0030"
+        }
+      },
+      "result_unit": "USD",
+      "computed_decimal": "10000000.0",
+      "claimed_display": "$10.0M",
+      "verification_status": "VERIFIED"
+    },
+    "m:10-K_0002020795_000162828026013196:m12": {
+      "metric_id": "m:10-K_0002020795_000162828026013196:m12",
+      "label": "Long-term Debt (Non-current)",
+      "basis": "GAAP",
+      "formula_expr": "lt_debt",
+      "operands": {
+        "lt_debt": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0002020795_000162828026013196:IX_BS:0046"
+        }
+      },
+      "result_unit": "USD",
+      "computed_decimal": "9529400000.0",
+      "claimed_display": "$9,529.4M",
+      "verification_status": "VERIFIED"
+    },
+    "m:10-K_0002020795_000162828026013196:m13": {
+      "metric_id": "m:10-K_0002020795_000162828026013196:m13",
+      "label": "Operating Lease Obligations (Current + Noncurrent)",
+      "basis": "GAAP",
+      "formula_expr": "curr_lease + noncurr_lease",
+      "operands": {
+        "curr_lease": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0002020795_000162828026013196:IX_BS:0036"
+        },
+        "noncurr_lease": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0002020795_000162828026013196:IX_BS:0048"
+        }
+      },
+      "result_unit": "USD",
+      "computed_decimal": "483100000.0",
+      "claimed_display": "$483.1M",
+      "verification_status": "VERIFIED"
+    },
+    "m:10-K_0002020795_000162828026013196:m14": {
+      "metric_id": "m:10-K_0002020795_000162828026013196:m14",
+      "label": "Finance Lease Obligations (Current + Noncurrent)",
+      "basis": "GAAP",
+      "formula_expr": "fin_lease_curr + fin_lease_noncurr",
+      "operands": {
+        "fin_lease_curr": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0002020795_000162828026013196:T070:R11:C03"
+        },
+        "fin_lease_noncurr": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0002020795_000162828026013196:T070:R12:C03"
+        }
+      },
+      "result_unit": "USD",
+      "computed_decimal": "57100000.0",
+      "claimed_display": "$57.1M",
+      "verification_status": "VERIFIED"
+    },
+    "m:10-K_0002020795_000162828026013196:m2": {
+      "metric_id": "m:10-K_0002020795_000162828026013196:m2",
+      "label": "Net Debt (Total Debt Principal less Unrestricted Cash)",
+      "basis": "GAAP",
+      "formula_expr": "total_debt_principal - cash",
+      "operands": {
+        "total_debt_principal": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0002020795_000162828026013196:T058:R02:C03"
+        },
+        "cash": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0002020795_000162828026013196:IX_BS:0002"
+        }
+      },
+      "result_unit": "USD",
+      "computed_decimal": "9487000000.0",
+      "claimed_display": "$9,487.0M",
+      "verification_status": "VERIFIED"
+    },
+    "m:10-K_0002020795_000162828026013196:m3": {
+      "metric_id": "m:10-K_0002020795_000162828026013196:m3",
+      "label": "Total Debt Leverage (Net Debt / EBITDA)",
+      "basis": "NON_GAAP_MANAGEMENT",
+      "formula_expr": "net_debt / ebitda",
+      "operands": {
+        "net_debt": {
+          "ref_type": "METRIC",
+          "ref_id": "m:10-K_0002020795_000162828026013196:m2"
+        },
+        "ebitda": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0002020795_000162828026013196:T034:R08:C03"
+        }
+      },
+      "result_unit": "RATIO",
+      "computed_decimal": "3.620163321376783942608562925",
+      "claimed_display": "3.6x",
+      "verification_status": "VERIFIED"
+    },
+    "m:10-K_0002020795_000162828026013196:m4": {
+      "metric_id": "m:10-K_0002020795_000162828026013196:m4",
+      "label": "Adjusted EBITDA",
+      "basis": "NON_GAAP_MANAGEMENT",
+      "formula_expr": "adj_ebitda",
+      "operands": {
+        "adj_ebitda": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0002020795_000162828026013196:T034:R19:C03"
+        }
+      },
+      "result_unit": "USD",
+      "computed_decimal": "1173800000.0",
+      "claimed_display": "$1,173.8M",
+      "verification_status": "VERIFIED"
+    },
+    "m:10-K_0002020795_000162828026013196:m5": {
+      "metric_id": "m:10-K_0002020795_000162828026013196:m5",
+      "label": "Adjusted Leverage (Net Debt / Adjusted EBITDA)",
+      "basis": "NON_GAAP_MANAGEMENT",
+      "formula_expr": "net_debt / adj_ebitda",
+      "operands": {
+        "net_debt": {
+          "ref_type": "METRIC",
+          "ref_id": "m:10-K_0002020795_000162828026013196:m2"
+        },
+        "adj_ebitda": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0002020795_000162828026013196:T034:R19:C03"
+        }
+      },
+      "result_unit": "RATIO",
+      "computed_decimal": "8.082296813767251661271085364",
+      "claimed_display": "8.1x",
+      "verification_status": "VERIFIED"
+    },
+    "m:10-K_0002020795_000162828026013196:m6": {
+      "metric_id": "m:10-K_0002020795_000162828026013196:m6",
+      "label": "Interest Expense, Net",
+      "basis": "GAAP",
+      "formula_expr": "abs(int_exp)",
+      "operands": {
+        "int_exp": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0002020795_000162828026013196:IX_IS:0036"
+        }
+      },
+      "result_unit": "USD",
+      "computed_decimal": "602800000.0",
+      "claimed_display": "$602.8M",
+      "verification_status": "VERIFIED"
+    },
+    "m:10-K_0002020795_000162828026013196:m7": {
+      "metric_id": "m:10-K_0002020795_000162828026013196:m7",
+      "label": "Interest Coverage (EBITDA / Interest Expense)",
+      "basis": "NON_GAAP_MANAGEMENT",
+      "formula_expr": "abs(ebitda / int_exp)",
+      "operands": {
+        "ebitda": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0002020795_000162828026013196:T034:R08:C03"
+        },
+        "int_exp": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0002020795_000162828026013196:IX_IS:0036"
+        }
+      },
+      "result_unit": "RATIO",
+      "computed_decimal": "4.347378898473788984737889847",
+      "claimed_display": "4.3x",
+      "verification_status": "VERIFIED"
+    },
+    "m:10-K_0002020795_000162828026013196:m8": {
+      "metric_id": "m:10-K_0002020795_000162828026013196:m8",
+      "label": "Operating Cash Flow",
+      "basis": "GAAP",
+      "formula_expr": "ocf",
+      "operands": {
+        "ocf": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0002020795_000162828026013196:IX_CF:0081"
+        }
+      },
+      "result_unit": "USD",
+      "computed_decimal": "350200000.0",
+      "claimed_display": "$350.2M",
+      "verification_status": "VERIFIED"
+    },
+    "m:10-K_0002020795_000162828026013196:m9": {
+      "metric_id": "m:10-K_0002020795_000162828026013196:m9",
+      "label": "Capital Expenditures",
+      "basis": "GAAP",
+      "formula_expr": "capex",
+      "operands": {
+        "capex": {
+          "ref_type": "CELL",
+          "ref_id": "c:10-K_0002020795_000162828026013196:IX_CF:0084"
+        }
+      },
+      "result_unit": "USD",
+      "computed_decimal": "787800000.0",
+      "claimed_display": "$787.8M",
+      "verification_status": "VERIFIED"
+    }
+  },
+  "redaction_records": [
+    {
+      "claim_id": "MATURITY_WALL_1",
+      "retained_sentences": 3,
+      "redacted_sentences": 0,
+      "redacted_prose": "As of December 31, 2025, the Company faces a near-term maturity wall with [@c30] of current portion of debt due within twelve months. The most significant near-term refinancing obligation is the [@c337] aggregate principal amount of 7.50% convertible senior notes due December 1, 2027 [@s79], which represents a material refinancing risk in the next two years. Additionally, the Company has [@c319] of 4.75% senior secured notes due April 15, 2028 [@s66], creating a concentrated refinancing cliff in 2028."
+    },
+    {
+      "claim_id": "MATURITY_WALL_2",
+      "retained_sentences": 2,
+      "redacted_sentences": 0,
+      "redacted_prose": "The Company's debt maturity schedule extends beyond 2028 with [@c323] of 8.25% senior secured notes due October 1, 2031 [@s68], [@c325] of 7.50% senior secured notes due October 15, 2033 [@s69], and [@c327] of 6.50% senior unsecured notes due February 15, 2029 [@s73]. These tranches, combined with the Windstream Term Loan of [@c313] due October 1, 2031 [@s54], create a ladder of obligations extending through 2033, though the 2028-2029 period represents the most acute refinancing pressure."
+    },
+    {
+      "claim_id": "MATURITY_WALL_3",
+      "retained_sentences": 2,
+      "redacted_sentences": 0,
+      "redacted_prose": "In Q1 2026, subsequent to December 31, 2025, the Company completed refinancing transactions including issuance of [@s116] $1.0 billion of 2026 Unsecured Notes due 2032 and [@s116] $960.1 million of Kinetic ABS Term Notes due February 2031, with net proceeds used to repay the Windstream Term Loan and for general corporate purposes [@s2]. These transactions materially extend the maturity profile and reduce near-term refinancing pressure, though the Company remains dependent on capital markets access for future debt management [@s3]."
+    },
+    {
+      "claim_id": "LIQUIDITY_RUNWAY_1",
+      "retained_sentences": 2,
+      "redacted_sentences": 1,
+      "redacted_prose": "As of December 31, 2025, the Company's unrestricted liquidity position consisted of [@c2] in cash and cash equivalents [REDACTED] This liquidity position is constrained relative to the Company's capital intensity, with [@m9] of capital expenditures incurred during 2025 [@s11]"
+    },
+    {
+      "claim_id": "LIQUIDITY_RUNWAY_2",
+      "retained_sentences": 3,
+      "redacted_sentences": 0,
+      "redacted_prose": "Operating cash flow generation of [@m8] during 2025 was insufficient to cover capital expenditures of [@m9], resulting in negative free cash flow of [@m10] [@s8]. The Company's cash position decreased by [@c201] during 2025, reflecting the capital-intensive nature of the fiber broadband expansion strategy and the incremental cash interest burden of [@c287] following the Windstream Merger [@s8]. Management has determined that available cash combined with cash expected from operating activities will be sufficient to fund working capital, planned capital expenditures and scheduled debt service in both the short-term and long-term [@s1]."
+    },
+    {
+      "claim_id": "LIQUIDITY_RUNWAY_3",
+      "retained_sentences": 2,
+      "redacted_sentences": 0,
+      "redacted_prose": "The Company received [@c165] in grant funds for broadband expansion during 2025 and has secured approximately [@s20] $160.6 million in funding commitments from governmental agencies to help deliver fiber to approximately 91,800 locations, with expected incremental capital expenditures of $131.9 million [@s20]. These external funding sources provide partial offset to the Company's capital requirements, though the Company remains dependent on operating cash generation and debt capital markets access to fund its fiber deployment strategy [@s19]."
+    },
+    {
+      "claim_id": "LEVERAGE_COVERAGE_1",
+      "retained_sentences": 3,
+      "redacted_sentences": 0,
+      "redacted_prose": "As of December 31, 2025, total debt principal stood at [@c359], with [@m12] of long-term debt and [@m11] of current portion due within twelve months [@s44]. Net debt, calculated as total debt principal less unrestricted cash of [@c2], totaled [@m2]. The Company's leverage ratio, measured as net debt to EBITDA of [@c292], was [@m3], reflecting the significant debt burden incurred in connection with the Windstream Merger completed on August 1, 2025 [@s1]."
+    },
+    {
+      "claim_id": "LEVERAGE_COVERAGE_2",
+      "retained_sentences": 1,
+      "redacted_sentences": 2,
+      "redacted_prose": "[REDACTED] [REDACTED] The elevated leverage and modest interest coverage reflect the post-Merger capital structure and the Company's transition to a combined operating platform, with incremental interest costs of [@c287] attributable to Windstream debt obligations [@s8]"
+    },
+    {
+      "claim_id": "LEVERAGE_COVERAGE_3",
+      "retained_sentences": 2,
+      "redacted_sentences": 0,
+      "redacted_prose": "The Company's debt composition includes [@c319] of 4.75% senior secured notes due 2028, [@c323] of 8.25% senior secured notes due 2031, [@c325] of 7.50% senior secured notes due 2033, [@c327] of 6.50% senior unsecured notes due 2029, [@c331] of 6.00% senior unsecured notes due 2030, and [@c335] of 8.625% senior unsecured notes due 2032 [@s21]. The weighted average interest rate across the debt portfolio reflects a mix of fixed-rate senior notes and variable-rate term loans, with the 2025 Term Loan bearing a weighted average rate of [@s59] 7.98% and the Windstream Term Loan bearing [@s59] 9.10% during the post-Merger period [@s59]."
+    },
+    {
+      "claim_id": "COVENANT_TRAPS_1",
+      "retained_sentences": 4,
+      "redacted_sentences": 0,
+      "redacted_prose": "The Uniti Credit Agreement requires maintenance of a consolidated secured net leverage ratio not to exceed 5.00 to 1.00 [@s53]. The Windstream Credit Agreement includes a financial covenant requiring maintenance of a consolidated total senior secured leverage ratio of no less than 5.00 to 1.00 [@s62]. As of December 31, 2025, the Company was in compliance with all debt covenants [@s23]. However, the leverage-based maintenance covenants create a potential covenant trap if EBITDA declines materially or if additional debt is incurred, particularly given the Company's current adjusted leverage of [@m5] [@s53]."
+    },
+    {
+      "claim_id": "COVENANT_TRAPS_2",
+      "retained_sentences": 3,
+      "redacted_sentences": 0,
+      "redacted_prose": "Both the Uniti Credit Agreement and Windstream Credit Agreement contain customary negative covenants restricting the ability to incur additional indebtedness, grant liens, sell assets, make investments, pay dividends and engage in mergers or consolidations, subject to customary exceptions [@s53] [@s62]. The credit agreements include cross-default provisions whereby failure to make payments on other indebtedness aggregating $75.0 million or more, or certain events affecting such indebtedness, could trigger an obligation to repay amounts outstanding under the revolving facilities [@s53]. These cross-default thresholds create interconnected default risk across the Company's debt portfolio."
+    },
+    {
+      "claim_id": "COVENANT_TRAPS_3",
+      "retained_sentences": 3,
+      "redacted_sentences": 0,
+      "redacted_prose": "The Company has operating lease obligations of [@m13] and finance lease obligations of [@m14] as of December 31, 2025 [@s111]. Future operating lease payments total [@c498] and finance lease payments total [@c499] on an undiscounted basis [@s113]. These lease obligations, combined with the Company's capital expenditure commitments of [@s36] $696.6 million (of which $403.7 million is due in 2026), create substantial fixed obligations that constrain financial flexibility and could impair the Company's ability to meet debt service if operating performance deteriorates [@s36]."
+    },
+    {
+      "claim_id": "COVENANT_TRAPS_4",
+      "retained_sentences": 3,
+      "redacted_sentences": 0,
+      "redacted_prose": "The Company's debt indentures contain customary high-yield covenants limiting the ability to incur additional indebtedness, pay dividends, make restricted payments, sell assets and engage in affiliate transactions, subject to significant exceptions and baskets [@s71] [@s77]. The secured notes indentures and unsecured notes indentures are governed by separate indenture documents (Exhibits 4 and 10 to the 10-K) that contain detailed basket definitions, LME thresholds and other technical covenant terms that were excluded from this analysis [@s71] [@s77]. The Company's ability to refinance or incur new debt is subject to leverage-based incurrence tests under the Uniti Credit Agreement, which permit new term loans if consolidated secured leverage does not exceed 4.00 to 1.00 and other indebtedness if consolidated total net leverage does not exceed 6.50 to 1.00 [@s50]."
+    }
+  ]
+}

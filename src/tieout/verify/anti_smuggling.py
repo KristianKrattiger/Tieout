@@ -43,10 +43,14 @@ _STRUCTURAL_PATTERNS: tuple[re.Pattern[str], ...] = (
         re.IGNORECASE,
     ),
     re.compile(r"\bChapter\s+(?:7|11|15)\b", re.IGNORECASE),
-    # Filing structure labels: Item 7, Note 11, Exhibit 4.1, Part II, Table 3, Level 1/2/3, Tier 1
+    # Filing structure labels: Item 7, Note 11, Notes 8 and 9, Exhibits 4 and 10, Part II, Level 1/2/3, Tier 1
     re.compile(
-        r"\b(?:Item\s+\d+[A-Z]?|Notes?\s+\d+[A-Z]?(?:\s*(?:and|&|-|–|to)\s*\d+[A-Z]?)?|"
-        r"Footnotes?\s+\d+|Exhibits?\s+\d+(?:\.\d+)*|Part\s+[IVX]+|Level\s+[1-3]|"
+        r"\b(?:Item\s+\d+[A-Z]?|"
+        r"Note\s+\d+[A-Z]?(?!\.\d)(?![%x])|"
+        r"Notes\s+\d+[A-Z]?(?!\.\d)(?![%x])(?:\s*(?:and|&|-|–|to)\s*\d+[A-Z]?(?!\.\d)(?![%x]))+|"
+        r"Footnotes?\s+\d+(?!\.\d)|"
+        r"Exhibits?\s+\d+(?:\.\d+)*(?:(?:\s*,\s*|\s+(?:and|&|to)\s+|\s*[-–]\s*)\d+(?:\.\d+)*)*|"
+        r"Part\s+[IVX]+|Level\s+[1-3]|"
         r"Tier\s+[1-3]|Stage\s+[1-5]|Phase\s+[1-4]|Module\s+[1-4])\b",
         re.IGNORECASE,
     ),

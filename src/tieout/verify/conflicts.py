@@ -58,6 +58,16 @@ _TOTAL_RESTRICTED_CASH_XBRL_TAGS: frozenset[str] = frozenset(
         "us-gaap:CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalentsIncludingDisposalGroupAndDiscontinuedOperations",
     }
 )
+_STANDALONE_RESTRICTED_CASH_XBRL_TAGS: frozenset[str] = frozenset(
+    {
+        "us-gaap:RestrictedCash",
+        "us-gaap:RestrictedCashCurrent",
+        "us-gaap:RestrictedCashNoncurrent",
+        "us-gaap:RestrictedCashAndCashEquivalents",
+        "us-gaap:RestrictedCashAndCashEquivalentsAtCarryingValue",
+        "us-gaap:RestrictedCashAndCashEquivalentsNoncurrent",
+    }
+)
 
 _YEAR_RE = re.compile(r"\b(20\d{2})\b")
 
@@ -294,7 +304,20 @@ def _find_cash_vs_restricted_pair(
             continue
         tag = c.xbrl_tag or ""
 
-        if tag in _TOTAL_RESTRICTED_CASH_XBRL_TAGS or ("cash" in leaf and "restricted" in leaf):
+        if tag in _STANDALONE_RESTRICTED_CASH_XBRL_TAGS:
+            continue
+
+        is_combined_restricted_cash = tag in _TOTAL_RESTRICTED_CASH_XBRL_TAGS or (
+            "cash" in leaf
+            and "restricted" in leaf
+            and (
+                ("equivalents" in leaf and not leaf.strip().startswith("restricted cash"))
+                or "total cash" in leaf
+                or "cash and restricted" in leaf
+                or "cash, cash equivalents" in leaf
+            )
+        )
+        if is_combined_restricted_cash:
             total_by_date.setdefault(c.period_end, []).append(c)
         elif tag in _UNRESTRICTED_CASH_XBRL_TAGS or (
             "cash and cash equivalents" in leaf and "restricted" not in leaf
