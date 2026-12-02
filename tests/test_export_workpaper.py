@@ -22,6 +22,7 @@ from tieout.schemas import (
     ASTOperand,
     ByteAnchor,
     CanonicalSpan,
+    ClaimConflict,
     DerivedMetricAST,
     FilingLedger,
     NotReadEntry,
@@ -399,3 +400,37 @@ def test_span_only_claims_map_to_span_quoted_badge_not_cell_bound(tmp_path: Path
     }
     assert badges_by_cid["S1"] == "Span-Quoted"
     assert badges_by_cid["S2"] == "Span-Quoted"
+    assert 'data-filter="CONFLICT_FLAGGED"' not in html_out
+    assert 'data-jump="not-read-root"' in html_out
+    assert "Not-Read (1)" in html_out
+    assert '<div class="k">Not-Read</div>' in idx_html
+
+    # When a real conflict exists, the Conflict filter pill MUST appear alongside Not-Read.
+    c_ids = list(ledger.cells)
+    conflict_claim = WorkpaperClaim(
+        claim_id="CF1",
+        module="LEVERAGE_COVERAGE",
+        prose_template=f"Cash was [@cell:{c_ids[0]}].",
+        cited_cell_ids=(c_ids[0],),
+        trust_tier="CONFLICT_FLAGGED",
+        conflicts=(
+            ClaimConflict(
+                conflict_type="RESTRICTED_VS_UNRESTRICTED_CASH",
+                conflicting_ref_id=c_ids[1],
+                summary="Unrestricted cash differs from total cash including restricted cash.",
+            ),
+        ),
+    )
+    bundle_cf = build_workpaper_bundle(
+        ticker="SMPL",
+        ledger=ledger,
+        claims=[*claims, conflict_claim],
+        metrics=metrics,
+        provider="gemini",
+        model="gemini-3.5-flash",
+        repair_mode="WITHHOLD_ONLY",
+    )
+    html_cf = render_workpaper_html(bundle_cf)
+    assert 'data-filter="CONFLICT_FLAGGED"' in html_cf
+    assert "Conflict (1)" in html_cf
+    assert "Not-Read (1)" in html_cf

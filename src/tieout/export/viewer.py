@@ -100,6 +100,7 @@ html, body {
 .dot-metric { background: #2563eb; }
 .dot-span { background: #7c3aed; }
 .dot-conflict { background: #d97706; }
+.dot-notread { background: #d97706; }
 .dot-withheld { background: #dc2626; }
 .meta-note { font-size: 12px; color: var(--muted); }
 .meta-note strong { color: var(--ink); }
@@ -212,7 +213,10 @@ html, body {
 
 .not-read-footer {
   margin-top: 24px; background: #fff; border: 1px solid var(--warn-border);
-  border-radius: 8px; padding: 14px 16px;
+  border-radius: 8px; padding: 14px 16px; transition: box-shadow 0.25s ease;
+}
+.not-read-footer.flash {
+  box-shadow: 0 0 0 3px rgba(217, 119, 6, 0.35);
 }
 .not-read-footer h3 {
   margin: 0 0 6px; font-size: 13px; color: var(--warn-ink); text-transform: uppercase;
@@ -653,10 +657,25 @@ _VIEWER_JS = r"""
       inspectCell(rawRef.getAttribute("data-tieout-ref"));
       return;
     }
-    const pill = ev.target.closest(".filter-pill");
+    const jump = ev.target.closest(".jump-pill[data-jump]");
+    if (jump) {
+      const target = document.getElementById(jump.dataset.jump);
+      if (target) {
+        target.scrollIntoView({ behavior: "smooth", block: "start" });
+        const box = target.querySelector(".not-read-footer");
+        if (box) {
+          box.classList.remove("flash");
+          void box.offsetWidth;
+          box.classList.add("flash");
+          setTimeout(() => box.classList.remove("flash"), 1400);
+        }
+      }
+      return;
+    }
+    const pill = ev.target.closest(".filter-pill[data-filter]");
     if (pill) {
       activeFilter = pill.dataset.filter;
-      document.querySelectorAll(".filter-pill").forEach(p => p.classList.toggle("active", p === pill));
+      document.querySelectorAll(".filter-pill[data-filter]").forEach(p => p.classList.toggle("active", p === pill));
       renderClaims();
     }
   });
@@ -692,6 +711,12 @@ def render_workpaper_html(bundle: WorkpaperBundle, *, index_href: str = "index.h
     xlsx_name = d["downloads"]["xlsx_filename"]
 
     bundle_json = json.dumps(d, ensure_ascii=False).replace("</", "<\\/")
+    conflict_pill_html = (
+        f'\n      <button type="button" class="filter-pill" data-filter="CONFLICT_FLAGGED">'
+        f'<span class="dot dot-conflict"></span>Conflict ({bc["CONFLICT_FLAGGED"]})</button>'
+        if bc["CONFLICT_FLAGGED"] > 0
+        else ""
+    )
 
     return f"""<!DOCTYPE html>
 <html lang="en">
@@ -722,9 +747,9 @@ def render_workpaper_html(bundle: WorkpaperBundle, *, index_href: str = "index.h
       <button type="button" class="filter-pill active" data-filter="ALL">All ({summary['total_claims']})</button>
       <button type="button" class="filter-pill" data-filter="CELL_BOUND"><span class="dot dot-cell"></span>Cell-Bound ({bc['CELL_BOUND']})</button>
       <button type="button" class="filter-pill" data-filter="FORMULA_CHECKED"><span class="dot dot-metric"></span>Formula-Checked ({bc['FORMULA_CHECKED']})</button>
-      <button type="button" class="filter-pill" data-filter="SPAN_QUOTED"><span class="dot dot-span"></span>Span-Quoted ({bc['SPAN_QUOTED']})</button>
-      <button type="button" class="filter-pill" data-filter="CONFLICT_FLAGGED"><span class="dot dot-conflict"></span>Conflict ({bc['CONFLICT_FLAGGED']})</button>
+      <button type="button" class="filter-pill" data-filter="SPAN_QUOTED"><span class="dot dot-span"></span>Span-Quoted ({bc['SPAN_QUOTED']})</button>{conflict_pill_html}
       <button type="button" class="filter-pill" data-filter="WITHHELD"><span class="dot dot-withheld"></span>Withheld ({bc['WITHHELD']})</button>
+      <button type="button" class="filter-pill jump-pill" data-jump="not-read-root" title="Jump to Not-Read Accounting"><span class="dot dot-notread"></span>Not-Read ({summary['not_read_total']})</button>
     </div>
     <div class="meta-note">
       Admitted: <strong>{summary['admitted_claims']}/{summary['total_claims']} ({summary['admitted_pct']}%)</strong> ·
@@ -770,7 +795,7 @@ def render_index_html(entries: Sequence[dict[str, Any]]) -> str:
         fil = b["filing"]
         s = b["summary"]
         bc = s["badge_counts"]
-        ex_cnt = s["not_read_by_reason"].get("EXCLUDED_EXHIBIT", 0)
+        nr_cnt = s["not_read_total"]
         cards.append(f"""
         <article class="card">
           <div class="card-top">
@@ -787,7 +812,7 @@ def render_index_html(entries: Sequence[dict[str, Any]]) -> str:
             <div><div class="k">Formula-Checked</div><div class="v" style="color:#174ea6">{bc['FORMULA_CHECKED']}</div></div>
             <div><div class="k">Span-Quoted</div><div class="v" style="color:#5b21b6">{bc['SPAN_QUOTED']}</div></div>
             <div><div class="k">Withheld</div><div class="v" style="color:#991b1b">{bc['WITHHELD']}</div></div>
-            <div><div class="k">Not-Read Exhibits</div><div class="v" style="color:#92400e">{ex_cnt}</div></div>
+            <div><div class="k">Not-Read</div><div class="v" style="color:#92400e">{nr_cnt}</div></div>
           </div>
           <div class="actions">
             <a class="btn btn-primary" href="{html.escape(item['html_filename'])}">Open Click-to-Verify Workpaper →</a>
